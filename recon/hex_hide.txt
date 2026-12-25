@@ -1,0 +1,9 @@
+﻿H118: !rr_read(value + 0x18, &id, 4) || id < -1) return -1;
+H131: if (hide_string(rr_u64(value + 0x18), item->user, sizeof(item->user)))
+H134: u_string(rr_u64(value + 0x18), item->name, sizeof(item->name));
+H140: * The dictionary table contains a bucket array at +0x10. These native/generic
+H156: uint64_t tables = rr_u64(map + 0x10), buckets = rr_u64(tables + 0x10), capacity;
+H169: if (!rr_read(node + 0x10, fields, sizeof(fields))) return 0;
+H188: if (data != slot->data || !rr_read(value + 0x18, &id, 4) || id != slot->id ||
+H190: rr_u64(node + 0x18) != p) return 0;
+H195: if (rr_u64(map + 0x10) != tables || rr_u64(tables + 0x10) != buckets ||

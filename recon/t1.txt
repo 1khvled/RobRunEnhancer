@@ -1,0 +1,90 @@
+﻿========== TimeModel -> pzt (28466 -> 32258) f16 -> f16
+ OLD fields:
+  o  0 0x10    int                                      <ServerTickPeriod>k__BackingField
+  o  1 0x18    ClientServerShiftModel                   <ShiftModel>k__BackingField
+  o  2 0x20    ITimeInitArgsModel                       <InitArgsModel>k__BackingField
+  o  3 0x28    ITimeUpdateEventsModel                   <UpdateEventsModel>k__BackingField
+  o  4 0x30    ITimeInputEventsModel                    <InputEventsModel>k__BackingField
+  o  5 0x38    ITimeBufferModel                         <InputTimeBufferModel>k__BackingField
+  o  6 0x40    ITimeBufferModel                         <UpdateTimeBufferModel>k__BackingField
+  o  7 0x48    ISmoothValue                             <RttSmoothValue>k__BackingField
+  o  8 0x50    long                                     <ServerStartTs>k__BackingField
+  o  9 0x58    ISetNow                                  <ServerNow>k__BackingField
+  o 10 0x60    ISetNow                                  <SimulatedNow>k__BackingField
+  o 11 0x68    ISetNow                                  <PlayerNow>k__BackingField
+  o 12 0x70    long                                     <LastServerUpdateTs>k__BackingField
+  o 13 0x78    long                                     <LastGuaranteedDeliveredInputTick>k__BackingField
+  o 14 0x80    long                                     <LastPlayerTickIndex>k__BackingField
+  o 15 0x88    bool                                     <IsNewPlayerTick>k__BackingField
+ NEW fields:
+  n  0 0x10    int                                      <szok>k__BackingField    (oldtype int)
+  n  1 0x18    pzo                                      <szoc>k__BackingField    (oldtype pzo)
+  n  2 0x20    pvz                                      <szor>k__BackingField    (oldtype pvz)
+  n  3 0x28    pzr                                      <szoa>k__BackingField    (oldtype pzr)
+  n  4 0x30    pzg                                      <szoh>k__BackingField    (oldtype pzg)
+  n  5 0x38    pvs                                      <szog>k__BackingField    (oldtype pvs)
+  n  6 0x40    pvs                                      <szde>k__BackingField    (oldtype pvs)
+  n  7 0x48    pzz                                      <szdi>k__BackingField    (oldtype pzz)
+  n  8 0x50    long                                     <szdz>k__BackingField    (oldtype long)
+  n  9 0x58    ISetNow                                  <szdv>k__BackingField    (oldtype ISetNow)
+  n 10 0x60    ISetNow                                  <szdl>k__BackingField    (oldtype ISetNow)
+  n 11 0x68    ISetNow                                  <szdn>k__BackingField    (oldtype ISetNow)
+  n 12 0x70    long                                     <szds>k__BackingField    (oldtype long)
+  n 13 0x78    long                                     <szdx>k__BackingField    (oldtype long)
+  n 14 0x80    long                                     <szdp>k__BackingField    (oldtype long)
+  n 15 0x88    bool                                     <szdy>k__BackingField    (oldtype bool)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: False
+   MAP old <ServerTickPeriod>k__BackingField  @0x10   int                                    -> new n0 @0x10   <szok>k__BackingField
+   MISS old <ShiftModel>k__BackingField        @0x18   type ClientServerShiftModel
+   MISS old <InitArgsModel>k__BackingField     @0x20   type ITimeInitArgsModel
+   MISS old <UpdateEventsModel>k__BackingField @0x28   type ITimeUpdateEventsModel
+   MISS old <InputEventsModel>k__BackingField  @0x30   type ITimeInputEventsModel
+   MISS old <InputTimeBufferModel>k__BackingField @0x38   type ITimeBufferModel
+   MISS old <UpdateTimeBufferModel>k__BackingField @0x40   type ITimeBufferModel
+   MISS old <RttSmoothValue>k__BackingField    @0x48   type ISmoothValue
+   MULTI old <ServerStartTs>k__BackingField     @0x50   type long -> [(8, '0x50'), (12, '0x70'), (13, '0x78'), (14, '0x80')]
+   MULTI old <ServerNow>k__BackingField         @0x58   type ISetNow -> [(9, '0x58'), (10, '0x60'), (11, '0x68')]
+   MULTI old <SimulatedNow>k__BackingField      @0x60   type ISetNow -> [(9, '0x58'), (10, '0x60'), (11, '0x68')]
+   MULTI old <PlayerNow>k__BackingField         @0x68   type ISetNow -> [(9, '0x58'), (10, '0x60'), (11, '0x68')]
+   MULTI old <LastServerUpdateTs>k__BackingField @0x70   type long -> [(8, '0x50'), (12, '0x70'), (13, '0x78'), (14, '0x80')]
+   MULTI old <LastGuaranteedDeliveredInputTick>k__BackingField @0x78   type long -> [(8, '0x50'), (12, '0x70'), (13, '0x78'), (14, '0x80')]
+   MULTI old <LastPlayerTickIndex>k__BackingField @0x80   type long -> [(8, '0x50'), (12, '0x70'), (13, '0x78'), (14, '0x80')]
+   MAP old <IsNewPlayerTick>k__BackingField   @0x88   bool                                   -> new n15 @0x88   <szdy>k__BackingField
+========== BattleCharacterSlotsModel -> sfg (4324 -> 4325) f2 -> f2
+ OLD fields:
+  o  0 0x10    Dictionary<BattleCharacterSlotDescriptio _slots
+  o  1 0x18    ReadOnly.Dictionary<BattleCharacterSlotD <Slots>k__BackingField
+ NEW fields:
+  n  0 0x10    Dictionary<irf, sfh>                     napr                     (oldtype Dictionary<irf, sfh>)
+  n  1 0x18    ReadOnly.Dictionary<irf, sfh>            <napa>k__BackingField    (oldtype ReadOnly.Dictionary<irf, sfh>)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: True
+   MAP old _slots                             @0x10   Dictionary<irf, sfh>                   -> new n0 @0x10   napr
+   MAP old <Slots>k__BackingField             @0x18   ReadOnly.Dictionary<irf, sfh>          -> new n1 @0x18   <napa>k__BackingField
+========== BattleCharacterSlotData -> xpe (4923 -> 4924) f5 -> f5
+ OLD fields:
+  o  0 0x20    IPrimitiveData<int>                      <EntityId>k__BackingField
+  o  1 0x28    IPrimitiveData<long>                     <PublicId>k__BackingField
+  o  2 0x30    IPrimitiveData<string>                   <ClanTag>k__BackingField
+  o  3 0x38    IPrimitiveData<string>                   <EOSProductUserId>k__BackingField
+  o  4 0x40    IPrimitiveData<bool>                     <HasChatAccess>k__BackingField
+ NEW fields:
+  n  0 0x20    ard<int>                                 <ngom>k__BackingField    (oldtype ard<int>)
+  n  1 0x28    ard<long>                                <ngok>k__BackingField    (oldtype ard<long>)
+  n  2 0x30    ard<string>                              <ngoc>k__BackingField    (oldtype ard<string>)
+  n  3 0x38    ard<string>                              <ngor>k__BackingField    (oldtype ard<string>)
+  n  4 0x40    ard<bool>                                <ngoa>k__BackingField    (oldtype ard<bool>)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: True
+   MAP old <EntityId>k__BackingField          @0x20   ard<int>                               -> new n0 @0x20   <ngom>k__BackingField
+   MAP old <PublicId>k__BackingField          @0x28   ard<long>                              -> new n1 @0x28   <ngok>k__BackingField
+   MULTI old <ClanTag>k__BackingField           @0x30   type ard<string> -> [(2, '0x30'), (3, '0x38')]
+   MULTI old <EOSProductUserId>k__BackingField  @0x38   type ard<string> -> [(2, '0x30'), (3, '0x38')]
+   MAP old <HasChatAccess>k__BackingField     @0x40   ard<bool>                              -> new n4 @0x40   <ngoa>k__BackingField
+========== BattleCharacterEntityView -> wyf (9163 -> 11468) f45 -> f45
+ OLD fields:
+  o  0 0x20    CharacterMovementView                    <MovementView>k__BackingField
+  o  1 0x28    CharacterAnimationView                   <AnimationView>k__BackingField
+  o  2 0x30    CharacterWithWeaponAnimationView         <WithWeaponAnimationView>k__BackingField
+  o  3 0x38    DebugLookDirectionView                   <DebugLookDirectionView>k__BackingField

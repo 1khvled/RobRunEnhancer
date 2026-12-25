@@ -1,0 +1,200 @@
+﻿44: *   PrimitiveData<T>.value +0x18, ReferenceData<T>.value +0x18,
+45: *   EnumItem.Name string +0x10. */
+46: #define RR_OFF_PRIM_VALUE 0x18
+47: #define RR_OFF_REF_VALUE  0x18
+48: #define RR_OFF_DESC_NAME  0x10
+78: static uint64_t g_name_lo = 0x13800000000ULL, g_name_hi = 0x13A00000000ULL;
+79: static uint64_t g_inst_lo = 0x13A00000000ULL, g_inst_hi = 0x13E00000000ULL;
+285: #define RR_UNITY_GOM_RVA 0x2230768u
+289: uint64_t array = rr_u64(object + 0x20);
+290: int count = rr_i32(object + 0x30);
+293: uint64_t native = rr_u64(array + (uint64_t)i * 0x10 + 8);
+295: uint64_t handle = rr_u64(native + 0x18) & ~7ULL;
+298: managed = rr_u64(native + 0x28);
+311: const unsigned lists[] = { 0x18, 0x28, 0x08 };
+316: uint64_t object = rr_u64(node + 0x10);
+318: if (PL(object) && ascii_at(rr_u64(object + 0x50), name, sizeof(name)) &&
+361: static uint8_t buf[0x10000];
+362: static uint8_t win[0x10000 + 128];
+385: static uint8_t buf[0x10000];
+395: uint64_t k = a + i - 0x10;
+421: if (!u_dict(dict, &n, &entries, &stride) || n > 4096 || stride != 0x18) return 0;
+423: uint8_t entry[0x18]; int32_t key,hash; uint64_t obj;
+424: if (!rr_read(entries + (uint64_t)i * 0x18, entry, sizeof(entry))) return 0;
+427: memcpy(&obj, entry + 0x10, sizeof(obj));
+446: uint8_t head[0x60];
+458: /* SkeletonModel is at +0x138, outside the 0x60-byte header read. */
+507: if (PL(eid) && !rr_read(eid + 0x18, &v, sizeof(v))) v = -1;
+512: uint64_t d = PL(vt) ? rr_u64(vt + 0x18) : 0;
+513: uint64_t s = PL(d) ? rr_u64(d + 0x10) : 0;
+546: static __declspec(thread) uint8_t buf[0x10000];
+569: if (span < 0x10000) span = 0x10000;
+804: uint64_t timing = rr_u64(model + 0x38);
+829: static __declspec(thread) uint8_t buf[0x10000];
+864: static uint8_t buf[0x10000];
+873: if (g_regions[r].size < 0x1000) continue;
+908: /* The authoritative roster is WorldEntitiesModel._battleCharacters (+0x18).
+922: static uint8_t buf[0x10000];
+925: if (g_regions[r].size < 0x1000) continue;
+933: if (dict_looks_valid(rr_u64(a + i + 0x18))) return 1;
+953: static __declspec(thread) uint8_t buf[0x10000];
+959: if (g_regions[r].size < 0x1000) continue;
+975: if (!u_dict(dict, &n, &entries, &stride) || n > 4096 || stride != 0x18) continue;
+977: uint64_t obj = rr_u64(entries + (uint64_t)k * stride + 0x10);
+1004: const uint64_t window = 0x08000000ull;   /* 128 MB either side */
+1011: if (g_regions[r].size < 0x1000) continue;
+1022: * +0x50, a reference to the world entities model at +0x60 and the local player
+1023: * at +0xD0. Reading that map avoids depending on which WorldEntitiesModel
+1040: static __declspec(thread) uint8_t buf[0x10000];
+1063: uint64_t nearlo=needle>0x40000000ULL?needle-0x40000000ULL:0, nearhi=needle+0x40000000ULL;
+1068: if (hi-lo < 0x100000) {
+1115: uint64_t dict = PL(slots) ? rr_u64(slots + 0x18) : 0;
+1117: if (!u_dict(dict, &n, &entries, &stride) || n > 4096 || stride != 0x18) return;
+1119: uint8_t e[0x18];
+1120: if (!rr_read(entries + (uint64_t)i * 0x18, e, sizeof(e))) continue;
+1122: memcpy(&key, e + 8, 4); memcpy(&slot, e + 0x10, 8);
+1126: uint64_t data = rr_u64(slot + 0x10);
+1127: uint64_t idref = PL(data) ? rr_u64(data + 0x20) : 0;
+1129: if (!PL(idref) || !rr_read(idref + 0x18, &id, sizeof(id)) || id != key) continue;
+1130: uint64_t ref = rr_u64(data + 0x30); /* BattleCharacterSlotData.Nickname */
+1133: ref = rr_u64(data + 0x38); /* BattleCharacterSlotData.ClanTag */
+1152: if (!u_dict(dict, &n, &entries, &stride) || n > 4096 || stride != 0x18) goto retain;
+1154: uint8_t e[0x18]; int32_t key; uint64_t view;
+1155: if (!rr_read(entries + (uint64_t)i * 0x18, e, sizeof(e))) continue;
+1156: memcpy(&key, e + 8, 4); memcpy(&view, e + 0x10, 8);
+1160: uint64_t anim = rr_u64(view + 0x28);
+1161: uint64_t head = PL(anim) ? rr_u64(anim + 0x28) : 0;
+1162: uint64_t torso = PL(anim) ? rr_u64(anim + 0x30) : 0;
+1164: uint64_t transforms[5] = { rr_u64(head + 0x28), rr_u64(head + 0x20),
+1165: rr_u64(torso + 0x30), rr_u64(torso + 0x28), rr_u64(torso + 0x20) };
+1168: uint64_t native = PL(transforms[k]) ? rr_u64(transforms[k] + 0x10) : 0;
+1169: uint64_t h = PL(native) ? rr_u64(native + 0x28) : 0;
+1170: int idx = PL(native) ? rr_i32(native + 0x30) : -1;
+1171: int capacity=PL(h)?rr_i32(h+0x10):0;
+1172: uint64_t pointers=PL(h)?rr_u64(h+0x30):0;
+1201: int capacity=rr_i32(old->mesh_h+0x10);
+1202: uint64_t slots=rr_u64(old->mesh_h+0x30);
+1236: static uint8_t buf[0x10000];
+1239: if (g_regions[r].size < 0x1000) continue;
+1270: static uint8_t buf[0x10000];
+1273: if (g_regions[r].size < 0x1000) continue;
+1284: LONG n = rr_i32(dict + 0x20);
+1292: /* Fill from BattleEntitiesModel._models (+0x50). */
+1299: if (n <= 0 || n > 4096 || stride < 0x18) return 0;
+1301: static uint8_t buf[0x10000];
+1311: memcpy(&obj, buf + (size_t)i * (size_t)stride + 0x10, 8);
+1357: if (n <= 0 || n > 4096 || stride < 0x18) return -2;
+1359: static uint8_t buf[0x10000];
+1369: memcpy(&obj, buf + (size_t)i * (size_t)stride + 0x10, 8);
+1409: if (!u_dict(dict, &n, &entries, &stride) || n < 0 || n > 4096 || stride != 0x18) continue;
+1412: uint8_t row[0x18]; uint64_t obj; int32_t id;
+1413: if (!rr_read(entries + (uint64_t)i * 0x18, row, sizeof row)) break;
+1414: memcpy(&id, row + 8, 4); memcpy(&obj, row + 0x10, 8);
+1437: if (u_is(value, "DoorStateDescription") && u_string(rr_u64(value + 0x10), name, sizeof name))
+1466: uint64_t target=rr_u64(func+0x20);
+1469: uint64_t en=rr_u64(target+0x10); int index=rr_i32(target+0x18);
+1471: uint64_t list=rr_u64(en+0x10);
+1473: int count=rr_i32(list+0x18); uint64_t array=rr_u64(list+0x10);
+1475: rr_u64(array+0x18)<(uint64_t)count) return 0;
+1476: return rr_u64(array+0x20+(uint64_t)index*8);
+1505: uint64_t dict=rr_u64(world+(kind==1?0xA0:0xB0)), entries=0;
+1509: if (used && (!u_dict(dict,&n,&entries,&stride) || n!=used || stride!=0x18)) return;
+1511: uint8_t entry[0x18]; int32_t key; uint64_t obj;
+1512: if (!rr_read(entries+(uint64_t)i*0x18,entry,sizeof(entry))) break;
+1514: memcpy(&key,entry+8,4); memcpy(&obj,entry+0x10,8);
+1516: uint64_t desc=rr_u64(obj+(kind==1?0x20:0x10)), inventory=0, lootobj=0;
+1518: rr_i32(desc+0x20)!=key) { st[LST_DESC]++; continue; }
+1520: uint64_t pos_addr = desc + (kind==1?0x24:0x38);
+1526: uint64_t state=rr_u64(obj+0x10),ref=rr_u64(obj+0x18); uint8_t taken=255;
+1527: if (!u_is(state,"BoolData") || !rr_read(state+0x18,&taken,1)) { st[LST_FLAG]++; continue; }
+1530: flag_addr = state + 0x18;
+1531: uint64_t item=rr_u64(ref+0x18);
+1534: inventory=loot_delegate_value(rr_u64(item+0x20),0,NULL);
+1536: uint64_t emptyflag=rr_u64(obj+0x30),data=PL(emptyflag)?rr_u64(emptyflag+0x10):0;
+1539: !rr_read(data+0x18,&value,1)) { st[LST_FLAG]++; continue; }
+1541: flag_addr = data + 0x18;
+1542: uint64_t loot=loot_delegate_value(rr_u64(desc+0x30),0x18,"<>c__DisplayClass46_0");
+1545: inventory=loot_delegate_value(rr_u64(loot+0x30),0x10,"<>c__DisplayClass3_0");
+1548: int rarity=rr_i32(inventory+0x30);
+1551: if (!u_string(rr_u64(inventory+0x10),l->name,sizeof(l->name))) { st[LST_NAME]++; continue; }
+1607: uint64_t list=rr_u64(map+0x18);
+1609: int n=-1; uint64_t array=rr_u64(list+0x10), length=0;
+1610: if (!rr_read(list+0x18,&n,4) || n<1 || n>32 || !PL(array) ||
+1611: !rr_read(array+0x18,&length,8) || length<(uint64_t)n || length>256) return 0;
+1613: if (!rr_read(array+0x20,items,(size_t)n*sizeof(items[0]))) return 0;
+1621: !rr_read(flag+0x18,&value,1) || value>1) return 0;
+1624: if (!PL(iddata) || !rr_read(iddata+0x18,&id,4) || id<0) return 0;
+1633: uint64_t native = rr_u64(transform + 0x10);
+1634: uint64_t hierarchy = PL(native) ? rr_u64(native + 0x28) : 0;
+1635: int index = PL(native) ? rr_i32(native + 0x30) : -1;
+1636: int capacity = PL(hierarchy) ? rr_i32(hierarchy + 0x10) : 0;
+1639: if (!rr_read(hierarchy + 0x18, arrays, sizeof(arrays)) || !PL(arrays[0]) ||
+1651: vehicle->render_index = rr_i32(native + 0x30);
+1663: if (!u_dict(dict,&n,&entries,&stride) || n>4096 || stride!=0x18) continue;
+1665: uint8_t entry[0x18]; int32_t id; uint64_t view;
+1666: if (!rr_read(entries+(uint64_t)i*0x18,entry,sizeof(entry))) break;
+1667: memcpy(&id,entry+8,4); memcpy(&view,entry+0x10,8);
+1672: cache_vehicle_render_root(&vehicles[j], rr_u64(view + (kind ? 0x30 : 0x28)));
+1684: uint64_t data = rr_u64(model + 0x10);
+1701: if (!failed && used && (!u_dict(dict, &n, &entries, &stride) || stride != 0x18 || n != used)) failed = 1;
+1703: uint8_t entry[0x18], head[(RR_OFF_CAR_ID > RR_OFF_HELI_ID ? RR_OFF_CAR_ID : RR_OFF_HELI_ID) + 4];
+1705: if (!rr_read(entries + (uint64_t)i * 0x18, entry, sizeof(entry))) { failed = 1; break; }
+1706: memcpy(&key, entry + 8, 4); memcpy(&obj, entry + 0x10, 8);
+1722: uint64_t name = PL(desc) ? rr_u64(desc + 0x10) : 0;
+1764: int capacity=PL(h)?rr_i32(h+0x10):0;
+1765: uint64_t slots=PL(h)?rr_u64(h+0x30):0;
+1767: !PL(slots) || rr_u64(old->render_transform+0x10)!=native ||
+1768: rr_u64(native+0x28)!=h || rr_i32(native+0x30)!=old->render_index ||
+1791: uint8_t buf[0x50];
+1827: uint64_t a = 0x10000ULL, hi = 0x7FFFFFFFFFFFULL;
+1831: if (!rr_query_region(a, &r)) { a += 0x10000; continue; }
+1833: if (r.state == 0x1000 && r.size >= min_bytes && (r.protect & 0xEE)) {
+1863: static __declspec(thread) uint8_t buf[0x10000 + 128];
+1864: for (uint64_t a = c->lo; a < c->hi; a += 0x10000) {
+1866: size_t n = (size_t)((c->hi - a) < 0x10000 ? (c->hi - a) : 0x10000);
+1883: if (span < 0x10000) span = 0x10000;
+1925: static __declspec(thread) uint8_t buf[0x10000 + 128];
+1926: for (uint64_t a = c->lo; a < c->hi; a += 0x10000) {
+1927: size_t n = (size_t)((c->hi - a) < 0x10000 ? (c->hi - a) : 0x10000);
+1949: if (span < 0x10000) span = 0x10000;
+1979: static uint8_t buf[0x10000];
+1982: if (g_regions[r].size < 0x1000) continue;
+1990: uint64_t k = a + i - 0x10;
+2001: static uint8_t buf[0x10000];
+2004: if (g_regions[r].size < 0x1000) continue;
+2029: static uint8_t buf[0x10000];
+2032: if (g_regions[r].size < 0x1000) continue;
+2181: int count = rr_i32(cfg + 0x10);
+2182: int stride = rr_i32(cfg + 0x14);
+2183: int loff = rr_i32(cfg + 0x18);
+2184: int length = rr_i32(cfg + 0x20);
+2185: int group[4] = { rr_i32(cfg + 0x48), rr_i32(cfg + 0x44), rr_i32(cfg + 0x40), rr_i32(cfg + 0x38) };
+2201: uint64_t cfg = rr_u64(skel + 0x10);
+2202: uint64_t arr = rr_u64(skel + 0x18);
+2210: if (!rr_read(arr + 0x20, bd, (size_t)need * 4)) return 0;
+2268: size_t part=size-off; if (part>0x10000) part=0x10000;
+2297: if (!PL(native) || !rr_read(native+0x28,fields,sizeof(fields))) return 0;
+2303: uint64_t h=e->mesh_h, matrices=rr_u64(h+0x18), parent_addr=rr_u64(h+0x20), pointer_addr=rr_u64(h+0x30);
+2304: int count=rr_i32(h+0x10);
+2335: uint64_t object=rr_u64(slots[i]+0x20);
+2337: if (!PL(object) || !ascii_at(rr_u64(object+0x50),name,sizeof(name))) continue;
+2647: /* +0x10 is the allocated array size; +0x38 is a free-list index and can
+2649: uint8_t header[0x28]; int count=0; uint64_t matrices=0,parents=0,pointers=0;
+2650: if (!rr_read(e->mesh_h+0x10,header,sizeof(header))) return 0;
+2652: memcpy(&parents,header+0x10,8); memcpy(&pointers,header+0x20,8);
+2666: if (mesh_batch_state >= 0 && reads[0].size + reads[1].size + reads[2].size <= 0xF000) {
+2751: if (!rr_read(lm + 0x10, look, sizeof(look))) return 0;
+2775: uint8_t buf[0x50];
+2777: memcpy(&cam->pos, buf + 0x00, sizeof(RR_V3));
+2791: rr_read(brain+0xB0,&fov,sizeof(fov)) && rr_read(brain+0xFC,&raw,sizeof(raw)) &&
+3187: uint8_t head[0x18]; uint64_t klass; int32_t id;
+3189: memcpy(&klass, head, 8); memcpy(&id, head + 0x10, 4);
+3191: !rr_read(vehicle->tr + 0x38, &pos, sizeof pos) ||
+3247: unsigned char fields[0x68];
+3248: if (!rr_read(model + 0x10, fields, sizeof(fields))) return 0;
+3251: memcpy(&simulated, fields + 0x50, 8);
+3252: memcpy(&player, fields + 0x58, 8);
+3253: memcpy(&clock->server, fields + 0x60, 8);
+3256: !rr_read(simulated + 0x10, &clock->simulated, 8) ||
+3257: !rr_read(player + 0x10, &clock->player, 8) || world != g_world) return 0;
+3300: /* Prefer the camera's own basis (+0x48 right, +0x54 up): deriving it from

@@ -1,0 +1,214 @@
+
+### OLD BattleCameraModel #7965 f8 m17 p7
+    72.11 NEW #21526 Eyes f7 m14 p7 base=
+        m: =Vector3(), void(=Vector3), =Quaternion(), void(=Quaternion), float(), void(float)
+    58.65 NEW #12807 mxy f7 m14 p7 base=
+    57.93 NEW #12808 mxf f7 m15 p7 base=
+    55.95 NEW #9782 orq f10 m24 p9 base=
+    47.78 NEW #12806 mxp f7 m14 p7 base=
+   OLD m: =Vector3(), void(=Vector3), =Quaternion(), void(=Quaternion), float(), void(float), void(=Vector3|=Quaternion), void(), void()
+
+### OLD AimTargetModel #5536 f3 m14 p5
+    68.49 NEW #11411 wxn f3 m9 p5 base=
+        m: bool(), int(), void(int), void()
+    55.52 NEW #8720 bxu f3 m7 p3 base=see
+    53.72 NEW #7723 qcf f3 m5 p2 base=pjo<qcb, qcj>
+    50.79 NEW #14441 ctc<e> f3 m12 p5 base=
+    49.79 NEW #10906 tbw f3 m8 p3 base=
+   OLD m: bool(), int(), void(int), =Type(), void(=Type), void(), ?(?|?|?|?|?|?|?)
+
+### OLD BattleAimTargetUpdater #7828 f10 m3 p0
+    62.58 NEW #9578 ood f12 m3 p0 base=pjm
+        m: void(), void(?|?|?|?|=CinemachineBr|?|?)
+    49.67 NEW #15494 anp f10 m3 p0 base=pjm
+    48.86 NEW #14912 rye f10 m4 p0 base=pjm
+    48.86 NEW #11443 wpq f10 m4 p0 base=pjm
+    48.86 NEW #7881 jij f10 m4 p0 base=fpl
+   OLD m: void(?|?|?|?|=CinemachineBr|?|?), void()
+
+### OLD BattleEntitiesModel #5546 f29 m70 p9
+    61.73 NEW #6552 fzy f28 m79 p9 base=fxm
+        m: void(?|int), ?(?|?|bool), void(?), void(int|?), ?(?|int), bool(int|?), void(int|?|?), ?(int|?), ?(int), void(int), ?(int|?|?|?|?), ?(), G<2:?,int>(), void(int|G<1:bool>), G<2:?,?>(), void(), =IEnumerator(), ValueCollection<(), IEnumerator<1:?>(), void(?|?|?|?|?|?|?|?|?|?|?|?|?|?|?|?|?|?|?)
+    44.59 NEW #6692 fxm f0 m59 p9 base=IEnumerable<tzv>
+    29.58 NEW #655 gk f12 m62 p12 base=
+    26.64 NEW #10608 tzn f9 m42 p0 base=
+    25.11 NEW #7347 qsh f27 m27 p3 base=pjm
+   OLD m: G<2:?,?>(), ?(), void(?), void(?|?|?|?|?|?|?|?|?|?|?|?|?|?|?|?|?|?|?), ?(int|?), void(int|?|?), void(int|?), ?(int|?|?|?|?), ?(?|?|bool), void(int|G<1:bool>), ?(int), bool(int|?), void(int), G<2:?,int>(), ValueCollection<(), IEnumerator<1:?>(), =IEnumerator(), void()
+
+### OLD Game #27672 f28 m17 p5
+    49.83 NEW #5855 yiu f31 m34 p5 base=
+        m: void(), ?(), void(?), void(?|?|?), void(=StartGameErro), bool(), void(?|?)
+    43.18 NEW #7405 qyl f20 m15 p5 base=
+        m: ?(), void(?|?|?|?|?|?|?|?), void(=LocalizedStri|?), void()
+    42.90 NEW #7387 qpj f24 m26 p5 base=
+        m: ?(), void(), void(=LocalizedStri|?), void(?), void(int|int|?|?|?|?|?|?|?|?|?|?|?)
+    40.14 NEW #8510 jgt f4 m15 p5 base=
+    38.53 NEW #8519 jgg f4 m14 p5 base=
+   OLD m: ?(), void(?), void(?|?), void(), void(=StartGameErro), void(?|?|?), bool()
+
+### OLD GameModel #27673 f20 m24 p20
+    64.56 NEW #5856 yim f20 m30 p20 base=yik
+        m: void(?), ?(), void(?|=INow|?|?|?|?|=BuiltInScreen|?|?|G<2:G<1:string|string)
+    57.31 NEW #13487 ksh f20 m41 p20 base=kxp
+        m: ?(), void(?), void()
+    51.37 NEW #6104 yqs f20 m41 p20 base=MonoBehaviour
+    50.44 NEW #8606 bvp f22 m26 p21 base=
+    48.88 NEW #13488 ksg f20 m42 p21 base=kxp
+   OLD m: void(?|=INow|?|?|?|?|=BuiltInScreen|?|?|G<2:G<1:string|string), ?(), void(?)
+
+### OLD UnityEntry #27640 f2 m9 p2
+    57.80 NEW #5648 pkl f2 m16 p2 base=MonoBehaviour
+        m: void(), ?(), void(bool), void(string), =Options()
+    55.67 NEW #13298 mgu f2 m6 p2 base=mtw
+        m: ?(), void()
+    55.67 NEW #9651 owf f2 m9 p2 base=MonoBehaviour
+        m: void(?), void(), ?()
+    52.53 NEW #7334 qsq f2 m8 p2 base=pjo<vaj, qsj>
+        m: void(?), void(), ?()
+    50.82 NEW #3944 nrp f2 m13 p2 base=
+        m: ?(), void(), void(?)
+   OLD m: void(), void(string), void(bool), ?(), =Options()
+
+### OLD VoiceChatBattleParticipantModel #5849 f4 m9 p4
+    49.08 NEW #4349 sqa f4 m6 p4 base=
+        m: void(?), ?(), bool(), void(bool)
+    45.53 NEW #15583 apm f4 m9 p4 base=
+        m: ?(), void(?), bool(), void(bool), void()
+    45.53 NEW #14572 cch.cca<e> f4 m9 p4 base=
+        m: ?(), void(?), =CinemachineCame(), void(=CinemachineCa), bool(), void(bool), void()
+    44.89 NEW #11409 wxv f4 m5 p4 base=wxx
+        m: void(?), ?(), bool()
+    43.75 NEW #3990 nhz f4 m11 p4 base=
+        m: void(int|int), bool(int|int), bool(), void(?), int(), ?(), void(bool)
+   OLD m: ?(), void(?), Nullable<=Vector(), void(Nullable<=Vect), bool(), void(bool), void(=ProductUserId)
+
+### OLD VoiceChatBattleRoomModel #5850 f0 m2 p0
+    54.00 NEW #6951 fwu f0 m2 p0 base=maf
+        m: void(string), ?(=ProductUserId)
+    40.67 NEW #36905 TMPHelpURL f0 m1 p0 base=UIModuleHelpURL
+    40.67 NEW #36897 NotObfuscatedCauseAttribute f0 m1 p0 base=Attribute
+    40.67 NEW #36441 ENetException f0 m1 p0 base=Exception
+    40.67 NEW #36092 AssetReferenceWwiseBankData f0 m1 p0 base=AssetReferenceT<WwiseSoundBankAsset>
+   OLD m: void(string), ?(=ProductUserId)
+
+### OLD VoiceChatRoomModel #10055 f7 m7 p3
+    49.25 NEW #13828 kmq<e> f8 m10 p3 base=kub
+        m: void(), void(bool), string(), bool(), void(G<1:?>), void(), bool(?), ?()
+    46.61 NEW #13238 maf f10 m11 p6 base=
+        m: bool(), void(bool), string(), void(string), ?(=ProductUserId)
+    46.34 NEW #13240 maj f7 m12 p7 base=
+        m: string(), bool(), void(bool), long(), void(long), ?(), =ProductUserId(), void(=ProductUserId)
+    45.57 NEW #20890 IncludeAdditionalRPAssets f4 m8 p4 base=IRenderPipelineGraphicsSettings
+        m: int(), bool(), void(bool), string(), void(string), void()
+    44.43 NEW #5621 pmx f3 m7 p3 base=ScriptableObject
+        m: string(), void(string), ?(), void(?), bool(), void(bool), void()
+   OLD m: string(), bool(), void(bool), void(string), ?(=ProductUserId)
+
+### OLD VoiceChatRoomParticipantModel #10057 f6 m10 p6
+    59.00 NEW #13482 ksm f6 m11 p6 base=mtw
+        m: long(), void(long), bool(), void(bool), ?(), void()
+    56.36 NEW #13240 maj f7 m12 p7 base=
+        m: string(), bool(), void(bool), long(), void(long), ?(), =ProductUserId(), void(=ProductUserId)
+    49.04 NEW #5926 ylf f6 m13 p6 base=
+    47.81 NEW #34266 CacheInitializationData f4 m9 p4 base=
+    47.61 NEW #7811 qhk f6 m8 p6 base=qhd
+   OLD m: =ProductUserId(), string(), bool(), void(bool), ?(), long(), void(long), void(=ProductUserId)
+
+### OLD BattleEntitiesUpdater #5553 f45 m47 p0
+    48.16 NEW #6564 fzc f45 m160 p0 base=pjm
+        m: void(?), void(), void(?|?), void(int|G<2:?,int>|G<2:?,int>|G<2:?,int>|?|?|?|?|?|?|?|?|?|?|=GameObject|?|?|?|?|?|?|?|?|=DepthOfField|?|?|?|?|?|G<2:?,int>|G<2:?,int>|?|G<2:?,int>|?|?|=Vignette|?|?|?), void(int), bool(?)
+    43.52 NEW #14346 cbv f11 m58 p0 base=pja
+        m: void(?|?|=InputAction|?), void(?), void(), ?(?), bool(?)
+    34.93 NEW #14785 rlv f18 m84 p0 base=pjm
+    33.35 NEW #7061 fch f10 m20 p0 base=MonoBehaviour
+    32.97 NEW #15631 afd f17 m107 p0 base=
+   OLD m: void(int|G<2:?,int>|G<2:?,int>|G<2:?,int>|?|?|?|?|?|?|?|?|?|?|=GameObject|?|?|?|?|?|?|?|?|=DepthOfField|?|?|?|?|?|G<2:?,int>|G<2:?,int>|?|G<2:?,int>|?|?|=Vignette|?|?|?), void(), void(int), void(?)
+
+### OLD BattleModel #5556 f201 m201 p200
+    69.50 NEW #6568 fzg f201 m201 p200 base=
+        m: void(=INow|?|?|?|?|?|?|?|?|?|?|?), ?(), bool(), G<1:ValueTuple<2(), =IPooledBinaryWr(), G<1:?>()
+    40.41 NEW #13086 mwt f141 m148 p142 base=
+    39.55 NEW #928 ifp.ifx f48 m166 p0 base=
+    37.80 NEW #32335 pnj.pnq f27 m167 p0 base=
+    35.86 NEW #1163 imq.imy f1 m234 p0 base=
+   OLD m: void(=INow|?|?|?|?|?|?|?|?|?|?|?), bool(), ?(), G<1:ValueTuple<2(), =IPooledBinaryWr(), G<1:?>()
+
+### OLD TimeModel #28466 f16 m27 p18
+    82.34 NEW #32258 pzt f16 m28 p18 base=
+        m: void(=INow|int), =ISetNow(), ?(), void(long), long(), bool(), long(long), void(bool), int()
+    38.81 NEW #3386 nek f16 m37 p17 base=
+    34.87 NEW #15276 rae f15 m29 p15 base=mtw
+    30.45 NEW #2144 vnz f29 m31 p29 base=
+    29.71 NEW #2639 vhl f16 m29 p28 base=fk
+   OLD m: void(=INow|int), int(), ?(), long(), void(long), =ISetNow(), long(long), bool(), void(bool)
+
+### OLD HitBoxesModel #3925 f2 m8 p2
+    58.09 NEW #3926 nct f2 m14 p2 base=
+        m: void(), ?(int|int), ?(), void(?), void(int)
+    57.57 NEW #14041 cio f2 m6 p2 base=MonoBehaviour
+        m: ?(), void(?), void()
+    57.57 NEW #7914 jzm f2 m6 p2 base=jzu
+        m: ?(), void(?), void()
+    55.67 NEW #7913 jzu f2 m7 p2 base=MonoBehaviour
+        m: ?(), void(?), void()
+    55.67 NEW #4050 seq f2 m4 p2 base=
+        m: void(?), ?(), void()
+   OLD m: ?(), void(int), void(), ?(int|int), void(?)
+
+### OLD PlayerRotationInputModel #8774 f5 m16 p8
+    56.67 NEW #13894 kcg f5 m11 p5 base=apy
+        m: float(), void(float), void()
+    56.67 NEW #6664 fsw f5 m11 p5 base=ScriptableObject
+        m: float(), void(float), void()
+    53.70 NEW #10914 tbg f5 m11 p5 base=
+        m: float(), void(float), ?(), void(?), void()
+    53.63 NEW #3847 nud f4 m11 p5 base=
+        m: float(), void(float), =Quaternion(), void(=Quaternion), void()
+    50.75 NEW #10908 tbm f8 m24 p9 base=apy
+        m: =Vector2(), float(), void(float|float|float), void(float), void(=Vector2), void(=Quaternion), void(), =Quaternion()
+   OLD m: float(), void(float), =Quaternion(), void(=Quaternion), void(float|float|float), =Vector2(), void(=Vector2), void()
+
+### OLD RaycastModel #3600 f7 m18 p0
+    40.21 NEW #3601 nyz f7 m48 p0 base=
+        m: void(?|?|bool), bool(?|?|?|float|G<1:?>|?), bool(?|?|?|float|G<1:?>|?|?), G<1:?>(?), void(?|?|?|?|float|float|?|?), bool(?|?|?|float|G<1:?>), void(?|?|?|?|float|G<1:?>|G<2:bool,int>|G<2:bool,int>|bool|?), bool(?|?|?|?|float), bool(?|?|?|?|float|G<1:?>), bool(?|?|?|?|float|float|?|?|?|?), void(?|?|?|?|float|?|bool|G<2:bool,int>|?), void(), =Vector3(?|?|?|float), bool(?|?|?|float|?|?|?)
+    29.48 NEW #6954 fwc f7 m3 p0 base=pjm
+    25.67 NEW #32413 ppl f6 m7 p0 base=pzi
+    25.67 NEW #15641 afg f6 m19 p0 base=pjm
+    25.67 NEW #14222 cpy f6 m10 p0 base=pjm
+   OLD m: void(?|?|bool), bool(?|?|?|?|float|float|?|?|?|?), bool(?|?|?|?|float), void(?|?|?|?|float|float|?|=RaycastResult), =Vector3(?|?|?|float), bool(?|?|?|float|G<1:?>|?), bool(?|?|?|float|G<1:?>|=RaycastResult), bool(?|?|?|float|G<1:?>), bool(?|?|?|float|G<1:?>|?|?), bool(?|?|?|?|float|G<1:?>), bool(?|?|?|float|?|?|?), void(?|?|?|?|float|?|bool|G<2:bool,int>|=RaycastResult), void(?|?|?|?|float|G<1:?>|G<2:bool,int>|G<2:bool,int>|bool|=RaycastResult), G<1:?>(?), void()
+
+### OLD WeaponViewDescriptions #7436 f19 m32 p15
+    94.00 NEW #9028 bmd f19 m32 p15 base=pjo<zib, bmw>
+        m: =RTPC(), void(=RTPC), =Switch(), void(=Switch), float(), void(float), =RuntimeAnimator(), void(=RuntimeAnimat), G<1:=ParticleSys(), void(G<1:=ParticleS), int(), void(int), void()
+    37.88 NEW #34330 AutoPerformanceLevelController f19 m33 p9 base=
+    36.32 NEW #9258 ozp f7 m15 p7 base=
+    36.32 NEW #9026 bmb f7 m15 p7 base=ScriptableObject
+    36.32 NEW #6730 fyn f7 m15 p7 base=ScriptableObject
+   OLD m: =RTPC(), void(=RTPC), =Switch(), void(=Switch), float(), void(float), =RuntimeAnimator(), void(=RuntimeAnimat), G<1:=ParticleSys(), void(G<1:=ParticleS), int(), void(int), void()
+
+### OLD BattleCharacterSlotsModel #4324 f2 m3 p1
+    94.00 NEW #4325 sfg f2 m3 p1 base=
+        m: void(G<2:?,?>), G<2:?,?>()
+    70.00 NEW #3577 npv f2 m2 p1 base=npz
+    62.00 NEW #27360 ThreadSafeStore<TKey, f2 m2 p0 base=
+    62.00 NEW #8582 bzf f2 m7 p1 base=
+    61.27 NEW #4172 snz f2 m8 p1 base=
+   OLD m: void(G<2:?,?>), G<2:?,?>()
+
+### OLD WorldEntitiesModel #3364 f284 m348 p141
+    78.72 NEW #3365 lgg f284 m774 p141 base=
+        m: void(int|?), void(int), G<2:?,int>(), void(?), void(int|?|?), void(int|=Vector3), void(), void(?|?), G<2:?,?>(), G<2:int,int>(), G<2:ValueTuple<2(), void(int|?|G<1:int>), void(int|?|G<1:bool>), void(?|?|?), void(?|int), void(IEnumerable<1:), void(IEnumerable<1:|?), void(?|int|?), void(int|?|=Vector3|G<1:?>|=Vector3|?|G<1:?>), void(int|G<1:int>), ?()
+    12.92 NEW #655 gk f12 m62 p12 base=
+    11.39 NEW #1911 zrv f41 m43 p42 base=
+    10.89 NEW #6552 fzy f28 m79 p9 base=fxm
+     9.63 NEW #6692 fxm f0 m59 p9 base=IEnumerable<tzv>
+   OLD m: G<2:?,int>(), G<2:int,int>(), ?(), G<2:?,?>(), G<2:ValueTuple<2(), void(), void(int|?), void(int), void(int|=Vector3), void(int|?|?), void(?), void(?|int|?), void(?|int), void(?|?), void(int|?|=Vector3|G<1:?>|=Vector3|?|G<1:?>), void(IEnumerable<1:|?), void(IEnumerable<1:), void(int|?|G<1:bool>), void(int|?|G<1:int>), void(int|G<1:int>), void(?|?|?)
+
+### OLD BattleCharacterModel #4336 f105 m107 p106
+    72.29 NEW #4337 sqq f105 m107 p106 base=
+        m: void(int|?|?|?|?), ?(), int(), G<1:?>(), G<1:bool>(), =svd(), G<1:string>(), G<1:int>(), G<1:long>()
+    40.36 NEW #4326 sqe f96 m97 p96 base=
+    38.96 NEW #13086 mwt f141 m148 p142 base=
+    38.25 NEW #3611 nyb.nyj f18 m94 p0 base=
+    38.19 NEW #670 ief.iey f29 m81 p0 base=
+   OLD m: void(int|?|?|?|?), ?(), int(), G<1:?>(), G<1:bool>(), G<1:string>(), G<1:int>(), G<1:long>()

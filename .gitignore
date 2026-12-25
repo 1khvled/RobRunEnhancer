@@ -1,0 +1,23 @@
+# Build outputs
+/build/
+/dist/
+/vendor/RobRunExternal/build/
+/vendor/RobRunExternal/dist/
+*.obj
+__pycache__/
+*.pyc
+
+# Large generated IL2CPP dumps and offline artifacts (regenerate with Il2CppDumper / tools)
+/dump_new/
+/tools/*.pkl
+/tools/*.exe
+/tools/*.zip
+/recon/*.bin
+
+# Untrusted third-party reference repositories (never executed, not part of this project)
+/vendor/robrun-external-reader/
+
+# Local editor / OS files
+Thumbs.db
+desktop.ini
+*.swp

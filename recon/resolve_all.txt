@@ -1,0 +1,149 @@
+=== class-name strings in overlay ===
+  <>c__DisplayClass5_0`1 x1
+  BVHTreeData x2
+  BattleCameraModel x2
+  BattleCharacterModel x4
+  BattleCharacterPrivateData x1
+  BattleCharacterSlotData x1
+  BattleCharacterSlotDescription x1
+  BattleCharacterSlotModel x1
+  BattleCharacterSlotsModel x1
+  BattleCharacterStateModel x1
+  BattleEntitiesModel x5
+  BattleEntityIdData x2
+  BattleModel x2
+  BoolData x2
+  CharacterHideObjectStateModel x1
+  ConcurrentDictionary`2 x1
+  Dictionary`2 x1
+  DoorStateDescription x1
+  DoorStateModel x1
+  Enum`1 x1
+  Func`1 x1
+  Game x1
+  GameModel x1
+  HideObjectModel x2
+  IntData x3
+  InteractPositionModel x1
+  InventoryItemDescription x1
+  List`1 x1
+  LocationHideObjectDescription x1
+  LootNodeLootDescription x1
+  LootObjectItemDescription x1
+  Node x1
+  Node[] x1
+  PhysicsData x3
+  PhysicsLinkedListData x1
+  PhysicsLinkedListLinksData x1
+  PhysicsRegularGridData x1
+  PhysicsSceneModel x1
+  PhysicsShapeLinkedListData x1
+  PhysicsShapesData x1
+  PhysicsStaticShapesData x1
+  PlayerRoleDescription x1
+  PositionModel x1
+  PrimitiveModel`1 x2
+  ReferenceData`1 x3
+  SetNow x2
+  String x1
+  Tables x1
+  TimeModel x2
+  Transform x1
+  UnityEntry x2
+  VoiceChatBattleParticipantModel x1
+  VoiceChatBattleRoomModel x1
+  VoiceChatParticipantsModel x1
+  WorldEntitiesModel x5
+
+=== alignment blocks: 530 big; mapped old->new: 28210 ===
+
+=== overlay-referenced names: old idx/sig -> alignment candidate / name-search ===
+## <>c__DisplayClass5_0`1: NOT IN OLD DUMP (probably BCL/other)
+## BVHTreeData old#3328 f3 m1 p0 | align->#3329 lhd | sameoffs=40 sameoffs+p=18 sameoffs+m=8
+     samem: #3329:lhd[p0], #11387:wsx[p0], #16263:DefaultBinder.BinderState[p0], #17287:DateTimeFormatInfo.TokenHashValue[p0], #20653:DebugActionDesc[p0], #22059:XmlWellFormedWriter.AttributeValueCache.BufferChunk[p0], #26916:FullScreenPassRendererFeature.FullScreenRenderPass.MainPassData[p0], #28667:CinemachineTargetGroup.Target[p0]
+## BattleCameraModel old#7965 f8 m17 p7 | no-align | sameoffs=0 sameoffs+p=0 sameoffs+m=0
+     samep: 
+## BattleCharacterModel old#4336 f105 m107 p106 | align->#4337 sqq | sameoffs=1 sameoffs+p=1 sameoffs+m=1
+     samep: #4337:sqq[m107]
+## BattleCharacterPrivateData old#4921 f57 m58 p57 | align->#4922 xxh | sameoffs=1 sameoffs+p=1 sameoffs+m=1
+     samep: #4922:xxh[m58]
+## BattleCharacterSlotData old#4923 f5 m6 p5 | align->#4924 xpe | sameoffs=92 sameoffs+p=38 sameoffs+m=24
+## BattleCharacterSlotDescription old#1241 f31 m33 p31 | align->#1242 irf | sameoffs=3 sameoffs+p=3 sameoffs+m=2
+     samep: #1046:ioc[m33], #1086:itf[m34], #1242:irf[m33]
+## BattleCharacterSlotModel old#4323 f3 m16 p8 | align->#4324 sfh | sameoffs=833 sameoffs+p=4 sameoffs+m=6
+     samep: #2216:vxr[m14], #4324:sfh[m29], #15133:rwb[m9], #22827:CaptureCollection[m32]
+## BattleCharacterSlotsModel old#4324 f2 m3 p1 | align->#4325 sfg | sameoffs=1388 sameoffs+p=96 sameoffs+m=175
+## BattleCharacterStateModel old#4319 f6 m2 p1 | align->#4320 sfk | sameoffs=311 sameoffs+p=10 sameoffs+m=48
+## BattleEntitiesModel old#5546 f29 m70 p9 | no-align | sameoffs=0 sameoffs+p=0 sameoffs+m=0
+     samep: 
+## BattleEntityIdData old#4925 f0 m1 p0 | align->#4926 xpz | sameoffs=8506 sameoffs+p=7007 sameoffs+m=1628
+## BattleModel old#5556 f201 m201 p200 | no-align | sameoffs=1 sameoffs+p=1 sameoffs+m=1
+     samep: #6568:fzg[m201]
+## BoolData old#32135 f0 m1 p0 | no-align | sameoffs=8506 sameoffs+p=7007 sameoffs+m=1628
+## CharacterHideObjectStateModel old#4129 f1 m6 p2 | align->#4130 svj | sameoffs=1760 sameoffs+p=193 sameoffs+m=101
+## ConcurrentDictionary`2: NOT IN OLD DUMP (probably BCL/other)
+## Dictionary`2: NOT IN OLD DUMP (probably BCL/other)
+## DoorStateDescription old#2155 f4 m6 p4 | align->#2156 vno | sameoffs=415 sameoffs+p=118 sameoffs+m=27
+## DoorStateModel old#4000 f1 m5 p1 | align->#4001 nhb | sameoffs=1760 sameoffs+p=362 sameoffs+m=124
+## Enum`1: NOT IN OLD DUMP (probably BCL/other)
+## Func`1: NOT IN OLD DUMP (probably BCL/other)
+## Game old#27672 f28 m17 p5 | no-align | sameoffs=1 sameoffs+p=0 sameoffs+m=0
+     samep: 
+## GameModel old#27673 f20 m24 p20 | no-align | sameoffs=12 sameoffs+p=2 sameoffs+m=0
+     samep: #5856:yim[m30], #5896:yvx[m41]
+## HideObjectModel old#3930 f2 m6 p3 | align->#3931 ncc | sameoffs=1388 sameoffs+p=152 sameoffs+m=123
+## IntData old#32138 f0 m1 p0 | no-align | sameoffs=8506 sameoffs+p=7007 sameoffs+m=1628
+## InteractPositionModel old#3898 f3 m8 p3 | align->#3899 nkd | sameoffs=92 sameoffs+p=36 sameoffs+m=5
+     samem: #4216:ssk[p3], #10906:tbw[p3], #13059:mtw[p4], #16628:SecureString[p1], #33763:ProviderLoadRequestOptions[p3]
+## InventoryItemDescription old#2011 f63 m133 p132 | align->#2012 vee | sameoffs=1 sameoffs+p=1 sameoffs+m=1
+     samep: #2012:vee[m133]
+## List`1: NOT IN OLD DUMP (probably BCL/other)
+## LocationHideObjectDescription old#2078 f7 m10 p8 | align->#2079 vzd | sameoffs=2 sameoffs+p=2 sameoffs+m=1
+     samep: #2079:vzd[m10], #2230:vpf[m14]
+## LootNodeLootDescription old#1900 f5 m7 p6 | align->#1901 zcm | sameoffs=6 sameoffs+p=1 sameoffs+m=1
+     samep: #1901:zcm[m7]
+## LootObjectItemDescription old#1884 f8 m15 p14 | align->#1885 zcv | sameoffs=1 sameoffs+p=1 sameoffs+m=1
+     samep: #1885:zcv[m15]
+## Node old#33323 f4 m0 p0 | align->#36035 Handle.Node | sameoffs=27 sameoffs+p=16 sameoffs+m=8
+     samem: #5427:piy[p0], #19193:GraphicEntry[p0], #30804:AvatarImageLoaded_t[p0], #30874:LobbyEnter_t[p0], #30926:RemoteStorageFileReadAsyncComplete_t[p0], #36035:Handle.Node[p0], #36220:TileAnimationData[p0], #36567:NativeInputEventBuffer[p0]
+## Node[]: NOT IN OLD DUMP (probably BCL/other)
+## PhysicsData old#3162 f33 m1 p0 | align->#3163 lup | sameoffs=2 sameoffs+p=1 sameoffs+m=1
+     samep: #3163:lup[m1]
+## PhysicsLinkedListData: NOT IN OLD DUMP (probably BCL/other)
+## PhysicsLinkedListLinksData old#3311 f5 m1 p0 | align->#3312 lah | sameoffs=23 sameoffs+p=12 sameoffs+m=5
+     samem: #3312:lah[p0], #12744:mnl[p0], #13853:kkj.kkf[p0], #26911:DecalSettings[p0], #30510:LocalVariables.VariableScope[p0]
+## PhysicsRegularGridData old#3175 f10 m1 p0 | align->#3176 luc | sameoffs=2 sameoffs+p=2 sameoffs+m=1
+     samep: #3176:luc[m1], #6706:fpx[m9]
+## PhysicsSceneModel old#3727 f9 m148 p2 | align->#3728 nbg | sameoffs=126 sameoffs+p=9 sameoffs+m=0
+     samem: 
+## PhysicsShapeLinkedListData: NOT IN OLD DUMP (probably BCL/other)
+## PhysicsShapesData old#3066 f12 m1 p0 | align->#3067 lot | sameoffs=57 sameoffs+p=38 sameoffs+m=3
+     samem: #3067:lot[p0], #5711:prb[p0], #26750:ForwardRendererData.ShaderResources[p0]
+## PhysicsStaticShapesData old#3010 f5 m1 p0 | align->#3011 ljj | sameoffs=445 sameoffs+p=281 sameoffs+m=16
+## PlayerRoleDescription old#2909 f52 m118 p117 | align->#2910 lpd | sameoffs=1 sameoffs+p=1 sameoffs+m=1
+     samep: #2910:lpd[m118]
+## PositionModel old#3652 f3 m5 p3 | align->#3653 nqz | sameoffs=92 sameoffs+p=36 sameoffs+m=9
+## PrimitiveModel`1: NOT IN OLD DUMP (probably BCL/other)
+## ReferenceData`1: NOT IN OLD DUMP (probably BCL/other)
+## SetNow old#33023 f1 m3 p1 | align->#35740 SetNow | sameoffs=1760 sameoffs+p=362 sameoffs+m=238
+     NAME STILL EXISTS IN NEW: #35740
+## String old#12221 f3 m214 p2 | align->#16013 String | sameoffs=1 sameoffs+p=1 sameoffs+m=1
+     samep: #16013:String[m214]
+     NAME STILL EXISTS IN NEW: #16013
+## Tables: NOT IN OLD DUMP (probably BCL/other)
+## TimeModel old#28466 f16 m27 p18 | align->#32258 pzt | sameoffs=18 sameoffs+p=1 sameoffs+m=0
+     samep: #32258:pzt[m28]
+## Transform old#16129 f0 m184 p22 | align->#19921 Transform | sameoffs=8506 sameoffs+p=3 sameoffs+m=1
+     samep: #19636:TrailRenderer[m123], #19720:Texture2D[m181], #19921:Transform[m184]
+     NAME STILL EXISTS IN NEW: #19921, #34671
+## Transform old#31500 f3 m6 p0 | align->#34671 Transform | sameoffs=21 sameoffs+p=21 sameoffs+m=1
+     samem: #34671:Transform[p0]
+     NAME STILL EXISTS IN NEW: #19921, #34671
+## UnityEntry old#27640 f2 m9 p2 | no-align | sameoffs=302 sameoffs+p=146 sameoffs+m=3
+     samem: #4651:sab[p2], #7850:jex[p0], #9651:owf[p2]
+## VoiceChatBattleParticipantModel old#5849 f4 m9 p4 | no-align | sameoffs=0 sameoffs+p=0 sameoffs+m=0
+     samep: 
+## VoiceChatBattleRoomModel old#5850 f0 m2 p0 | no-align | sameoffs=8506 sameoffs+p=7007 sameoffs+m=1824
+## VoiceChatParticipantsModel old#10052 f2 m10 p0 | align->#13235 mas | sameoffs=1388 sameoffs+p=780 sameoffs+m=36
+## WorldEntitiesModel old#3364 f284 m348 p141 | align->#3365 lgg | sameoffs=1 sameoffs+p=1 sameoffs+m=0
+     samep: #3365:lgg[m774]

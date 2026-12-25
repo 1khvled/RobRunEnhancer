@@ -1,0 +1,31 @@
+﻿========== ReferenceData1 -> None (None -> None) f-1 -> f-1
+========== PrimitiveModel1 -> None (None -> None) f-1 -> f-1
+========== IntData -> arc (32138 -> 35296) f0 -> f0
+ OLD fields:
+ NEW fields:
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: True
+========== BoolData -> arw (32135 -> 35293) f0 -> f0
+ OLD fields:
+ NEW fields:
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: True
+========== Enum1 -> None (None -> None) f-1 -> f-1
+========== EnumItem -> acd (32107 -> 35265) f1 -> f1
+ OLD fields:
+  o  0 0x18    int                                      <Index>k__BackingField
+ NEW fields:
+  n  0 0x18    int                                      <yvmi>k__BackingField    (oldtype int)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: True
+   MAP old <Index>k__BackingField             @0x18   int                                    -> new n0 @0x18   <yvmi>k__BackingField
+========== MyEnumItem -> fk (266 -> 267) f0 -> f0
+ OLD fields:
+ NEW fields:
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: True
+========== BattleEntityIdData -> xpz (4925 -> 4926) f0 -> f0
+ OLD fields:
+ NEW fields:
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: True

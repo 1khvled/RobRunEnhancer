@@ -1,0 +1,21 @@
+﻿=== orq$$vfjv rva 0xa724d0 sites 0
+=== orq$$vfjl rva 0xa724c0 sites 0
+=== orq$$vfjn rva 0xad7b20 sites 0
+=== orq$$vfjs rva 0xad7b10 sites 0
+=== orq$$vfjx rva 0xd652a0 sites 0
+=== orq$$vfjp rva 0xd65230 sites 0
+=== orq$$vfjy rva 0xc76be0 sites 0
+=== orq$$vfjf rva 0xc76c60 sites 0
+=== orq$$vfjq rva 0xfa8460 sites 0
+=== orq$$vfjj rva 0xfa8450 sites 0
+=== orq$$vfjd rva 0x12e8040 sites 0
+=== orq$$vfjt rva 0x12e8080 sites 0
+=== orq$$vfjb rva 0x12e8030 sites 0
+=== orq$$vfjo rva 0x12e8070 sites 2
+   caller UnityEngine.Rendering.RenderGraphModule.NativeRenderPassCompiler.NativePassCompiler$$ExecuteBeginRenderPass  @0x6d2aacb  void UnityEngine_Rendering_RenderGraphModule_NativeRenderPassCompiler_NativePassCompiler__ExecuteBeginRenderPass (UnityEngine_Rendering_RenderGraphMod
+=== orq$$vfji rva 0x12e8060 sites 0
+=== orq$$vfjz rva 0x12e8270 sites 0
+=== orq$$vfqg rva 0x7d3110 sites 1
+   caller bgm$$vxrw  @0x11f5031  void bgm__vxrw (bgm_o* __this, const MethodInfo* method);
+=== orq$$vfje rva 0x7d3170 sites 1
+   caller bn$$iexs  @0x55a7056  void bn__iexs (bn_o* __this, hvx_o* e, const MethodInfo* method);

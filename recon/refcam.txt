@@ -1,0 +1,41 @@
+﻿classes referencing BattleCameraModel: 40
+   3 BattleModel                                             private readonly BattleCameraModel <BattleCameraModel>k__BackingField; // 0x358
+   3 BattleCameraModelUpdater                                public class BattleCameraModelUpdater : IUpdater // TypeDefIndex: 7966
+   2 RoomsRenderersCullingUpdater                            private readonly BattleCameraModel _cameraModel; // 0x18
+   2 CompassAzimuthsViewsUpdater                             private readonly BattleCameraModel _cameraModel; // 0x18
+   2 CompassMarkerModelsUpdater                              private readonly BattleCameraModel _cameraModel; // 0x18
+   2 LocationSoundGeometryUpdater                            private readonly BattleCameraModel _cameraModel; // 0x18
+   2 MarkersUpdater                                          private readonly BattleCameraModel _cameraModel; // 0x58
+   2 BreakableColliderSoundMarkerUpdater                     private readonly BattleCameraModel _cameraModel; // 0x10
+   2 BreakableDoorSoundMarkerUpdater                         private readonly BattleCameraModel _cameraModel; // 0x10
+   2 BreakableEffectSoundMarkerUpdater                       private readonly BattleCameraModel _cameraModel; // 0x10
+   2 Markers3DUtils                                          public static bool IsHovered(BattleCameraModel cameraModel, TargetColliderComponent targetCollider) { }
+   2 BreachMarker3DUpdater                                   private readonly BattleCameraModel _cameraModel; // 0x18
+   2 CargoLootTimerMarker3DUpdater                           private readonly BattleCameraModel _cameraModel; // 0x18
+   2 CargoWorkbenchMarker3DUpdater                           private readonly BattleCameraModel _cameraModel; // 0x18
+   2 HoverIconMarker3DUpdater                                private readonly BattleCameraModel _cameraModel; // 0x18
+   2 HoverTimerMarker3DUpdater                               private readonly BattleCameraModel _cameraModel; // 0x18
+   2 IconMarker3DUpdater                                     private readonly BattleCameraModel _cameraModel; // 0x18
+   2 NpcMarker3DUpdater                                      private readonly BattleCameraModel _cameraModel; // 0x18
+   2 TimerMarker3DUpdater                                    private readonly BattleCameraModel _cameraModel; // 0x18
+   2 VehicleMarker3DUpdater                                  private readonly BattleCameraModel _cameraModel; // 0x18
+   2 UnityRaycastTargetSubsystem                             private readonly BattleCameraModel _cameraModel; // 0x58
+   2 UnitySphereCastTargetSubsystem                          private readonly BattleCameraModel _cameraModel; // 0x68
+   2 TargetSystemDebugRendererGizmosDrawer                   private readonly BattleCameraModel _cameraModel; // 0x10
+   2 LocationHitsVfxSoundUpdater                             private readonly BattleCameraModel _cameraModel; // 0x48
+   2 IncomingDamageNotificationsUpdater                      private readonly BattleCameraModel _cameraModel; // 0x18
+   2 GrenadePathHitPreviewUpdater                            private readonly BattleCameraModel _cameraModel; // 0x18
+   2 BlockRaidMarker3DUpdater                                private readonly BattleCameraModel _cameraModel; // 0x18
+   2 AudioListenerPositionUpdater                            private readonly BattleCameraModel _cameraModel; // 0x10
+   2 PlayerVisibleDistanceCameraUpdater                      private readonly BattleCameraModel _cameraModel; // 0x10
+   2 PlayerDamageToCharacterPopupUpdater                     private readonly BattleCameraModel _cameraModel; // 0x38
+   1 CompassViewUpdater                                      public void .ctor(CompassMarkersModel markersModel, BattleCameraModel cameraModel, CompassView view, BattleScr
+   1 TargetHintObjectsUpdater                                private readonly BattleCameraModel _cameraModel; // 0x20
+   1 PingMarkerInputUpdater                                  private readonly BattleCameraModel _cameraModel; // 0x28
+   1 MarkerRules                                             public static bool IsVisibleByCamera(BattleCameraModel cameraModel, float maxDistance, Vector3 targetPosition)
+   1 CharacterCopScreamViewUpdater                           private readonly BattleCameraModel _cameraModel; // 0x20
+   1 Markers3DUpdater                                        private readonly BattleCameraModel _cameraModel; // 0x18
+   1 PlayerImmuneToCharacterPopupUpdater                     private readonly BattleCameraModel _cameraModel; // 0x28
+   1 CharacterOverlayViewUpdater                             private readonly BattleCameraModel _cameraModel; // 0x10
+   1 AudioListenerViewUpdater                                public void .ctor(BattleCameraModel cameraModel, BattleScreenContent battleScreenContent, AkGameObj akGameObje
+   1 InVehicleCharacterVisibleUpdater                        private readonly BattleCameraModel _cameraModel; // 0x10

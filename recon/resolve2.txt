@@ -1,0 +1,299 @@
+﻿known aliases 84
+DERIVED EnumItem -> acd via base of BattleCharacterSlotDescription
+DERIVED MyEnumItem -> fk via base of RandomLootObjectDescription
+DERIVED IWorldModel -> lgy via base of WorldModel
+DERIVED IWeaponModel -> ney via base of WeaponModel
+DERIVED IPositionModel -> nqe via base of VehicleTransformModel
+DERIVED IVehicleLootModel -> niu via base of VehicleLootModel
+DERIVED ITransformModel -> nvy via base of CharacterTransformModel
+DERIVED LootObjectModel -> nwi via base of RandomLootObjectModel
+DERIVED ILootModel -> nwp via base of LootModel
+DERIVED ICharacterHiddenStateModel -> svb via base of CharacterHideObjectStateModel
+DERIVED IBattleCharacterStateModel -> sfc via base of BattleCharacterStateModel
+DERIVED CompositeData -> arx via base of BattleCharacterCommonData
+DERIVED IBattleEntitiesModel -> fxm via base of BattleEntitiesModel
+DERIVED IUpdater -> pjm via base of BattleEntitiesUpdater
+DERIVED VoiceChatRoomParticipantModel -> maj via base of VoiceChatBattleParticipantModel
+DERIVED VoiceChatRoomModel -> maf via base of VoiceChatBattleRoomModel
+DERIVED IDevelopGameModel -> yik via base of GameModel
+DERIVED ILootObjectModel -> nwe via base of LootObjectModel
+DERIVED Identified -> Identified via base of EnumItem
+DERIVED IData -> arp via base of CompositeData
+DERIVED IIdentified -> IIdentified via base of Identified
+NO OLDFIELD BattleCharacterSlotData Nickname
+NO OLDFIELD VoiceChatBattleParticipantModel HideObjectEntityId
+UNRESOLVED old field types for used macros:
+  CinemachineBrain  <-  BattleAimTargetUpdater RR_OFF_AIM_BRAIN  old# [24805] [('class', 'MonoBehaviour')]
+  ConcurrentDictionary<string, VoiceChatRoomParticipantModel>  <-  VoiceChatParticipantsModel RR_OFF_VOICE_STRING_MAP  old# [] []
+  Dictionary<BattleCharacterSlotDescription, BattleCharacterSlotModel>  <-  BattleCharacterSlotsModel RR_OFF_SLOTS_DICTIONARY  old# [] []
+  Dictionary<int, BattleCharacterEntityView>  <-  BattleEntitiesUpdater RR_OFF_VIEWS_CHARACTERS  old# [] []
+  Dictionary<int, BattleCharacterModel>  <-  WorldEntitiesModel RR_OFF_WEM_BATTLE_CHARS  old# [] []
+  Dictionary<int, CarEntityView>  <-  BattleEntitiesUpdater RR_OFF_VIEWS_CARS  old# [] []
+  Dictionary<int, CarModel>  <-  WorldEntitiesModel RR_OFF_WEM_CARS  old# [] []
+  Dictionary<int, ContainerModel>  <-  WorldEntitiesModel RR_OFF_WEM_CONTAINERS  old# [] []
+  Dictionary<int, DoorModel>  <-  WorldEntitiesModel RR_OFF_WEM_DOORS  old# [] []
+  Dictionary<int, HelicopterEntityView>  <-  BattleEntitiesUpdater RR_OFF_VIEWS_HELICOPTERS  old# [] []
+  Dictionary<int, HelicopterModel>  <-  WorldEntitiesModel RR_OFF_WEM_HELICOPTERS  old# [] []
+  Dictionary<int, HideObjectModel>  <-  WorldEntitiesModel RR_OFF_WEM_HIDE_OBJECTS  old# [] []
+  Dictionary<int, IEntityModel>  <-  BattleEntitiesModel RR_OFF_BATTLE_MODELS  old# [] []
+  Dictionary<int, ILootModel>  <-  WorldEntitiesModel RR_OFF_WEM_DROPPED_LOOT  old# [] []
+  Dictionary<int, IVehicleLootModel>  <-  WorldEntitiesModel RR_OFF_WEM_VEHICLE_LOOT  old# [] []
+
+=== TYPE MULTISET CHECK ===
+ DIFF BattleAimTargetUpdater -> ood
+   only old: {'PhysicsBodiesModel': 1, 'PlayerRotationInputModel': 1, 'RaycastModel': 1, 'WeaponViewDescriptions': 1}
+   only new: {'nyz': 1, 'ndi': 1, 'bmd': 1, 'CinemachineBrain': 1, 'tbm': 2}
+ DIFF BattleCameraModel -> orq
+   only old: {}
+   only new: {'Vector3': 2}
+ DIFF BattleCharacterCommonData -> xxc
+   only old: {'ard<CharacterControllerStateDescription>': 1, 'ard<WeaponReloadStateDescription>': 1, 'ard<ItemActionTypeDescription>': 1, 'ard<VehicleSeatSlotDescription>': 1, 'ard<BattleStanceDescription>': 1, 'CustomizationData': 1, 'ard<ArrestStateDescription>': 1, 'ard<KnockoutPhaseDescription>': 1, 'ard<CopCustomizeDescription>': 1, 'ard<EmotionDescription>': 1, 'ard<MutuallyExclusiveProcessesDescription>': 1, 'CargoData': 1, 'ard<BlindedEffectDescription>': 1, 'ard<WeaponSkinDescription>': 1, 'ard<BattleCharacterAnimatorStateDescription>': 1, 'ard<BlendTreeMotionTime>': 1}
+   only new: {'ard<vwi>': 1, 'ard<zio>': 1, 'ard<vex>': 1, 'ard<znp>': 1, 'ard<irt>': 1, 'xyh': 1, 'ard<lyc>': 1, 'ard<zhb>': 1, 'ard<vyx>': 1, 'ard<vnn>': 1, 'ard<iar>': 1, 'xpk': 1, 'ard<vll>': 1, 'ard<zim>': 1, 'ard<vtc>': 1, 'ard<xsj>': 1}
+ DIFF BattleCharacterModel -> sqq
+   only old: {'BattleCharacterPrivateModel': 1, 'EventsModel': 1, 'IEventModel': 3, 'BattleCharacterConfig': 1, 'BodyIdModel': 1, 'LastPositionModel': 1, 'ReplicatedLookDirectionModel': 1, 'TurningModel': 1, 'LastLookDirectionModel': 1, 'InputsModel': 1, 'InputModel': 2, 'VectorInputModel': 1, 'LookDirectionInputModel': 1, 'CharacterVelocityModel': 1, 'FireModel': 1, 'nfc<CharacterControllerStateDescription>': 1, 'CharacterControllerGroundModel': 1, 'GroundConstraintsModel': 1, 'WaterConstraintsModel': 1, 'CharacterControllerWaterModel': 1, 'ShotArgsModel': 1, 'ShotResultModel': 1, 'ShotInterpolationModel': 1, 'DamageImmuneModel': 1, 'IMoveDirectionModel': 1, 'IHitBoxAccessModel': 1, 'HitBoxIdModel': 1, 'SkeletonAnimationModel': 1, 'BattleCharacterAnimatorModel': 1, 'WeaponReloadModel': 1, 'QuickSlotSelectProgressModel': 1, 'ItemInHandsModel': 1, 'CharacterExitModel': 1, 'CharacterSpeedModel': 1, 'ItemActionProcessModel': 1, 'ThrowItemModel': 1, 'IEventsSet<BattleCharacterContactEventData>': 1, 'UsableItemModel': 1, 'ThrowableItemModel': 1, 'EnterLeaveVehicleRequestModel': 1, 'BattleCharacterCarInputModel': 1, 'BattleCharacterHelicopterInputModel': 1, 'IRigidBodyEnabledModel': 1, 'ArmedModel': 1, 'RestoreHealthModel': 1, 'ChangeRoleTickIndexModel': 1, 'DeserterModel': 1, 'DesiredYawModel': 1, 'ICustomizationModel': 1, 'ICustomizationVersionModel': 1, 'EntityAoiModel': 1, 'SurrenderCommandModel': 1, 'ArrestTargetModel': 1, 'BecomeRobberModel': 1, 'RobberInventoryCostModel': 1, 'BattleCharacterLootNotificationModel': 1, 'IShotDebugInfoModel': 1, 'MeleeAttackModel': 1, 'KnockoutModel': 1, 'RevivalModel': 1, 'SubscribeEntitiesModel': 1, 'RoleTimeModel': 1, 'IClientNotificationsCollection': 1, 'BreakColliderModel': 1, 'CopCustomizeModel': 1, 'KnockdownModel': 1, 'KnockdownLeaveStateModel': 1, 'EmotionModel': 1, 'CharacterCargoModel': 1, 'CharacterValidationModel': 1, 'nfc<BlindedEffectDescription>': 1, 'YawTowardsWorldObjectsModel': 1, 'nfc<WeaponSkinDescription>': 1, 'SurrenderStateModel': 1, 'ICapsuleColliderParamsModel': 1, 'CharacterImmuneStateModel': 1, 'BribeModel': 1, 'ProlongedInteractionModel': 1}
+   only new: {'sqe': 1, 'nay': 1, 'naq': 3, 'vtr': 1, 'syu': 1, 'nuo': 1, 'nxr': 1, 'nzb': 1, 'nut': 1, 'nka': 1, 'nkh': 2, 'nzn': 1, 'nwj': 1, 'svi': 1, 'nas': 1, 'nfc<vwi>': 1, 'svu': 1, 'nrj': 1, 'net': 1, 'svw': 1, 'nsl': 1, 'nnc': 1, 'nnr': 1, 'ngd': 1, 'ndh': 1, 'ncm': 1, 'ncw': 1, 'nno': 1, 'sqf': 1, 'nex': 1, 'nyx': 1, 'nmy': 1, 'svd': 1, 'svl': 1, 'nmf': 1, 'nlm': 1, 'qa<sqx>': 1, 'nzp': 1, 'nlu': 1, 'nhv': 1, 'sqp': 1, 'sqn': 1, 'nxo': 1, 'squ': 1, 'nxt': 1, 'svh': 1, 'ngi': 1, 'nge': 1, 'nga': 1, 'ngu': 1, 'sqh': 1, 'nlg': 1, 'sqd': 1, 'syk': 1, 'nxf': 1, 'sqz': 1, 'nsz': 1, 'nty': 1, 'nuw': 1, 'nxd': 1, 'nnz': 1, 'nxp': 1, 'xga': 1, 'syl': 1, 'sew': 1, 'num': 1, 'nuu': 1, 'nhn': 1, 'svr': 1, 'svv': 1, 'nfc<vll>': 1, 'lgv': 1, 'nfc<zim>': 1, 'nlh': 1, 'ssm': 1, 'svq': 1, 'syv': 1, 'nfk': 1}
+ DIFF BattleCharacterPrivateData -> xxh
+   only old: {'InventoryItemsData': 1, 'EquipSlotsDelaysData': 1, 'DamageData': 1, 'ard<AimStateDescription>': 1, 'ard<AimModeDescription>': 1, 'ard<QuickSlotDescription>': 3, 'ard<ItemActionTypeDescription>': 2, 'ard<InventorySlotDescription>': 3, 'ard<PocketSlotDescription>': 1, 'ard<EquipSlotDescription>': 1, 'CopInfoData': 1, 'arj<UsableItemTypeDescription, ard<long>>': 1, 'arj<ThrowableItemTypeDescription, ard<long>>': 1, 'arj<TimeEffectTypeDescription, TimeEffectData>': 1, 'ard<MainMenuExitReasonDescription>': 1, 'CharacterControllerData': 1, 'ard<DamageZoneEffectDescription>': 1, 'TimestampData': 1}
+   only new: {'xfu': 1, 'xfs': 1, 'xfi': 1, 'ard<iry>': 1, 'ard<irp>': 1, 'ard<vef>': 3, 'ard<vex>': 2, 'ard<ves>': 3, 'ard<vep>': 1, 'ard<zgu>': 1, 'xym': 1, 'arj<vew, ard<long>>': 1, 'arj<ved, ard<long>>': 1, 'arj<zpi, xot>': 1, 'ard<iau>': 1, 'xyv': 1, 'ard<vpv>': 1, 'xbq': 1}
+ DIFF BattleCharacterPublicData -> xxg
+   only old: {'ard<WeaponDescription>': 1, 'ard<VehicleTypeDescription>': 1}
+   only new: {'ard<zib>': 1, 'ard<zly>': 1}
+ DIFF BattleCharacterStateModel -> sfk
+   only old: {'ArrestTargetModel': 1, 'KnockoutModel': 1, 'nfc<CharacterControllerStateDescription>': 1}
+   only new: {'sqd': 1, 'nuw': 1, 'nfc<vwi>': 1}
+ DIFF BattleEntitiesModel -> fzy
+   only old: {'InventoryModels': 1, 'WorldSettingsOverrideModel': 1, 'EntitiesParamsModel': 1, 'SettlementModel': 1, 'PhysicsBodiesModel': 1, 'LocationDescriptionEntitiesModel': 1, 'Dictionary<int, IEntityModel>': 1, 'Dictionary<int, PlotModel>': 1, 'IReplicationGridLayers': 1, 'Dictionary<LocationSecurityAlarmDescription, SecurityAlarmModel>': 1, 'ReadOnlyDictionaryNonAlloc<LocationSecurityAlarmDescription, SecurityAlarmModel>': 1, 'Pool<TimelineSnapshotsData<GrenadeTimelineData>>': 1, 'Pool<TimelineExtrapolationsData<GrenadeTimelineData>>': 1, 'VehiclesClientModel': 1, 'LocationPlotSpotsModel': 1, 'LocationDescription': 1, 'SectorDescription': 1, 'SettlementBonusModel': 1, 'GlobalModel': 1, 'DirtyCashModel': 1, 'PlotGradeDescription': 1, 'PlayerEntityModel': 1, 'PlotEntityModel': 1, 'ReadOnlyDictionaryNonAlloc<int, IEntityModel>': 1}
+   only new: {'zbp': 1, 'mwt': 1, 'ndi': 1, 'qb<zfh, nsh>': 1, 'bvp': 1, 'tzn': 1, 'Dictionary<int, tzv>': 1, 'Dictionary<int, njv>': 1, 'nsw': 1, 'Dictionary<zfh, nsh>': 1, 'tqf': 1, 'zq<jk<jh>>': 1, 'zq<ju<jh>>': 1, 'ozj': 1, 'nww': 1, 'lgp': 1, 'tbt': 1, 'zrp': 1, 'zjx': 1, 'llh': 1, 'qb<int, tzv>': 1, 'wwo': 1, 'fzy.fzx': 1}
+ DIFF BattleEntitiesUpdater -> fzc
+   only old: {'IUpdatedEntitiesModel': 1, 'Dictionary<int, pjm>': 2, 'Dictionary<int, IStoppedUpdater>': 1, 'IDataModels': 1, 'IDataTickModel': 1, 'UpdaterPool': 1, 'BattleScreenContent': 1, 'GlobalModel': 1, 'RaycastModel': 1, 'SphereCastModel': 1, 'IBattleUiView': 1, 'InputActions': 1, 'ITopBattleUIView': 1, 'AimPointerView': 1, 'ITargetSubsystem': 1, 'IRoomConnection': 1, 'LocationScreenViewModel': 1, 'CrouchStandUpModel': 1, 'AimSightsUiView': 1, 'GlobalScreenContent': 1, 'MixingCameraBlendUpdater': 1, 'ParticleCollection': 1, 'Dictionary<int, VehicleEntityView>': 1, 'LocationDescriptionEntitiesUpdaters': 1, 'Dictionary<int, IClientUpdater>': 1, 'PredictionSimulationModel': 1, 'VehicleOwnersModel': 1, 'UnityCastTargetSubsystemChecker': 1, 'UiContainersView': 1, 'InteractRaycastModel': 1, 'CharacterAnimatorControllersPools': 1}
+   only new: {'Dictionary<int, pzi>': 1, 'pyk': 1, 'pzj': 1, 'umd': 1, 'jbq': 1, 'Dictionary<int, pju>': 1, 'pxk': 1, 'fjq': 1, 'mya': 1, 'nyz': 1, 'ygh': 1, 'fvn': 1, 'ygv': 1, 'sep': 1, 'fmp': 1, 'uyg': 1, 'nny': 2, 'mwt': 1, 'fuq': 1, 'plc': 1, 'fmf': 1, 'Dictionary<int, tzw>': 1, 'fyl': 1, 'nko': 1, 'tzs': 1, 'cbe': 1, 'dub': 1, 'pjr': 1, 'fhf': 1, 'pxu': 1, 'fzc.fzb': 1}
+ DIFF BattleModel -> fzg
+   only old: {'RegionUserBattleRoomModel': 1, 'BattleConnectionModel': 1, 'IRobberLocationEventModels': 1, 'LocationSafeDoorModel': 1, 'RealmVersion': 1, 'PlayerRotationInputModel': 1, 'PlayerMovementInputModel': 1, 'BattleInputModel': 1, 'BattleUISoundModel': 1, 'DebugNetModel': 1, 'CarStatsDebugModel': 1, 'HelicopterStatsDebugModel': 1, 'VehicleStatsModel': 1, 'CheatSpawnCarModel': 1, 'CheatSpawnHelicopterModel': 1, 'BattleSettingsDescription': 1, 'IDataModels': 1, 'IClanBattleCharacterTeamModel': 1, 'InterpolationStatsModel': 1, 'InputsStatsModel': 1, 'PacketStatsModel': 1, 'ConnectionStatsModel': 1, 'LocationHitsModel': 1, 'CharactersShotsModel': 1, 'CharactersMeleeAttackModel': 1, 'InputModel': 33, 'AutoAimIntentionModel': 1, 'QuickSlotsInputModel': 1, 'InventoryDialogModel': 1, 'InventoryModels': 1, 'ProlongedInteractionDialogModel': 1, 'MarkersModel': 1, 'TargetModel': 2, 'InteractAreasNearPlayerModel': 1, 'PreferredTargetModel': 1, 'ShotBlockedModel': 1, 'PlayerContextMenuModel': 1, 'MapDialogModel': 1, 'MapMarkersModel': 1, 'MapConfigModel': 1, 'ShotIntentionModel': 1, 'ShotParamsModel': 2, 'ShotInputLockModel': 1, 'InputIntentionModel': 1, 'NetworkConnectionStatusModel': 1, 'DeathScreenModel': 1, 'UnlockRequirementItemPositionModel': 1, 'PredictionExtraTimeModel': 1, 'TargetHintObjectsModel': 1, 'SurrenderInputModel': 1, 'HideAndSeekNotificationModel': 1, 'BecomeRobberNotificationModel': 1, 'InputHoldModel': 1, 'PartyBuffModel': 1, 'ResourceNotificationModel': 1, 'IIncomingDebugShotsModel': 1, 'IIncomingPhysicsDebugDataModel': 1, 'ObserverRequestModel': 1, 'DeferredOpenModel': 1, 'CarTrunkDistanceOpenModel': 1, 'CarUpgradesHolderOpenModel': 1, 'ShelvingsOpenModel': 1, 'Markers3DModel': 1, 'MailIndicationModel': 1, 'EmotionDialogModel': 1, 'PingMarkerCollidersModel': 1, 'ProlongedActionProcessModel': 1, 'BollardActiveModel': 1, 'SelectedCargoModel': 1, 'VehiclesClientModel': 1, 'IDelayedResponsesModel': 1, 'LaptopDialogModel': 1, 'AchievementsDialogModel': 1, 'ICheatModel': 1, 'MapBuildingsModel': 1, 'ISettlementHelperModel': 1, 'SettlementModel': 1, 'SettlementBonusModel': 1, 'WorldWaterZonesClientModel': 1, 'MixingCameraBlendModel': 1, 'CharacterInVehiclesModel': 1, 'LocationPlotsViewsModel': 1, 'RenderersCullingRoomsViewModel': 1, 'LocationPlotSpotsModel': 1, 'CarLandingCameraShakeModel': 1, 'CompassMarkersModel': 1, 'MapDistrictNamesModel': 1, 'ClanBattleModel': 1, 'GrenadesExplosionsModel': 1, 'GrenadeCameraShakingModel': 1, 'ClanBattleDialogModel': 1, 'ClanBattleTeamsCacheModel': 1, 'CargoExchangerDialogModel': 1, 'CurrencyExchangeDialogModel': 1, 'TaxCollectionDialogModel': 1, 'TaxPointMarkerModel': 1, 'GrenadePathModel': 1, 'OverlayModel': 1, 'RegularGridModel': 1, 'IPartyMemberAccessModel': 1, 'ObserverInputModel': 1, 'MinimapRenderersModel': 1, 'HashSet<ValueTuple<LODRule, LODUpdater>>': 2, 'IVehiclesCollisionsModel': 1, 'IVehicleCollisionsWithBreakableCollidersModel': 1, 'TooltipModel': 1, 'MeshTransformationTool': 1, 'BurnoutSmokeVfxModel': 1, 'VehicleOwnersModel': 1, 'ICoinsReadonlyModel': 2, 'IImprisonmentYearsReadonlyModel': 2, 'DebtPaidByClientModel': 1, 'IReadBinarySerializer': 2, 'IWriteBinarySerializer': 1, 'EntitiesParamsModel': 1, 'LocationDescriptionEntitiesDataModel': 1, 'LocationDescriptionEntitiesModel': 1, 'PhysicsBodiesModel': 1, 'WorldSettingsOverrideModel': 1, 'HashSet<ILoadedContent>': 1, 'IconNotificationModel': 1, 'PopUpPresentationDialogModel': 1, 'ConstraintSolverData': 1, 'SystemChatMessageSource': 2, 'PrisonAccusationDialogModel': 1, 'DebugBattleReplicationModel': 1, 'LocationEventModel': 1, 'ResetBuildingsListModel': 1, 'ParticleEffectsModel': 1, 'ClanProtectingInfoDialogModel': 1, 'RentPlotDialogModel': 1, 'OpenBankAccountDialogModel': 1, 'KillLogsModel': 1, 'VisibleRobbersModel': 1, 'HighlightedBuildingsModel': 1, 'SwitchRealmDialogModel': 1, 'CommunitySelectionDialogModel': 1, 'SoundMarkersModel': 1, 'ContentCacheModel': 1, 'BarterDialogModel': 1, 'CopEquipDialogModel': 1, 'LocationSoundsModel': 1, 'ILocationBuilderPlotsCollidersModel': 1, 'ILocationBuilderPlotsDamageZonesModel': 1, 'BattleAlarmMarkersModel': 1, 'DelayedInputActionModel': 1, 'VendorTreeDialogModel': 1, 'TalkDialogModel': 1, 'RouletteDialogModel': 1, 'TargetSubsystemsResultModel': 1, 'ZoomLevelActions': 1, 'CommonProlongedInteractionHandlersModel': 1}
+   only new: {'npq': 1, 'sfo': 1, 'cxa': 2, 'szw': 1, 'seg': 1, 'muy': 2, 'tbm': 1, 'tbu': 1, 'lfa': 1, 'ygs': 1, 'pso': 1, 'oeq': 1, 'tak': 1, 'ozx': 1, 'wgb': 1, 'wgo': 1, 'qfa': 1, 'fjj': 1, 'npr': 1, 'nso': 1, 'qap': 1, 'qaj': 1, 'ncy': 1, 'qaw': 1, 'jdj': 1, 'fnz': 1, 'fsf': 1, 'mjr': 33, 'bqa': 1, 'bbw': 1, 'jrn': 1, 'fyu': 1, 'qgq': 1, 'yha': 2, 'szf': 1, 'fxu': 1, 'tul': 1, 'qtv': 1, 'jsj': 1, 'jsb': 1, 'qvu': 1, 'bbr': 1, 'bba': 2, 'bbk': 1, 'bjd': 1, 'fpc': 1, 'wut': 1, 'fjx': 1, 'nfh': 1, 'qls': 1, 'bwh': 1, 'usb': 1, 'mjk': 1, 'und': 1, 'fcn': 1, 'pxy': 1, 'pnc': 1, 'fph': 1, 'dnm': 1, 'dqr': 1, 'dqa': 1, 'ola': 1, 'jzs': 1, 'clr': 1, 'wwz': 1, 'fpu': 1, 'okd': 1, 'ork': 1, 'qid': 1, 'ozj': 1, 'nsw': 1, 'jtt': 1, 'upk': 1, 'psc': 1, 'bvp': 1, 'nww': 1, 'cfo': 1, 'qax': 1, 'tzp': 1, 'pyw': 1, 'flc': 1, 'tqy': 1, 'fyg': 1, 'nwt': 1, 'och': 1, 'fav': 1, 'jfv': 1, 'qrb': 1, 'buf': 1, 'bus': 1, 'aiu': 1, 'fnx': 1, 'uif': 1, 'wuh': 1, 'qzc': 1, 'old': 1, 'dln': 1, 'fyv': 1, 'jqe': 1, 'pxk': 1, 'qri': 1, 'phi': 1, 'HashSet<ValueTuple<fpv, fpl>>': 2, 'psi': 1, 'pse': 1, 'coy': 1, 'phy': 1, 'uvn': 1, 'fjq': 1, 'jsf': 1, 'tzn': 1, 'yen': 1, 'plb': 1, 'fil': 1, 'ake': 2, 'ama': 1, 'gk': 1, 'lgp': 1, 'ird': 1, 'ndi': 1, 'HashSet<adw>': 1, 'cxg': 1, 'qog': 1, 'asg': 2, 'qqk': 1, 'pvr': 1, 'jot': 1, 'dun': 1, 'qco': 1, 'whw': 1, 'tqk': 1, 'wdn': 1, 'jdh': 1, 'nwu': 1, 'jqt': 1, 'mca': 1, 'mmr': 1, 'jem': 1, 'nsd': 1, 'ovf': 1, 'doe': 1, 'qnv': 1, 'pim': 1, 'fjt': 1, 'osn': 1, 'pic': 1, 'fdv': 1, 'owy': 1, 'tsc': 1, 'fse': 1, 'jjm': 1, 'nyb': 1}
+ DIFF CarModel -> ssf
+   only old: {'PhysicsBodyId': 1, 'CarInitializeModel': 1, 'CarDestroyModel': 1, 'VehicleOwnerModel': 1, 'PartyVehicleOwnerModel': 1, 'ClanBattleVehicleTeamOwnerModel': 1, 'CarControlOwnerModel': 1, 'CarDriveInputModel': 1, 'CarSteeringInputModel': 1, 'CarHandBrakeInputModel': 1, 'CarBurnoutInputModel': 1, 'VehicleSuspensionSettingsModel': 1, 'CarTireFrictionSettingsModel': 1, 'CarSteeringSettingsModel': 1, 'CarTransmissionSettingsModel': 1, 'CarPhysicsDragSettingsModel': 1, 'CarBurnoutSettingsModel': 1, 'VehicleEngineSettingsModel': 1, 'CarUpgradesSettingsModel': 1, 'VelocityModel': 2, 'ICarWheelsModel': 1, 'CarSteeringModel': 1, 'CarTransmissionModel': 1, 'VehicleEngineModel': 1, 'VehicleEngineRulesModel': 1, 'VehicleSleepModel': 1, 'PhysicsAwakeObserverModel': 1, 'CarParkingModel': 1, 'IEventModel': 2, 'IHitBoxAccessModel': 1, 'HitBoxIdModel': 1, 'EventsModel': 1, 'ITimelineDataModel<CarTimelineTickData>': 1, 'TimelineSnapshotsData<CarTimelineTickData>': 1, 'TimelineExtrapolationsData<CarTimelineTickData>': 1, 'ITimelineDataModel<CarTimelineSubTickData>': 1, 'TimelineSnapshotsData<CarTimelineSubTickData>': 1, 'TimelineExtrapolationsData<CarTimelineSubTickData>': 1, 'PhysicsEntitySubStepSnapshotsModel': 1, 'nfc<CarMoveInputDescription>': 1, 'RequestModel<ValueTuple<Vector3, Quaternion, Vector3, Vector3>>': 1, 'VehicleTrunkPositionModel': 1, 'InteractableObjectOpenedModel': 1, 'VehicleExitModel': 1, 'CarSirenModel': 1, 'VehicleWaterModel': 1, 'CarTickDataModel': 1, 'RadioStationModel': 1, 'VehicleDirtLevelModel': 1, 'BreachStateEntityModel': 1, 'CarUpgradesSlotsModel': 1}
+   only new: {'lmw': 1, 'ssq': 1, 'sso': 1, 'nid': 1, 'nds': 1, 'szl': 1, 'ssd': 1, 'ssb': 1, 'ssz': 1, 'ssj': 1, 'ssu': 1, 'nix': 1, 'sng': 1, 'ssi': 1, 'snr': 1, 'ssp': 1, 'ssw': 1, 'nih': 1, 'snw': 1, 'ner': 2, 'snf': 1, 'ssv': 1, 'sna': 1, 'nzz': 1, 'nzi': 1, 'nib': 1, 'ndz': 1, 'ssy': 1, 'naq': 2, 'ncm': 1, 'ncw': 1, 'nay': 1, 'nvd<jr>': 1, 'jk<jr>': 1, 'ju<jr>': 1, 'nvd<jc>': 1, 'jk<jc>': 1, 'ju<jc>': 1, 'nov': 1, 'nfc<vgy>': 1, 'nxw<ValueTuple<Vector3, Quaternion, Vector3, Vector3>>': 1, 'niz': 1, 'nkb': 1, 'nir': 1, 'ssn': 1, 'nii': 1, 'nlb': 1, 'nyl': 1, 'nzv': 1, 'syd': 1, 'snb': 1}
+ DIFF ContainerModel -> sip
+   only old: {'LocationContainerDescription': 1, 'nfc<UnlockStateDescription>': 1, 'CashWithdrawalEventModel': 1, 'NoReplicationPrimitiveModel<int>': 1}
+   only new: {'vfb': 1, 'nfc<vfu>': 1, 'svg': 1, 'nfr<int>': 1}
+ DIFF DoorModel -> nhc
+   only old: {'DescriptionModel<LocationDoorBaseDescription>': 1, 'DoorInitializeModel': 1, 'DoorDestroyModel': 1, 'DoorPhysicsBodiesModel': 1, 'DoorPhysicsModel': 1, 'OpenCloseRequestModel': 1, 'IEventModel': 1, 'DoorStateChangeCooldownModel': 1, 'ShotEventsModel': 1, 'BreakableColliderBreakEventsModel': 1, 'ReadOnly.List<DoorBreakableColliderModel>': 1, 'BreakableColliderHitsModel<DoorBreakableColliderDescription>': 1, 'HashSet<PhysicsBodyId>': 1, 'DoorBreakableColliderPositionsModel': 1, 'EventsModel': 1}
+   only new: {'ngz<vnt>': 1, 'nht': 1, 'nhw': 1, 'nho': 1, 'nhd': 1, 'ndc': 1, 'naq': 1, 'sec': 1, 'nng': 1, 'syj': 1, 'ReadOnly.List<nhm>': 1, 'syf<vny>': 1, 'HashSet<lmw>': 1, 'nhu': 1, 'nay': 1}
+ DIFF Game -> yiu
+   only old: {'ViewContainer': 1, 'IScheduler': 1, 'InputDeviceResolver': 1, 'ConnectGameLoggerModel': 1, 'BuiltInStartGameProcessor': 1, 'IEosPlatformInterfaceProvider': 1, 'IEosAuthorizer': 1, 'AnalyticsProviders': 1, 'StopwatchNow': 1, 'GameErrorHandler': 1, 'GameExceptionHandlersBinder': 1, 'ISteamAdapter': 1, 'ProxyConfigProvider': 1, 'StartGameProcessor': 1, 'RoomConnections': 1, 'ClientHost': 3, 'IServerAdapter': 1, 'IDisposableUpdater': 1, 'ScreensUpdater': 1, 'BuiltInModel': 1, 'IPaymentsProcessor': 1}
+   only new: {'umq': 3, 'ufh': 1, 'IHttpTransport': 1, 'yly': 1, 'pjw': 1, 'yzv': 1, 'pqj': 1, 'ynu': 1, 'myz': 1, 'pkn': 1, 'yvd': 1, 'pzd': 1, 'yiq': 1, 'yve': 2, 'abi': 1, 'yzj': 1, 'kma': 1, 'khk': 2, 'umr': 1, 'yia': 1, 'ufa': 1, 'yvb': 1}
+ DIFF GameModel -> yim
+   only old: {'RealmModel': 1, 'UserTimeModel': 2, 'GlobalModel': 1, 'InitedModel': 2, 'RegionUserBanModel': 1, 'StartGameModel': 1, 'LoadScreensModel': 1, 'ConnectionState': 1, 'ReconnectDialogModel': 1, 'MobileConnectionDialogModel': 1, 'ReloadAddressablesDialogModel': 1, 'HardwareWarningDialogModel': 1, 'NetworkStatusModel': 1, 'ReceivedRequestsModel': 2}
+   only new: {'yxt': 1, 'mwt': 1, 'pzw': 2, 'mhj': 2, 'ymr': 1, 'moc': 1, 'mwg': 1, 'uud': 1, 'ynv': 1, 'ynf': 1, 'ylh': 1, 'ynr': 1, 'pyv': 2, 'fqf': 1}
+ DIFF HelicopterModel -> nrv
+   only old: {'PhysicsBodyId': 1, 'HelicopterInitializeModel': 1, 'HelicopterDestroyModel': 1, 'HelicopterThrustInputModel': 1, 'HelicopterTiltInputModel': 1, 'HelicopterRotationInputModel': 1, 'HelicopterHandlingSettingsModel': 1, 'VehicleSuspensionSettingsModel': 1, 'HelicopterChassisSettingsModel': 1, 'VehicleEngineSettingsModel': 1, 'VelocityModel': 2, 'HelicopterWheelsModel': 1, 'VehicleEngineModel': 1, 'VehicleEngineRulesModel': 1, 'VehicleSleepModel': 1, 'PhysicsAwakeObserverModel': 1, 'IHitBoxAccessModel': 1, 'HitBoxIdModel': 1, 'RequestModel<ValueTuple<Vector3, Quaternion, Vector3, Vector3>>': 1, 'HelicopterControlOwnerModel': 1, 'VehicleOwnerModel': 1, 'PartyVehicleOwnerModel': 1, 'VehicleExitModel': 1, 'ITimelineDataModel<HelicopterTimelineData>': 1, 'TimelineSnapshotsData<HelicopterTimelineData>': 1, 'TimelineExtrapolationsData<HelicopterTimelineData>': 1, 'PhysicsEntitySubStepSnapshotsModel': 1, 'EventsModel': 1, 'IEventModel': 1, 'VehicleWaterModel': 1, 'VehicleTrunkPositionModel': 1, 'InteractableObjectOpenedModel': 1, 'HelicopterTickDataModel': 1, 'RadioStationModel': 1, 'ClanBattleVehicleTeamOwnerModel': 1, 'VehicleDirtLevelModel': 1, 'BreachStateEntityModel': 1}
+   only new: {'lmw': 1, 'nrl': 1, 'nrx': 1, 'nre': 1, 'ncg': 1, 'nrz': 1, 'nrs': 1, 'nix': 1, 'nrf': 1, 'nih': 1, 'ner': 2, 'nca': 1, 'nzz': 1, 'nzi': 1, 'nib': 1, 'ndz': 1, 'ncm': 1, 'ncw': 1, 'nxw<ValueTuple<Vector3, Quaternion, Vector3, Vector3>>': 1, 'nrp': 1, 'nid': 1, 'nds': 1, 'nir': 1, 'nvd<jg>': 1, 'jk<jg>': 1, 'ju<jg>': 1, 'nov': 1, 'nay': 1, 'naq': 1, 'nii': 1, 'niz': 1, 'nkb': 1, 'nlp': 1, 'nyl': 1, 'szl': 1, 'nzv': 1, 'syd': 1}
+ DIFF InVehicleModel -> ncx
+   only old: {'ard<VehicleSeatSlotDescription>': 1, 'ard<VehicleTypeDescription>': 1}
+   only new: {'ard<znp>': 1, 'ard<zly>': 1}
+ DIFF LocationHideObjectDescription -> vzd
+   only old: {'Func<HideObjectDescription>': 1, 'HashSet<PhysicsBodyId>': 1, 'InteractDescription': 1}
+   only new: {'Func<vzb>': 1, 'HashSet<lmw>': 1, 'viw': 1}
+ DIFF LootModel -> nwy
+   only old: {'nfc<CharacterBagDescription>': 1, 'ISimpleDotPhysicsSourceModel': 1, 'ISimpleDotPhysicsStateModel': 1, 'PhysicsAwakeObserverModel': 1}
+   only new: {'nfc<vuu>': 1, 'nnu': 1, 'nnt': 1, 'ndz': 1}
+ DIFF UnityEntry -> pkl
+   only old: {'ViewContainer': 1}
+   only new: {'pkn': 1}
+ DIFF VehicleLootModel -> nim
+   only old: {'ISimpleDotPhysicsSourceModel': 1, 'ISimpleDotPhysicsStateModel': 1, 'PhysicsAwakeObserverModel': 1}
+   only new: {'nnu': 1, 'nnt': 1, 'ndz': 1}
+ DIFF VehicleSeatsModel -> nio
+   only old: {'arj<VehicleSeatSlotDescription, xof>': 1, 'ReadOnly.Dictionary<VehicleSeatSlotDescription, VehicleSeatDescription>': 1, 'VehicleSeatTypeDescription': 1}
+   only new: {'arj<znp, xof>': 1, 'ReadOnly.Dictionary<znp, zns>': 1, 'zny': 1}
+ DIFF VoiceChatBattleParticipantModel -> fww
+   only old: {}
+   only new: {'bool': 1, 'Nullable<Vector3>': 2}
+ DIFF VoiceChatRoomModel -> maf
+   only old: {'VoiceChatRoomNotificationsModel': 1, 'VoiceChatRoomCredentialsModel': 1, 'VoiceChatRoomConnectionModel': 1}
+   only new: {'bool': 1, 'string': 2, 'maq': 1, 'may': 1, 'map': 1}
+ DIFF VoiceChatRoomParticipantModel -> maj
+   only old: {'AudioInputBuffer': 1}
+   only new: {'bool': 1, 'ukc': 1}
+ DIFF WorldEntitiesModel -> lgg
+   only old: {'Dictionary<int, AccessEntityModel>': 1, 'Dictionary<int, SecurityAlarmModel>': 1, 'Dictionary<int, KinematicObjectsControllerModel>': 1, 'Dictionary<int, VehicleModel>': 1, 'Dictionary<int, BreakableColliderSetModel>': 1, 'Dictionary<int, OpenCloseRequestModel>': 1, 'Dictionary<int, UnlockEntityModel>': 1, 'Dictionary<int, BreachEntityModel>': 1, 'Dictionary<int, MetalDetectorModel>': 1, 'Dictionary<int, StaticLootObjectModel>': 1, 'Dictionary<int, IInteractEntityModel>': 1, 'Dictionary<int, SecurityPanelModel>': 1, 'Dictionary<int, VehicleTrunkModel>': 1, 'Dictionary<int, CargoModel>': 1, 'Dictionary<int, CollectionTableRewardModel>': 1, 'Dictionary<int, ICollectionTableModel>': 1, 'Dictionary<int, CargoOpenWorkbenchModel>': 2, 'Dictionary<int, CargoOpenWorkbenchSlotModel>': 2, 'Dictionary<int, CargoExchangeWorkbenchModel>': 1, 'Dictionary<int, CargoExchangeWorkbenchSlotModel>': 1, 'Dictionary<int, IBuildingCargoModel>': 1, 'Dictionary<int, SubscribeEntityModel>': 1, 'Dictionary<int, SafeDoorModel>': 1, 'Dictionary<int, SafeClosePanelModel>': 1, 'Dictionary<int, VigilantNpcModel>': 1, 'Dictionary<int, StorageBoxModel>': 2, 'Dictionary<int, StorageBoxInventoryModel>': 1, 'Dictionary<int, PlotContainerInventoryModel>': 1, 'Dictionary<int, PlotContainerModel>': 2, 'Dictionary<int, ShelvingModel>': 2, 'Dictionary<int, PlotModel>': 1, 'Dictionary<int, IMoneyWorkbenchModel>': 1, 'Dictionary<int, LootEntityInventoryModel>': 1, 'Dictionary<int, ContainerEntityInventoryModel>': 1, 'Dictionary<int, VehicleLootEntityInventoryModel>': 2, 'Dictionary<int, CargoOpenWorkbenchSlotEntityInventoryModel>': 1, 'Dictionary<int, BollardModel>': 1, 'Dictionary<int, VehicleSpawnerModel>': 1, 'Dictionary<int, IBuildingModel>': 7, 'Dictionary<int, EnterLeaveVehicleRequestModel>': 1, 'Dictionary<int, GrenadeModel>': 1, 'Dictionary<int, CargoInventorySlotModel>': 1, 'Dictionary<int, CargoExchangerModel>': 1, 'Dictionary<int, PlayerObserverModel>': 1, 'Dictionary<int, SettlementCashModel>': 1, 'Dictionary<int, IPlotVehicleModel>': 1, 'Dictionary<int, IPlotCarModel>': 1, 'Dictionary<int, PlotHelicopterModel>': 1, 'Dictionary<int, PlotVehicleTrunkModel>': 1, 'Dictionary<int, VehicleTrunkInventoriesModel>': 2, 'Dictionary<int, PlotBuilderSlotModel>': 1, 'Dictionary<int, PlotCarGarageModel>': 1, 'Dictionary<int, PlotHelicopterGarageModel>': 1, 'Dictionary<int, LocationDoorModel>': 1, 'Dictionary<int, BuilderDoorModel>': 1, 'Dictionary<int, FurnitureLootModel>': 1, 'Dictionary<int, FurnitureLootEntityInventoryModel>': 3, 'Dictionary<int, IInventoryModel>': 2, 'Dictionary<int, BuildingLootModel>': 2, 'Dictionary<int, BuilderLootEntityInventoryModel>': 3, 'Dictionary<int, WindowBlindsModel>': 1, 'Dictionary<int, CumulativeChargerModel>': 1, 'Dictionary<int, LocationEventCargoSpawnPointModel>': 1, 'Dictionary<int, CashLootNodeModel>': 1, 'Dictionary<int, PointOfInterestModel>': 1, 'Dictionary<int, DefenseBlockPublicModel>': 2, 'Dictionary<int, DefenseBlockPrivateModel>': 1, 'Dictionary<int, WaterZoneModel>': 1, 'Dictionary<int, FirstAidCabinetModel>': 1, 'Dictionary<int, HoldingCellModel>': 1, 'Dictionary<int, BuyerModel>': 2, 'Dictionary<int, BuyerEntityInventoryModel>': 1, 'Dictionary<int, CopEquipBoxModel>': 1, 'Dictionary<int, CopRewardBoxModel>': 1, 'Dictionary<int, CargoProductionWorkbenchModel>': 2, 'Dictionary<int, CargoProductionWorkbenchResultCargoSlotModel>': 1, 'Dictionary<int, CargoChargeWorkbenchModel>': 1, 'Dictionary<int, CryptoWorkbenchPublicModel>': 1, 'Dictionary<int, CryptoWorkbenchPrivateModel>': 1, 'Dictionary<int, ArchitectTableModel>': 1, 'Dictionary<int, PlotLootModel>': 1, 'Dictionary<int, LaunderingCableModel>': 1, 'Dictionary<int, PersonalRepositoryModel>': 1, 'Dictionary<int, PoliceBadgeRepositoryModel>': 1, 'Dictionary<int, LootableObjectGroupModel>': 1, 'WorldEntitiesSetModel': 1, 'Dictionary<LocationSecurityAlarmDescription, SecurityAlarmModel>': 1, 'Dictionary<LocationContainerDescription, sip>': 1, 'Dictionary<BreakableColliderSetDescription, BreakableColliderSetModel>': 1, 'Dictionary<int, BreakableColliderModel>': 1, 'Dictionary<LocationVigilantNpcDescription, IBuildingModel>': 1, 'Dictionary<LocationBuildingDescription, IBuildingModel>': 1, 'Dictionary<PlotSlotDescription, PlotModel>': 1, 'Dictionary<int, PlotSlotDescription>': 1, 'Dictionary<ValueTuple<PlotSlotDescription, int>, int>': 1, 'Dictionary<int, ValueTuple<PlotSlotDescription, int>>': 1, 'Dictionary<int, LocationNpcDescription>': 1, 'Dictionary<CargoInventorySlotModel, int>': 1, 'Dictionary<int, LocationCargoSellerDescription>': 1, 'Dictionary<int, LocationPlanningBoardDescription>': 1, 'Dictionary<int, OutbuildingSlotDescription>': 3, 'Dictionary<int, LocationBarterTraderDescription>': 1, 'Dictionary<int, LocationCharacterLaunderingDescription>': 1, 'Dictionary<int, LocationCashWithdrawalDescription>': 1, 'Dictionary<int, LocationBankManagerDescription>': 1, 'Dictionary<int, RouletteModel>': 1, 'ReadOnly.Dictionary<int, AccessEntityModel>': 1, 'ReadOnly.Dictionary<int, KinematicObjectsControllerModel>': 1, 'ReadOnly.Dictionary<int, VehicleModel>': 1, 'ReadOnly.Dictionary<int, BreakableColliderSetModel>': 1, 'ReadOnly.Dictionary<int, IBuildingModel>': 7, 'ReadOnly.Dictionary<int, MetalDetectorModel>': 1, 'ReadOnly.Dictionary<int, StaticLootObjectModel>': 1, 'ReadOnly.Dictionary<int, SecurityPanelModel>': 1, 'ReadOnly.Dictionary<int, VehicleTrunkModel>': 1, 'ReadOnly.Dictionary<int, CargoModel>': 1, 'ReadOnly.Dictionary<int, CollectionTableRewardModel>': 1, 'ReadOnly.Dictionary<int, ICollectionTableModel>': 1, 'ReadOnly.Dictionary<int, IMoneyWorkbenchModel>': 1, 'ReadOnly.Dictionary<int, CargoOpenWorkbenchModel>': 2, 'ReadOnly.Dictionary<int, CargoOpenWorkbenchSlotModel>': 2, 'ReadOnly.Dictionary<int, CargoExchangeWorkbenchModel>': 1, 'ReadOnly.Dictionary<int, CargoExchangeWorkbenchSlotModel>': 1, 'ReadOnly.Dictionary<int, IBuildingCargoModel>': 1, 'ReadOnly.Dictionary<int, StorageBoxModel>': 2, 'ReadOnly.Dictionary<int, StorageBoxInventoryModel>': 1, 'ReadOnly.Dictionary<int, PlotContainerInventoryModel>': 1, 'ReadOnly.Dictionary<int, PlotContainerModel>': 2, 'ReadOnly.Dictionary<int, ShelvingModel>': 2, 'ReadOnly.Dictionary<int, PlayerObserverModel>': 1, 'ReadOnly.Dictionary<int, OpenCloseRequestModel>': 1, 'ReadOnly.Dictionary<int, UnlockEntityModel>': 1, 'ReadOnly.Dictionary<int, BreachEntityModel>': 1, 'ReadOnly.Dictionary<int, EnterLeaveVehicleRequestModel>': 1, 'ReadOnly.Dictionary<int, IInteractEntityModel>': 1, 'ReadOnly.Dictionary<int, SubscribeEntityModel>': 1, 'ReadOnly.Dictionary<int, SafeDoorModel>': 1, 'ReadOnly.Dictionary<int, SafeClosePanelModel>': 1, 'ReadOnly.Dictionary<int, VigilantNpcModel>': 1, 'ReadOnly.Dictionary<int, SecurityAlarmModel>': 1, 'ReadOnly.Dictionary<int, PlotModel>': 1, 'ReadOnly.Dictionary<int, LootEntityInventoryModel>': 1, 'ReadOnly.Dictionary<int, ContainerEntityInventoryModel>': 1, 'ReadOnly.Dictionary<int, VehicleLootEntityInventoryModel>': 2, 'ReadOnly.Dictionary<int, CargoOpenWorkbenchSlotEntityInventoryModel>': 1, 'ReadOnly.Dictionary<int, BollardModel>': 1, 'ReadOnly.Dictionary<int, VehicleSpawnerModel>': 1, 'ReadOnly.Dictionary<int, GrenadeModel>': 1, 'ReadOnly.Dictionary<int, CargoInventorySlotModel>': 1, 'ReadOnly.Dictionary<int, CargoExchangerModel>': 1, 'ReadOnly.Dictionary<int, PlotBuilderSlotModel>': 1, 'ReadOnly.Dictionary<int, BuildingLootModel>': 2, 'ReadOnly.Dictionary<int, SettlementCashModel>': 1, 'ReadOnly.Dictionary<int, IPlotVehicleModel>': 1, 'ReadOnly.Dictionary<int, IPlotCarModel>': 1, 'ReadOnly.Dictionary<int, PlotHelicopterModel>': 1, 'ReadOnly.Dictionary<int, PlotVehicleTrunkModel>': 1, 'ReadOnly.Dictionary<int, VehicleTrunkInventoriesModel>': 2, 'ReadOnly.Dictionary<int, PlotCarGarageModel>': 1, 'ReadOnly.Dictionary<int, PlotHelicopterGarageModel>': 1, 'ReadOnly.Dictionary<int, LocationDoorModel>': 1, 'ReadOnly.Dictionary<int, BuilderDoorModel>': 1, 'ReadOnly.Dictionary<int, FurnitureLootModel>': 1, 'ReadOnly.Dictionary<int, FurnitureLootEntityInventoryModel>': 3, 'ReadOnly.Dictionary<int, IInventoryModel>': 2, 'ReadOnly.Dictionary<int, BuilderLootEntityInventoryModel>': 3, 'ReadOnly.Dictionary<int, CumulativeChargerModel>': 1, 'ReadOnly.Dictionary<int, WaterZoneModel>': 1, 'ReadOnly.Dictionary<int, LocationEventCargoSpawnPointModel>': 1, 'ReadOnly.Dictionary<int, CashLootNodeModel>': 1, 'ReadOnly.Dictionary<int, PointOfInterestModel>': 1, 'ReadOnly.Dictionary<int, DefenseBlockPublicModel>': 2, 'ReadOnly.Dictionary<int, DefenseBlockPrivateModel>': 1, 'ReadOnly.Dictionary<int, FirstAidCabinetModel>': 1, 'ReadOnly.Dictionary<int, HoldingCellModel>': 1, 'ReadOnly.Dictionary<int, BuyerModel>': 2, 'ReadOnly.Dictionary<int, BuyerEntityInventoryModel>': 1, 'ReadOnly.Dictionary<int, CopEquipBoxModel>': 1, 'ReadOnly.Dictionary<int, CopRewardBoxModel>': 1, 'ReadOnly.Dictionary<int, CargoProductionWorkbenchModel>': 2, 'ReadOnly.Dictionary<int, CargoProductionWorkbenchResultCargoSlotModel>': 1, 'ReadOnly.Dictionary<int, CargoChargeWorkbenchModel>': 1, 'ReadOnly.Dictionary<int, CryptoWorkbenchPublicModel>': 1, 'ReadOnly.Dictionary<int, CryptoWorkbenchPrivateModel>': 1, 'ReadOnly.Dictionary<int, ArchitectTableModel>': 1, 'ReadOnly.Dictionary<int, PlotLootModel>': 1, 'ReadOnly.Dictionary<int, LaunderingCableModel>': 1, 'ReadOnly.Dictionary<int, PersonalRepositoryModel>': 1, 'ReadOnly.Dictionary<int, PoliceBadgeRepositoryModel>': 1, 'ReadOnly.Dictionary<int, LootableObjectGroupModel>': 1, 'ReadOnly.Dictionary<LocationContainerDescription, sip>': 1, 'ReadOnly.Dictionary<BreakableColliderSetDescription, BreakableColliderSetModel>': 1, 'ReadOnly.Dictionary<int, BreakableColliderModel>': 1, 'ReadOnly.Dictionary<LocationSecurityAlarmDescription, SecurityAlarmModel>': 1, 'ReadOnly.Dictionary<LocationVigilantNpcDescription, IBuildingModel>': 1, 'ReadOnly.Dictionary<LocationBuildingDescription, IBuildingModel>': 1, 'ReadOnly.Dictionary<PlotSlotDescription, PlotModel>': 1, 'ReadOnly.Dictionary<int, PlotSlotDescription>': 1, 'ReadOnly.Dictionary<ValueTuple<PlotSlotDescription, int>, int>': 1, 'ReadOnly.Dictionary<int, LocationNpcDescription>': 1, 'ReadOnly.Dictionary<CargoInventorySlotModel, int>': 1, 'ReadOnly.Dictionary<int, LocationCargoSellerDescription>': 1, 'ReadOnly.Dictionary<int, LocationPlanningBoardDescription>': 1, 'ReadOnly.Dictionary<int, OutbuildingSlotDescription>': 3, 'ReadOnly.Dictionary<int, LocationBarterTraderDescription>': 1, 'ReadOnly.Dictionary<int, LocationCharacterLaunderingDescription>': 1, 'ReadOnly.Dictionary<int, LocationCashWithdrawalDescription>': 1, 'ReadOnly.Dictionary<int, LocationBankManagerDescription>': 1, 'ReadOnly.Dictionary<int, RouletteModel>': 1}
+   only new: {'Dictionary<int, sjf>': 1, 'Dictionary<int, nsh>': 1, 'Dictionary<int, nmv>': 1, 'Dictionary<int, nzl>': 1, 'Dictionary<int, syy>': 1, 'Dictionary<int, ndc>': 1, 'Dictionary<int, nzj>': 1, 'Dictionary<int, syt>': 1, 'Dictionary<int, ntp>': 1, 'Dictionary<int, nwz>': 1, 'Dictionary<int, nku>': 1, 'Dictionary<int, nsr>': 1, 'Dictionary<int, nil>': 1, 'Dictionary<int, snp>': 1, 'Dictionary<int, sib>': 1, 'Dictionary<int, sid>': 1, 'Dictionary<int, slo>': 2, 'Dictionary<int, slq>': 2, 'Dictionary<int, sni>': 1, 'Dictionary<int, slh>': 1, 'Dictionary<int, sxw>': 1, 'Dictionary<int, nni>': 1, 'Dictionary<int, nxe>': 1, 'Dictionary<int, nxi>': 1, 'Dictionary<int, nek>': 1, 'Dictionary<int, nnv>': 2, 'Dictionary<int, nnl>': 1, 'Dictionary<int, njm>': 1, 'Dictionary<int, nju>': 2, 'Dictionary<int, nsy>': 2, 'Dictionary<int, njv>': 1, 'Dictionary<int, ntz>': 1, 'Dictionary<int, nwf>': 1, 'Dictionary<int, siy>': 1, 'Dictionary<int, nik>': 2, 'Dictionary<int, slf>': 1, 'Dictionary<int, syw>': 1, 'Dictionary<int, niy>': 1, 'Dictionary<int, sxp>': 7, 'Dictionary<int, nhv>': 1, 'Dictionary<int, nrh>': 1, 'Dictionary<int, sld>': 1, 'Dictionary<int, sla>': 1, 'Dictionary<int, nbw>': 1, 'Dictionary<int, nst>': 1, 'Dictionary<int, nqr>': 1, 'Dictionary<int, njk>': 1, 'Dictionary<int, njq>': 1, 'Dictionary<int, nqb>': 1, 'Dictionary<int, niv>': 2, 'Dictionary<int, sph>': 1, 'Dictionary<int, njg>': 1, 'Dictionary<int, njy>': 1, 'Dictionary<int, nwa>': 1, 'Dictionary<int, syz>': 1, 'Dictionary<int, naz>': 1, 'Dictionary<int, nai>': 3, 'Dictionary<int, nkv>': 2, 'Dictionary<int, sxj>': 2, 'Dictionary<int, sxf>': 3, 'Dictionary<int, nel>': 1, 'Dictionary<int, sez>': 1, 'Dictionary<int, nwk>': 1, 'Dictionary<int, sle>': 1, 'Dictionary<int, nqn>': 1, 'Dictionary<int, ngs>': 2, 'Dictionary<int, ngn>': 1, 'Dictionary<int, ned>': 1, 'Dictionary<int, nav>': 1, 'Dictionary<int, nco>': 1, 'Dictionary<int, ssh>': 2, 'Dictionary<int, sxe>': 1, 'Dictionary<int, set>': 1, 'Dictionary<int, seb>': 1, 'Dictionary<int, slp>': 2, 'Dictionary<int, sln>': 1, 'Dictionary<int, snx>': 1, 'Dictionary<int, sel>': 1, 'Dictionary<int, sev>': 1, 'Dictionary<int, sqc>': 1, 'Dictionary<int, njl>': 1, 'Dictionary<int, nuf>': 1, 'Dictionary<int, ndv>': 1, 'Dictionary<int, nql>': 1, 'Dictionary<int, ntg>': 1, 'lgh': 1, 'Dictionary<zfh, nsh>': 1, 'Dictionary<vfb, sip>': 1, 'Dictionary<lst, syy>': 1, 'Dictionary<int, syb>': 1, 'Dictionary<zvx, sxp>': 1, 'Dictionary<lve, sxp>': 1, 'Dictionary<ihl, njv>': 1, 'Dictionary<int, ihl>': 1, 'Dictionary<ValueTuple<ihl, int>, int>': 1, 'Dictionary<int, ValueTuple<ihl, int>>': 1, 'Dictionary<int, zaw>': 1, 'Dictionary<sld, int>': 1, 'Dictionary<int, vci>': 1, 'Dictionary<int, iat>': 1, 'Dictionary<int, llt>': 3, 'Dictionary<int, lyz>': 1, 'Dictionary<int, vty>': 1, 'Dictionary<int, vkp>': 1, 'Dictionary<int, lyq>': 1, 'Dictionary<int, nxn>': 1, 'ReadOnly.Dictionary<int, sjf>': 1, 'ReadOnly.Dictionary<int, nmv>': 1, 'ReadOnly.Dictionary<int, nzl>': 1, 'ReadOnly.Dictionary<int, syy>': 1, 'ReadOnly.Dictionary<int, sxp>': 7, 'ReadOnly.Dictionary<int, ntp>': 1, 'ReadOnly.Dictionary<int, nwz>': 1, 'ReadOnly.Dictionary<int, nsr>': 1, 'ReadOnly.Dictionary<int, nil>': 1, 'ReadOnly.Dictionary<int, snp>': 1, 'ReadOnly.Dictionary<int, sib>': 1, 'ReadOnly.Dictionary<int, sid>': 1, 'ReadOnly.Dictionary<int, ntz>': 1, 'ReadOnly.Dictionary<int, slo>': 2, 'ReadOnly.Dictionary<int, slq>': 2, 'ReadOnly.Dictionary<int, sni>': 1, 'ReadOnly.Dictionary<int, slh>': 1, 'ReadOnly.Dictionary<int, sxw>': 1, 'ReadOnly.Dictionary<int, nnv>': 2, 'ReadOnly.Dictionary<int, nnl>': 1, 'ReadOnly.Dictionary<int, njm>': 1, 'ReadOnly.Dictionary<int, nju>': 2, 'ReadOnly.Dictionary<int, nsy>': 2, 'ReadOnly.Dictionary<int, nbw>': 1, 'ReadOnly.Dictionary<int, ndc>': 1, 'ReadOnly.Dictionary<int, nzj>': 1, 'ReadOnly.Dictionary<int, syt>': 1, 'ReadOnly.Dictionary<int, nhv>': 1, 'ReadOnly.Dictionary<int, nku>': 1, 'ReadOnly.Dictionary<int, nni>': 1, 'ReadOnly.Dictionary<int, nxe>': 1, 'ReadOnly.Dictionary<int, nxi>': 1, 'ReadOnly.Dictionary<int, nek>': 1, 'ReadOnly.Dictionary<int, nsh>': 1, 'ReadOnly.Dictionary<int, njv>': 1, 'ReadOnly.Dictionary<int, nwf>': 1, 'ReadOnly.Dictionary<int, siy>': 1, 'ReadOnly.Dictionary<int, nik>': 2, 'ReadOnly.Dictionary<int, slf>': 1, 'ReadOnly.Dictionary<int, syw>': 1, 'ReadOnly.Dictionary<int, niy>': 1, 'ReadOnly.Dictionary<int, nrh>': 1, 'ReadOnly.Dictionary<int, sld>': 1, 'ReadOnly.Dictionary<int, sla>': 1, 'ReadOnly.Dictionary<int, sph>': 1, 'ReadOnly.Dictionary<int, sxj>': 2, 'ReadOnly.Dictionary<int, nst>': 1, 'ReadOnly.Dictionary<int, nqr>': 1, 'ReadOnly.Dictionary<int, njk>': 1, 'ReadOnly.Dictionary<int, njq>': 1, 'ReadOnly.Dictionary<int, nqb>': 1, 'ReadOnly.Dictionary<int, niv>': 2, 'ReadOnly.Dictionary<int, njg>': 1, 'ReadOnly.Dictionary<int, njy>': 1, 'ReadOnly.Dictionary<int, nwa>': 1, 'ReadOnly.Dictionary<int, syz>': 1, 'ReadOnly.Dictionary<int, naz>': 1, 'ReadOnly.Dictionary<int, nai>': 3, 'ReadOnly.Dictionary<int, nkv>': 2, 'ReadOnly.Dictionary<int, sxf>': 3, 'ReadOnly.Dictionary<int, sez>': 1, 'ReadOnly.Dictionary<int, ned>': 1, 'ReadOnly.Dictionary<int, nwk>': 1, 'ReadOnly.Dictionary<int, sle>': 1, 'ReadOnly.Dictionary<int, nqn>': 1, 'ReadOnly.Dictionary<int, ngs>': 2, 'ReadOnly.Dictionary<int, ngn>': 1, 'ReadOnly.Dictionary<int, nav>': 1, 'ReadOnly.Dictionary<int, nco>': 1, 'ReadOnly.Dictionary<int, ssh>': 2, 'ReadOnly.Dictionary<int, sxe>': 1, 'ReadOnly.Dictionary<int, set>': 1, 'ReadOnly.Dictionary<int, seb>': 1, 'ReadOnly.Dictionary<int, slp>': 2, 'ReadOnly.Dictionary<int, sln>': 1, 'ReadOnly.Dictionary<int, snx>': 1, 'ReadOnly.Dictionary<int, sel>': 1, 'ReadOnly.Dictionary<int, sev>': 1, 'ReadOnly.Dictionary<int, sqc>': 1, 'ReadOnly.Dictionary<int, njl>': 1, 'ReadOnly.Dictionary<int, nuf>': 1, 'ReadOnly.Dictionary<int, ndv>': 1, 'ReadOnly.Dictionary<int, nql>': 1, 'ReadOnly.Dictionary<int, ntg>': 1, 'ReadOnly.Dictionary<vfb, sip>': 1, 'ReadOnly.Dictionary<lst, syy>': 1, 'ReadOnly.Dictionary<int, syb>': 1, 'ReadOnly.Dictionary<zfh, nsh>': 1, 'ReadOnly.Dictionary<zvx, sxp>': 1, 'ReadOnly.Dictionary<lve, sxp>': 1, 'ReadOnly.Dictionary<ihl, njv>': 1, 'ReadOnly.Dictionary<int, ihl>': 1, 'ReadOnly.Dictionary<ValueTuple<ihl, int>, int>': 1, 'ReadOnly.Dictionary<int, zaw>': 1, 'ReadOnly.Dictionary<sld, int>': 1, 'ReadOnly.Dictionary<int, vci>': 1, 'ReadOnly.Dictionary<int, iat>': 1, 'ReadOnly.Dictionary<int, llt>': 3, 'ReadOnly.Dictionary<int, lyz>': 1, 'ReadOnly.Dictionary<int, vty>': 1, 'ReadOnly.Dictionary<int, vkp>': 1, 'ReadOnly.Dictionary<int, lyq>': 1, 'ReadOnly.Dictionary<int, nxn>': 1}
+
+=== FIELD MAPPING WITH EXTENDED ALIASES ===
+
+### BattleAimTargetUpdater -> ood f12
+  RR_OFF_AIM_BATTLE            IBattleEntitiesModel->fxm      UNIQUE new f3   +0x28   xpdd
+  RR_OFF_AIM_BRAIN             CinemachineBrain               2 CANDS [(6, '0x40'), (7, '0x48')]
+
+### BattleCameraModel -> orq f10
+  RR_OFF_CAM_POS               Vector3                        6 CANDS [(3, '0x24'), (4, '0x30'), (5, '0x3c'), (6, '0x48'), (7, '0x54'), (9, '0x70')]
+  RR_OFF_CAM_ROT               Quaternion                     3 CANDS [(0, '0x0'), (2, '0x14'), (8, '0x60')]
+  RR_OFF_CAM_FWD               Vector3                        6 CANDS [(3, '0x24'), (4, '0x30'), (5, '0x3c'), (6, '0x48'), (7, '0x54'), (9, '0x70')]
+  RR_OFF_CAM_RIGHT             Vector3                        6 CANDS [(3, '0x24'), (4, '0x30'), (5, '0x3c'), (6, '0x48'), (7, '0x54'), (9, '0x70')]
+  RR_OFF_CAM_UP                Vector3                        6 CANDS [(3, '0x24'), (4, '0x30'), (5, '0x3c'), (6, '0x48'), (7, '0x54'), (9, '0x70')]
+
+### BattleCharacterCommonData -> xxc f65
+  RR_OFF_COMMON_ROLE           IPrimitiveData<PlayerRoleDescription>->ard<lpd> UNIQUE new f0   +0x20   <ngyd>k__BackingField
+  RR_OFF_COMMON_ITEM_IN_HANDS  IPrimitiveData<InventoryItemDescription>->ard<vee> UNIQUE new f19  +0xb8   <ngfp>k__BackingField
+
+### BattleCharacterData -> xxr f3
+  RR_OFF_DATA_COMMON           BattleCharacterCommonData->xxc UNIQUE new f0   +0x20   <ngjz>k__BackingField
+  RR_OFF_DATA_PRIVATE          BattleCharacterPrivateData->xxh UNIQUE new f1   +0x28   <ngjv>k__BackingField
+  RR_OFF_DATA_PUBLIC           BattleCharacterPublicData->xxg UNIQUE new f2   +0x30   <ngjl>k__BackingField
+
+### BattleCharacterModel -> sqq f105
+  RR_OFF_CHAR_ID               int->int                       UNIQUE new f5   +0x38   <naov>k__BackingField
+  RR_OFF_CHAR_DATA             BattleCharacterData->xxr       UNIQUE new f6   +0x40   <naol>k__BackingField
+  RR_OFF_CHAR_TRANSFORM        ITransformModel->nvy           UNIQUE new f9   +0x58   <naox>k__BackingField
+  RR_OFF_CHAR_WEAPON           IWeaponModel->ney              UNIQUE new f40  +0x150  <nadj>k__BackingField
+  RR_OFF_CHAR_CROUCH           CrouchModel->sef               UNIQUE new f42  +0x160  <nado>k__BackingField
+  RR_OFF_CHAR_PBM              PlayerBattleModel->nbc         UNIQUE new f74  +0x260  <natk>k__BackingField
+  RR_OFF_LOOK_MODEL            LookDirectionModel->nwq        UNIQUE new f12  +0x70   <naof>k__BackingField
+  RR_OFF_CHAR_SKELETON         SkeletonModel->nnd             UNIQUE new f37  +0x138  <nady>k__BackingField
+  RR_OFF_CHAR_INVEH            InVehicleModel->ncx            UNIQUE new f56  +0x1d0  <natz>k__BackingField
+  RR_OFF_CHAR_STATE            IBattleCharacterStateModel->sfc UNIQUE new f59  +0x1e8  <natn>k__BackingField
+
+### BattleCharacterPrivateData -> xxh f57
+  RR_OFF_PRIVATE_HEALTH        IPrimitiveData<int>            5 CANDS [(3, '0x38'), (35, '0x138'), (38, '0x150'), (53, '0x1c8'), (55, '0x1d8')]
+
+### BattleCharacterPublicData -> xxg f6
+  RR_OFF_PUBLIC_ARMOR          IPrimitiveData<bool>->ard<bool> UNIQUE new f3   +0x38   <ngot>k__BackingField
+
+### BattleCharacterSlotData -> xpe f5
+  RR_OFF_SLOT_ENTITY_ID        IPrimitiveData<int>->ard<int>  UNIQUE new f0   +0x20   <ngom>k__BackingField
+  RR_OFF_SLOT_NICKNAME         OLDFIELD Nickname NOT FOUND
+  RR_OFF_SLOT_USER_ID          IPrimitiveData<string>         2 CANDS [(2, '0x30'), (3, '0x38')]
+
+### BattleCharacterSlotModel -> sfh f3
+  RR_OFF_SLOT_DATA             BattleCharacterSlotData->xpe   UNIQUE new f0   +0x10   napm
+  RR_OFF_SLOT_DESC             BattleCharacterSlotDescription->irf UNIQUE new f1   +0x18   <napk>k__BackingField
+
+### BattleCharacterSlotsModel -> sfg f2
+  RR_OFF_SLOTS_DICTIONARY      Dictionary<BattleCharacterSlotDescription, BattleCharacterSlotModel>->Dictionary<irf, sfh> UNIQUE new f0   +0x10   napr
+
+### BattleCharacterStateModel -> sfk f6
+  RR_OFF_STATE_HIDDEN          ICharacterHiddenStateModel->svb UNIQUE new f2   +0x20   napy
+
+### BattleEntitiesModel -> fzy f28
+  RR_OFF_BATTLE_WORLD          WorldEntitiesModel->lgg        UNIQUE new f2   +0x20   sqws
+  RR_OFF_BATTLE_MODELS         Dictionary<int, IEntityModel>  NO CAND (exp Dictionary<int, IEntityModel>)
+  RR_OFF_BATTLE_SLOTS          ClientCharacterSlotsModel->ppi UNIQUE new f17  +0x88   sqwc
+
+### BattleEntitiesUpdater -> fzc f45
+  RR_OFF_VIEWS_BATTLE          IBattleEntitiesModel->fxm      UNIQUE new f7   +0x48   sqmh
+  RR_OFF_VIEWS_MODEL           BattleModel->fzg               UNIQUE new f41  +0x158  sqcs
+  RR_OFF_VIEWS_CHARACTERS      Dictionary<int, BattleCharacterEntityView>->Dictionary<int, wyf> UNIQUE new f1   +0x18   sqmu
+  RR_OFF_VIEWS_CARS            Dictionary<int, CarEntityView>->Dictionary<int, dfc> UNIQUE new f33  +0x118  sqkh
+  RR_OFF_VIEWS_HELICOPTERS     Dictionary<int, HelicopterEntityView>->Dictionary<int, trh> UNIQUE new f34  +0x120  sqkg
+
+### BattleModel -> fzg f201
+  RR_OFF_BATTLE_VOICE_ROOM     VoiceChatBattleRoomModel->fwu  UNIQUE new f200 +0x650  <sjvd>k__BackingField
+  RR_OFF_BATTLE_PLAYER_SLOTS   BattleCharacterSlotsModel->sfg UNIQUE new f152 +0x4d0  <sjim>k__BackingField
+  RR_OFF_BATTLE_ENTITIES       IBattleEntitiesModel->fxm      UNIQUE new f46  +0x180  <sqaw>k__BackingField
+  RR_OFF_BATTLE_CAMERA         BattleCameraModel->orq         UNIQUE new f105 +0x358  <sqgh>k__BackingField
+  RR_OFF_BATTLE_AIM            AimTargetModel->fir            UNIQUE new f49  +0x198  <sqak>k__BackingField
+
+### CarModel -> ssf f71
+  RR_OFF_CAR_ID                int->int                       UNIQUE new f0   +0x10   <nrui>k__BackingField
+  RR_OFF_CAR_OWNER_ROLE        IPrimitiveModel<PlayerRoleDescription>->nfc<lpd> UNIQUE new f7   +0x48   <nrup>k__BackingField
+  RR_OFF_CAR_DESC              CarDescription->vgs            UNIQUE new f13  +0x78   <nruo>k__BackingField
+  RR_OFF_CAR_TRANSFORM         VehicleTransformModel->nin     UNIQUE new f22  +0xc0   <nrua>k__BackingField
+  RR_OFF_CAR_SEATS             VehicleSeatsModel->nio         UNIQUE new f26  +0xe0   <nrmi>k__BackingField
+
+### CharacterHideObjectStateModel -> svj f1
+  RR_OFF_HIDDEN_ID_DATA        IPrimitiveData<int>->ard<int>  UNIQUE new f0   +0x10   nrxx
+
+### CharacterTransformModel -> nvp f6
+  RR_OFF_CTM_X                 float                          6 CANDS [(0, '0x10'), (1, '0x14'), (2, '0x18'), (3, '0x1c'), (4, '0x20'), (5, '0x24')]
+  RR_OFF_CTM_ROLL              float                          6 CANDS [(0, '0x10'), (1, '0x14'), (2, '0x18'), (3, '0x1c'), (4, '0x20'), (5, '0x24')]
+
+### ContainerModel -> sip f9
+  RR_OFF_CONTAINER_POS         IPositionModel                 2 CANDS [(2, '0x20'), (3, '0x28')]
+
+### CrouchModel -> sef f3
+  RR_OFF_CROUCH_BOOL           IPrimitiveData<bool>->ard<bool> UNIQUE new f0   +0x10   ncad
+
+### DoorModel -> nhc f17
+  RR_OFF_DOOR_STATE            DoorStateModel->nhb            UNIQUE new f4   +0x30   <ncme>k__BackingField
+  RR_OFF_DOOR_POS              InteractPositionModel->nkd     UNIQUE new f5   +0x38   <ncmi>k__BackingField
+
+### DoorStateModel -> nhb f1
+  RR_OFF_DOOR_STATE_DATA       IPrimitiveData<DoorStateDescription>->ard<vno> UNIQUE new f0   +0x10   ncwb
+
+### Game -> yiu f31
+  RR_OFF_GAME_MODEL            GameModel->yim                 UNIQUE new f21  +0xb8   <ssuy>k__BackingField
+
+### GameModel -> yim f20
+  RR_OFF_GAME_BATTLE           BattleModel->fzg               UNIQUE new f18  +0xa0   ssmq
+
+### HelicopterModel -> nrv f48
+  RR_OFF_HELI_ID               int->int                       UNIQUE new f0   +0x10   <ncfm>k__BackingField
+  RR_OFF_HELI_OWNER_ROLE       IPrimitiveModel<PlayerRoleDescription>->nfc<lpd> UNIQUE new f27  +0xe8   <ncqk>k__BackingField
+  RR_OFF_HELI_DESC             HelicopterDescription->vzr     UNIQUE new f7   +0x48   <ncqe>k__BackingField
+  RR_OFF_HELI_TRANSFORM        VehicleTransformModel->nin     UNIQUE new f12  +0x70   <ncqn>k__BackingField
+  RR_OFF_HELI_SEATS            VehicleSeatsModel->nio         UNIQUE new f16  +0x90   <ncqy>k__BackingField
+
+### HideObjectModel -> ncc f2
+  RR_OFF_HIDE_DESC             LocationHideObjectDescription->vzd UNIQUE new f1   +0x18   <ncfe>k__BackingField
+  RR_OFF_HIDE_OCCUPANT         int->int                       UNIQUE new f0   +0x10   ncyg
+
+### InVehicleModel -> ncx f3
+  RR_OFF_INVEH_ID              IPrimitiveData<int>->ard<int>  UNIQUE new f0   +0x10   ncph
+  RR_OFF_INVEH_TYPE            IPrimitiveData<VehicleTypeDescription> NO CAND (exp ard<VehicleTypeDescription>)
+
+### InteractPositionModel -> nkd f3
+  RR_OFF_INTERACT_POS_X        float                          3 CANDS [(0, '0x10'), (1, '0x14'), (2, '0x18')]
+  RR_OFF_INTERACT_POS_Y        float                          3 CANDS [(0, '0x10'), (1, '0x14'), (2, '0x18')]
+  RR_OFF_INTERACT_POS_Z        float                          3 CANDS [(0, '0x10'), (1, '0x14'), (2, '0x18')]
+
+### LocationHideObjectDescription -> vzd f7
+  RR_OFF_HIDE_DESC_ID          int->int                       UNIQUE new f0   +0x20   <nyvm>k__BackingField
+  RR_OFF_HIDE_DESC_POS         Vector3                        2 CANDS [(2, '0x30'), (4, '0x4c')]
+  RR_OFF_HIDE_DESC_INTERACT    Vector3                        2 CANDS [(2, '0x30'), (4, '0x4c')]
+
+### LootModel -> nwy f10
+  RR_OFF_DROPPED_LOOT_POS      IPositionModel->nqe            UNIQUE new f3   +0x28   <nkhp>k__BackingField
+
+### PositionModel -> nqz f3
+  RR_OFF_POS_X                 float                          3 CANDS [(0, '0x10'), (1, '0x14'), (2, '0x18')]
+  RR_OFF_POS_Y                 float                          3 CANDS [(0, '0x10'), (1, '0x14'), (2, '0x18')]
+  RR_OFF_POS_Z                 float                          3 CANDS [(0, '0x10'), (1, '0x14'), (2, '0x18')]
+
+### UnityEntry -> pkl f2
+  RR_OFF_ENTRY_GAME            Game->yiu                      UNIQUE new f1   +0x28   slag
+
+### VehicleLootModel -> nim f9
+  RR_OFF_VEHICLE_LOOT_POS      IPositionModel->nqe            UNIQUE new f3   +0x28   <nubf>k__BackingField
+
+### VehicleSeatData -> xof f2
+  RR_OFF_SEAT_OCCUPIED         IPrimitiveData<bool>->ard<bool> UNIQUE new f0   +0x20   <sekz>k__BackingField
+  RR_OFF_SEAT_ENTITY_ID        IPrimitiveData<int>->ard<int>  UNIQUE new f1   +0x28   <sekv>k__BackingField
+
+### VehicleSeatsModel -> nio f4
+  RR_OFF_SEATS_DATA            ReferenceMapData<VehicleSeatSlotDescription, VehicleSeatData> NO CAND (exp arj<VehicleSeatSlotDescription, xof>)
+
+### VoiceChatBattleParticipantModel -> fww f7
+  RR_OFF_VOICE_SLOT            BattleCharacterSlotDescription->irf UNIQUE new f2   +0x40   <sdki>k__BackingField
+  RR_OFF_VOICE_HIDE_ID         OLDFIELD HideObjectEntityId NOT FOUND
+
+### VoiceChatParticipantsModel -> mas f2
+  RR_OFF_VOICE_STRING_MAP      ConcurrentDictionary<string, VoiceChatRoomParticipantModel>->ConcurrentDictionary<string, maj> UNIQUE new f1   +0x18   pyey
+
+### VoiceChatRoomModel -> maf f10
+  RR_OFF_VOICE_ROOM_PARTICIPANTS VoiceChatParticipantsModel->mas UNIQUE new f9   +0x48   pyiz
+
+### VoiceChatRoomParticipantModel -> maj f7
+  RR_OFF_VOICE_USER_ID         string->string                 UNIQUE new f0   +0x10   <pyif>k__BackingField
+
+### WeaponModel -> nef f1
+  RR_OFF_WEAPON_ITEM           IInventoryItemModel->nkf       UNIQUE new f0   +0x10   nupb
+
+### WorldEntitiesModel -> lgg f284
+  RR_OFF_WEM_BATTLE_CHARS      Dictionary<int, BattleCharacterModel> 2 CANDS [(0, '0x10'), (1, '0x18')]
+  RR_OFF_WEM_CONTAINERS        Dictionary<int, ContainerModel> 2 CANDS [(2, '0x20'), (114, '0x3a0')]
+  RR_OFF_WEM_DROPPED_LOOT      Dictionary<int, ILootModel>->Dictionary<int, nwp> UNIQUE new f5   +0x38   nwra
+  RR_OFF_WEM_VEHICLE_LOOT      Dictionary<int, IVehicleLootModel>->Dictionary<int, niu> UNIQUE new f6   +0x40   nwrh
+  RR_OFF_WEM_DOORS             Dictionary<int, DoorModel>->Dictionary<int, nhc> UNIQUE new f7   +0x48   nwrg
+  RR_OFF_WEM_CARS              Dictionary<int, CarModel>->Dictionary<int, ssf> UNIQUE new f10  +0x60   nwaz
+  RR_OFF_WEM_HELICOPTERS       Dictionary<int, HelicopterModel>->Dictionary<int, nrv> UNIQUE new f11  +0x68   nwav
+  RR_OFF_WEM_HIDE_OBJECTS      Dictionary<int, HideObjectModel>->Dictionary<int, ncc> UNIQUE new f52  +0x1b0  nwhu

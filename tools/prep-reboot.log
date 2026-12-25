@@ -1,0 +1,28 @@
+﻿**********************
+Début de la transcription Windows PowerShell
+Heure de début : 20261225005616
+Nom d'utilisateur : DESKTOP-077M7MR\Abdelli
+Utilisateur runAs :  DESKTOP-077M7MR\Abdelli
+Nom de la configuration : 
+Ordinateur : DESKTOP-077M7MR (Microsoft Windows NT 10.0.26200.0)
+Application hôte : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\Abdelli\Projects\RobRunEnhancer\tools\prep-reboot.ps1
+ID de processus : 15828
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+desktop-077m7mr\abdelli
+ELEVATED: Étiquette obligatoire\Niveau obligatoire élevé               Nom               S-1-16-12288
+blocklist set OK
+HVCI set OK
+readback blocklist = 0
+readback HVCI Enabled = 0
+**********************
+Fin de la transcription Windows PowerShell
+Heure de fin : 20261225005616
+**********************

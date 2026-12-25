@@ -1,0 +1,53 @@
+﻿=== oro$$.ctor RVA 0xF1D210
+   sig: void oro___ctor (oro_o* __this, orq_o* e, UnityEngine_Transform_o* i, Unity_Cinemachine_CinemachineThirdPersonFollow_o* z, const MethodInfo* method);
+   [rbp+24] lea,mov
+   [rbp+48] lea,movups
+   calls: FlyingWormConsole3.ConsoleProDebug$$Clear, 0x67a870
+=== oro$$zoyw RVA 0x12E7B30
+   sig: void oro__zoyw (oro_o* __this, const MethodInfo* method);
+   [rax+0] movsd
+   [rax+8] mov
+   [rax+36] movsd
+   [rax+44] mov
+   [rbp-89] lea,movsd,movss
+   [rbp-85] movss
+   [rbp-81] mov
+   [rbp-73] movsd,movss
+   [rbp-69] movss
+   [rbp-57] lea
+   [rbp-41] lea,movdqa,movss
+   [rbp-37] movss
+   [rbp-33] movss
+   [rbp-29] mov
+   [rbp-25] lea,movups
+   [rbp-9] lea,mov,movss
+   [rbp-5] movss
+   [rbp-1] movdqu,movss
+   [rbp+3] movss
+   [rbp+7] lea,movsd
+   [rbp+15] mov
+   [rbp+23] lea,mov
+   [rbx+24] mov
+   [rbx+48] mov
+   [rbx+56] mov
+   [rcx+0] movsd
+   [rcx+228] cmp
+   [rdi+48] movsd
+   [rdi+56] mov
+   [rdi+84] movsd
+   [rdi+92] mov
+   calls: 0x67b540, 0x67a870, UnityEngine.Transform$$GetPositionAndRotation, UnityEngine.Transform$$get_forward, orq$$vfjw, UnityEngine.Transform$$get_right, UnityEngine.Transform$$get_up, Unity.Cinemachine.CinemachineComponentBase$$get_FollowTarget, 0x67b880, UnityEngine.Object$$op_Implicit, UnityEngine.Transform$$get_position, 0x7dbf00, oro$$vfju
+=== oro$$vfju RVA 0x12E7A70
+   sig: void oro__vfju (oro_orb_o* e, const MethodInfo* method);
+   [rax-40] lea,movsd,movss
+   [rax-32] movss
+   [rax-24] movaps
+   [rbx+16] movss
+   [rcx+0] mulss
+   [rcx+4] mulss
+   [rcx+8] mulss
+   [rcx+12] addss
+   [rcx+16] movsd
+   [rcx+24] movss,subss
+   [rcx+32] mov
+   calls: 0x7dbf00

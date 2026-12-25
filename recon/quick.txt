@@ -1,0 +1,146 @@
+﻿OLD WorldEntitiesModel 0x00-0xc8:
+ o  0 0x10   Dictionary<int, BattleCharacterModel>                   _notSpawnedBattleCharacters
+ o  1 0x18   Dictionary<int, BattleCharacterModel>                   _battleCharacters
+ o  2 0x20   Dictionary<int, ContainerModel>                         _containers
+ o  3 0x28   Dictionary<int, AccessEntityModel>                      _accessEntities
+ o  4 0x30   Dictionary<int, SecurityAlarmModel>                     _securityAlarms
+ o  5 0x38   Dictionary<int, ILootModel>                             _loots
+ o  6 0x40   Dictionary<int, IVehicleLootModel>                      _vehicleLoots
+ o  7 0x48   Dictionary<int, DoorModel>                              _doors
+ o  8 0x50   Dictionary<int, KinematicObjectsControllerModel>        _kinematicObjectsControllers
+ o  9 0x58   Dictionary<int, VehicleModel>                           _vehicles
+ o 10 0x60   Dictionary<int, CarModel>                               _cars
+ o 11 0x68   Dictionary<int, HelicopterModel>                        _helicopters
+ o 12 0x70   Dictionary<int, BreakableColliderSetModel>              _breakableColliderSets
+ o 13 0x78   Dictionary<int, OpenCloseRequestModel>                  _openCloseRequests
+ o 14 0x80   Dictionary<int, UnlockEntityModel>                      _unlockEntities
+ o 15 0x88   Dictionary<int, BreachEntityModel>                      _breachEntities
+ o 16 0x90   Dictionary<int, MetalDetectorModel>                     _metalDetectors
+ o 17 0x98   Dictionary<int, StaticLootObjectModel>                  _staticLootObjects
+ o 18 0xa0   Dictionary<int, RandomLootObjectModel>                  _randomLootObjects
+ o 19 0xa8   Dictionary<int, IInteractEntityModel>                   _interactEntities
+ o 20 0xb0   Dictionary<int, LootNodeModel>                          _lootNodes
+ o 21 0xb8   Dictionary<int, SecurityPanelModel>                     _securityPanels
+ o 22 0xc0   Dictionary<int, VehicleTrunkModel>                      _vehicleTrunks
+ o 23 0xc8   Dictionary<int, CargoModel>                             _cargos
+ o 24 0xd0   Dictionary<int, CollectionTableRewardModel>             _collectionCargos
+NEW WorldEntitiesModel 0x00-0xc8:
+ n  0 0x10   Dictionary<int, sqq>                                    nwru
+ n  1 0x18   Dictionary<int, sqq>                                    nwrm
+ n  2 0x20   Dictionary<int, sip>                                    nwrk
+ n  3 0x28   Dictionary<int, sjf>                                    nwrc
+ n  4 0x30   Dictionary<int, nsh>                                    nwrr
+ n  5 0x38   Dictionary<int, nwp>                                    nwra
+ n  6 0x40   Dictionary<int, niu>                                    nwrh
+ n  7 0x48   Dictionary<int, nhc>                                    nwrg
+ n  8 0x50   Dictionary<int, nmv>                                    nwae
+ n  9 0x58   Dictionary<int, nzl>                                    nwai
+ n 10 0x60   Dictionary<int, ssf>                                    nwaz
+ n 11 0x68   Dictionary<int, nrv>                                    nwav
+ n 12 0x70   Dictionary<int, syy>                                    nwal
+ n 13 0x78   Dictionary<int, ndc>                                    nwan
+ n 14 0x80   Dictionary<int, nzj>                                    nwas
+ n 15 0x88   Dictionary<int, syt>                                    nwax
+ n 16 0x90   Dictionary<int, ntp>                                    nwap
+ n 17 0x98   Dictionary<int, nwz>                                    nway
+ n 18 0xa0   Dictionary<int, nwv>                                    nwaf
+ n 19 0xa8   Dictionary<int, nku>                                    nwaq
+ n 20 0xb0   Dictionary<int, nwx>                                    nwaj
+ n 21 0xb8   Dictionary<int, nsr>                                    nwab
+ n 22 0xc0   Dictionary<int, nil>                                    nwao
+ n 23 0xc8   Dictionary<int, snp>                                    nwad
+ n 24 0xd0   Dictionary<int, sib>                                    nwat
+NEW InventoryItemDescription vee first 12:
+ n  0 0x20   vez                                           <npur>k__BackingField
+ n  1 0x24   zgh                                           <npua>k__BackingField
+ n  2 0x2c   int                                           <npuh>k__BackingField
+ n  3 0x30   veq                                           <npug>k__BackingField
+ n  4 0x34   bool                                          <npme>k__BackingField
+ n  5 0x38   Func<vet>                                     <npmi>k__BackingField
+ n  6 0x40   Func<veo>                                     <npmz>k__BackingField
+ n  7 0x48   Func<zgn>                                     <npmv>k__BackingField
+ n  8 0x50   Func<zib>                                     <npml>k__BackingField
+ n  9 0x58   int                                           <npmn>k__BackingField
+ n 10 0x5c   bool                                          <npms>k__BackingField
+ n 11 0x60   int                                           <npmx>k__BackingField
+OLD InventoryItemDescription first 12:
+ o  0 0x20   InventoryItemType                             <Type>k__BackingField
+ o  1 0x24   InventoryItemCellsSize                        <CellsSize>k__BackingField
+ o  2 0x2c   int                                           <StackSize>k__BackingField
+ o  3 0x30   RarityItem                                    <Rarity>k__BackingField
+ o  4 0x34   bool                                          <IsStackable>k__BackingField
+ o  5 0x38   Func<UsableItemDescription>                   <UsableItemFunc>k__BackingField
+ o  6 0x40   Func<ThrowableItemDescription>                <ThrowableItemFunc>k__BackingField
+ o  7 0x48   Func<ArmorDescription>                        <ArmorFunc>k__BackingField
+ o  8 0x50   Func<WeaponDescription>                       <WeaponFunc>k__BackingField
+ o  9 0x58   int                                           <InventoryLines>k__BackingField
+ o 10 0x5c   bool                                          <IsBackpack>k__BackingField
+ o 11 0x60   int                                           <PocketCount>k__BackingField
+=== CarDescription
+ OLD:
+  o 0 0x20   Func<VehicleSeatsDescription>          <SeatsFunc>k__BackingField
+  o 1 0x28   Func<VehicleCollidersDescription>      <CollidersDescriptionFunc>k__BackingField
+  o 2 0x30   Func<CarSteeringDescription>           <SteeringFunc>k__BackingField
+  o 3 0x38   Func<CarTireFrictionDescription>       <TireFrictionFunc>k__BackingField
+  o 4 0x40   Func<VehicleSuspensionDescription>     <SuspensionFunc>k__BackingField
+  o 5 0x48   Func<CarTransmissionDescription>       <TransmissionFunc>k__BackingField
+  o 6 0x50   Func<VehicleInteractDescription>       <InteractFunc>k__BackingField
+  o 7 0x58   Func<CarSlotDescription>               <CarSlotFunc>k__BackingField
+  o 8 0x60   Func<CarPhysicsDragDescription>        <PhysicsDragFunc>k__BackingField
+  o 9 0x68   Func<CarPhysicsDescription>            <PhysicsDescriptionFunc>k__BackingField
+ NEW:
+  n 0 0x20   Func<znf>                              <njiv>k__BackingField
+  n 1 0x28   Func<zlv>                              <njil>k__BackingField
+  n 2 0x30   Func<vgo>                              <njin>k__BackingField
+  n 3 0x38   Func<vgt>                              <njis>k__BackingField
+  n 4 0x40   Func<zlp>                              <njix>k__BackingField
+  n 5 0x48   Func<liu>                              <njip>k__BackingField
+  n 6 0x50   Func<zls>                              <njiy>k__BackingField
+  n 7 0x58   Func<vgb>                              <njif>k__BackingField
+  n 8 0x60   Func<vgq>                              <njiq>k__BackingField
+  n 9 0x68   Func<vgf>                              <njij>k__BackingField
+=== HelicopterDescription
+ OLD:
+  o 0 0x20   Lazy<VehicleSeatsDescription>          <SeatsDescriptionLazy>k__BackingField
+  o 1 0x28   Func<VehicleCollidersDescription>      <CollidersDescriptionFunc>k__BackingField
+  o 2 0x30   Func<HelicopterRotorsDescription>      <RotorsDescriptionFunc>k__BackingField
+  o 3 0x38   Func<VehicleEngineDescription>         <EngineFunc>k__BackingField
+  o 4 0x40   Func<VehicleInteractDescription>       <InteractFunc>k__BackingField
+  o 5 0x48   Func<VehicleSuspensionDescription>     <SuspensionFunc>k__BackingField
+  o 6 0x50   Func<HelicopterChassisDescription>     <ChassisFunc>k__BackingField
+  o 7 0x58   VehicleGroupType                       <GroupType>k__BackingField
+  o 8 0x60   Func<HelicopterSlotDescription>        <HelicopterSlotFunc>k__BackingField
+  o 9 0x68   bool                                   <AvailableOnStart>k__BackingField
+ NEW:
+  n 0 0x20   Lazy<znf>                              <nylh>k__BackingField
+  n 1 0x28   Func<zlv>                              <nylg>k__BackingField
+  n 2 0x30   Func<vve>                              <nyne>k__BackingField
+  n 3 0x38   Func<zll>                              <nyni>k__BackingField
+  n 4 0x40   Func<zls>                              <nynz>k__BackingField
+  n 5 0x48   Func<zlp>                              <nynv>k__BackingField
+  n 6 0x50   Func<vzm>                              <nynl>k__BackingField
+  n 7 0x58   zln                                    <nynn>k__BackingField
+  n 8 0x60   Func<vvi>                              <nyns>k__BackingField
+  n 9 0x68   bool                                   <nynx>k__BackingField
+=== DoorStateDescription
+ OLD:
+  o 0 0x0    Enum<DoorStateDescription>             _enum
+  o 1 0x8    DoorStateDescription                   <OpenedForward>k__BackingField
+  o 2 0x10   DoorStateDescription                   <OpenedBackward>k__BackingField
+  o 3 0x18   DoorStateDescription                   <Closed>k__BackingField
+ NEW:
+  n 0 0x0    acw<vno>                               nyda
+  n 1 0x8    vno                                    <nydh>k__BackingField
+  n 2 0x10   vno                                    <nydg>k__BackingField
+  n 3 0x18   vno                                    <nyte>k__BackingField
+=== VehicleSeatsModel
+ OLD:
+  o 0 0x10   ReferenceMapData<VehicleSeatSlotDescri _data
+  o 1 0x18   ReadOnly.Dictionary<VehicleSeatSlotDes _description
+  o 2 0x20   VehicleTransformModel                  _transform
+  o 3 0x28   VehicleSeatTypeDescription             <Type>k__BackingField
+ NEW:
+  n 0 0x10   arj<znp, xof>                          nujr
+  n 1 0x18   ReadOnly.Dictionary<znp, zns>          nuja
+  n 2 0x20   nin                                    nujh
+  n 3 0x28   zny                                    <nujg>k__BackingField

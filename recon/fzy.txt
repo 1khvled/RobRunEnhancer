@@ -1,0 +1,147 @@
+﻿=== BattleEntitiesModel 5546 -> 6552 fzy
+  new f  0 0x10    zbp                                        sqwl
+  new f  1 0x18    mwt                                        sqwn
+  new f  2 0x20    lgg                                        sqws
+  new f  3 0x28    ndi                                        sqwx
+  new f  4 0x30    qb<zfh, nsh>                               <sqwp>k__BackingField
+  new f  5 0x38    bvp                                        sqwy
+  new f  6 0x40    tzn                                        sqwf
+  new f  7 0x48    nbc                                        sqwq
+  new f  8 0x50    Dictionary<int, tzv>                       sqwj
+  new f  9 0x58    Dictionary<int, njv>                       sqwb
+  new f 10 0x60    nsw                                        sqwo
+  new f 11 0x68    pzt                                        sqwd
+  new f 12 0x70    Dictionary<zfh, nsh>                       sqwt
+  new f 13 0x78    tqf                                        <sqww>k__BackingField
+  new f 14 0x0     zq<jk<jh>>                                 sqwu
+  new f 15 0x8     zq<ju<jh>>                                 sqwm
+  new f 16 0x80    ozj                                        sqwk
+  new f 17 0x88    ppi                                        sqwc
+  new f 18 0x90    nww                                        sqwr
+  new f 19 0x98    lgp                                        sqwa
+  new f 20 0xa0    tbt                                        <sqwh>k__BackingField
+  new f 21 0xa8    nbg                                        sqwg
+  new f 22 0xb0    zrp                                        sque
+  new f 23 0xb8    zjx                                        squi
+  new f 24 0xc0    llh                                        squz
+  new f 25 0xc8    qb<int, tzv>                               <squv>k__BackingField
+  new f 26 0xd0    wwo                                        squl
+  new f 27 0xd8    fzy.fzx                                    squn
+  OLD:
+  old f  0 0x10    PhysicsSceneModel                          _physicsSceneModel
+  old f  1 0x18    PlayerBattleModel                          _playerBattleModel
+  old f  2 0x20    InventoryModels                            _inventoryModels
+  old f  3 0x28    WorldSettingsOverrideModel                 _worldSettingsOverrideModel
+  old f  4 0x30    EntitiesParamsModel                        _entitiesParamsModel
+  old f  5 0x38    SettlementModel                            _settlementModel
+  old f  6 0x40    PhysicsBodiesModel                         _physicsBodiesModel
+  old f  7 0x48    LocationDescriptionEntitiesModel           _locationDescriptionEntitiesModel
+  old f  8 0x50    Dictionary<int, IEntityModel>              _models
+  old f  9 0x58    Dictionary<int, PlotModel>                 _plotsModels
+  old f 10 0x60    WorldEntitiesModel                         _worldEntitiesModel
+  old f 11 0x68    IReplicationGridLayers                     _replicationGridLayers
+  old f 12 0x70    Dictionary<LocationSecurityAlarmDescription, SecurityAlarmModel> _securityAlarmByDescription
+  old f 13 0x78    ReadOnlyDictionaryNonAlloc<LocationSecurityAlarmDescription, SecurityAlarmModel> <SecurityAlarmByDescription>k__BackingField
+  old f 14 0x0     Pool<TimelineSnapshotsData<GrenadeTimelineData>> _grenadeSnapshots
+  old f 15 0x8     Pool<TimelineExtrapolationsData<GrenadeTimelineData>> _grenadeExtrapolations
+  old f 16 0x80    ClientCharacterSlotsModel                  _characterSlotModel
+  old f 17 0x88    VehiclesClientModel                        _vehiclesModel
+  old f 18 0x90    LocationPlotSpotsModel                     _locationPlotSpotsModel
+  old f 19 0x98    LocationDescription                        _location
+  old f 20 0xa0    SectorDescription                          _sector
+  old f 21 0xa8    SettlementBonusModel                       _settlementBonusModel
+  old f 22 0xb0    GlobalModel                                _globalModel
+  old f 23 0xb8    TimeModel                                  _timeModel
+  old f 24 0xc0    DirtyCashModel                             _laptopDirtyCashModel
+  old f 25 0xc8    PlotGradeDescription                       _plotGrade
+  old f 26 0xd0    PlayerEntityModel                          <Player>k__BackingField
+  old f 27 0xd8    PlotEntityModel                            <SelfPlot>k__BackingField
+  old f 28 0xe0    ReadOnlyDictionaryNonAlloc<int, IEntityModel> <EntityModels>k__BackingField
+=== PhysicsSceneModel 3727 -> 3728 nbg
+  new f  0 0x10    lup                                        nkpl
+  new f  1 0x18    zuk                                        nkpn
+  new f  2 0x20    lux                                        nkps
+  new f  3 0x28    lmp                                        nkpx
+  new f  4 0x30    lmq                                        nkpp
+  new f  5 0x38    ljj                                        nkpy
+  new f  6 0x40    lot                                        nkpf
+  new f  7 0x48    lot                                        nkpq
+  new f  8 0x50    int                                        nkpj
+  OLD:
+  old f  0 0x10    PhysicsData                                _data
+  old f  1 0x18    PhysicsSceneSettingsDescription            _settings
+  old f  2 0x20    IPhysicsScene                              _scene
+  old f  3 0x28    IPhysicsRaycaster                          _raycaster
+  old f  4 0x30    IPhysicsOverlaps                           _overlaps
+  old f  5 0x38    PhysicsStaticShapesData                    _bakedStaticShapesData
+  old f  6 0x40    PhysicsShapesData                          _runtimeStaticShapesData
+  old f  7 0x48    PhysicsShapesData                          _runtimeDynamicShapesData
+  old f  8 0x50    int                                        _physicsTicksCountPerGameTick
+=== PhysicsData 3162 -> 3163 lup
+  new f  0 0x10    ljz                                        ndzk
+  new f  1 0x18    lhd                                        ndzc
+  new f  2 0x20    ljj                                        ndzr
+  new f  3 0x28    laa<lju>                                   ndza
+  new f  4 0x30    ljz                                        ndzh
+  new f  5 0x38    lhd                                        ndzg
+  new f  6 0x40    lot                                        ndve
+  new f  7 0x48    laa<luu>                                   ndvi
+  new f  8 0x50    ljz                                        ndvz
+  new f  9 0x58    luc                                        ndvv
+  new f 10 0x60    lot                                        ndvl
+  new f 11 0x68    laa<luu>                                   ndvn
+  new f 12 0x70    laa<lao>                                   ndvs
+  new f 13 0x78    law                                        ndvx
+  new f 14 0x80    laa<lmw>                                   ndvp
+  new f 15 0x88    laa<lmw>                                   ndvy
+  new f 16 0x90    laa<lmw>                                   ndvf
+  new f 17 0x98    laa<lmw>                                   ndvq
+  new f 18 0xa0    Dictionary<lmw, HashSet<int>>              ndvj
+  new f 19 0xa8    Dictionary<lmw, HashSet<lmw>>              ndvb
+  new f 20 0xb0    laa<lhv>                                   ndvo
+  new f 21 0xb8    lkl                                        ndvd
+  new f 22 0xc0    lag<lfh>                                   ndvt
+  new f 23 0xc8    lag<lmg>                                   ndvw
+  new f 24 0xd0    lag<lfh>                                   ndvu
+  new f 25 0xd8    lag<lmg>                                   ndvm
+  new f 26 0xe0    lag<lmc>                                   ndvk
+  new f 27 0xe8    lag<lmc>                                   ndvc
+  new f 28 0xf0    int                                        ndvr
+  new f 29 0xf8    lmw[]                                      ndva
+  new f 30 0x100   int[]                                      ndvh
+  new f 31 0x108   lag<lav>                                   ndvg
+  new f 32 0x110   lag<laq>                                   ndle
+  OLD:
+  old f  0 0x10    PhysicsBodyIdType                          BakedStaticBodyIdType
+  old f  1 0x18    BVHTreeData                                BakedStaticTree
+  old f  2 0x20    PhysicsStaticShapesData                    BakedStaticShapes
+  old f  3 0x28    PhysicsLinkedListData<StaticBodyData>      BakedStaticBodies
+  old f  4 0x30    PhysicsBodyIdType                          RuntimeStaticBodyIdType
+  old f  5 0x38    BVHTreeData                                RuntimeStaticTree
+  old f  6 0x40    PhysicsShapesData                          RuntimeStaticShapes
+  old f  7 0x48    PhysicsLinkedListData<RigidBodyData>       RuntimeStaticBodies
+  old f  8 0x50    PhysicsBodyIdType                          RuntimeDynamicBodyIdType
+  old f  9 0x58    PhysicsRegularGridData                     RuntimeDynamicRegularGrid
+  old f 10 0x60    PhysicsShapesData                          RuntimeDynamicShapes
+  old f 11 0x68    PhysicsLinkedListData<RigidBodyData>       RuntimeDynamicBodies
+  old f 12 0x70    PhysicsLinkedListData<ConstraintPointersData> ConstraintPointers
+  old f 13 0x78    PhysicsConstraintsData                     Constraints
+  old f 14 0x80    PhysicsLinkedListData<PhysicsBodyId>       ChangedBodiesGroup
+  old f 15 0x88    PhysicsLinkedListData<PhysicsBodyId>       IslandSourcesBodiesGroup
+  old f 16 0x90    PhysicsLinkedListData<PhysicsBodyId>       AwakeBodiesGroup
+  old f 17 0x98    PhysicsLinkedListData<PhysicsBodyId>       TerrainBodiesGroup
+  old f 18 0xa0    Dictionary<PhysicsBodyId, HashSet<int>>    BodiesContacts
+  old f 19 0xa8    Dictionary<PhysicsBodyId, HashSet<PhysicsBodyId>> BodiesContactsGraph
+  old f 20 0xb0    PhysicsLinkedListData<BroadPhaseContactData> BroadPhaseContacts
+  old f 21 0xb8    PhysicsNarrowPhaseData                     NarrowPhaseData
+  old f 22 0xc0    PhysicsListData<ManifoldPoint>             NarrowPhaseContactPointsManifolds
+  old f 23 0xc8    PhysicsListData<NarrowPhaseContactPointInfo> NarrowPhaseContactPointsInfo
+  old f 24 0xd0    PhysicsListData<ManifoldPoint>             NarrowPhaseContactPointsManifoldsPrev
+  old f 25 0xd8    PhysicsListData<NarrowPhaseContactPointInfo> NarrowPhaseContactPointsInfoPrev
+  old f 26 0xe0    PhysicsListData<NarrowPhaseContactCache>   NarrowPhaseContactCaches
+  old f 27 0xe8    PhysicsListData<NarrowPhaseContactCache>   NarrowPhaseContactCachesPrev
+  old f 28 0xf0    int                                        IslandBodiesCount
+  old f 29 0xf8    PhysicsBodyId[]                            IslandBodies
+  old f 30 0x100   int[]                                      IslandContacts
+  old f 31 0x108   PhysicsListData<PhysicsIslandData>         Islands
+  old f 32 0x110   PhysicsListData<PhysicsBodiesContactEventData> BodiesContactEvents

@@ -1,0 +1,74 @@
+﻿=== ood$$.ctor RVA 0x12A8D10 sig void ood___ctor (ood_o* __this, nbg_o* e, nct_o* i, fxm_o* z, fzg_o* v, Unity_Cinemachine_CinemachineBrain_o* l, nyz_o* n, bmd_o* s, const MethodInfo* method);
+0x12A8D10: mov       qword ptr [rsp + 8], rbx
+0x12A8D15: mov       qword ptr [rsp + 0x10], rbp
+0x12A8D1A: mov       qword ptr [rsp + 0x18], rsi
+0x12A8D1F: push      rdi
+0x12A8D20: sub       rsp, 0x20
+0x12A8D24: cmp       byte ptr [rip + 0x8001421], 0
+0x12A8D2B: mov       rdi, r9
+0x12A8D2E: mov       rsi, r8
+0x12A8D31: mov       rbp, rdx
+0x12A8D34: mov       rbx, rcx
+0x12A8D37: jne       0x12a8d4c
+0x12A8D39: lea       rcx, [rip + 0x7b2cc48]
+0x12A8D40: call      0x67b540
+0x12A8D45: mov       byte ptr [rip + 0x8001400], 1
+0x12A8D4C: xor       edx, edx
+0x12A8D4E: mov       rcx, rbx
+0x12A8D51: call      0x751280
+0x12A8D56: lea       rcx, [rbx + 0x30]
+0x12A8D5A: mov       qword ptr [rbx + 0x30], rbp
+0x12A8D5E: mov       rdx, rbp
+0x12A8D61: call      0x67a870
+0x12A8D66: lea       rcx, [rbx + 0x18]
+0x12A8D6A: mov       qword ptr [rbx + 0x18], rsi
+0x12A8D6E: mov       rdx, rsi
+0x12A8D71: call      0x67a870
+0x12A8D76: test      rdi, rdi
+0x12A8D79: je        0x12a8e3f
+0x12A8D7F: mov       rdx, qword ptr [rip + 0x7b2cc02]
+0x12A8D86: mov       ecx, 0x34
+0x12A8D8B: mov       r8, rdi
+0x12A8D8E: call      0x1ef0
+0x12A8D93: lea       rcx, [rbx + 0x20]
+0x12A8D97: mov       qword ptr [rbx + 0x20], rax
+0x12A8D9B: mov       rdx, rax
+0x12A8D9E: call      0x67a870
+0x12A8DA3: mov       rsi, qword ptr [rsp + 0x50]
+0x12A8DA8: test      rsi, rsi
+0x12A8DAB: je        0x12a8e3f
+0x12A8DB1: mov       rdx, qword ptr [rsi + 0x198]
+0x12A8DB8: lea       rcx, [rbx + 0x60]
+0x12A8DBC: mov       qword ptr [rbx + 0x60], rdx
+0x12A8DC0: call      0x67a870
+0x12A8DC5: lea       rcx, [rbx + 0x28]
+0x12A8DC9: mov       qword ptr [rbx + 0x28], rdi
+0x12A8DCD: mov       rdx, rdi
+0x12A8DD0: call      0x67a870
+0x12A8DD5: mov       rdx, qword ptr [rsi + 0x40]
+0x12A8DD9: lea       rcx, [rbx + 0x50]
+0x12A8DDD: mov       qword ptr [rbx + 0x50], rdx
+0x12A8DE1: call      0x67a870
+0x12A8DE6: mov       rdx, qword ptr [rsp + 0x60]
+0x12A8DEB: lea       rcx, [rbx + 0x10]
+0x12A8DEF: mov       qword ptr [rbx + 0x10], rdx
+0x12A8DF3: call      0x67a870
+0x12A8DF8: mov       rdx, qword ptr [rsp + 0x58]
+0x12A8DFD: lea       rcx, [rbx + 0x40]
+0x12A8E01: mov       qword ptr [rbx + 0x40], rdx
+0x12A8E05: call      0x67a870
+0x12A8E0A: mov       rdi, qword ptr [rsp + 0x68]
+0x12A8E0F: lea       rcx, [rbx + 0x38]
+0x12A8E13: mov       rdx, rdi
+0x12A8E16: mov       qword ptr [rbx + 0x38], rdi
+0x12A8E1A: call      0x67a870
+0x12A8E1F: test      rdi, rdi
+0x12A8E22: je        0x12a8e3f
+0x12A8E24: mov       eax, dword ptr [rdi + 0x3c]
+0x12A8E27: mov       rbp, qword ptr [rsp + 0x38]
+0x12A8E2C: mov       rsi, qword ptr [rsp + 0x40]
+0x12A8E31: mov       dword ptr [rbx + 0x68], eax
+0x12A8E34: mov       rbx, qword ptr [rsp + 0x30]
+0x12A8E39: add       rsp, 0x20
+0x12A8E3D: pop       rdi
+0x12A8E3E: ret       

@@ -1,0 +1,406 @@
+﻿--- 9770 ori.ocg struct f2 m1 p0 base=''
+   f 0x0 och xycu
+   f 0x8 fsk xycm
+   m {'ret': 'void', 'name': '.ctor', 'params': ['och', 'fsk'], 'static': False}
+--- 9771 ori.ore struct f2 m0 p0 base=''
+   f 0x0 CinemachineBasicMultiChannelPerlin xyck
+   f 0x8 ori xycc
+--- 9772 ori class f11 m6 p0 base='pjm'
+   f 0x10 CinemachineCamera xyca
+   f 0x18 CinemachineCamera xych
+   f 0x20 float xycg
+   f 0x24 float xyre
+   f 0x28 float xyri
+   f 0x2c float xyrz
+   f 0x30 CinemachineBasicMultiChannelPerlin xyrv
+   f 0x38 bool xyrl
+   f 0x40 och xyrn
+   f 0x48 CinemachineThirdPersonFollow xyrs
+   f 0x50 ori.ocg xyrx
+   m {'ret': 'void', 'name': 'vffk', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'ngw', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': '.ctor', 'params': ['och', 'fli', 'fsk', 'pqq'], 'static': False}
+   m {'ret': 'void', 'name': 'vffc', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vffr', 'params': ['ref ori.ore'], 'static': False}
+   m {'ret': 'void', 'name': 'zoyw', 'params': [], 'static': False}
+--- 9773 orz class f3 m6 p4 base='MonoBehaviour'
+   f 0x20 bool xyrp
+   f 0x24 float xyry
+   f 0x28 float xyrf
+   m {'ret': 'bool', 'name': 'vffa', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vffh', 'params': ['bool'], 'static': False}
+   m {'ret': 'float', 'name': 'vffg', 'params': [], 'static': False}
+   m {'ret': 'float', 'name': 'vfqe', 'params': [], 'static': False}
+   m {'ret': 'float', 'name': 'vfqi', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': '.ctor', 'params': [], 'static': False}
+--- 9774 orl.orv struct f2 m0 p0 base=''
+   f 0x0 orl xyrq
+   f 0x8 bool xyrj
+--- 9775 orl class f25 m9 p0 base='MonoBehaviour'
+   f 0x20 GameObject xyrb
+   f 0x28 bool ConnectionActive
+   f 0x2c float Mtu
+   f 0x30 float PacketLoss
+   f 0x34 float RawRtt
+   f 0x38 float Rtt
+   f 0x3c float Shift
+   f 0x40 float InterpolationTime
+   f 0x44 float PlayerAheadOfServerTime
+   f 0x48 float UpdateTimeBufferAverage
+   f 0x4c float InputTimeBufferAverage
+   f 0x50 float UpdateTimeBufferSize
+   f 0x54 float InputTimeBufferSize
+   f 0x58 float PacketsSent
+   f 0x5c float PacketsLost
+   f 0x60 float IncomingDataTotal
+   f 0x64 float OutgoingDataTotal
+   f 0x68 float ExtrapolationsCount
+   f 0x70 string TickIndexRollback
+   f 0x78 int LastInitPacketSize
+   f 0x7c float AverageDiffPacketSize
+   f 0x80 int NotificationPacketRate
+   f 0x84 float AverageNotificationPacketSize
+   f 0x88 int WholePacketsRate
+   f 0x8c bool xyro
+   m {'ret': 'void', 'name': 'Start', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'xae', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': '.ctor', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'jig', 'params': ['bool'], 'static': False}
+   m {'ret': 'void', 'name': 'vya', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'lwd', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfqv', 'params': ['ref orl.orv'], 'static': False}
+   m {'ret': 'void', 'name': 'vfqz', 'params': ['bool'], 'static': False}
+   m {'ret': 'void', 'name': 'fka', 'params': ['bool'], 'static': False}
+--- 9776 ors.orn struct f2 m0 p0 base=''
+   f 0x0 ors xyrd
+   f 0x8 pli xyrt
+--- 9777 ors class f5 m9 p0 base='pjm'
+   f 0x10 float[] xyrw
+   f 0x18 pvr xyru
+   f 0x20 pvr xyrm
+   f 0x28 orx xyrk
+   f 0x30 orx xyrc
+   m {'ret': 'int', 'name': 'yjn', 'params': ['int'], 'static': False}
+   m {'ret': 'void', 'name': 'zoyw', 'params': [], 'static': False}
+   m {'ret': 'int', 'name': 'bnl', 'params': ['int'], 'static': False}
+   m {'ret': 'int', 'name': 'vfqn', 'params': ['int'], 'static': False}
+   m {'ret': 'int', 'name': 'vhj', 'params': ['int'], 'static': False}
+   m {'ret': 'void', 'name': 'vfqs', 'params': ['ref ors.orn'], 'static': False}
+   m {'ret': 'int', 'name': 'oiq', 'params': ['int'], 'static': False}
+   m {'ret': 'void', 'name': 'vfql', 'params': ['pli'], 'static': False}
+   m {'ret': 'void', 'name': '.ctor', 'params': ['fli', 'pvr'], 'static': False}
+--- 9778 orx class f4 m9 p4 base='MonoBehaviour'
+   f 0x20 bool xyrr
+   f 0x24 int xyra
+   f 0x28 bool xyrh
+   f 0x29 bool xyrg
+   m {'ret': 'bool', 'name': 'vfqx', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfqp', 'params': ['bool'], 'static': False}
+   m {'ret': 'int', 'name': 'vfqy', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfqf', 'params': ['int'], 'static': False}
+   m {'ret': 'bool', 'name': 'vfqq', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfqj', 'params': ['bool'], 'static': False}
+   m {'ret': 'bool', 'name': 'vfqb', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfqo', 'params': ['bool'], 'static': False}
+   m {'ret': 'void', 'name': '.ctor', 'params': [], 'static': False}
+--- 9779 ory.orp struct f2 m0 p0 base=''
+   f 0x0 ory xyae
+   f 0x8 pli xyai
+--- 9780 ory class f5 m6 p0 base='pjm'
+   f 0x10 float[] xyaz
+   f 0x18 pvr xyav
+   f 0x20 pvr xyal
+   f 0x28 pvr xyan
+   f 0x30 orf xyas
+   m {'ret': 'void', 'name': '.ctor', 'params': ['fli', 'pvr'], 'static': False}
+   m {'ret': 'void', 'name': 'vfqt', 'params': ['ref ory.orp'], 'static': False}
+   m {'ret': 'void', 'name': 'vfqd', 'params': ['pli'], 'static': False}
+   m {'ret': 'void', 'name': 'obk', 'params': ['pli'], 'static': False}
+   m {'ret': 'void', 'name': 'ov', 'params': ['pli'], 'static': False}
+   m {'ret': 'void', 'name': 'zoyw', 'params': [], 'static': False}
+--- 9781 orf class f4 m9 p4 base='MonoBehaviour'
+   f 0x20 bool xyax
+   f 0x24 int xyap
+   f 0x28 bool xyay
+   f 0x29 bool xyaf
+   m {'ret': 'bool', 'name': 'vfqw', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfqu', 'params': ['bool'], 'static': False}
+   m {'ret': 'int', 'name': 'vfqm', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfqk', 'params': ['int'], 'static': False}
+   m {'ret': 'bool', 'name': 'vfqc', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfqr', 'params': ['bool'], 'static': False}
+   m {'ret': 'bool', 'name': 'vfqa', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfqh', 'params': ['bool'], 'static': False}
+   m {'ret': 'void', 'name': '.ctor', 'params': [], 'static': False}
+--- 9782 orq class f10 m24 p9 base=''
+   f 0x0 Quaternion xyaq
+   f 0x10 float <xyaj>k__BackingField
+   f 0x14 Quaternion <xyab>k__BackingField
+   f 0x24 Vector3 <xyao>k__BackingField
+   f 0x30 Vector3 <xyad>k__BackingField
+   f 0x3c Vector3 <xyat>k__BackingField
+   f 0x48 Vector3 <xyaw>k__BackingField
+   f 0x54 Vector3 <xyau>k__BackingField
+   f 0x60 Quaternion <xyam>k__BackingField
+   f 0x70 Vector3 <xyak>k__BackingField
+   m {'ret': 'Vector3', 'name': 'vfjd', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfje', 'params': ['float'], 'static': False}
+   m {'ret': 'Vector3', 'name': 'vfjy', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'qsl', 'params': ['Vector3', 'Quaternion'], 'static': False}
+   m {'ret': 'void', 'name': 'vfjf', 'params': ['Vector3'], 'static': False}
+   m {'ret': 'void', 'name': '.ctor', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfjz', 'params': ['Quaternion'], 'static': False}
+   m {'ret': 'void', 'name': 'vfjo', 'params': ['Quaternion'], 'static': False}
+   m {'ret': 'void', 'name': 'vhw', 'params': ['Vector3', 'Quaternion'], 'static': False}
+   m {'ret': 'Vector3', 'name': 'vfjq', 'params': [], 'static': False}
+   m {'ret': 'Vector3', 'name': 'vfjx', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfjl', 'params': ['Vector3'], 'static': False}
+   m {'ret': 'void', 'name': 'vfjt', 'params': ['Vector3'], 'static': False}
+   m {'ret': 'void', 'name': '.cctor', 'params': [], 'static': True}
+   m {'ret': 'Vector3', 'name': 'vfjn', 'params': [], 'static': False}
+   m {'ret': 'float', 'name': 'vfqg', 'params': [], 'static': False}
+   m {'ret': 'Vector3', 'name': 'vfjv', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfjp', 'params': ['Vector3'], 'static': False}
+   m {'ret': 'Quaternion', 'name': 'vfjb', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'xqy', 'params': ['Vector3', 'Quaternion'], 'static': False}
+   m {'ret': 'void', 'name': 'vfjj', 'params': ['Vector3'], 'static': False}
+   m {'ret': 'void', 'name': 'vfjs', 'params': ['Vector3'], 'static': False}
+   m {'ret': 'void', 'name': 'vfjw', 'params': ['Vector3', 'Quaternion'], 'static': False}
+   m {'ret': 'Quaternion', 'name': 'vfji', 'params': [], 'static': False}
+--- 9783 oro.orj struct f2 m1 p0 base=''
+   f 0x0 Transform xyac
+   f 0x8 CinemachineThirdPersonFollow xyar
+   m {'ret': 'void', 'name': '.ctor', 'params': ['Transform', 'CinemachineThirdPersonFollow'], 'static': False}
+--- 9784 oro.orb struct f3 m0 p0 base=''
+   f 0x0 Plane xyaa
+   f 0x10 Vector3 xyah
+   f 0x20 orq xyag
+--- 9785 oro class f5 m3 p0 base='pjm'
+   f 0x10 CinemachineThirdPersonFollow xyhe
+   f 0x18 orq xyhi
+   f 0x20 orq xyhz
+   f 0x28 orq xyhv
+   f 0x30 oro.orj xyhl
+   m {'ret': 'void', 'name': '.ctor', 'params': ['orq', 'Transform', 'CinemachineThirdPersonFollow'], 'static': False}
+   m {'ret': 'void', 'name': 'zoyw', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfju', 'params': ['ref oro.orb'], 'static': True}
+--- 9786 orw.ord struct f2 m1 p0 base=''
+   f 0x0 ptg xyhn
+   f 0x8 drg xyhs
+   m {'ret': 'void', 'name': '.ctor', 'params': ['ptg', 'drg'], 'static': False}
+--- 9787 orw.ort struct f2 m0 p0 base=''
+   f 0x0 orw xyhx
+   f 0x8 dmd xyhp
+--- 9788 orw class f26 m33 p0 base='pjm'
+   f 0x10 float xyhy
+   f 0x14 float xyhf
+   f 0x18 float xyhq
+   f 0x1c float xyhj
+   f 0x20 float xyhb
+   f 0x24 float xyho
+   f 0x28 float xyhd
+   f 0x2c float xyht
+   f 0x30 float xyhw
+   f 0x38 CinemachineCameraOffset xyhu
+   f 0x40 float xyhm
+   f 0x48 pyb xyhk
+   f 0x50 float xyhc
+   f 0x54 float xyhr
+   f 0x58 drg xyha
+   f 0x60 float xyhh
+   f 0x64 float xyhg
+   f 0x68 float xyge
+   f 0x6c float xygi
+   f 0x70 float xygz
+   f 0x74 float xygv
+   f 0x78 CinemachineCamera xygl
+   f 0x80 ptg xygn
+   f 0x88 dmd xygs
+   f 0x90 float xygx
+   f 0x98 orw.ord xygp
+   m {'ret': 'void', 'name': 'lrr', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'nwx', 'params': ['float', 'float', 'CinemachineCamera'], 'static': False}
+   m {'ret': 'void', 'name': 'zoyw', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': '.ctor', 'params': ['CinemachineCamera', 'ptg', 'drg', 'dmd'], 'static': False}
+   m {'ret': 'bool', 'name': 'vfbv', 'params': ['ref orw.ort'], 'static': False}
+   m {'ret': 'void', 'name': 'sqr', 'params': ['float', 'float', 'pyb'], 'static': False}
+   m {'ret': 'void', 'name': 'vfjh', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfja', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfbi', 'params': ['float', 'float', 'pyb'], 'static': False}
+   m {'ret': 'void', 'name': 'bas', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'jxg', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'yrk', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'lvp', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfjm', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfbl', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'ict', 'params': ['bmb'], 'static': False}
+   m {'ret': 'void', 'name': 'shl', 'params': ['float', 'float', 'CinemachineCamera'], 'static': False}
+   m {'ret': 'void', 'name': 'vfbn', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfjg', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfjr', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfjk', 'params': ['bmb'], 'static': False}
+   m {'ret': 'void', 'name': 'vfbs', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'boq', 'params': ['float', 'float', 'CinemachineCamera'], 'static': False}
+   m {'ret': 'void', 'name': 'zpr', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'iir', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'zbr', 'params': ['float', 'float', 'CinemachineCamera'], 'static': False}
+   m {'ret': 'void', 'name': 'mm', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'beu', 'params': ['float', 'float', 'pyb'], 'static': False}
+   m {'ret': 'void', 'name': 'vfbz', 'params': ['float', 'float', 'CinemachineCamera'], 'static': False}
+   m {'ret': 'void', 'name': 'vfjc', 'params': ['bmb'], 'static': False}
+   m {'ret': 'void', 'name': 'iye', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfbe', 'params': ['float', 'float', 'CinemachineCamera'], 'static': False}
+   m {'ret': 'void', 'name': 'vfbx', 'params': [], 'static': False}
+--- 9789 orm.oru struct f2 m1 p0 base=''
+   f 0x0 lfa xygy
+   f 0x8 mjr xygf
+   m {'ret': 'void', 'name': '.ctor', 'params': ['lfa', 'mjr'], 'static': False}
+--- 9790 orm class f5 m2 p0 base='pjm'
+   f 0x10 mjr xygq
+   f 0x18 fxm xygj
+   f 0x20 fxm xygb
+   f 0x28 lfa xygo
+   f 0x30 orm.oru xygd
+   m {'ret': 'void', 'name': '.ctor', 'params': ['fxm', 'lfa', 'mjr'], 'static': False}
+   m {'ret': 'void', 'name': 'zoyw', 'params': [], 'static': False}
+--- 9791 ork class f5 m18 p6 base=''
+   f 0x10 xam <xygt>k__BackingField
+   f 0x18 xam <xygw>k__BackingField
+   f 0x20 bool <xygu>k__BackingField
+   f 0x21 bool <xygm>k__BackingField
+   f 0x28 lxx <xygk>k__BackingField
+   m {'ret': 'void', 'name': 'vfbu', 'params': ['lxx'], 'static': False}
+   m {'ret': 'void', 'name': 'vfby', 'params': ['xam'], 'static': False}
+   m {'ret': 'bool', 'name': 'vfbd', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfbq', 'params': ['xam'], 'static': False}
+   m {'ret': 'xam', 'name': 'vfbp', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'osv', 'params': [], 'static': False}
+   m {'ret': 'xam', 'name': 'vfbf', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'ipt', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'nvk', 'params': ['lxx', 'xam'], 'static': False}
+   m {'ret': 'lxx', 'name': 'vfbw', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': '.ctor', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfbt', 'params': ['bool'], 'static': False}
+   m {'ret': 'void', 'name': 'vfbm', 'params': ['lxx', 'xam'], 'static': False}
+   m {'ret': 'void', 'name': 'vfbb', 'params': ['bool'], 'static': False}
+   m {'ret': 'void', 'name': 'vfbk', 'params': [], 'static': False}
+   m {'ret': 'bool', 'name': 'vfbo', 'params': [], 'static': False}
+   m {'ret': 'bool', 'name': 'vfbj', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'xmg', 'params': [], 'static': False}
+--- 9792 orc class f8 m20 p5 base='ScriptableObject'
+   f 0x18 bool <xygc>k__BackingField
+   f 0x1c float xygr
+   f 0x20 float xyga
+   f 0x24 float xygh
+   f 0x28 float <xygg>k__BackingField
+   f 0x2c float <xfee>k__BackingField
+   f 0x30 float <xfei>k__BackingField
+   f 0x34 float <xfez>k__BackingField
+   m {'ret': 'bool', 'name': 'vfbc', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfbr', 'params': ['bool'], 'static': False}
+   m {'ret': 'float', 'name': 'vfba', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfbh', 'params': ['float'], 'static': False}
+   m {'ret': 'float', 'name': 'vfbg', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfoe', 'params': ['float'], 'static': False}
+   m {'ret': 'float', 'name': 'vfoi', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfoz', 'params': ['float'], 'static': False}
+   m {'ret': 'float', 'name': 'vfov', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfol', 'params': ['float'], 'static': False}
+   m {'ret': 'void', 'name': 'OnBeforeSerialize', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'OnAfterDeserialize', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfon', 'params': ['bool', 'float', 'float', 'float', 'float'], 'static': False}
+   m {'ret': 'void', 'name': 'vfos', 'params': ['List<Func<object>>'], 'static': False}
+   m {'ret': 'void', 'name': '.ctor', 'params': [], 'static': False}
+   m {'ret': 'object', 'name': 'vfox', 'params': [], 'static': False}
+   m {'ret': 'object', 'name': 'vfop', 'params': [], 'static': False}
+   m {'ret': 'object', 'name': 'vfoy', 'params': [], 'static': False}
+   m {'ret': 'object', 'name': 'vfof', 'params': [], 'static': False}
+   m {'ret': 'object', 'name': 'vfoq', 'params': [], 'static': False}
+--- 9793 orr class f1 m3 p1 base='ScriptableObject'
+   f 0x18 float <xfev>k__BackingField
+   m {'ret': 'float', 'name': 'vfoj', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfob', 'params': ['float'], 'static': False}
+   m {'ret': 'void', 'name': '.ctor', 'params': [], 'static': False}
+--- 9794 oae.ora struct f2 m0 p0 base=''
+   f 0x0 oai xfel
+   f 0x4 float xfen
+--- 9795 oae.orh struct f2 m0 p0 base=''
+   f 0x0 float xfes
+   f 0x4 float xfex
+--- 9796 oae.org class f3 m7 p2 base='ISerializationCallbackReceiver'
+   f 0x10 string xfep
+   f 0x18 pqb<zib> <xfey>k__BackingField
+   f 0x20 oan <xfef>k__BackingField
+   m {'ret': 'pqb<zib>', 'name': 'vfoo', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfod', 'params': ['pqb<zib>'], 'static': False}
+   m {'ret': 'oan', 'name': 'vfot', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfow', 'params': ['oan'], 'static': False}
+   m {'ret': 'void', 'name': 'OnBeforeSerialize', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'OnAfterDeserialize', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': '.ctor', 'params': [], 'static': False}
+--- 9797 oae class f9 m17 p4 base='ScriptableObject'
+   f 0x18 orc <xfeq>k__BackingField
+   f 0x20 orr <xfej>k__BackingField
+   f 0x28 float <xfeb>k__BackingField
+   f 0x2c int <xfeo>k__BackingField
+   f 0x30 oae.ora[] xfed
+   f 0x38 oae.orh[] xfet
+   f 0x40 oae.org[] xfew
+   f 0x48 Dictionary<oai, float> TargetPointDistances
+   f 0x50 Dictionary<zib, oan> BattleAssistanceWeaponViewDescriptions
+   m {'ret': 'void', 'name': '.ctor', 'params': [], 'static': False}
+   m {'ret': 'float', 'name': 'vfor', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfdi', 'params': ['float', 'int'], 'static': False}
+   m {'ret': 'float', 'name': 'sl', 'params': ['float'], 'static': False}
+   m {'ret': 'void', 'name': 'vfoa', 'params': ['float'], 'static': False}
+   m {'ret': 'object', 'name': 'vfdv', 'params': [], 'static': False}
+   m {'ret': 'orc', 'name': 'vfou', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfdz', 'params': ['List<Func<object>>'], 'static': False}
+   m {'ret': 'object', 'name': 'vfdl', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfog', 'params': ['int'], 'static': False}
+   m {'ret': 'void', 'name': 'vfom', 'params': ['orc'], 'static': False}
+   m {'ret': 'void', 'name': 'OnBeforeSerialize', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'OnAfterDeserialize', 'params': [], 'static': False}
+   m {'ret': 'int', 'name': 'vfoh', 'params': [], 'static': False}
+   m {'ret': 'orr', 'name': 'vfok', 'params': [], 'static': False}
+   m {'ret': 'void', 'name': 'vfoc', 'params': ['orr'], 'static': False}
+   m {'ret': 'float', 'name': 'vfde', 'params': ['float'], 'static': False}
+--- 9798 oai enum f1 m0 p0 base=''
+   f 0x0 int value__
+--- 9799 oan.oaz struct f4 m7 p0 base='ISerializationCallbackReceiver'
+   f 0x0 oan.oal[] xfec
+   f 0x8 float xfer
+   f 0xc float xfea
+   f 0x10 float xfeh
+   m {'ret': 'Vector2', 'name': 'vfdn', 'params': ['float'], 'static': False}
+   m {'ret': 'void', 'name': 'OnBeforeSerialize', 'params': [], 'static': False}
+   m {'ret': 'Vector2', 'name': 'iwj', 'params': ['float'], 'static': False}
+   m {'ret': 'void', 'name': 'OnAfterDeserialize', 'params': [], 'static': False}
+   m {'ret': 'Vector2', 'name': 'jam', 'params': ['float'], 'static': False}
+   m {'ret': 'Vector2', 'name': 'pjs', 'params': ['float'], 'static': False}
+   m {'ret': 'Vector2', 'name': 'vyp', 'params': ['float'], 'static': False}
+=== classes with >=2 fields of type orq
+7923 jvz class f9 m3
+7924 jvv class f9 m3
+7926 jvn class f9 m4
+7928 jvx class f9 m3
+8207 joe class f7 m1
+9785 oro class f5 m3
+=== OLD 7965/7966 surrounding indices
+7958 CarLandingCameraShakeUpdater class f10 m4 base='IUpdater'
+7959 DebugEntityIdView class f3 m6 base='MonoBehaviour'
+7960 DebugNetStatsView class f25 m3 base='MonoBehaviour'
+7961 DebugReplicationDataBytesUpdater class f3 m4 base='IUpdater'
+7962 DebugReplicationDataBytesView class f4 m9 base='MonoBehaviour'
+7963 DebugReplicationPacketsBytesUpdater class f3 m3 base='IUpdater'
+7964 DebugReplicationPacketsBytesView class f4 m9 base='MonoBehaviour'
+7965 BattleCameraModel class f8 m17 base=''
+7966 BattleCameraModelUpdater class f3 m2 base='IUpdater'
+7967 CameraAnimationUpdater class f24 m12 base='IUpdater'
+7968 LeftShoulderViewInputUpdater class f3 m2 base='IUpdater'
+7969 BollardActiveModel class f4 m12 base=''
+7970 AimAssistViewDescription class f8 m20 base='ScriptableObject'
+7971 AutoAimViewDescription class f1 m3 base='ScriptableObject'
+7972 BattleAssistanceViewDescription.TargetPointDistanceNode struct f2 m0 base=''
+7973 BattleAssistanceViewDescription.RectScaleDistanceNode struct f2 m0 base=''
+7974 BattleAssistanceViewDescription.BattleAssistanceWeaponDescriptionNode class f3 m7 base='ISerializationCallbackReceiver'

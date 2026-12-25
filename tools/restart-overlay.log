@@ -1,0 +1,31 @@
+﻿**********************
+Début de la transcription Windows PowerShell
+Heure de début : 20261225010830
+Nom d'utilisateur : DESKTOP-077M7MR\Abdelli
+Utilisateur runAs :  DESKTOP-077M7MR\Abdelli
+Nom de la configuration : 
+Ordinateur : DESKTOP-077M7MR (Microsoft Windows NT 10.0.26200.0)
+Application hôte : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\Abdelli\Projects\RobRunEnhancer\tools\restart-overlay.ps1
+ID de processus : 13252
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+ELEVATED ok
+stopped old overlay 7408
+old 7408 still alive: False
+started new overlay pid 12780
+
+   Id ProcessName Responding   CPU   MB MainWindowTitle
+   -- ----------- ----------   ---   -- ---------------
+ 6572 ROB RUN           True 385,7 3535 ROB RUN        
+12780 RobRun            True     9   52 RobRun
+**********************
+Fin de la transcription Windows PowerShell
+Heure de fin : 20261225010837
+**********************

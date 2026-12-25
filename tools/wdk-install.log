@@ -1,0 +1,21 @@
+﻿**********************
+Début de la transcription Windows PowerShell
+Heure de début : 20261225002317
+Nom d'utilisateur : DESKTOP-077M7MR\Abdelli
+Utilisateur runAs :  DESKTOP-077M7MR\Abdelli
+Nom de la configuration : 
+Ordinateur : DESKTOP-077M7MR (Microsoft Windows NT 10.0.26200.0)
+Application hôte : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\Abdelli\Projects\RobRunEnhancer\tools\install-wdk.ps1
+ID de processus : 12644
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+desktop-077m7mr\abdelli
+BUILTIN\Administrators                                       Alias             S-1-5-32-544 Groupe obligatoire, Activé par défaut, Groupe activé, Propriétaire du groupe
+Étiquette obligatoire\Niveau obligatoire élevé               Nom               S-1-16-12288

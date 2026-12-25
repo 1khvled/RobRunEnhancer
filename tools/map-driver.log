@@ -1,0 +1,32 @@
+﻿**********************
+Début de la transcription Windows PowerShell
+Heure de début : 20261225004557
+Nom d'utilisateur : DESKTOP-077M7MR\Abdelli
+Utilisateur runAs :  DESKTOP-077M7MR\Abdelli
+Nom de la configuration : 
+Ordinateur : DESKTOP-077M7MR (Microsoft Windows NT 10.0.26200.0)
+Application hôte : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\Abdelli\Projects\RobRunEnhancer\tools\map-driver-elevated.ps1
+ID de processus : 19128
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+GROUP: Étiquette obligatoire\Niveau obligatoire élevé               Nom               S-1-16-12288
+mapper: C:\Users\Abdelli\Projects\RobRunEnhancer\vendor\RobRunExternal\build\mapper\RobRunMapper.exe [458240] sha=FBEE2B9882C4F5714B1FD623B0D0AE4E06B571C0D4C739C7DC07D4AA4D742064
+sys: C:\Users\Abdelli\Projects\RobRunEnhancer\vendor\RobRunExternal\build\driver\RobRun.sys [9728] sha=E7D6687D404D082C6F97E8DA49B0C0B7AEEDFCED92ECD3F185AAD03CE3877258
+MAP: [-] vulnerable driver: service 0xc0000022
+MAP: [RobRun][00:45:59] ( Failed to load the mapper support driver )
+MAPPER_EXIT=1
+device present: False
+RobRun procs:
+>> Erreur de terminaison (Get-ItemProperty) : « L’exécution de la commande s’est arrêtée, car la variable de préférence « ErrorActionPreference » ou le paramètre courant a la valeur Stop : Impossible de trouver le chemin d'accès « HKLM:\SYSTEM\RobRun », car il n'existe pas. »
+token check ERR: Impossible de trouver le chemin d'accès « HKLM:\SYSTEM\RobRun », car il n'existe pas.
+**********************
+Fin de la transcription Windows PowerShell
+Heure de fin : 20261225004600
+**********************

@@ -1,0 +1,719 @@
+NEW yxt 6010 f 25 m 36 p 25 base 
+NEW yik 5857 f 0 m 7 p 7 base 
+NEW mwt 13086 f 141 m 148 p 142 base 
+NEW pzw 32259 f 2 m 3 p 2 base 
+NEW mhj 13266 f 1 m 3 p 1 base mhq
+NEW ymr 6328 f 4 m 13 p 4 base 
+NEW moc 13011 f 11 m 34 p 8 base 
+NEW mwg 13095 f 8 m 9 p 8 base 
+NEW uud 12404 f 9 m 15 p 9 base 
+
+==== BattleModel: OLD #5556 BattleModel f201 m201 p200 vs NEW #6568 fzg f201 m201 p200 ====
+[  0]    0x10 RegionUserBattleRoomModel      _battleRoomModel           |    0x10 npq                            sqca                      
+[  1]    0x18 BattleConnectionModel          _battleConnectionModel     |    0x18 sfo                            sqch                      
+[  2]    0x20 IRobberLocationEventModels     RobberLocationEventModels  |    0x20 cxa                            <sqcg>k__BackingField     
+[  3]    0x28 LocationSafeDoorModel          LocationSafeDoorModel      |    0x28 szw                            <sqre>k__BackingField     
+[  4]    0x30 RealmVersion                   <RealmVersion>k__BackingFi |    0x30 seg                            <sqri>k__BackingField     
+[  5]    0x38 TimeModel                      <Time>k__BackingField      |    0x38 muy                            <sqrz>k__BackingField     
+[  6]    0x40 PlayerRotationInputModel       <PlayerRotationInput>k__Ba |    0x40 tbm                            <sqrv>k__BackingField     
+[  7]    0x48 PlayerMovementInputModel       <PlayerMovementInput>k__Ba |    0x48 tbu                            <sqrl>k__BackingField     
+[  8]    0x50 BattleInputModel               <BattleInputModel>k__Backi |    0x50 lfa                            <sqrn>k__BackingField     
+[  9]    0x58 BattleUISoundModel             <UISoundModel>k__BackingFi |    0x58 ygs                            <sqrs>k__BackingField     
+[ 10]    0x60 DebugNetModel                  <DebugNetModel>k__BackingF |    0x60 pso                            <sqrx>k__BackingField     
+[ 11]    0x68 CarStatsDebugModel             <CarStatsModel>k__BackingF |    0x68 oeq                            <sqrp>k__BackingField     
+[ 12]    0x70 HelicopterStatsDebugModel      <HelicopterStatsModel>k__B |    0x70 tak                            <sqry>k__BackingField     
+[ 13]    0x78 VehicleStatsModel              <VehicleStatsModel>k__Back |    0x78 ozx                            <sqrf>k__BackingField     
+[ 14]    0x80 CheatSpawnCarModel             <CheatSpawnCarModel>k__Bac |    0x80 wgb                            <sqrq>k__BackingField     
+[ 15]    0x88 CheatSpawnHelicopterModel      <CheatSpawnHelicopterModel |    0x88 wgo                            <sqrj>k__BackingField     
+[ 16]    0x90 IBattleEntitiesModel           <BattleEntitiesModel>k__Ba |    0x90 qfa                            <sqrb>k__BackingField     
+[ 17]    0x98 BattleSettingsDescription      <BattleSettings>k__Backing |    0x98 fjj                            <sqro>k__BackingField     
+[ 18]    0xa0 IDataModels                    <DataModels>k__BackingFiel |    0xa0 npr                            <sqrd>k__BackingField     
+[ 19]    0xa8 IClanBattleCharacterTeamModel  <ClanBattleCharacterTeamMo |    0xa8 nso                            <sqrt>k__BackingField     
+[ 20]    0xb0 InterpolationStatsModel        <InterpolationStatsModel>k |    0xb0 qap                            <sqrw>k__BackingField     
+[ 21]    0xb8 InputsStatsModel               <InputsStatsModel>k__Backi |    0xb8 qaj                            <sqru>k__BackingField     
+[ 22]    0xc0 PacketStatsModel               <PacketStatsModel>k__Backi |    0xc0 ncy                            <sqrm>k__BackingField     
+[ 23]    0xc8 ConnectionStatsModel           <ConnectionStatsModel>k__B |    0xc8 qaw                            <sqrk>k__BackingField     
+[ 24]    0xd0 LocationHitsModel              <LocationHits>k__BackingFi |    0xd0 jdj                            <sqrc>k__BackingField     
+[ 25]    0xd8 CharactersShotsModel           <CharactersShotsModel>k__B |    0xd8 fnz                            <sqrr>k__BackingField     
+[ 26]    0xe0 CharactersMeleeAttackModel     <CharactersMeleeAttackMode |    0xe0 fsf                            <sqra>k__BackingField     
+[ 27]    0xe8 InputModel                     <SprintInputModel>k__Backi |    0xe8 mjr                            <sqrh>k__BackingField     
+[ 28]    0xf0 InputModel                     <AimInputModel>k__BackingF |    0xf0 mjr                            <sqrg>k__BackingField     
+[ 29]    0xf8 AutoAimIntentionModel          <AutoAimIntentionModel>k__ |    0xf8 bqa                            <sqae>k__BackingField     
+[ 30]   0x100 InputModel                     <CrouchInputModel>k__Backi |   0x100 mjr                            <sqai>k__BackingField     
+[ 31]   0x108 InputModel                     <JumpInputModel>k__Backing |   0x108 mjr                            <sqaz>k__BackingField     
+[ 32]   0x110 InputModel                     <ShotInputModel>k__Backing |   0x110 mjr                            <sqav>k__BackingField     
+[ 33]   0x118 InputModel                     <AimModeInputModel>k__Back |   0x118 mjr                            <sqal>k__BackingField     
+[ 34]   0x120 InputModel                     <MeleeAttackInputModel>k__ |   0x120 mjr                            <sqan>k__BackingField     
+[ 35]   0x128 InputModel                     <UseInputModel>k__BackingF |   0x128 mjr                            <sqas>k__BackingField     
+[ 36]   0x130 InputModel                     <UseHoldingInputModel>k__B |   0x130 mjr                            <sqax>k__BackingField     
+[ 37]   0x138 InputModel                     <InVehicleUseInputModel>k_ |   0x138 mjr                            <sqap>k__BackingField     
+[ 38]   0x140 InputModel                     <BackInputModel>k__Backing |   0x140 mjr                            <sqay>k__BackingField     
+[ 39]   0x148 InputModel                     <LeaveVehicle>k__BackingFi |   0x148 mjr                            <sqaf>k__BackingField     
+[ 40]   0x150 InputModel                     <GetOutHideObject>k__Backi |   0x150 mjr                            <sqaq>k__BackingField     
+[ 41]   0x158 InputModel                     <CarSirenInputModel>k__Bac |   0x158 mjr                            <sqaj>k__BackingField     
+[ 42]   0x160 InputModel                     <ChatInputModel>k__Backing |   0x160 mjr                            <sqab>k__BackingField     
+[ 43]   0x168 InputModel                     <LeftShoulderViewInputMode |   0x168 mjr                            <sqao>k__BackingField     
+[ 44]   0x170 QuickSlotsInputModel           <QuickSlotsInputModel>k__B |   0x170 bbw                            <sqad>k__BackingField     
+[ 45]   0x178 InventoryDialogModel           <InventoryDialogModel>k__B |   0x178 jrn                            <sqat>k__BackingField     
+[ 46]   0x180 InventoryModels                <InventoryModels>k__Backin |   0x180 fxm                            <sqaw>k__BackingField     
+[ 47]   0x188 ProlongedInteractionDialogMode <ProlongedInteractionDialo |   0x188 fyu                            <sqau>k__BackingField     
+[ 48]   0x190 MarkersModel                   <MarkersModel>k__BackingFi |   0x190 qgq                            <sqam>k__BackingField     
+[ 49]   0x198 AimTargetModel                 <AimTargetModel>k__Backing |   0x198 fir                            <sqak>k__BackingField     
+[ 50]   0x1a0 TargetModel                    <TargetModel>k__BackingFie |   0x1a0 yha                            <sqac>k__BackingField     
+[ 51]   0x1a8 TargetModel                    <InVehicleTargetModel>k__B |   0x1a8 yha                            <sqar>k__BackingField     
+[ 52]   0x1b0 InteractAreasNearPlayerModel   <InteractAreasNearPlayerMo |   0x1b0 szf                            <sqaa>k__BackingField     
+[ 53]   0x1b8 PreferredTargetModel           <PreferredTargetModel>k__B |   0x1b8 fxu                            <sqah>k__BackingField     
+[ 54]   0x1c0 ShotBlockedModel               <ShotBlockedModel>k__Backi |   0x1c0 tul                            <sqag>k__BackingField     
+[ 55]   0x1c8 PlayerContextMenuModel         <PlayerContextMenu>k__Back |   0x1c8 qtv                            <sqhe>k__BackingField     
+[ 56]   0x1d0 InputModel                     <CarHandBrakeInputModel>k_ |   0x1d0 mjr                            <sqhi>k__BackingField     
+[ 57]   0x1d8 MapDialogModel                 <MapDialogModel>k__Backing |   0x1d8 jsj                            <sqhz>k__BackingField     
+[ 58]   0x1e0 MapMarkersModel                <MapMarkersModel>k__Backin |   0x1e0 jsb                            <sqhv>k__BackingField     
+[ 59]   0x1e8 MapConfigModel                 <MapConfigModel>k__Backing |   0x1e8 qvu                            <sqhl>k__BackingField     
+[ 60]   0x1f0 ShotIntentionModel             <ShotIntentionModel>k__Bac |   0x1f0 bbr                            <sqhn>k__BackingField     
+[ 61]   0x1f8 ShotParamsModel                <AutomaticShotParamsModel> |   0x1f8 bba                            <sqhs>k__BackingField     
+[ 62]   0x200 ShotParamsModel                <SingleShotParamsModel>k__ |   0x200 bba                            <sqhx>k__BackingField     
+[ 63]   0x208 ShotInputLockModel             <ShotInputLockModel>k__Bac |   0x208 bbk                            <sqhp>k__BackingField     
+[ 64]   0x210 InputIntentionModel            <SprintIntentionModel>k__B |   0x210 bjd                            <sqhy>k__BackingField     
+[ 65]   0x218 NetworkConnectionStatusModel   <NetworkConnectionStatusMo |   0x218 fpc                            <sqhf>k__BackingField     
+[ 66]   0x220 DeathScreenModel               <DeathScreenModel>k__Backi |   0x220 wut                            <sqhq>k__BackingField     
+[ 67]   0x228 InputModel                     <OpenInventoryInputModel>k |   0x228 mjr                            <sqhj>k__BackingField     
+[ 68]   0x230 InputModel                     <OpenMapInputModel>k__Back |   0x230 mjr                            <sqhb>k__BackingField     
+[ 69]   0x238 InputModel                     <OpenEmotionDialogInputMod |   0x238 mjr                            <sqho>k__BackingField     
+[ 70]   0x240 UnlockRequirementItemPositionM <UnlockRequirementItemPosi |   0x240 fjx                            <sqhd>k__BackingField     
+[ 71]   0x248 ClientCharacterSlotsModel      <CharacterSlotsModel>k__Ba |   0x248 ppi                            <sqht>k__BackingField     
+[ 72]   0x250 PredictionExtraTimeModel       <PredictionExtraTimeModel> |   0x250 nfh                            <sqhw>k__BackingField     
+[ 73]   0x258 TargetHintObjectsModel         <TargetHintObjectsModel>k_ |   0x258 muy                            <sqhu>k__BackingField     
+[ 74]   0x260 SurrenderInputModel            <SurrenderInputModel>k__Ba |   0x260 qls                            <sqhm>k__BackingField     
+[ 75]   0x268 InputModel                     <OfferBribeInputModel>k__B |   0x268 mjr                            <sqhk>k__BackingField     
+[ 76]   0x270 InputModel                     <SurrenderOrderInputModel> |   0x270 mjr                            <sqhc>k__BackingField     
+[ 77]   0x278 HideAndSeekNotificationModel   <HideAndSeekNotificationMo |   0x278 bwh                            <sqhr>k__BackingField     
+[ 78]   0x280 InputModel                     <SurrenderArrestingInputMo |   0x280 mjr                            <sqha>k__BackingField     
+[ 79]   0x288 BecomeRobberNotificationModel  <BecomeRobberNotificationM |   0x288 usb                            <sqhh>k__BackingField     
+[ 80]   0x290 InputHoldModel                 <BecomeRobberInputModel>k_ |   0x290 mjk                            <sqhg>k__BackingField     
+[ 81]   0x298 PartyBuffModel                 <PartyBuffModel>k__Backing |   0x298 und                            <sqge>k__BackingField     
+[ 82]   0x2a0 ResourceNotificationModel      <ResourceNotificationModel |   0x2a0 fcn                            <sqgi>k__BackingField     
+[ 83]   0x2a8 IIncomingDebugShotsModel       <IncomingDebugShots>k__Bac |   0x2a8 pxy                            <sqgz>k__BackingField     
+[ 84]   0x2b0 IIncomingPhysicsDebugDataModel <IncomingPhysicsDebugData> |   0x2b0 pnc                            <sqgv>k__BackingField     
+[ 85]   0x2b8 InputModel                     <ForceKnockoutEndInputMode |   0x2b8 mjr                            <sqgl>k__BackingField     
+[ 86]   0x2c0 ObserverRequestModel           <ObserverRequestModel>k__B |   0x2c0 fph                            <sqgn>k__BackingField     
+[ 87]   0x2c8 DeferredOpenModel              <DeferredOpenModel>k__Back |   0x2c8 dnm                            <sqgs>k__BackingField     
+[ 88]   0x2d0 CarTrunkDistanceOpenModel      <CarTrunkDistanceOpenModel |   0x2d0 dqr                            <sqgx>k__BackingField     
+[ 89]   0x2d8 CarUpgradesHolderOpenModel     <CarUpgradesHolderOpenMode |   0x2d8 dqa                            <sqgp>k__BackingField     
+[ 90]   0x2e0 ShelvingsOpenModel             <ShelvingsOpenModel>k__Bac |   0x2e0 ola                            <sqgy>k__BackingField     
+[ 91]   0x2e8 Markers3DModel                 <Markers3DModel>k__Backing |   0x2e8 jzs                            <sqgf>k__BackingField     
+[ 92]   0x2f0 MailIndicationModel            <MailIndicationModel>k__Ba |   0x2f0 clr                            <sqgq>k__BackingField     
+[ 93]   0x2f8 InputModel                     <DropCargoInputModel>k__Ba |   0x2f8 mjr                            <sqgj>k__BackingField     
+[ 94]   0x300 EmotionDialogModel             <EmotionDialogModel>k__Bac |   0x300 wwz                            <sqgb>k__BackingField     
+[ 95]   0x308 PingMarkerCollidersModel       <PingMarkerCollidersModel> |   0x308 fpu                            <sqgo>k__BackingField     
+[ 96]   0x310 InputModel                     <PingInputModel>k__Backing |   0x310 mjr                            <sqgd>k__BackingField     
+[ 97]   0x318 ProlongedActionProcessModel    <ProlongedActionProcessMod |   0x318 okd                            <sqgt>k__BackingField     
+[ 98]   0x320 InputModel                     <BollardInputModel>k__Back |   0x320 mjr                            <sqgw>k__BackingField     
+[ 99]   0x328 BollardActiveModel             <BollardActiveModel>k__Bac |   0x328 ork                            <sqgu>k__BackingField     
+[100]   0x330 SelectedCargoModel             <SelectedCargoModel>k__Bac |   0x330 qid                            <sqgm>k__BackingField     
+[101]   0x338 VehiclesClientModel            <VehiclesModel>k__BackingF |   0x338 ozj                            <sqgk>k__BackingField     
+[102]   0x340 IDelayedResponsesModel         <DelayedResponsesModel>k__ |   0x340 nsw                            <sqgc>k__BackingField     
+[103]   0x348 LaptopDialogModel              <LaptopDialogModel>k__Back |   0x348 jtt                            <sqgr>k__BackingField     
+[104]   0x350 AchievementsDialogModel        <AchievementsDialogModel>k |   0x350 upk                            <sqga>k__BackingField     
+[105]   0x358 BattleCameraModel              <BattleCameraModel>k__Back |   0x358 orq                            <sqgh>k__BackingField     
+[106]   0x360 ICheatModel                    <CheatModel>k__BackingFiel |   0x360 psc                            <sqgg>k__BackingField     
+[107]   0x368 MapBuildingsModel              <MapBuildingsModel>k__Back |   0x368 bvp                            <sjee>k__BackingField     
+[108]   0x370 ISettlementHelperModel         <SettlementHelperModel>k__ |   0x370 nww                            <sjei>k__BackingField     
+[109]   0x378 SettlementModel                <SettlementModel>k__Backin |   0x378 cfo                            <sjez>k__BackingField     
+[110]   0x380 SettlementBonusModel           <SettlementBonusModel>k__B |   0x380 qax                            <sjev>k__BackingField     
+[111]   0x388 WorldWaterZonesClientModel     <WorldWaterZonesModel>k__B |   0x388 tzp                            <sjel>k__BackingField     
+[112]   0x390 MixingCameraBlendModel         <MixingCameraBlendModel>k_ |   0x390 pyw                            <sjen>k__BackingField     
+[113]   0x398 CharacterInVehiclesModel       <CharactersInVehiclesModel |   0x398 flc                            <sjes>k__BackingField     
+[114]   0x3a0 LocationPlotsViewsModel        <PlotsViewModel>k__Backing |   0x3a0 tqy                            <sjex>k__BackingField     
+[115]   0x3a8 RenderersCullingRoomsViewModel <RenderersCullingRoomsView |   0x3a8 fyg                            <sjep>k__BackingField     
+[116]   0x3b0 LocationPlotSpotsModel         <LocationPlotSpotsModel>k_ |   0x3b0 nwt                            sjey                      
+[117]   0x3b8 CarLandingCameraShakeModel     <CarLandingCameraShakeMode |   0x3b8 och                            <sjef>k__BackingField     
+[118]   0x3c0 CompassMarkersModel            <CompassMarkersModel>k__Ba |   0x3c0 fav                            <sjeq>k__BackingField     
+[119]   0x3c8 MapDistrictNamesModel          <MapDistrictNamesModel>k__ |   0x3c8 jfv                            <sjej>k__BackingField     
+[120]   0x3d0 ClanBattleModel                <ClanBattleModel>k__Backin |   0x3d0 qrb                            <sjeb>k__BackingField     
+[121]   0x3d8 GrenadesExplosionsModel        <GrenadesExplosionsModel>k |   0x3d8 buf                            <sjeo>k__BackingField     
+[122]   0x3e0 GrenadeCameraShakingModel      <GrenadeCameraShakingModel |   0x3e0 bus                            <sjed>k__BackingField     
+[123]   0x3e8 ClanBattleDialogModel          <ClanBattleDialogModel>k__ |   0x3e8 aiu                            <sjet>k__BackingField     
+[124]   0x3f0 InputModel                     <OpenClanBattleDialogInput |   0x3f0 mjr                            <sjew>k__BackingField     
+[125]   0x3f8 InputModel                     <OpenClanShowdownInputMode |   0x3f8 mjr                            <sjeu>k__BackingField     
+[126]   0x400 ClanBattleTeamsCacheModel      <ClanBattleTeamsCacheModel |   0x400 fnx                            <sjem>k__BackingField     
+[127]   0x408 CargoExchangerDialogModel      <CargoExchangerDialogModel |   0x408 uif                            <sjek>k__BackingField     
+[128]   0x410 CurrencyExchangeDialogModel    <CurrencyExchangeDialogMod |   0x410 wuh                            <sjec>k__BackingField     
+[129]   0x418 TaxCollectionDialogModel       <TaxCollectionDialogModel> |   0x418 qzc                            <sjer>k__BackingField     
+[130]   0x420 InputModel                     <RenameInputModel>k__Backi |   0x420 mjr                            <sjea>k__BackingField     
+[131]   0x428 TaxPointMarkerModel            <TaxPointMarkerModel>k__Ba |   0x428 old                            <sjeh>k__BackingField     
+[132]   0x430 GrenadePathModel               <GrenadePathModel>k__Backi |   0x430 dln                            <sjeg>k__BackingField     
+[133]   0x438 OverlayModel                   <OverlayModel>k__BackingFi |   0x438 fyv                            <sjie>k__BackingField     
+[134]   0x440 RegularGridModel               <RegularGridModel>k__Backi |   0x440 jqe                            <sjii>k__BackingField     
+[135]   0x448 IPartyMemberAccessModel        <PartyMemberAccessModel>k_ |   0x448 pxk                            <sjiz>k__BackingField     
+[136]   0x450 ObserverInputModel             <ObserverModel>k__BackingF |   0x450 qri                            <sjiv>k__BackingField     
+[137]   0x458 MinimapRenderersModel          <MinimapRenderersModel>k__ |   0x458 phi                            <sjil>k__BackingField     
+[138]   0x460 HashSet<ValueTuple<LODRule, LO <ModelLODControllerModel>k |   0x460 HashSet<ValueTuple<fpv, fpl>>  <sjin>k__BackingField     
+[139]   0x468 HashSet<ValueTuple<LODRule, LO <ViewLODControllerModel>k_ |   0x468 HashSet<ValueTuple<fpv, fpl>>  <sjis>k__BackingField     
+[140]   0x470 IVehiclesCollisionsModel       <VehiclesCollisionsModel>k |   0x470 psi                            <sjix>k__BackingField     
+[141]   0x478 IVehicleCollisionsWithBreakabl <VehicleCollisionsWithBrea |   0x478 pse                            <sjip>k__BackingField     
+[142]   0x480 TooltipModel                   <TooltipModel>k__BackingFi |   0x480 coy                            <sjiy>k__BackingField     
+[143]   0x488 MeshTransformationTool         <MeshTransformationTool>k_ |   0x488 phy                            <sjif>k__BackingField     
+[144]   0x490 BurnoutSmokeVfxModel           <BurnoutSmokeVfxModel>k__B |   0x490 uvn                            <sjiq>k__BackingField     
+[145]   0x498 VehicleOwnersModel             <VehicleOwnersModel>k__Bac |   0x498 fjq                            <sjij>k__BackingField     
+[146]   0x4a0 PlayerBattleModel              <PlayerBattleModel>k__Back |   0x4a0 pzt                            <sjib>k__BackingField     
+[147]   0x4a8 ICoinsReadonlyModel            <CoinsModel>k__BackingFiel |   0x4a8 jsf                            <sjio>k__BackingField     
+[148]   0x4b0 ICoinsReadonlyModel            <CryptoCoinsModel>k__Backi |   0x4b0 tzn                            <sjid>k__BackingField     
+[149]   0x4b8 IImprisonmentYearsReadonlyMode <ImprisonmentYearsModel>k_ |   0x4b8 yen                            <sjit>k__BackingField     
+[150]   0x4c0 IImprisonmentYearsReadonlyMode <ClaimedImprisonmentYearsM |   0x4c0 plb                            <sjiw>k__BackingField     
+[151]   0x4c8 DebtPaidByClientModel          <DebtPaidModel>k__BackingF |   0x4c8 fil                            <sjiu>k__BackingField     
+[152]   0x4d0 BattleCharacterSlotsModel      <BattleCharacterSlotsModel |   0x4d0 sfg                            <sjim>k__BackingField     
+[153]   0x4d8 IReadBinarySerializer          <ReadFromSerializer>k__Bac |   0x4d8 ake                            <sjik>k__BackingField     
+[154]   0x4e0 IReadBinarySerializer          <ReadUpdateSerializer>k__B |   0x4e0 ake                            <sjic>k__BackingField     
+[155]   0x4e8 IWriteBinarySerializer         <WriteSerializer>k__Backin |   0x4e8 ama                            <sjir>k__BackingField     
+[156]   0x4f0 IPooledBinaryWriteStream       <WriteStream>k__BackingFie |   0x4f0 IPooledBinaryWriteStream       <sjia>k__BackingField     
+[157]   0x4f8 EntitiesParamsModel            <EntitiesParamsModel>k__Ba |   0x4f8 gk                             <sjih>k__BackingField     
+[158]   0x500 LocationDescriptionEntitiesDat <LocationDescriptionEntiti |   0x500 lgp                            <sjig>k__BackingField     
+[159]   0x508 LocationDescriptionEntitiesMod <LocationDescriptionEntiti |   0x508 ird                            <sjze>k__BackingField     
+[160]   0x510 PhysicsBodiesModel             <PhysicsBodiesModel>k__Bac |   0x510 ndi                            <sjzi>k__BackingField     
+[161]   0x518 WorldEntitiesModel             <WorldEntitiesModel>k__Bac |   0x518 lgg                            <sjzz>k__BackingField     
+[162]   0x520 WorldSettingsOverrideModel     <WorldSettingsOverrideMode |   0x520 cxa                            <sjzv>k__BackingField     
+[163]   0x528 HashSet<ILoadedContent>        <CharactersLoadedContents> |   0x528 HashSet<adw>                   <sjzl>k__BackingField     
+[164]   0x530 IconNotificationModel          <TaxesIconNotificationMode |   0x530 cxg                            <sjzn>k__BackingField     
+[165]   0x538 PopUpPresentationDialogModel   <PopUpPresentationDialogMo |   0x538 qog                            <sjzs>k__BackingField     
+[166]   0x540 ConstraintSolverData           <ConstraintSolverData>k__B |   0x540 nbc                            <sjzx>k__BackingField     
+[167]   0x548 SystemChatMessageSource        <BattleNotificationsChat>k |   0x548 asg                            <sjzp>k__BackingField     
+[168]   0x550 SystemChatMessageSource        <BattleRulesChat>k__Backin |   0x550 asg                            <sjzy>k__BackingField     
+[169]   0x558 PrisonAccusationDialogModel    <PrisonAccusationDialogMod |   0x558 qqk                            <sjzf>k__BackingField     
+[170]   0x560 DebugBattleReplicationModel    <DebugBattleReplicationMod |   0x560 pvr                            <sjzq>k__BackingField     
+[171]   0x568 InputModel                     <CarHornInputModel>k__Back |   0x568 mjr                            <sjzj>k__BackingField     
+[172]   0x570 InputModel                     <CarBurnoutInputModel>k__B |   0x570 mjr                            <sjzb>k__BackingField     
+[173]   0x578 LocationEventModel             <LocationEventModel>k__Bac |   0x578 jot                            <sjzo>k__BackingField     
+[174]   0x580 ResetBuildingsListModel        <ResetBuildingsListModel>k |   0x580 dun                            <sjzd>k__BackingField     
+[175]   0x588 ParticleEffectsModel           <ParticleEffectsModel>k__B |   0x588 qco                            <sjzt>k__BackingField     
+[176]   0x590 ClanProtectingInfoDialogModel  <ClanProtectingInfoDialogM |   0x590 whw                            <sjzw>k__BackingField     
+[177]   0x598 RentPlotDialogModel            <RentPlotDialogModel>k__Ba |   0x598 tqk                            <sjzu>k__BackingField     
+[178]   0x5a0 OpenBankAccountDialogModel     <OpenBankAccountDialogMode |   0x5a0 wdn                            <sjzm>k__BackingField     
+[179]   0x5a8 KillLogsModel                  <KillLogsModel>k__BackingF |   0x5a8 jdh                            <sjzk>k__BackingField     
+[180]   0x5b0 VisibleRobbersModel            <VisibleRobbersModel>k__Ba |   0x5b0 nwu                            sjzc                      
+[181]   0x5b8 HighlightedBuildingsModel      <HighlightedBuildingsModel |   0x5b8 jqt                            <sjzr>k__BackingField     
+[182]   0x5c0 SwitchRealmDialogModel         <SwitchRealmDialogModel>k_ |   0x5c0 mca                            <sjza>k__BackingField     
+[183]   0x5c8 CommunitySelectionDialogModel  <CommunitySelectionDialogM |   0x5c8 mmr                            <sjzh>k__BackingField     
+[184]   0x5d0 SoundMarkersModel              <SoundMarkersModel>k__Back |   0x5d0 jem                            <sjzg>k__BackingField     
+[185]   0x5d8 ContentCacheModel              <ContentCache>k__BackingFi |   0x5d8 nsd                            <sjve>k__BackingField     
+[186]   0x5e0 BarterDialogModel              <BarterDialogModel>k__Back |   0x5e0 ovf                            <sjvi>k__BackingField     
+[187]   0x5e8 CopEquipDialogModel            <CopEquipDialogModel>k__Ba |   0x5e8 doe                            <sjvz>k__BackingField     
+[188]   0x5f0 LocationSoundsModel            <LocationSoundsModel>k__Ba |   0x5f0 qnv                            <sjvv>k__BackingField     
+[189]   0x5f8 ILocationBuilderPlotsColliders <PlotsCollidersModel>k__Ba |   0x5f8 pim                            <sjvl>k__BackingField     
+[190]   0x600 ILocationBuilderPlotsDamageZon <PlotsDamageZonesModel>k__ |   0x600 fjt                            <sjvn>k__BackingField     
+[191]   0x608 BattleAlarmMarkersModel        <BattleAlarmMarkersModel>k |   0x608 osn                            <sjvs>k__BackingField     
+[192]   0x610 DelayedInputActionModel        <DelayedUseActionModel>k__ |   0x610 pic                            <sjvx>k__BackingField     
+[193]   0x618 VendorTreeDialogModel          <VendorTreeDialogModel>k__ |   0x618 fdv                            <sjvp>k__BackingField     
+[194]   0x620 TalkDialogModel                <TalkDialogModel>k__Backin |   0x620 owy                            <sjvy>k__BackingField     
+[195]   0x628 RouletteDialogModel            <RouletteDialogModel>k__Ba |   0x628 tsc                            <sjvf>k__BackingField     
+[196]   0x630 VoiceChatBattleRoomModel       <VoiceChatBattleRoomModel> |   0x630 fse                            <sjvq>k__BackingField     
+[197]   0x638 InputModel                     <VoiceChatInputModel>k__Ba |   0x638 mjr                            <sjvj>k__BackingField     
+[198]   0x640 TargetSubsystemsResultModel    <TargetSubsystemsResultMod |   0x640 jjm                            <sjvb>k__BackingField     
+[199]   0x648 ZoomLevelActions               <ZoomLevelActions>k__Backi |   0x648 nyb                            <sjvo>k__BackingField     
+[200]   0x650 CommonProlongedInteractionHand <CommonProlongedInteractio |   0x650 fwu                            <sjvd>k__BackingField     
+
+==== BattleCharacterModel: OLD #4336 BattleCharacterModel f105 m107 p106 vs NEW #4337 sqq f105 m107 p106 ====
+[  0]    0x10 BattleCharacterPrivateModel    <PrivateModel>k__BackingFi |    0x10 sqe                            <nabh>k__BackingField     
+[  1]    0x18 EventsModel                    <Events>k__BackingField    |    0x18 nay                            <nabg>k__BackingField     
+[  2]    0x20 IEventModel                    <GroundedEvent>k__BackingF |    0x20 naq                            <naoe>k__BackingField     
+[  3]    0x28 IEventModel                    <SwimmingStartEvent>k__Bac |    0x28 naq                            <naoi>k__BackingField     
+[  4]    0x30 IEventModel                    <EnteredDeepWaterEvent>k__ |    0x30 naq                            <naoz>k__BackingField     
+[  5]    0x38 int                            <Id>k__BackingField        |    0x38 int                            <naov>k__BackingField     
+[  6]    0x40 BattleCharacterData            <Data>k__BackingField      |    0x40 xxr                            <naol>k__BackingField     
+[  7]    0x48 BattleCharacterConfig          <Config>k__BackingField    |    0x48 vtr                            <naon>k__BackingField     
+[  8]    0x50 BodyIdModel                    <BodyIdModel>k__BackingFie |    0x50 syu                            <naos>k__BackingField     
+[  9]    0x58 ITransformModel                <Transform>k__BackingField |    0x58 nvy                            <naox>k__BackingField     
+[ 10]    0x60 CharacterReplicatedTransformMo <ReplicatedTransform>k__Ba |    0x60 svx                            <naop>k__BackingField     
+[ 11]    0x68 LastPositionModel              <LastPositionModel>k__Back |    0x68 nuo                            <naoy>k__BackingField     
+[ 12]    0x70 LookDirectionModel             <LookDirection>k__BackingF |    0x70 nwq                            <naof>k__BackingField     
+[ 13]    0x78 ReplicatedLookDirectionModel   <ReplicatedLookDirection>k |    0x78 nxr                            <naoq>k__BackingField     
+[ 14]    0x80 TurningModel                   <TurningModel>k__BackingFi |    0x80 nzb                            <naoj>k__BackingField     
+[ 15]    0x88 LastLookDirectionModel         <LastLookDirection>k__Back |    0x88 nut                            <naob>k__BackingField     
+[ 16]    0x90 InputsModel                    <InputsModel>k__BackingFie |    0x90 nka                            <naoo>k__BackingField     
+[ 17]    0x98 InputModel                     <Input>k__BackingField     |    0x98 nkh                            <naod>k__BackingField     
+[ 18]    0xa0 InputModel                     <LastInput>k__BackingField |    0xa0 nkh                            <naot>k__BackingField     
+[ 19]    0xa8 VectorInputModel               <MoveInput>k__BackingField |    0xa8 nzn                            <naow>k__BackingField     
+[ 20]    0xb0 LookDirectionInputModel        <LookDirectionInput>k__Bac |    0xb0 nwj                            <naou>k__BackingField     
+[ 21]    0xb8 CharacterVelocityModel         <Velocity>k__BackingField  |    0xb8 svi                            <naom>k__BackingField     
+[ 22]    0xc0 FireModel                      <FireModel>k__BackingField |    0xc0 nas                            <naok>k__BackingField     
+[ 23]    0xc8 IPrimitiveModel<CharacterContr <CharacterControllerState> |    0xc8 nfc<vwi>                       <naoc>k__BackingField     
+[ 24]    0xd0 CharacterControllerGroundModel <CharacterControllerGround |    0xd0 svu                            <naor>k__BackingField     
+[ 25]    0xd8 GroundConstraintsModel         <GroundConstraintsModel>k_ |    0xd8 nrj                            <naoa>k__BackingField     
+[ 26]    0xe0 WaterConstraintsModel          <WaterConstraintsModel>k__ |    0xe0 net                            <naoh>k__BackingField     
+[ 27]    0xe8 CharacterControllerWaterModel  <CharacterControllerWaterM |    0xe8 svw                            <naog>k__BackingField     
+[ 28]    0xf0 IPrimitiveModel<bool>          <IsDead>k__BackingField    |    0xf0 nfc<bool>                      <nade>k__BackingField     
+[ 29]    0xf8 ShotArgsModel                  <ShotArgsModel>k__BackingF |    0xf8 nsl                            <nadi>k__BackingField     
+[ 30]   0x100 ShotResultModel                <ShotResultModel>k__Backin |   0x100 nnc                            <nadz>k__BackingField     
+[ 31]   0x108 ShotInterpolationModel         <ShotInterpolationModel>k_ |   0x108 nnr                            <nadv>k__BackingField     
+[ 32]   0x110 DamageImmuneModel              <DamageImmuneModel>k__Back |   0x110 ngd                            <nadl>k__BackingField     
+[ 33]   0x118 IMoveDirectionModel            <MoveDirectionModel>k__Bac |   0x118 ndh                            <nadn>k__BackingField     
+[ 34]   0x120 IHitBoxAccessModel             <HitBoxAccess>k__BackingFi |   0x120 ncm                            <nads>k__BackingField     
+[ 35]   0x128 HitBoxIdModel                  <HitBoxId>k__BackingField  |   0x128 ncw                            <nadx>k__BackingField     
+[ 36]   0x130 SkeletonAnimationModel         <SkeletonAnimationModel>k_ |   0x130 nno                            <nadp>k__BackingField     
+[ 37]   0x138 SkeletonModel                  <SkeletonModel>k__BackingF |   0x138 nnd                            <nady>k__BackingField     
+[ 38]   0x140 BattleCharacterAnimatorModel   <Animator>k__BackingField  |   0x140 sqf                            <nadf>k__BackingField     
+[ 39]   0x148 IPrimitiveModel<bool>          <IsSprintingModel>k__Backi |   0x148 nfc<bool>                      <nadq>k__BackingField     
+[ 40]   0x150 IWeaponModel                   <Weapon>k__BackingField    |   0x150 ney                            <nadj>k__BackingField     
+[ 41]   0x158 WeaponReloadModel              <WeaponReload>k__BackingFi |   0x158 nex                            <nadb>k__BackingField     
+[ 42]   0x160 CrouchModel                    <CrouchModel>k__BackingFie |   0x160 sef                            <nado>k__BackingField     
+[ 43]   0x168 QuickSlotSelectProgressModel   <QuickSlotSelectProgress>k |   0x168 nyx                            <nadd>k__BackingField     
+[ 44]   0x170 ItemInHandsModel               <ItemInHandsModel>k__Backi |   0x170 nmy                            <nadt>k__BackingField     
+[ 45]   0x178 CharacterExitModel             <ExitModel>k__BackingField |   0x178 svd                            <nadw>k__BackingField     
+[ 46]   0x180 CharacterSpeedModel            <CharacterSpeedModel>k__Ba |   0x180 svl                            <nadu>k__BackingField     
+[ 47]   0x188 ItemActionProcessModel         <ItemActionProcess>k__Back |   0x188 nmf                            <nadm>k__BackingField     
+[ 48]   0x190 ThrowItemModel                 <ThrowItem>k__BackingField |   0x190 nlm                            <nadk>k__BackingField     
+[ 49]   0x198 IEventsSet<BattleCharacterCont <PhysicsContactEvents>k__B |   0x198 qa<sqx>                        <nadc>k__BackingField     
+[ 50]   0x1a0 UsableItemModel                <UsableItemModel>k__Backin |   0x1a0 nzp                            <nadr>k__BackingField     
+[ 51]   0x1a8 ThrowableItemModel             <ThrowableItemModel>k__Bac |   0x1a8 nlu                            <nada>k__BackingField     
+[ 52]   0x1b0 EnterLeaveVehicleRequestModel  <EnterLeaveVehicleRequestM |   0x1b0 nhv                            <nadh>k__BackingField     
+[ 53]   0x1b8 IPrimitiveModel<bool>          <HasArmor>k__BackingField  |   0x1b8 nfc<bool>                      <nadg>k__BackingField     
+[ 54]   0x1c0 IPrimitiveModel<string>        <Nickname>k__BackingField  |   0x1c0 nfc<string>                    <nate>k__BackingField     
+[ 55]   0x1c8 IPrimitiveModel<int>           <WeaponClickTickIndex>k__B |   0x1c8 nfc<int>                       <nati>k__BackingField     
+[ 56]   0x1d0 InVehicleModel                 <InVehicleModel>k__Backing |   0x1d0 ncx                            <natz>k__BackingField     
+[ 57]   0x1d8 BattleCharacterCarInputModel   <CarInput>k__BackingField  |   0x1d8 sqp                            <natv>k__BackingField     
+[ 58]   0x1e0 BattleCharacterHelicopterInput <HelicopterInput>k__Backin |   0x1e0 sqn                            <natl>k__BackingField     
+[ 59]   0x1e8 IBattleCharacterStateModel     <StateModel>k__BackingFiel |   0x1e8 sfc                            <natn>k__BackingField     
+[ 60]   0x1f0 IRigidBodyEnabledModel         <RigidBodyEnabled>k__Backi |   0x1f0 nxo                            <nats>k__BackingField     
+[ 61]   0x1f8 BattleStanceModel              <BattleStanceModel>k__Back |   0x1f8 sya                            <natx>k__BackingField     
+[ 62]   0x200 ArmedModel                     <ArmedModel>k__BackingFiel |   0x200 squ                            <natp>k__BackingField     
+[ 63]   0x208 IPrimitiveModel<bool>          <IsBackgroundReload>k__Bac |   0x208 nfc<bool>                      <naty>k__BackingField     
+[ 64]   0x210 IPrimitiveModel<PlayerRoleDesc <Role>k__BackingField      |   0x210 nfc<lpd>                       <natf>k__BackingField     
+[ 65]   0x218 RestoreHealthModel             <RestoreHealthModel>k__Bac |   0x218 nxt                            <natq>k__BackingField     
+[ 66]   0x220 ChangeRoleTickIndexModel       <ChangeRoleTickIndexModel> |   0x220 svh                            <natj>k__BackingField     
+[ 67]   0x228 DeserterModel                  <DeserterModel>k__BackingF |   0x228 ngi                            <natb>k__BackingField     
+[ 68]   0x230 DesiredYawModel                <DesiredYawModel>k__Backin |   0x230 nge                            <nato>k__BackingField     
+[ 69]   0x238 ICustomizationModel            <CustomizationModel>k__Bac |   0x238 nga                            <natd>k__BackingField     
+[ 70]   0x240 ICustomizationVersionModel     <CustomizationVersionModel |   0x240 ngu                            <natt>k__BackingField     
+[ 71]   0x248 EntityAoiModel                 <AoiModel>k__BackingField  |   0x248 sqh                            <natw>k__BackingField     
+[ 72]   0x250 SurrenderCommandModel          <SurrenderCommandModel>k__ |   0x250 nlg                            <natu>k__BackingField     
+[ 73]   0x258 ArrestTargetModel              <ArrestTargetModel>k__Back |   0x258 sqd                            <natm>k__BackingField     
+[ 74]   0x260 PlayerBattleModel              <PlayerBattleModel>k__Back |   0x260 nbc                            <natk>k__BackingField     
+[ 75]   0x268 BecomeRobberModel              <BecomeRobberModel>k__Back |   0x268 syk                            <natc>k__BackingField     
+[ 76]   0x270 RobberInventoryCostModel       <RobberInventoryCostModel> |   0x270 nxf                            <natr>k__BackingField     
+[ 77]   0x278 IPrimitiveModel<long>          <ThreatenTs>k__BackingFiel |   0x278 nfc<long>                      <nata>k__BackingField     
+[ 78]   0x280 BattleCharacterLootNotificatio <LootNotification>k__Backi |   0x280 sqz                            <nath>k__BackingField     
+[ 79]   0x288 IShotDebugInfoModel            <ShotDebugInfoModel>k__Bac |   0x288 nsz                            <natg>k__BackingField     
+[ 80]   0x290 MeleeAttackModel               <MeleeAttackModel>k__Backi |   0x290 nty                            <nawe>k__BackingField     
+[ 81]   0x298 IPositionModel                 <CenterPosition>k__Backing |   0x298 nqe                            <nawi>k__BackingField     
+[ 82]   0x2a0 KnockoutModel                  <KnockoutModel>k__BackingF |   0x2a0 nuw                            <nawz>k__BackingField     
+[ 83]   0x2a8 RevivalModel                   <RevivalModel>k__BackingFi |   0x2a8 nxd                            <nawv>k__BackingField     
+[ 84]   0x2b0 SubscribeEntitiesModel         <SubscribeEntities>k__Back |   0x2b0 nnz                            <nawl>k__BackingField     
+[ 85]   0x2b8 RoleTimeModel                  <RoleTimeModel>k__BackingF |   0x2b8 nxp                            <nawn>k__BackingField     
+[ 86]   0x2c0 IClientNotificationsCollection <ClientNotifications>k__Ba |   0x2c0 xga                            <naws>k__BackingField     
+[ 87]   0x2c8 BreakColliderModel             <BreakColliderModel>k__Bac |   0x2c8 syl                            <nawx>k__BackingField     
+[ 88]   0x2d0 CopCustomizeModel              <CopCustomizeModel>k__Back |   0x2d0 sew                            <nawp>k__BackingField     
+[ 89]   0x2d8 KnockdownModel                 <KnockdownModel>k__Backing |   0x2d8 num                            <nawy>k__BackingField     
+[ 90]   0x2e0 KnockdownLeaveStateModel       <KnockdownLeaveStateModel> |   0x2e0 nuu                            <nawf>k__BackingField     
+[ 91]   0x2e8 EmotionModel                   <EmotionModel>k__BackingFi |   0x2e8 nhn                            <nawq>k__BackingField     
+[ 92]   0x2f0 CharacterCargoModel            <CargoModel>k__BackingFiel |   0x2f0 svr                            <nawj>k__BackingField     
+[ 93]   0x2f8 CharacterValidationModel       <ValidationModel>k__Backin |   0x2f8 svv                            <nawb>k__BackingField     
+[ 94]   0x300 IPrimitiveModel<BlindedEffectD <BlindedEffectModel>k__Bac |   0x300 nfc<vll>                       <nawo>k__BackingField     
+[ 95]   0x308 YawTowardsWorldObjectsModel    <YawTowardsWorldObjectsMod |   0x308 lgv                            <nawd>k__BackingField     
+[ 96]   0x310 IPrimitiveModel<WeaponSkinDesc <CurrentWeaponSkin>k__Back |   0x310 nfc<zim>                       <nawt>k__BackingField     
+[ 97]   0x318 SurrenderStateModel            <SurrenderStateModel>k__Ba |   0x318 nlh                            <naww>k__BackingField     
+[ 98]   0x320 ICapsuleColliderParamsModel    <CapsuleColliderParams>k__ |   0x320 ssm                            <nawu>k__BackingField     
+[ 99]   0x328 CharacterImmuneStateModel      <ImmuneStateModel>k__Backi |   0x328 svq                            <nawm>k__BackingField     
+[100]   0x330 IPrimitiveModel<bool>          <IsLeftShoulderView>k__Bac |   0x330 nfc<bool>                      <nawk>k__BackingField     
+[101]   0x338 IPrimitiveModel<bool>          <HasMovementIntention>k__B |   0x338 nfc<bool>                      <nawc>k__BackingField     
+[102]   0x340 BribeModel                     <BribeModel>k__BackingFiel |   0x340 syv                            <nawr>k__BackingField     
+[103]   0x348 ProlongedInteractionModel      <ProlongedInteractionModel |   0x348 nfk                            <nawa>k__BackingField     
+[104]   0x350 IPrimitiveModel<long>          <TimeFalling>k__BackingFie |   0x350 nfc<long>                      <nawh>k__BackingField     
+
+==== WorldEntitiesModel: OLD #3364 WorldEntitiesModel f284 m348 p141 vs NEW #3365 lgg f284 m774 p141 ====
+[  0]    0x10 Dictionary<int, BattleCharacte _notSpawnedBattleCharacter |    0x10 Dictionary<int, sqq>           nwru                      
+[  1]    0x18 Dictionary<int, BattleCharacte _battleCharacters          |    0x18 Dictionary<int, sqq>           nwrm                      
+[  2]    0x20 Dictionary<int, ContainerModel _containers                |    0x20 Dictionary<int, sip>           nwrk                      
+[  3]    0x28 Dictionary<int, AccessEntityMo _accessEntities            |    0x28 Dictionary<int, sjf>           nwrc                      
+[  4]    0x30 Dictionary<int, SecurityAlarmM _securityAlarms            |    0x30 Dictionary<int, nsh>           nwrr                      
+[  5]    0x38 Dictionary<int, ILootModel>    _loots                     |    0x38 Dictionary<int, nwp>           nwra                      
+[  6]    0x40 Dictionary<int, IVehicleLootMo _vehicleLoots              |    0x40 Dictionary<int, niu>           nwrh                      
+[  7]    0x48 Dictionary<int, DoorModel>     _doors                     |    0x48 Dictionary<int, nhc>           nwrg                      
+[  8]    0x50 Dictionary<int, KinematicObjec _kinematicObjectsControlle |    0x50 Dictionary<int, nmv>           nwae                      
+[  9]    0x58 Dictionary<int, VehicleModel>  _vehicles                  |    0x58 Dictionary<int, nzl>           nwai                      
+[ 10]    0x60 Dictionary<int, CarModel>      _cars                      |    0x60 Dictionary<int, ssf>           nwaz                      
+[ 11]    0x68 Dictionary<int, HelicopterMode _helicopters               |    0x68 Dictionary<int, nrv>           nwav                      
+[ 12]    0x70 Dictionary<int, BreakableColli _breakableColliderSets     |    0x70 Dictionary<int, syy>           nwal                      
+[ 13]    0x78 Dictionary<int, OpenCloseReque _openCloseRequests         |    0x78 Dictionary<int, ndc>           nwan                      
+[ 14]    0x80 Dictionary<int, UnlockEntityMo _unlockEntities            |    0x80 Dictionary<int, nzj>           nwas                      
+[ 15]    0x88 Dictionary<int, BreachEntityMo _breachEntities            |    0x88 Dictionary<int, syt>           nwax                      
+[ 16]    0x90 Dictionary<int, MetalDetectorM _metalDetectors            |    0x90 Dictionary<int, ntp>           nwap                      
+[ 17]    0x98 Dictionary<int, StaticLootObje _staticLootObjects         |    0x98 Dictionary<int, nwz>           nway                      
+[ 18]    0xa0 Dictionary<int, RandomLootObje _randomLootObjects         |    0xa0 Dictionary<int, nwv>           nwaf                      
+[ 19]    0xa8 Dictionary<int, IInteractEntit _interactEntities          |    0xa8 Dictionary<int, nku>           nwaq                      
+[ 20]    0xb0 Dictionary<int, LootNodeModel> _lootNodes                 |    0xb0 Dictionary<int, nwx>           nwaj                      
+[ 21]    0xb8 Dictionary<int, SecurityPanelM _securityPanels            |    0xb8 Dictionary<int, nsr>           nwab                      
+[ 22]    0xc0 Dictionary<int, VehicleTrunkMo _vehicleTrunks             |    0xc0 Dictionary<int, nil>           nwao                      
+[ 23]    0xc8 Dictionary<int, CargoModel>    _cargos                    |    0xc8 Dictionary<int, snp>           nwad                      
+[ 24]    0xd0 Dictionary<int, CollectionTabl _collectionCargos          |    0xd0 Dictionary<int, sib>           nwat                      
+[ 25]    0xd8 Dictionary<int, ICollectionTab _collections               |    0xd8 Dictionary<int, sid>           nwaw                      
+[ 26]    0xe0 Dictionary<int, CargoOpenWorkb _cargoOpenWorkbenches      |    0xe0 Dictionary<int, slo>           nwau                      
+[ 27]    0xe8 Dictionary<int, CargoOpenWorkb _cargoOpenWorkbenchSlots   |    0xe8 Dictionary<int, slq>           nwam                      
+[ 28]    0xf0 Dictionary<int, CargoExchangeW _cargoExchangeWorkbenches  |    0xf0 Dictionary<int, sni>           nwak                      
+[ 29]    0xf8 Dictionary<int, CargoExchangeW _cargoExchangeWorkbenchSlo |    0xf8 Dictionary<int, slh>           nwac                      
+[ 30]   0x100 Dictionary<int, IBuildingCargo _buildingCargos            |   0x100 Dictionary<int, sxw>           nwar                      
+[ 31]   0x108 Dictionary<int, SubscribeEntit _subscribeEntities         |   0x108 Dictionary<int, nni>           nwaa                      
+[ 32]   0x110 Dictionary<int, SafeDoorModel> _safeDoors                 |   0x110 Dictionary<int, nxe>           nwah                      
+[ 33]   0x118 Dictionary<int, SafeClosePanel _safeClosePanels           |   0x118 Dictionary<int, nxi>           nwag                      
+[ 34]   0x120 Dictionary<int, VigilantNpcMod _vigilantNpc               |   0x120 Dictionary<int, nek>           nwhe                      
+[ 35]   0x128 Dictionary<int, StorageBoxMode _storages                  |   0x128 Dictionary<int, nnv>           nwhi                      
+[ 36]   0x130 Dictionary<int, StorageBoxInve _storageInventories        |   0x130 Dictionary<int, nnl>           nwhz                      
+[ 37]   0x138 Dictionary<int, PlotContainerI _plotContainerInventories  |   0x138 Dictionary<int, njm>           nwhv                      
+[ 38]   0x140 Dictionary<int, PlotContainerM _plotContainers            |   0x140 Dictionary<int, nju>           nwhl                      
+[ 39]   0x148 Dictionary<int, ShelvingModel> _shelvings                 |   0x148 Dictionary<int, nsy>           nwhn                      
+[ 40]   0x150 Dictionary<int, PlotModel>     _plots                     |   0x150 Dictionary<int, njv>           nwhs                      
+[ 41]   0x158 Dictionary<int, IMoneyWorkbenc _moneyWorkbenches          |   0x158 Dictionary<int, ntz>           nwhx                      
+[ 42]   0x160 Dictionary<int, LootEntityInve _lootInventories           |   0x160 Dictionary<int, nwf>           nwhp                      
+[ 43]   0x168 Dictionary<int, ContainerEntit _containerInventories      |   0x168 Dictionary<int, siy>           nwhy                      
+[ 44]   0x170 Dictionary<int, VehicleLootEnt _vehicleLootInventories    |   0x170 Dictionary<int, nik>           nwhf                      
+[ 45]   0x178 Dictionary<int, CargoOpenWorkb _cargoOpenWorkbenchSlotInv |   0x178 Dictionary<int, slf>           nwhq                      
+[ 46]   0x180 Dictionary<int, BollardModel>  _bollards                  |   0x180 Dictionary<int, syw>           nwhj                      
+[ 47]   0x188 Dictionary<int, VehicleSpawner _vehicleSpawnerModel       |   0x188 Dictionary<int, niy>           nwhb                      
+[ 48]   0x190 Dictionary<int, IBuildingModel _buildings                 |   0x190 Dictionary<int, sxp>           nwho                      
+[ 49]   0x198 Dictionary<int, EnterLeaveVehi _enterLeaveVehicleRequests |   0x198 Dictionary<int, nhv>           nwhd                      
+[ 50]   0x1a0 Dictionary<int, GrenadeModel>  _grenades                  |   0x1a0 Dictionary<int, nrh>           nwht                      
+[ 51]   0x1a8 Dictionary<int, CargoInventory _cargoInventorySlots       |   0x1a8 Dictionary<int, sld>           nwhw                      
+[ 52]   0x1b0 Dictionary<int, HideObjectMode _hideObjects               |   0x1b0 Dictionary<int, ncc>           nwhu                      
+[ 53]   0x1b8 Dictionary<int, CargoExchanger _cargoExchangers           |   0x1b8 Dictionary<int, sla>           nwhm                      
+[ 54]   0x1c0 Dictionary<int, PlayerObserver _playerObservers           |   0x1c0 Dictionary<int, nbw>           nwhk                      
+[ 55]   0x1c8 Dictionary<int, SettlementCash _settlementCashModels      |   0x1c8 Dictionary<int, nst>           nwhc                      
+[ 56]   0x1d0 Dictionary<int, IPlotVehicleMo _plotVehicles              |   0x1d0 Dictionary<int, nqr>           nwhr                      
+[ 57]   0x1d8 Dictionary<int, IPlotCarModel> _plotCars                  |   0x1d8 Dictionary<int, njk>           nwha                      
+[ 58]   0x1e0 Dictionary<int, PlotHelicopter _plotHelicopters           |   0x1e0 Dictionary<int, njq>           nwhh                      
+[ 59]   0x1e8 Dictionary<int, PlotVehicleTru _plotVehicleTrunks         |   0x1e8 Dictionary<int, nqb>           nwhg                      
+[ 60]   0x1f0 Dictionary<int, VehicleTrunkIn _vehicleTrunkInventories   |   0x1f0 Dictionary<int, niv>           nwge                      
+[ 61]   0x1f8 Dictionary<int, PlotBuilderSlo _plotBuilderSlots          |   0x1f8 Dictionary<int, sph>           nwgi                      
+[ 62]   0x200 Dictionary<int, PlotCarGarageM _carGarages                |   0x200 Dictionary<int, njg>           nwgz                      
+[ 63]   0x208 Dictionary<int, PlotHelicopter _helicopterGarages         |   0x208 Dictionary<int, njy>           nwgv                      
+[ 64]   0x210 Dictionary<int, LocationDoorMo _locationDoors             |   0x210 Dictionary<int, nwa>           nwgl                      
+[ 65]   0x218 Dictionary<int, BuilderDoorMod _builderDoors              |   0x218 Dictionary<int, syz>           nwgn                      
+[ 66]   0x220 Dictionary<int, FurnitureLootM _furnitureLoots            |   0x220 Dictionary<int, naz>           nwgs                      
+[ 67]   0x228 Dictionary<int, FurnitureLootE _furnitureLootEntityInvent |   0x228 Dictionary<int, nai>           nwgx                      
+[ 68]   0x230 Dictionary<int, IInventoryMode _furnitureLootInventories  |   0x230 Dictionary<int, nkv>           nwgp                      
+[ 69]   0x238 Dictionary<int, BuildingLootMo _buildingLoots             |   0x238 Dictionary<int, sxj>           nwgy                      
+[ 70]   0x240 Dictionary<int, BuilderLootEnt _builderLootEntityInventor |   0x240 Dictionary<int, sxf>           nwgf                      
+[ 71]   0x248 Dictionary<int, IInventoryMode _builderLootInventories    |   0x248 Dictionary<int, nkv>           nwgq                      
+[ 72]   0x250 Dictionary<int, WindowBlindsMo _windowBlindsModel         |   0x250 Dictionary<int, nel>           nwgj                      
+[ 73]   0x258 Dictionary<int, CumulativeChar _cumulativeChargersModel   |   0x258 Dictionary<int, sez>           nwgb                      
+[ 74]   0x260 Dictionary<int, LocationEventC _locationEventCargoSpawnPo |   0x260 Dictionary<int, nwk>           nwgo                      
+[ 75]   0x268 Dictionary<int, CashLootNodeMo _cashLootNodes             |   0x268 Dictionary<int, sle>           nwgd                      
+[ 76]   0x270 Dictionary<int, PointOfInteres _pointsOfInterest          |   0x270 Dictionary<int, nqn>           nwgt                      
+[ 77]   0x278 Dictionary<int, DefenseBlockPu _defenseBlockPublicModels  |   0x278 Dictionary<int, ngs>           nwgw                      
+[ 78]   0x280 Dictionary<int, DefenseBlockPr _defenseBlockPrivateModels |   0x280 Dictionary<int, ngn>           nwgu                      
+[ 79]   0x288 Dictionary<int, WaterZoneModel _waterZones                |   0x288 Dictionary<int, ned>           nwgm                      
+[ 80]   0x290 Dictionary<int, FirstAidCabine _firstAidCabinetModels     |   0x290 Dictionary<int, nav>           nwgk                      
+[ 81]   0x298 Dictionary<int, HoldingCellMod _holdingCells              |   0x298 Dictionary<int, nco>           nwgc                      
+[ 82]   0x2a0 Dictionary<int, BuyerModel>    _buyers                    |   0x2a0 Dictionary<int, ssh>           nwgr                      
+[ 83]   0x2a8 Dictionary<int, BuyerEntityInv _buyerInventories          |   0x2a8 Dictionary<int, sxe>           nwga                      
+[ 84]   0x2b0 Dictionary<int, CopEquipBoxMod _copEquipBoxes             |   0x2b0 Dictionary<int, set>           nwgh                      
+[ 85]   0x2b8 Dictionary<int, CopRewardBoxMo _copRewardBoxes            |   0x2b8 Dictionary<int, seb>           nwgg                      
+[ 86]   0x2c0 Dictionary<int, CargoProductio _cargoProductionWorkbenche |   0x2c0 Dictionary<int, slp>           nuee                      
+[ 87]   0x2c8 Dictionary<int, CargoProductio _cargoProductionWorkbenchR |   0x2c8 Dictionary<int, sln>           nuei                      
+[ 88]   0x2d0 Dictionary<int, CargoChargeWor _cargoChargeWorkbenches    |   0x2d0 Dictionary<int, snx>           nuez                      
+[ 89]   0x2d8 Dictionary<int, CryptoWorkbenc _cryptoWorkbenchPublicMode |   0x2d8 Dictionary<int, sel>           nuev                      
+[ 90]   0x2e0 Dictionary<int, CryptoWorkbenc _cryptoWorkbenchPrivateMod |   0x2e0 Dictionary<int, sev>           nuel                      
+[ 91]   0x2e8 Dictionary<int, ArchitectTable _architectTables           |   0x2e8 Dictionary<int, sqc>           nuen                      
+[ 92]   0x2f0 Dictionary<int, PlotLootModel> _plotLoots                 |   0x2f0 Dictionary<int, njl>           nues                      
+[ 93]   0x2f8 Dictionary<int, LaunderingCabl _plotLaunderingCables      |   0x2f8 Dictionary<int, nuf>           nuex                      
+[ 94]   0x300 Dictionary<int, PersonalReposi _personalRepositoryModels  |   0x300 Dictionary<int, ndv>           nuep                      
+[ 95]   0x308 Dictionary<int, PoliceBadgeRep _policeBadgeRepositoryMode |   0x308 Dictionary<int, nql>           nuey                      
+[ 96]   0x310 Dictionary<int, LootableObject _lootableObjectGroups      |   0x310 Dictionary<int, ntg>           nuef                      
+[ 97]   0x318 WorldEntitiesSetModel          _bots                      |   0x318 lgh                            nueq                      
+[ 98]   0x320 Dictionary<LocationSecurityAla _alarmLocationDescription  |   0x320 Dictionary<zfh, nsh>           nuej                      
+[ 99]   0x328 Dictionary<LocationContainerDe _locationContainers        |   0x328 Dictionary<vfb, sip>           nueb                      
+[100]   0x330 Dictionary<BreakableColliderSe _locationBreakableCollider |   0x330 Dictionary<lst, syy>           nueo                      
+[101]   0x338 Dictionary<int, BreakableColli _breakableColliderModels   |   0x338 Dictionary<int, syb>           nued                      
+[102]   0x340 Dictionary<LocationVigilantNpc _vigilantNpcBuildings      |   0x340 Dictionary<zvx, sxp>           nuet                      
+[103]   0x348 Dictionary<int, IBuildingModel _buildingsByLootNodes      |   0x348 Dictionary<int, sxp>           nuew                      
+[104]   0x350 Dictionary<int, IBuildingModel _buildingsByCumulativeChar |   0x350 Dictionary<int, sxp>           nueu                      
+[105]   0x358 Dictionary<int, IBuildingModel _lootObjectsBuildings      |   0x358 Dictionary<int, sxp>           nuem                      
+[106]   0x360 Dictionary<int, IBuildingModel _cargoBuildings            |   0x360 Dictionary<int, sxp>           nuek                      
+[107]   0x368 Dictionary<int, IBuildingModel _safeDoorBuildings         |   0x368 Dictionary<int, sxp>           nuec                      
+[108]   0x370 Dictionary<int, IBuildingModel _securityAlarmBuildings    |   0x370 Dictionary<int, sxp>           nuer                      
+[109]   0x378 Dictionary<LocationBuildingDes _locationBuildings         |   0x378 Dictionary<lve, sxp>           nuea                      
+[110]   0x380 Dictionary<PlotSlotDescription _slotPlotModels            |   0x380 Dictionary<ihl, njv>           nueh                      
+[111]   0x388 Dictionary<int, PlotSlotDescri _plotSlotByEntity          |   0x388 Dictionary<int, ihl>           nueg                      
+[112]   0x390 Dictionary<ValueTuple<PlotSlot _plotKinematicObjectsContr |   0x390 Dictionary<ValueTuple<ihl, int nuie                      
+[113]   0x398 Dictionary<int, ValueTuple<Plo _plotKinematicObjectsContr |   0x398 Dictionary<int, ValueTuple<ihl nuii                      
+[114]   0x3a0 Dictionary<int, ContainerModel _containerByInventory      |   0x3a0 Dictionary<int, sip>           nuiz                      
+[115]   0x3a8 Dictionary<int, BuyerModel>    _buyerByInventory          |   0x3a8 Dictionary<int, ssh>           nuiv                      
+[116]   0x3b0 Dictionary<int, CargoOpenWorkb _cargoOpenWorkbenchSlotByI |   0x3b0 Dictionary<int, slq>           nuil                      
+[117]   0x3b8 Dictionary<int, StorageBoxMode _storageByInventory        |   0x3b8 Dictionary<int, nnv>           nuin                      
+[118]   0x3c0 Dictionary<int, PlotContainerM _plotContainerByInventory  |   0x3c0 Dictionary<int, nju>           nuis                      
+[119]   0x3c8 Dictionary<int, CargoOpenWorkb _cargoOpenWorkbenchBySlot  |   0x3c8 Dictionary<int, slo>           nuix                      
+[120]   0x3d0 Dictionary<int, LocationNpcDes _npcDescriptions           |   0x3d0 Dictionary<int, zaw>           nuip                      
+[121]   0x3d8 Dictionary<CargoInventorySlotM _cargoInventorySlotIds     |   0x3d8 Dictionary<sld, int>           nuiy                      
+[122]   0x3e0 Dictionary<int, VehicleTrunkIn _vehicleTrunkInventoriesMo |   0x3e0 Dictionary<int, niv>           nuif                      
+[123]   0x3e8 Dictionary<int, VehicleLootEnt _vehicleLootInventoryByCar |   0x3e8 Dictionary<int, nik>           nuiq                      
+[124]   0x3f0 Dictionary<int, LocationCargoS _cargoSellers              |   0x3f0 Dictionary<int, vci>           nuij                      
+[125]   0x3f8 Dictionary<int, LocationPlanni _planningBoardDescriptions |   0x3f8 Dictionary<int, iat>           nuib                      
+[126]   0x400 Dictionary<int, OutbuildingSlo _outbuildingByPlotCar      |   0x400 Dictionary<int, llt>           nuio                      
+[127]   0x408 Dictionary<int, OutbuildingSlo _outbuildingByPlotHelicopt |   0x408 Dictionary<int, llt>           nuid                      
+[128]   0x410 Dictionary<int, OutbuildingSlo _outbuildingByCargoProduct |   0x410 Dictionary<int, llt>           nuit                      
+[129]   0x418 Dictionary<int, FurnitureLootE _furnitureLootInventoryByP |   0x418 Dictionary<int, nai>           nuiw                      
+[130]   0x420 Dictionary<int, FurnitureLootE _furnitureLootInventoryByC |   0x420 Dictionary<int, nai>           nuiu                      
+[131]   0x428 Dictionary<int, BuilderLootEnt _builderLootInventoryByPag |   0x428 Dictionary<int, sxf>           nuim                      
+[132]   0x430 Dictionary<int, BuilderLootEnt _builderLootInventoryByCar |   0x430 Dictionary<int, sxf>           nuik                      
+[133]   0x438 Dictionary<int, BuildingLootMo _buildingLootByInventory   |   0x438 Dictionary<int, sxj>           nuic                      
+[134]   0x440 Dictionary<int, IPositionModel _builderLootInventoryOwner |   0x440 Dictionary<int, nqe>           nuir                      
+[135]   0x448 Dictionary<int, int>           _plotBuilderSlotsEntityIdT |   0x448 Dictionary<int, int>           nuia                      
+[136]   0x450 Dictionary<int, ShelvingModel> _shelvingByCargoInventoryS |   0x450 Dictionary<int, nsy>           nuih                      
+[137]   0x458 Dictionary<int, DefenseBlockPu _defenseBlockPublicModelsB |   0x458 Dictionary<int, ngs>           nuig                      
+[138]   0x460 Dictionary<int, LocationBarter _barterTraders             |   0x460 Dictionary<int, lyz>           nuze                      
+[139]   0x468 Dictionary<int, LocationCharac _characterLaunderers       |   0x468 Dictionary<int, vty>           nuzi                      
+[140]   0x470 Dictionary<int, LocationCashWi _cashWithdrawal            |   0x470 Dictionary<int, vkp>           nuzz                      
+[141]   0x478 Dictionary<int, LocationBankMa _bankManagers              |   0x478 Dictionary<int, lyq>           nuzv                      
+[142]   0x480 Dictionary<int, CargoProductio _cargoProductionWorkbenchB |   0x480 Dictionary<int, slp>           nuzl                      
+[143]   0x488 Dictionary<int, RouletteModel> _rouletteModels            |   0x488 Dictionary<int, nxn>           nuzn                      
+[144]   0x490 ReadOnly.Dictionary<int, Battl <NotSpawnedBattleCharacter |   0x490 ReadOnly.Dictionary<int, sqq>  <nuzs>k__BackingField     
+[145]   0x498 ReadOnly.Dictionary<int, Battl <BattleCharacters>k__Backi |   0x498 ReadOnly.Dictionary<int, sqq>  <nuzx>k__BackingField     
+[146]   0x4a0 ReadOnly.Dictionary<int, Conta <Containers>k__BackingFiel |   0x4a0 ReadOnly.Dictionary<int, sip>  <nuzp>k__BackingField     
+[147]   0x4a8 ReadOnly.Dictionary<int, Acces <AccessEntities>k__Backing |   0x4a8 ReadOnly.Dictionary<int, sjf>  <nuzy>k__BackingField     
+[148]   0x4b0 ReadOnly.Dictionary<int, ILoot <Loots>k__BackingField     |   0x4b0 ReadOnly.Dictionary<int, nwp>  <nuzf>k__BackingField     
+[149]   0x4b8 ReadOnly.Dictionary<int, IVehi <VehicleLoots>k__BackingFi |   0x4b8 ReadOnly.Dictionary<int, niu>  <nuzq>k__BackingField     
+[150]   0x4c0 ReadOnly.Dictionary<int, DoorM <Doors>k__BackingField     |   0x4c0 ReadOnly.Dictionary<int, nhc>  <nuzj>k__BackingField     
+[151]   0x4c8 ReadOnly.Dictionary<int, Kinem <KinematicObjectsControlle |   0x4c8 ReadOnly.Dictionary<int, nmv>  <nuzb>k__BackingField     
+[152]   0x4d0 ReadOnly.Dictionary<int, Vehic <Vehicles>k__BackingField  |   0x4d0 ReadOnly.Dictionary<int, nzl>  <nuzo>k__BackingField     
+[153]   0x4d8 ReadOnly.Dictionary<int, CarMo <Cars>k__BackingField      |   0x4d8 ReadOnly.Dictionary<int, ssf>  <nuzd>k__BackingField     
+[154]   0x4e0 ReadOnly.Dictionary<int, Helic <Helicopters>k__BackingFie |   0x4e0 ReadOnly.Dictionary<int, nrv>  <nuzt>k__BackingField     
+[155]   0x4e8 ReadOnly.Dictionary<int, Break <BreakableColliderSets>k__ |   0x4e8 ReadOnly.Dictionary<int, syy>  <nuzw>k__BackingField     
+[156]   0x4f0 ReadOnly.Dictionary<int, IBuil <Buildings>k__BackingField |   0x4f0 ReadOnly.Dictionary<int, sxp>  <nuzu>k__BackingField     
+[157]   0x4f8 ReadOnly.Dictionary<int, Metal <MetalDetectors>k__Backing |   0x4f8 ReadOnly.Dictionary<int, ntp>  <nuzm>k__BackingField     
+[158]   0x500 ReadOnly.Dictionary<int, Stati <StaticLootObjects>k__Back |   0x500 ReadOnly.Dictionary<int, nwz>  <nuzk>k__BackingField     
+[159]   0x508 ReadOnly.Dictionary<int, Rando <RandomLootObjects>k__Back |   0x508 ReadOnly.Dictionary<int, nwv>  <nuzc>k__BackingField     
+[160]   0x510 ReadOnly.Dictionary<int, LootN <LootNodes>k__BackingField |   0x510 ReadOnly.Dictionary<int, nwx>  <nuzr>k__BackingField     
+[161]   0x518 ReadOnly.Dictionary<int, Secur <SecurityPanels>k__Backing |   0x518 ReadOnly.Dictionary<int, nsr>  <nuza>k__BackingField     
+[162]   0x520 ReadOnly.Dictionary<int, Vehic <VehicleTrunks>k__BackingF |   0x520 ReadOnly.Dictionary<int, nil>  <nuzh>k__BackingField     
+[163]   0x528 ReadOnly.Dictionary<int, Cargo <Cargos>k__BackingField    |   0x528 ReadOnly.Dictionary<int, snp>  <nuzg>k__BackingField     
+[164]   0x530 ReadOnly.Dictionary<int, Colle <CollectionCargos>k__Backi |   0x530 ReadOnly.Dictionary<int, sib>  <nuve>k__BackingField     
+[165]   0x538 ReadOnly.Dictionary<int, IColl <Collections>k__BackingFie |   0x538 ReadOnly.Dictionary<int, sid>  <nuvi>k__BackingField     
+[166]   0x540 ReadOnly.Dictionary<int, IMone <MoneyWorkbenches>k__Backi |   0x540 ReadOnly.Dictionary<int, ntz>  <nuvz>k__BackingField     
+[167]   0x548 ReadOnly.Dictionary<int, Cargo <CargoOpenWorkbenches>k__B |   0x548 ReadOnly.Dictionary<int, slo>  <nuvv>k__BackingField     
+[168]   0x550 ReadOnly.Dictionary<int, Cargo <CargoOpenWorkbenchSlots>k |   0x550 ReadOnly.Dictionary<int, slq>  <nuvl>k__BackingField     
+[169]   0x558 ReadOnly.Dictionary<int, Cargo <CargoExchangeWorkbenches> |   0x558 ReadOnly.Dictionary<int, sni>  <nuvn>k__BackingField     
+[170]   0x560 ReadOnly.Dictionary<int, Cargo <CargoExchangeWorkbenchSlo |   0x560 ReadOnly.Dictionary<int, slh>  <nuvs>k__BackingField     
+[171]   0x568 ReadOnly.Dictionary<int, IBuil <BuildingCargos>k__Backing |   0x568 ReadOnly.Dictionary<int, sxw>  <nuvx>k__BackingField     
+[172]   0x570 ReadOnly.Dictionary<int, Stora <Storages>k__BackingField  |   0x570 ReadOnly.Dictionary<int, nnv>  <nuvp>k__BackingField     
+[173]   0x578 ReadOnly.Dictionary<int, Stora <StorageInventories>k__Bac |   0x578 ReadOnly.Dictionary<int, nnl>  <nuvy>k__BackingField     
+[174]   0x580 ReadOnly.Dictionary<int, PlotC <PlotContainerInventories> |   0x580 ReadOnly.Dictionary<int, njm>  <nuvf>k__BackingField     
+[175]   0x588 ReadOnly.Dictionary<int, PlotC <PlotContainers>k__Backing |   0x588 ReadOnly.Dictionary<int, nju>  <nuvq>k__BackingField     
+[176]   0x590 ReadOnly.Dictionary<int, Shelv <Shelvings>k__BackingField |   0x590 ReadOnly.Dictionary<int, nsy>  <nuvj>k__BackingField     
+[177]   0x598 ReadOnly.Dictionary<int, HideO <HideObjects>k__BackingFie |   0x598 ReadOnly.Dictionary<int, ncc>  <nuvb>k__BackingField     
+[178]   0x5a0 ReadOnly.Dictionary<int, Playe <PlayerObservers>k__Backin |   0x5a0 ReadOnly.Dictionary<int, nbw>  <nuvo>k__BackingField     
+[179]   0x5a8 ReadOnly.Dictionary<int, OpenC <OpenCloseRequests>k__Back |   0x5a8 ReadOnly.Dictionary<int, ndc>  <nuvd>k__BackingField     
+[180]   0x5b0 ReadOnly.Dictionary<int, Unloc <UnlockEntities>k__Backing |   0x5b0 ReadOnly.Dictionary<int, nzj>  <nuvt>k__BackingField     
+[181]   0x5b8 ReadOnly.Dictionary<int, Breac <BreachEntities>k__Backing |   0x5b8 ReadOnly.Dictionary<int, syt>  <nuvw>k__BackingField     
+[182]   0x5c0 ReadOnly.Dictionary<int, Enter <EnterLeaveVehicleRequests |   0x5c0 ReadOnly.Dictionary<int, nhv>  <nuvu>k__BackingField     
+[183]   0x5c8 ReadOnly.Dictionary<int, IInte <InteractEntities>k__Backi |   0x5c8 ReadOnly.Dictionary<int, nku>  <nuvm>k__BackingField     
+[184]   0x5d0 ReadOnly.Dictionary<int, Subsc <SubscribeEntities>k__Back |   0x5d0 ReadOnly.Dictionary<int, nni>  <nuvk>k__BackingField     
+[185]   0x5d8 ReadOnly.Dictionary<int, SafeD <SafeDoors>k__BackingField |   0x5d8 ReadOnly.Dictionary<int, nxe>  <nuvc>k__BackingField     
+[186]   0x5e0 ReadOnly.Dictionary<int, SafeC <SafeClosePanels>k__Backin |   0x5e0 ReadOnly.Dictionary<int, nxi>  <nuvr>k__BackingField     
+[187]   0x5e8 ReadOnly.Dictionary<int, Vigil <VigilantNpc>k__BackingFie |   0x5e8 ReadOnly.Dictionary<int, nek>  <nuva>k__BackingField     
+[188]   0x5f0 ReadOnly.Dictionary<int, Secur <SecurityAlarms>k__Backing |   0x5f0 ReadOnly.Dictionary<int, nsh>  <nuvh>k__BackingField     
+[189]   0x5f8 ReadOnly.Dictionary<int, PlotM <Plots>k__BackingField     |   0x5f8 ReadOnly.Dictionary<int, njv>  <nuvg>k__BackingField     
+[190]   0x600 ReadOnly.Dictionary<int, LootE <LootInventories>k__Backin |   0x600 ReadOnly.Dictionary<int, nwf>  <nule>k__BackingField     
+[191]   0x608 ReadOnly.Dictionary<int, Conta <ContainerInventories>k__B |   0x608 ReadOnly.Dictionary<int, siy>  <nuli>k__BackingField     
+[192]   0x610 ReadOnly.Dictionary<int, Vehic <VehicleLootInventories>k_ |   0x610 ReadOnly.Dictionary<int, nik>  <nulz>k__BackingField     
+[193]   0x618 ReadOnly.Dictionary<int, Cargo <CargoOpenWorkbenchSlotInv |   0x618 ReadOnly.Dictionary<int, slf>  <nulv>k__BackingField     
+[194]   0x620 ReadOnly.Dictionary<int, Bolla <Bollards>k__BackingField  |   0x620 ReadOnly.Dictionary<int, syw>  <null>k__BackingField     
+[195]   0x628 ReadOnly.Dictionary<int, Vehic <VehicleSpawners>k__Backin |   0x628 ReadOnly.Dictionary<int, niy>  <nuln>k__BackingField     
+[196]   0x630 ReadOnly.Dictionary<int, Grena <Grenades>k__BackingField  |   0x630 ReadOnly.Dictionary<int, nrh>  <nuls>k__BackingField     
+[197]   0x638 ReadOnly.Dictionary<int, Cargo <CargoInventorySlots>k__Ba |   0x638 ReadOnly.Dictionary<int, sld>  <nulx>k__BackingField     
+[198]   0x640 ReadOnly.Dictionary<int, Cargo <CargoExchangers>k__Backin |   0x640 ReadOnly.Dictionary<int, sla>  <nulp>k__BackingField     
+[199]   0x648 ReadOnly.Dictionary<int, PlotB <PlotBuilderSlots>k__Backi |   0x648 ReadOnly.Dictionary<int, sph>  <nuly>k__BackingField     
+[200]   0x650 ReadOnly.Dictionary<int, Build <BuildingLootByInventory>k |   0x650 ReadOnly.Dictionary<int, sxj>  <nulf>k__BackingField     
+[201]   0x658 ReadOnly.Dictionary<int, int>  <PlotBuilderSlotsEntityIdT |   0x658 ReadOnly.Dictionary<int, int>  <nulq>k__BackingField     
+[202]   0x660 ReadOnly.Dictionary<int, Settl <SettlementCashModels>k__B |   0x660 ReadOnly.Dictionary<int, nst>  <nulj>k__BackingField     
+[203]   0x668 ReadOnly.Dictionary<int, IPlot <PlotVehicles>k__BackingFi |   0x668 ReadOnly.Dictionary<int, nqr>  <nulb>k__BackingField     
+[204]   0x670 ReadOnly.Dictionary<int, IPlot <PlotCars>k__BackingField  |   0x670 ReadOnly.Dictionary<int, njk>  <nulo>k__BackingField     
+[205]   0x678 ReadOnly.Dictionary<int, PlotH <PlotHelicopters>k__Backin |   0x678 ReadOnly.Dictionary<int, njq>  <nuld>k__BackingField     
+[206]   0x680 ReadOnly.Dictionary<int, PlotV <PlotVehicleTrunks>k__Back |   0x680 ReadOnly.Dictionary<int, nqb>  <nult>k__BackingField     
+[207]   0x688 ReadOnly.Dictionary<int, Vehic <VehicleTrunkInventories>k |   0x688 ReadOnly.Dictionary<int, niv>  <nulw>k__BackingField     
+[208]   0x690 ReadOnly.Dictionary<int, PlotC <CarGarages>k__BackingFiel |   0x690 ReadOnly.Dictionary<int, njg>  <nulu>k__BackingField     
+[209]   0x698 ReadOnly.Dictionary<int, PlotH <HelicopterGarages>k__Back |   0x698 ReadOnly.Dictionary<int, njy>  <nulm>k__BackingField     
+[210]   0x6a0 ReadOnly.Dictionary<int, Locat <LocationDoors>k__BackingF |   0x6a0 ReadOnly.Dictionary<int, nwa>  <nulk>k__BackingField     
+[211]   0x6a8 ReadOnly.Dictionary<int, Build <BuilderDoors>k__BackingFi |   0x6a8 ReadOnly.Dictionary<int, syz>  <nulc>k__BackingField     
+[212]   0x6b0 ReadOnly.Dictionary<int, Furni <FurnitureLoots>k__Backing |   0x6b0 ReadOnly.Dictionary<int, naz>  <nulr>k__BackingField     
+[213]   0x6b8 ReadOnly.Dictionary<int, Furni <FurnitureLootEntityInvent |   0x6b8 ReadOnly.Dictionary<int, nai>  <nula>k__BackingField     
+[214]   0x6c0 ReadOnly.Dictionary<int, IInve <FurnitureLootInventories> |   0x6c0 ReadOnly.Dictionary<int, nkv>  <nulh>k__BackingField     
+[215]   0x6c8 ReadOnly.Dictionary<int, Build <BuildingLoots>k__BackingF |   0x6c8 ReadOnly.Dictionary<int, sxj>  <nulg>k__BackingField     
+[216]   0x6d0 ReadOnly.Dictionary<int, Build <BuilderLootEntityInventor |   0x6d0 ReadOnly.Dictionary<int, sxf>  <nune>k__BackingField     
+[217]   0x6d8 ReadOnly.Dictionary<int, IInve <BuilderLootInventories>k_ |   0x6d8 ReadOnly.Dictionary<int, nkv>  <nuni>k__BackingField     
+[218]   0x6e0 ReadOnly.Dictionary<int, Cumul <CumulativeChargers>k__Bac |   0x6e0 ReadOnly.Dictionary<int, sez>  <nunz>k__BackingField     
+[219]   0x6e8 ReadOnly.Dictionary<int, Water <WaterZones>k__BackingFiel |   0x6e8 ReadOnly.Dictionary<int, ned>  <nunv>k__BackingField     
+[220]   0x6f0 ReadOnly.Dictionary<int, Locat <LocationEventCargoSpawnPo |   0x6f0 ReadOnly.Dictionary<int, nwk>  <nunl>k__BackingField     
+[221]   0x6f8 ReadOnly.Dictionary<int, CashL <CashLootNodes>k__BackingF |   0x6f8 ReadOnly.Dictionary<int, sle>  <nunn>k__BackingField     
+[222]   0x700 ReadOnly.Dictionary<int, Point <PointsOfInterest>k__Backi |   0x700 ReadOnly.Dictionary<int, nqn>  <nuns>k__BackingField     
+[223]   0x708 ReadOnly.Dictionary<int, Defen <DefenseBlockPublicModels> |   0x708 ReadOnly.Dictionary<int, ngs>  <nunx>k__BackingField     
+[224]   0x710 ReadOnly.Dictionary<int, Defen <DefenseBlockPrivateModels |   0x710 ReadOnly.Dictionary<int, ngn>  <nunp>k__BackingField     
+[225]   0x718 ReadOnly.Dictionary<int, Defen <DefenseBlockPublicModelsB |   0x718 ReadOnly.Dictionary<int, ngs>  <nuny>k__BackingField     
+[226]   0x720 ReadOnly.Dictionary<int, First <FirstAidCabinetModels>k__ |   0x720 ReadOnly.Dictionary<int, nav>  <nunf>k__BackingField     
+[227]   0x728 ReadOnly.Dictionary<int, Holdi <HoldingCells>k__BackingFi |   0x728 ReadOnly.Dictionary<int, nco>  <nunq>k__BackingField     
+[228]   0x730 ReadOnly.Dictionary<int, Buyer <Buyers>k__BackingField    |   0x730 ReadOnly.Dictionary<int, ssh>  <nunj>k__BackingField     
+[229]   0x738 ReadOnly.Dictionary<int, Buyer <BuyerInventories>k__Backi |   0x738 ReadOnly.Dictionary<int, sxe>  <nunb>k__BackingField     
+[230]   0x740 ReadOnly.Dictionary<int, CopEq <CopEquipBoxes>k__BackingF |   0x740 ReadOnly.Dictionary<int, set>  <nuno>k__BackingField     
+[231]   0x748 ReadOnly.Dictionary<int, CopRe <CopRewardBoxes>k__Backing |   0x748 ReadOnly.Dictionary<int, seb>  <nund>k__BackingField     
+[232]   0x750 ReadOnly.Dictionary<int, Cargo <CargoProductionWorkbenche |   0x750 ReadOnly.Dictionary<int, slp>  <nunt>k__BackingField     
+[233]   0x758 ReadOnly.Dictionary<int, Cargo <CargoProductionWorkbenchR |   0x758 ReadOnly.Dictionary<int, sln>  <nunw>k__BackingField     
+[234]   0x760 ReadOnly.Dictionary<int, Cargo <CargoChargeWorkbenches>k_ |   0x760 ReadOnly.Dictionary<int, snx>  <nunu>k__BackingField     
+[235]   0x768 ReadOnly.Dictionary<int, Crypt <CryptoWorkbenchPublicMode |   0x768 ReadOnly.Dictionary<int, sel>  <nunm>k__BackingField     
+[236]   0x770 ReadOnly.Dictionary<int, Crypt <CryptoWorkbenchPrivateMod |   0x770 ReadOnly.Dictionary<int, sev>  <nunk>k__BackingField     
+[237]   0x778 ReadOnly.Dictionary<int, Archi <ArchitectTables>k__Backin |   0x778 ReadOnly.Dictionary<int, sqc>  <nunc>k__BackingField     
+[238]   0x780 ReadOnly.Dictionary<int, PlotL <PlotLoots>k__BackingField |   0x780 ReadOnly.Dictionary<int, njl>  <nunr>k__BackingField     
+[239]   0x788 ReadOnly.Dictionary<int, Laund <PlotLaunderingCables>k__B |   0x788 ReadOnly.Dictionary<int, nuf>  <nuna>k__BackingField     
+[240]   0x790 ReadOnly.Dictionary<int, Perso <PersonalRepositories>k__B |   0x790 ReadOnly.Dictionary<int, ndv>  <nunh>k__BackingField     
+[241]   0x798 ReadOnly.Dictionary<int, Polic <PoliceBadgeRepositories>k |   0x798 ReadOnly.Dictionary<int, nql>  <nung>k__BackingField     
+[242]   0x7a0 ReadOnly.Dictionary<int, Loota <LootableObjectGroups>k__B |   0x7a0 ReadOnly.Dictionary<int, ntg>  <nuse>k__BackingField     
+[243]   0x7a8 ReadOnly.Dictionary<LocationCo <LocationContainers>k__Bac |   0x7a8 ReadOnly.Dictionary<vfb, sip>  <nusi>k__BackingField     
+[244]   0x7b0 ReadOnly.Dictionary<BreakableC <LocationBreakableCollider |   0x7b0 ReadOnly.Dictionary<lst, syy>  <nusz>k__BackingField     
+[245]   0x7b8 ReadOnly.Dictionary<int, Break <BreakableColliderModels>k |   0x7b8 ReadOnly.Dictionary<int, syb>  <nusv>k__BackingField     
+[246]   0x7c0 ReadOnly.Dictionary<LocationSe <LocationSecurityAlarms>k_ |   0x7c0 ReadOnly.Dictionary<zfh, nsh>  <nusl>k__BackingField     
+[247]   0x7c8 ReadOnly.Dictionary<LocationVi <VigilantNpcBuildings>k__B |   0x7c8 ReadOnly.Dictionary<zvx, sxp>  <nusn>k__BackingField     
+[248]   0x7d0 ReadOnly.Dictionary<int, IBuil <BuildingsByLootNodes>k__B |   0x7d0 ReadOnly.Dictionary<int, sxp>  <nuss>k__BackingField     
+[249]   0x7d8 ReadOnly.Dictionary<int, IBuil <BuildingsByCumulativeChar |   0x7d8 ReadOnly.Dictionary<int, sxp>  <nusx>k__BackingField     
+[250]   0x7e0 ReadOnly.Dictionary<int, IBuil <LootObjectsBuildings>k__B |   0x7e0 ReadOnly.Dictionary<int, sxp>  <nusp>k__BackingField     
+[251]   0x7e8 ReadOnly.Dictionary<int, IBuil <CargoBuildings>k__Backing |   0x7e8 ReadOnly.Dictionary<int, sxp>  <nusy>k__BackingField     
+[252]   0x7f0 ReadOnly.Dictionary<int, IBuil <SafeDoorBuildings>k__Back |   0x7f0 ReadOnly.Dictionary<int, sxp>  <nusf>k__BackingField     
+[253]   0x7f8 ReadOnly.Dictionary<int, IBuil <SecurityAlarmBuildings>k_ |   0x7f8 ReadOnly.Dictionary<int, sxp>  <nusq>k__BackingField     
+[254]   0x800 ReadOnly.Dictionary<LocationBu <LocationBuildings>k__Back |   0x800 ReadOnly.Dictionary<lve, sxp>  <nusj>k__BackingField     
+[255]   0x808 ReadOnly.Dictionary<PlotSlotDe <SlotPlotModels>k__Backing |   0x808 ReadOnly.Dictionary<ihl, njv>  <nusb>k__BackingField     
+[256]   0x810 ReadOnly.Dictionary<int, PlotS <PlotSlotByEntity>k__Backi |   0x810 ReadOnly.Dictionary<int, ihl>  <nuso>k__BackingField     
+[257]   0x818 ReadOnly.Dictionary<ValueTuple <PlotKinematicObjectsContr |   0x818 ReadOnly.Dictionary<ValueTuple <nusd>k__BackingField     
+[258]   0x820 ReadOnly.Dictionary<int, Conta <ContainerByInventory>k__B |   0x820 ReadOnly.Dictionary<int, sip>  <nust>k__BackingField     
+[259]   0x828 ReadOnly.Dictionary<int, Buyer <BuyerByInventory>k__Backi |   0x828 ReadOnly.Dictionary<int, ssh>  <nusw>k__BackingField     
+[260]   0x830 ReadOnly.Dictionary<int, Cargo <CargoOpenWorkbenchSlotByI |   0x830 ReadOnly.Dictionary<int, slq>  <nusu>k__BackingField     
+[261]   0x838 ReadOnly.Dictionary<int, Stora <StorageByInventory>k__Bac |   0x838 ReadOnly.Dictionary<int, nnv>  <nusm>k__BackingField     
+[262]   0x840 ReadOnly.Dictionary<int, PlotC <PlotContainerByInventory> |   0x840 ReadOnly.Dictionary<int, nju>  <nusk>k__BackingField     
+[263]   0x848 ReadOnly.Dictionary<int, Cargo <CargoOpenWorkbenchBySlot> |   0x848 ReadOnly.Dictionary<int, slo>  <nusc>k__BackingField     
+[264]   0x850 ReadOnly.Dictionary<int, Locat <NpcDescriptions>k__Backin |   0x850 ReadOnly.Dictionary<int, zaw>  <nusr>k__BackingField     
+[265]   0x858 ReadOnly.Dictionary<CargoInven <CargoInventorySlotIds>k__ |   0x858 ReadOnly.Dictionary<sld, int>  <nusa>k__BackingField     
+[266]   0x860 ReadOnly.Dictionary<int, Vehic <VehicleTrunkInventoriesMo |   0x860 ReadOnly.Dictionary<int, niv>  <nush>k__BackingField     
+[267]   0x868 ReadOnly.Dictionary<int, Vehic <VehicleLootInventoryByCar |   0x868 ReadOnly.Dictionary<int, nik>  <nusg>k__BackingField     
+[268]   0x870 ReadOnly.Dictionary<int, Locat <CargoSellers>k__BackingFi |   0x870 ReadOnly.Dictionary<int, vci>  <nuxe>k__BackingField     
+[269]   0x878 ReadOnly.Dictionary<int, Locat <PlanningBoardDescriptions |   0x878 ReadOnly.Dictionary<int, iat>  <nuxi>k__BackingField     
+[270]   0x880 ReadOnly.Dictionary<int, Outbu <OutbuildingByPlotCar>k__B |   0x880 ReadOnly.Dictionary<int, llt>  <nuxz>k__BackingField     
+[271]   0x888 ReadOnly.Dictionary<int, Outbu <OutbuildingByPlotHelicopt |   0x888 ReadOnly.Dictionary<int, llt>  <nuxv>k__BackingField     
+[272]   0x890 ReadOnly.Dictionary<int, Outbu <OutbuildingByCargoProduct |   0x890 ReadOnly.Dictionary<int, llt>  <nuxl>k__BackingField     
+[273]   0x898 ReadOnly.Dictionary<int, Furni <FurnitureLootInventoryByP |   0x898 ReadOnly.Dictionary<int, nai>  <nuxn>k__BackingField     
+[274]   0x8a0 ReadOnly.Dictionary<int, Furni <FurnitureLootInventoryByC |   0x8a0 ReadOnly.Dictionary<int, nai>  <nuxs>k__BackingField     
+[275]   0x8a8 ReadOnly.Dictionary<int, Build <BuilderLootInventoryByPag |   0x8a8 ReadOnly.Dictionary<int, sxf>  <nuxx>k__BackingField     
+[276]   0x8b0 ReadOnly.Dictionary<int, Build <BuilderLootInventoryByCar |   0x8b0 ReadOnly.Dictionary<int, sxf>  <nuxp>k__BackingField     
+[277]   0x8b8 ReadOnly.Dictionary<int, Shelv <ShelvingByCargoInventoryS |   0x8b8 ReadOnly.Dictionary<int, nsy>  <nuxy>k__BackingField     
+[278]   0x8c0 ReadOnly.Dictionary<int, Locat <BarterTraders>k__BackingF |   0x8c0 ReadOnly.Dictionary<int, lyz>  <nuxf>k__BackingField     
+[279]   0x8c8 ReadOnly.Dictionary<int, Locat <CharacterLaunderers>k__Ba |   0x8c8 ReadOnly.Dictionary<int, vty>  <nuxq>k__BackingField     
+[280]   0x8d0 ReadOnly.Dictionary<int, Locat <CashWithdrawal>k__Backing |   0x8d0 ReadOnly.Dictionary<int, vkp>  <nuxj>k__BackingField     
+[281]   0x8d8 ReadOnly.Dictionary<int, Locat <BankManagers>k__BackingFi |   0x8d8 ReadOnly.Dictionary<int, lyq>  <nuxb>k__BackingField     
+[282]   0x8e0 ReadOnly.Dictionary<int, Cargo <CargoProductionWorkbenchB |   0x8e0 ReadOnly.Dictionary<int, slp>  <nuxo>k__BackingField     
+[283]   0x8e8 ReadOnly.Dictionary<int, Roule <RouletteModels>k__Backing |   0x8e8 ReadOnly.Dictionary<int, nxn>  <nuxd>k__BackingField     
+
+==== BattleCameraModel: OLD #7965 BattleCameraModel f8 m17 p7 vs NEW #9782 orq f10 m24 p9 ====
+[  0]     0x0 Quaternion                     _flip                      |     0x0 Quaternion                     xyaq                      
+[  1]    0x10 Vector3                        <Position>k__BackingField  |    0x10 float                          <xyaj>k__BackingField     
+[  2]    0x1c Quaternion                     <Orientation>k__BackingFie |    0x14 Quaternion                     <xyab>k__BackingField     
+[  3]    0x2c Quaternion                     <LookAtCameraOrientation>k |    0x24 Vector3                        <xyao>k__BackingField     
+[  4]    0x3c Vector3                        <Forward>k__BackingField   |    0x30 Vector3                        <xyad>k__BackingField     
+[  5]    0x48 Vector3                        <Right>k__BackingField     |    0x3c Vector3                        <xyat>k__BackingField     
+[  6]    0x54 Vector3                        <Up>k__BackingField        |    0x48 Vector3                        <xyaw>k__BackingField     
+[  7]    0x60 float                          <DistanceToFollowTarget>k_ |    0x54 Vector3                        <xyau>k__BackingField     
+[  8]                                                                    |    0x60 Quaternion                     <xyam>k__BackingField     
+[  9]                                                                    |    0x70 Vector3                        <xyak>k__BackingField     
+
+==== BattleAimTargetUpdater: OLD #7828 BattleAimTargetUpdater f10 m3 p0 vs NEW #9578 ood f12 m3 p0 ====
+[  0]    0x10 PhysicsSceneModel              _physicsSceneModel         |    0x10 nyz                            xpdj                      
+[  1]    0x18 HitBoxesModel                  _hitBoxesModel             |    0x18 nct                            xpdb                      
+[  2]    0x20 PhysicsBodiesModel             _physicsBodiesModel        |    0x20 ndi                            xpdo                      
+[  3]    0x28 AimTargetModel                 _aimTargetModel            |    0x28 fxm                            xpdd                      
+[  4]    0x30 IBattleEntitiesModel           _battleEntitiesModel       |    0x30 nbg                            xpdt                      
+[  5]    0x38 PlayerRotationInputModel       _playerRotationInput       |    0x38 bmd                            xpdw                      
+[  6]    0x40 RaycastModel                   _raycastModel              |    0x40 CinemachineBrain               xpdu                      
+[  7]    0x48 CinemachineBrain               _cinemachineBrain          |    0x48 CinemachineBrain               xpdm                      
+[  8]    0x50 WeaponViewDescriptions         _weaponViewDescriptions    |    0x50 tbm                            xpdk                      
+[  9]    0x58 float                          _maxRaycastDistance        |    0x58 tbm                            xpdc                      
+[ 10]                                                                    |    0x60 fir                            xpdr                      
+[ 11]                                                                    |    0x68 float                          xpda                      
+
+==== AimTargetModel: OLD #5536 AimTargetModel f3 m14 p5 vs NEW #6539 fir f4 m26 p6 ====
+[  0]    0x10 int                            <CharacterId>k__BackingFie |    0x10 int                            <sqdf>k__BackingField     
+[  1]    0x14 AimTargetModel.Type            <TargetType>k__BackingFiel |    0x14 int                            <sqdq>k__BackingField     
+[  2]    0x18 int                            <OverlayId>k__BackingField |    0x18 fir.fik                        <sqdj>k__BackingField     
+[  3]                                                                    |    0x1c fir.fik                        <sqdb>k__BackingField     
+
+==== BattleEntitiesUpdater: OLD #5553 BattleEntitiesUpdater f45 m47 p0 vs NEW #6564 fzc f45 m160 p0 ====
+[  0]    0x10 IDictionary<int, IDisposable>  _entitiesDisposables       |    0x10 Dictionary<int, pzi>           sqmw                      
+[  1]    0x18 IBattleEntitiesModel           _battleEntitiesModel       |    0x18 Dictionary<int, wyf>           sqmu                      
+[  2]    0x20 IUpdatedEntitiesModel          _updatedEntitiesModel      |    0x20 pyk                            sqmm                      
+[  3]    0x28 int                            _playerEntityId            |    0x28 pzj                            sqmk                      
+[  4]    0x30 Dictionary<int, IUpdater>      _entitiesModelsUpdaters    |    0x30 umd                            sqmc                      
+[  5]    0x38 Dictionary<int, IUpdater>      _entitiesViewsUpdaters     |    0x38 jbq                            sqmr                      
+[  6]    0x40 Dictionary<int, IStoppedUpdate _entitiesViewsStoppedUpdat |    0x40 Dictionary<int, pju>           sqma                      
+[  7]    0x48 IDataModels                    _dataModels                |    0x48 fxm                            sqmh                      
+[  8]    0x50 IDataTickModel                 _dataTickModel             |    0x50 pxk                            sqmg                      
+[  9]    0x58 UpdaterPool                    _updaterPool               |    0x58 pzt                            sqke                      
+[ 10]    0x60 TimeModel                      _time                      |    0x60 fjq                            sqki                      
+[ 11]    0x68 BattleScreenContent            _battleScreenContent       |    0x68 mya                            sqkz                      
+[ 12]    0x70 BattleModel                    _battleModel               |    0x70 nyz                            sqkv                      
+[ 13]    0x78 GlobalModel                    _globalModel               |    0x78 ygh                            sqkl                      
+[ 14]    0x80 GameObject                     _mainEventObject           |    0x80 fvn                            sqkn                      
+[ 15]    0x88 PhysicsSceneModel              _physicsSceneModel         |    0x88 ygv                            sqks                      
+[ 16]    0x90 HitBoxesModel                  _hitBoxesModel             |    0x90 sep                            sqkx                      
+[ 17]    0x98 RaycastModel                   _raycastModel              |    0x98 nct                            sqkp                      
+[ 18]    0xa0 SphereCastModel                _sphereCastModel           |    0xa0 fmp                            sqky                      
+[ 19]    0xa8 IBattleUiView                  _battleUi                  |    0xa8 uyg                            sqkf                      
+[ 20]    0xb0 InputActions                   _inputActions              |    0xb0 nny                            sqkq                      
+[ 21]    0xb8 ITopBattleUIView               _topBattleUIView           |    0xb8 nny                            sqkj                      
+[ 22]    0xc0 AimPointerView                 _aimPointerView            |    0xc0 DepthOfField                   sqkb                      
+[ 23]    0xc8 DepthOfField                   _depthOfField              |    0xc8 mwt                            sqko                      
+[ 24]    0xd0 ITargetSubsystem               _targetSubsystem           |    0xd0 int                            sqkd                      
+[ 25]    0xd8 IRoomConnection                _roomConnectionsBattle     |    0xd8 fuq                            sqkt                      
+[ 26]    0xe0 LocationScreenViewModel        _locationScreenViewModel   |    0xe0 plc                            sqkw                      
+[ 27]    0xe8 CrouchStandUpModel             _crouchStandUpModel        |    0xe8 IDictionary<int, IDisposable>  sqku                      
+[ 28]    0xf0 AimSightsUiView                _aimSightsUiView           |    0xf0 Vignette                       sqkm                      
+[ 29]    0xf8 GlobalScreenContent            _globalScreenContent       |    0xf8 fmf                            sqkk                      
+[ 30]   0x100 MixingCameraBlendUpdater       _mixingCameraBlendUpdater  |   0x100 Dictionary<int, tzw>           sqkc                      
+[ 31]   0x108 ParticleCollection             _particleCollection        |   0x108 fyl                            sqkr                      
+[ 32]   0x110 Dictionary<int, BattleCharacte _characterEntityViews      |   0x110 nko                            sqka                      
+[ 33]   0x118 Dictionary<int, CarEntityView> _carEntityViews            |   0x118 Dictionary<int, dfc>           sqkh                      
+[ 34]   0x120 Dictionary<int, HelicopterEnti _helicopterEntityViews     |   0x120 Dictionary<int, trh>           sqkg                      
+[ 35]   0x128 Dictionary<int, VehicleEntityV _vehicleCollidersViews     |   0x128 tzs                            sqce                      
+[ 36]   0x130 LocationDescriptionEntitiesUpd _locationDescriptionEntiti |   0x130 cbe                            sqci                      
+[ 37]   0x138 Dictionary<int, IClientUpdater _plotColliderUpdaters      |   0x138 dub                            sqcz                      
+[ 38]   0x140 PredictionSimulationModel      _predictionSimulationModel |   0x140 nbg                            sqcv                      
+[ 39]   0x148 VehicleOwnersModel             _vehicleOwnersModel        |   0x148 pjr                            sqcl                      
+[ 40]   0x150 UnityCastTargetSubsystemChecke _checker                   |   0x150 GameObject                     sqcn                      
+[ 41]   0x158 Vignette                       _vignette                  |   0x158 fzg                            sqcs                      
+[ 42]   0x160 UiContainersView               _uiContainersView          |   0x160 fhf                            sqcx                      
+[ 43]   0x168 InteractRaycastModel           _interactRaycastModel      |   0x168 pxu                            sqcp                      
+[ 44]   0x170 CharacterAnimatorControllersPo _animatorControllersPools  |   0x170 fzc.fzb                        sqcy                      
+
+==== BattleEntitiesModel: OLD #5546 BattleEntitiesModel f29 m70 p9 vs NEW #6552 fzy f28 m79 p9 ====
+[  0]    0x10 PhysicsSceneModel              _physicsSceneModel         |    0x10 zbp                            sqwl                      
+[  1]    0x18 PlayerBattleModel              _playerBattleModel         |    0x18 mwt                            sqwn                      
+[  2]    0x20 InventoryModels                _inventoryModels           |    0x20 lgg                            sqws                      
+[  3]    0x28 WorldSettingsOverrideModel     _worldSettingsOverrideMode |    0x28 ndi                            sqwx                      
+[  4]    0x30 EntitiesParamsModel            _entitiesParamsModel       |    0x30 qb<zfh, nsh>                   <sqwp>k__BackingField     
+[  5]    0x38 SettlementModel                _settlementModel           |    0x38 bvp                            sqwy                      
+[  6]    0x40 PhysicsBodiesModel             _physicsBodiesModel        |    0x40 tzn                            sqwf                      
+[  7]    0x48 LocationDescriptionEntitiesMod _locationDescriptionEntiti |    0x48 nbc                            sqwq                      
+[  8]    0x50 Dictionary<int, IEntityModel>  _models                    |    0x50 Dictionary<int, tzv>           sqwj                      
+[  9]    0x58 Dictionary<int, PlotModel>     _plotsModels               |    0x58 Dictionary<int, njv>           sqwb                      
+[ 10]    0x60 WorldEntitiesModel             _worldEntitiesModel        |    0x60 nsw                            sqwo                      
+[ 11]    0x68 IReplicationGridLayers         _replicationGridLayers     |    0x68 pzt                            sqwd                      
+[ 12]    0x70 Dictionary<LocationSecurityAla _securityAlarmByDescriptio |    0x70 Dictionary<zfh, nsh>           sqwt                      
+[ 13]    0x78 ReadOnlyDictionaryNonAlloc<Loc <SecurityAlarmByDescriptio |    0x78 tqf                            <sqww>k__BackingField     
+[ 14]     0x0 Pool<TimelineSnapshotsData<Gre _grenadeSnapshots          |     0x0 zq<jk<jh>>                     sqwu                      
+[ 15]     0x8 Pool<TimelineExtrapolationsDat _grenadeExtrapolations     |     0x8 zq<ju<jh>>                     sqwm                      
+[ 16]    0x80 ClientCharacterSlotsModel      _characterSlotModel        |    0x80 ozj                            sqwk                      
+[ 17]    0x88 VehiclesClientModel            _vehiclesModel             |    0x88 ppi                            sqwc                      
+[ 18]    0x90 LocationPlotSpotsModel         _locationPlotSpotsModel    |    0x90 nww                            sqwr                      
+[ 19]    0x98 LocationDescription            _location                  |    0x98 lgp                            sqwa                      
+[ 20]    0xa0 SectorDescription              _sector                    |    0xa0 tbt                            <sqwh>k__BackingField     
+[ 21]    0xa8 SettlementBonusModel           _settlementBonusModel      |    0xa8 nbg                            sqwg                      
+[ 22]    0xb0 GlobalModel                    _globalModel               |    0xb0 zrp                            sque                      
+[ 23]    0xb8 TimeModel                      _timeModel                 |    0xb8 zjx                            squi                      
+[ 24]    0xc0 DirtyCashModel                 _laptopDirtyCashModel      |    0xc0 llh                            squz                      
+[ 25]    0xc8 PlotGradeDescription           _plotGrade                 |    0xc8 qb<int, tzv>                   <squv>k__BackingField     
+[ 26]    0xd0 PlayerEntityModel              <Player>k__BackingField    |    0xd0 wwo                            squl                      
+[ 27]    0xd8 PlotEntityModel                <SelfPlot>k__BackingField  |    0xd8 fzy.fzx                        squn                      
+[ 28]    0xe0 ReadOnlyDictionaryNonAlloc<int <EntityModels>k__BackingFi | 
+
+==== UnityEntry: OLD #27640 UnityEntry f2 m9 p2 vs NEW #5648 pkl f2 m16 p2 ====
+[  0]    0x20 ViewContainer                  _viewContainer             |    0x20 pkn                            slah                      
+[  1]    0x28 Game                           _game                      |    0x28 yiu                            slag                      

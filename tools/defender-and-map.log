@@ -1,0 +1,76 @@
+﻿**********************
+Début de la transcription Windows PowerShell
+Heure de début : 20261225004056
+Nom d'utilisateur : DESKTOP-077M7MR\Abdelli
+Utilisateur runAs :  DESKTOP-077M7MR\Abdelli
+Nom de la configuration : 
+Ordinateur : DESKTOP-077M7MR (Microsoft Windows NT 10.0.26200.0)
+Application hôte : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\Abdelli\Projects\RobRunEnhancer\tools\defender-and-map.ps1
+ID de processus : 7228
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+exclusion path added
+exclusion process added
+ExclusionPath: C:\Riot Games | C:\Users\Abdelli\Projects\RobRunEnhancer\vendor\RobRunExternal\build
+ExclusionProcess: Codex.exe | RobRun.exe | RobRunMapper.exe
+Get-FileHash : Impossible de lire le fichier «
+C:\Users\Abdelli\Projects\RobRunEnhancer\vendor\RobRunExternal\build\mapper\RobRunMapper.exe»: Impossible de terminer 
+l’opération, car le fichier contient un virus ou un logiciel potentiellement indésirable.
+
+Au caractère C:\Users\Abdelli\Projects\RobRunEnhancer\tools\defender-and-map.ps1:16 : 24
++   'mapper sha256: ' + (Get-FileHash $mapper -Algorithm SHA256).Hash
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ReadError: (C:\Users\Abdell...obRunMapper.exe:PSObject) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : FileReadError,Get-FileHash
+Get-FileHash : Impossible de lire le fichier «
+C:\Users\Abdelli\Projects\RobRunEnhancer\vendor\RobRunExternal\build\mapper\RobRunMapper.exe»: Impossible de terminer
+l’opération, car le fichier contient un virus ou un logiciel potentiellement indésirable.
+
+Au caractère C:\Users\Abdelli\Projects\RobRunEnhancer\tools\defender-and-map.ps1:16 : 24
++   'mapper sha256: ' + (Get-FileHash $mapper -Algorithm SHA256).Hash
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ReadError: (C:\Users\Abdell...obRunMapper.exe:PSObject) [Write-Error], WriteErrorExcepti
+   on
+    + FullyQualifiedErrorId : FileReadError,Get-FileHash
+
+mapper sha256:
+sys sha256: E7D6687D404D082C6F97E8DA49B0C0B7AEEDFCED92ECD3F185AAD03CE3877258
+>> Erreur de terminaison () : « Le programme « RobRunMapper.exe » n’a pas pu s’exécuter : Impossible de terminer l’opération, car le fichier contient un virus ou un logiciel potentiellement indésirableAu caractère C:\Users\Abdelli\Projects\RobRunEnhancer\tools\defender-and-map.ps1:18 : 10
++   $out = & $mapper $sys 2>&1
++          ~~~~~~~~~~~~~~~~~~~. »
+Le programme «RobRunMapper.exe» n’a pas pu s’exécuter: Impossible de terminer l’opération, car le fichier contient un 
+virus ou un logiciel potentiellement indésirableAu caractère 
+C:\Users\Abdelli\Projects\RobRunEnhancer\tools\defender-and-map.ps1:18 : 10
++   $out = & $mapper $sys 2>&1
++          ~~~~~~~~~~~~~~~~~~~.
+Au caractère C:\Users\Abdelli\Projects\RobRunEnhancer\tools\defender-and-map.ps1:18 : 3
++   $out = & $mapper $sys 2>&1
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+Le programme «RobRunMapper.exe» n’a pas pu s’exécuter: Impossible de terminer l’opération, car le fichier contient un
+virus ou un logiciel potentiellement indésirableAu caractère
+C:\Users\Abdelli\Projects\RobRunEnhancer\tools\defender-and-map.ps1:18 : 10
++   $out = & $mapper $sys 2>&1
++          ~~~~~~~~~~~~~~~~~~~.
+Au caractère C:\Users\Abdelli\Projects\RobRunEnhancer\tools\defender-and-map.ps1:18 : 3
++   $out = & $mapper $sys 2>&1
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+
+MAP:
+MAPPER_EXIT=
+device present: False
+RobRun procs:
+**********************
+Fin de la transcription Windows PowerShell
+Heure de fin : 20261225004113
+**********************

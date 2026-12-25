@@ -1,0 +1,48 @@
+﻿**********************
+Début de la transcription Windows PowerShell
+Heure de début : 20261225141128
+Nom d'utilisateur : DESKTOP-077M7MR\Abdelli
+Utilisateur runAs :  DESKTOP-077M7MR\Abdelli
+Nom de la configuration : 
+Ordinateur : DESKTOP-077M7MR (Microsoft Windows NT 10.0.26200.0)
+Application hôte : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\Abdelli\Projects\RobRunEnhancer\tools\after-reboot.ps1
+ID de processus : 4748
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+ELEVATED: Étiquette obligatoire\Niveau obligatoire élevé               Nom               S-1-16-12288
+=== post-reboot state ===
+VBS status=2 configured=0 running=0 CIPolicyEnf=2
+blocklist = 0
+HVCI Enabled = 0
+game running: False
+EAC service: Stopped
+=== map driver ===
+mapper: 458240 bytes; sys: 9728 bytes
+MAP: [+] vulnerable driver loaded
+MAP: [RobRun][14:11:28] ( Mapper support driver loaded )
+MAP: [<] cleaning driver traces
+MAP: [+] cleaned: PiDDBLookup, PiDDB, HashBucket, MmUnloaded, WDFilter, ExpCov
+MAP: [RobRun][14:11:29] ( Mapping payload: RobRun.sys )
+MAP: [+] PE headers stripped in pool: kva=0xFFFF8505B8ABE000 end=0xFFFF8505B8ABF000 bytes=0x1000
+MAP: [RobRun][14:11:29] ( Payload entry returned STATUS_SUCCESS
+MAP:
+MAP:  (0x0) )
+MAP: [<] cleaning driver traces
+MAP: [-] WDFilter
+MAP: [+] cleaned: PiDDBLookup, PiDDB, HashBucket, MmUnloaded, ExpCov
+MAP: [RobRun][14:11:29] ( Mapper support driver unloaded )
+MAPPER_EXIT=0
+device \\.\RobRun present: False
+RingToken present, len=1
+
+**********************
+Fin de la transcription Windows PowerShell
+Heure de fin : 20261225141130
+**********************

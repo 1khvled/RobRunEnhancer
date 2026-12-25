@@ -1,0 +1,109 @@
+﻿=== orq$$qsl RVA 0x12E7E50 sig void orq__qsl (orq_o* __this, UnityEngine_Vector3_o e, UnityEngine_Quaternion_o i, const MethodInfo* method);
+0x12E7E50: mov       rax, rsp
+0x12E7E53: mov       qword ptr [rax + 8], rbx
+0x12E7E57: mov       qword ptr [rax + 0x10], rsi
+0x12E7E5B: push      rdi
+0x12E7E5C: sub       rsp, 0xa0
+0x12E7E63: cmp       byte ptr [rip + 0x7fc24d4], 0
+0x12E7E6A: mov       rdi, r8
+0x12E7E6D: movaps    xmmword ptr [rax - 0x18], xmm6
+0x12E7E71: mov       rsi, rdx
+0x12E7E74: movaps    xmmword ptr [rax - 0x28], xmm7
+0x12E7E78: mov       rbx, rcx
+0x12E7E7B: movaps    xmmword ptr [rax - 0x38], xmm8
+0x12E7E80: movaps    xmmword ptr [rax - 0x48], xmm9
+0x12E7E85: movaps    xmmword ptr [rax - 0x58], xmm10
+0x12E7E8A: movaps    xmmword ptr [rax - 0x68], xmm11
+0x12E7E8F: movaps    xmmword ptr [rax - 0x78], xmm12
+0x12E7E94: jne       0x12e7ea9
+0x12E7E96: lea       rcx, [rip + 0x7ace59b]
+0x12E7E9D: call      0x67b540
+0x12E7EA2: mov       byte ptr [rip + 0x7fc2495], 1
+0x12E7EA9: movsd     xmm0, qword ptr [rsi]
+0x12E7EAD: mov       eax, dword ptr [rsi + 8]
+0x12E7EB0: movsd     qword ptr [rbx + 0x70], xmm0
+0x12E7EB5: movups    xmm0, xmmword ptr [rdi]
+0x12E7EB8: mov       dword ptr [rbx + 0x78], eax
+0x12E7EBB: movups    xmmword ptr [rbx + 0x60], xmm0
+0x12E7EBF: mov       rax, qword ptr [rip + 0x7ace572]
+0x12E7EC6: movups    xmm12, xmm0
+0x12E7ECA: cmp       dword ptr [rax + 0xe4], 0
+0x12E7ED1: jne       0x12e7ee2
+0x12E7ED3: mov       rcx, rax
+0x12E7ED6: call      0x67b880
+0x12E7EDB: mov       rax, qword ptr [rip + 0x7ace556]
+0x12E7EE2: mov       rax, qword ptr [rax + 0xb8]
+0x12E7EE9: lea       r11, [rsp + 0xa0]
+0x12E7EF1: mov       rsi, qword ptr [r11 + 0x18]
+0x12E7EF5: movaps    xmm0, xmm12
+0x12E7EF9: movaps    xmm10, xmm12
+0x12E7EFD: movaps    xmm8, xmm12
+0x12E7F01: shufps    xmm10, xmm12, 0xff
+0x12E7F06: movaps    xmm5, xmm12
+0x12E7F0A: movups    xmm9, xmmword ptr [rax]
+0x12E7F0E: movaps    xmm11, xmm10
+0x12E7F12: shufps    xmm8, xmm12, 0x55
+0x12E7F17: mulss     xmm11, xmm9
+0x12E7F1C: movaps    xmm4, xmm10
+0x12E7F20: shufps    xmm5, xmm12, 0xaa
+0x12E7F25: movaps    xmm2, xmm10
+0x12E7F29: movaps    xmm6, xmm9
+0x12E7F2D: movaps    xmm1, xmm5
+0x12E7F30: shufps    xmm6, xmm9, 0xff
+0x12E7F35: movaps    xmm7, xmm9
+0x12E7F39: mulss     xmm0, xmm6
+0x12E7F3D: movaps    xmm3, xmm9
+0x12E7F41: shufps    xmm7, xmm9, 0xaa
+0x12E7F46: shufps    xmm3, xmm9, 0x55
+0x12E7F4B: addss     xmm11, xmm0
+0x12E7F50: mulss     xmm10, xmm6
+0x12E7F55: movaps    xmm0, xmm8
+0x12E7F59: mulss     xmm1, xmm9
+0x12E7F5E: mulss     xmm0, xmm7
+0x12E7F62: mulss     xmm2, xmm7
+0x12E7F66: addss     xmm11, xmm0
+0x12E7F6B: mulss     xmm4, xmm3
+0x12E7F6F: movaps    xmm0, xmm5
+0x12E7F72: mulss     xmm0, xmm3
+0x12E7F76: subss     xmm11, xmm0
+0x12E7F7B: movaps    xmm0, xmm8
+0x12E7F7F: mulss     xmm0, xmm6
+0x12E7F83: addss     xmm4, xmm0
+0x12E7F87: shufps    xmm11, xmm11, 0xe1
+0x12E7F8C: movaps    xmm0, xmm12
+0x12E7F90: mulss     xmm0, xmm7
+0x12E7F94: addss     xmm4, xmm1
+0x12E7F98: movaps    xmm1, xmm12
+0x12E7F9C: mulss     xmm12, xmm9
+0x12E7FA1: mulss     xmm1, xmm3
+0x12E7FA5: subss     xmm4, xmm0
+0x12E7FA9: movaps    xmm0, xmm5
+0x12E7FAC: mulss     xmm0, xmm6
+0x12E7FB0: subss     xmm10, xmm12
+0x12E7FB5: movaps    xmm6, xmmword ptr [r11 - 0x10]
+0x12E7FBA: movaps    xmm12, xmmword ptr [r11 - 0x70]
+0x12E7FBF: movss     xmm11, xmm4
+0x12E7FC4: mulss     xmm5, xmm7
+0x12E7FC8: movaps    xmm7, xmmword ptr [r11 - 0x20]
+0x12E7FCD: addss     xmm2, xmm0
+0x12E7FD1: shufps    xmm11, xmm11, 0xc6
+0x12E7FD6: movaps    xmm0, xmm8
+0x12E7FDA: mulss     xmm8, xmm3
+0x12E7FDF: mulss     xmm0, xmm9
+0x12E7FE4: movaps    xmm9, xmmword ptr [r11 - 0x40]
+0x12E7FE9: addss     xmm2, xmm1
+0x12E7FED: subss     xmm10, xmm8
+0x12E7FF2: movaps    xmm8, xmmword ptr [r11 - 0x30]
+0x12E7FF7: subss     xmm2, xmm0
+0x12E7FFB: subss     xmm10, xmm5
+0x12E8000: movss     xmm11, xmm2
+0x12E8005: shufps    xmm11, xmm11, 0x27
+0x12E800A: movss     xmm11, xmm10
+0x12E800F: movaps    xmm10, xmmword ptr [r11 - 0x50]
+0x12E8014: shufps    xmm11, xmm11, 0x39
+0x12E8019: movups    xmmword ptr [rbx + 0x14], xmm11
+0x12E801E: mov       rbx, qword ptr [r11 + 0x10]
+0x12E8022: movaps    xmm11, xmmword ptr [r11 - 0x60]
+0x12E8027: mov       rsp, r11
+0x12E802A: pop       rdi
+0x12E802B: ret       

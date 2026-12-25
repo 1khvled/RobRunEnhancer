@@ -1,0 +1,1486 @@
+[
+ {
+  "name": "CloseNLSocket",
+  "rva": 7043104
+ },
+ {
+  "name": "CloseZStream",
+  "rva": 7043136
+ },
+ {
+  "name": "CreateNLSocket",
+  "rva": 7043312
+ },
+ {
+  "name": "CreateZStream",
+  "rva": 7043344
+ },
+ {
+  "name": "DllCanUnloadNow",
+  "rva": 6892864
+ },
+ {
+  "name": "DllGetActivationFactory",
+  "rva": 6892880
+ },
+ {
+  "name": "Flush",
+  "rva": 7043664
+ },
+ {
+  "name": "ReadEvents",
+  "rva": 7043744
+ },
+ {
+  "name": "ReadZStream",
+  "rva": 7043776
+ },
+ {
+  "name": "WriteZStream",
+  "rva": 7044016
+ },
+ {
+  "name": "il2cpp_add_internal_call",
+  "rva": 6917056
+ },
+ {
+  "name": "il2cpp_alloc",
+  "rva": 6917072
+ },
+ {
+  "name": "il2cpp_allocation_granularity",
+  "rva": 638304
+ },
+ {
+  "name": "il2cpp_array_class_get",
+  "rva": 6917088
+ },
+ {
+  "name": "il2cpp_array_element_size",
+  "rva": 6917104
+ },
+ {
+  "name": "il2cpp_array_get_byte_length",
+  "rva": 6917120
+ },
+ {
+  "name": "il2cpp_array_length",
+  "rva": 6917136
+ },
+ {
+  "name": "il2cpp_array_new",
+  "rva": 6917152
+ },
+ {
+  "name": "il2cpp_array_new_full",
+  "rva": 6917168
+ },
+ {
+  "name": "il2cpp_array_new_specific",
+  "rva": 6917184
+ },
+ {
+  "name": "il2cpp_array_object_header_size",
+  "rva": 6295568
+ },
+ {
+  "name": "il2cpp_assembly_get_image",
+  "rva": 6917200
+ },
+ {
+  "name": "il2cpp_bounded_array_class_get",
+  "rva": 6917216
+ },
+ {
+  "name": "il2cpp_capture_memory_snapshot",
+  "rva": 6917232
+ },
+ {
+  "name": "il2cpp_class_array_element_size",
+  "rva": 6917248
+ },
+ {
+  "name": "il2cpp_class_enum_basetype",
+  "rva": 6917264
+ },
+ {
+  "name": "il2cpp_class_for_each",
+  "rva": 6917280
+ },
+ {
+  "name": "il2cpp_class_from_il2cpp_type",
+  "rva": 6795232
+ },
+ {
+  "name": "il2cpp_class_from_name",
+  "rva": 6917296
+ },
+ {
+  "name": "il2cpp_class_from_system_type",
+  "rva": 6917312
+ },
+ {
+  "name": "il2cpp_class_from_type",
+  "rva": 6795232
+ },
+ {
+  "name": "il2cpp_class_get_assemblyname",
+  "rva": 6917328
+ },
+ {
+  "name": "il2cpp_class_get_data_size",
+  "rva": 6917344
+ },
+ {
+  "name": "il2cpp_class_get_declaring_type",
+  "rva": 6917360
+ },
+ {
+  "name": "il2cpp_class_get_element_class",
+  "rva": 6917376
+ },
+ {
+  "name": "il2cpp_class_get_events",
+  "rva": 6917392
+ },
+ {
+  "name": "il2cpp_class_get_field_from_name",
+  "rva": 6917408
+ },
+ {
+  "name": "il2cpp_class_get_fields",
+  "rva": 6917424
+ },
+ {
+  "name": "il2cpp_class_get_flags",
+  "rva": 6917440
+ },
+ {
+  "name": "il2cpp_class_get_image",
+  "rva": 6917200
+ },
+ {
+  "name": "il2cpp_class_get_interfaces",
+  "rva": 6917456
+ },
+ {
+  "name": "il2cpp_class_get_method_from_name",
+  "rva": 6917472
+ },
+ {
+  "name": "il2cpp_class_get_methods",
+  "rva": 6917488
+ },
+ {
+  "name": "il2cpp_class_get_name",
+  "rva": 6917504
+ },
+ {
+  "name": "il2cpp_class_get_namespace",
+  "rva": 6917520
+ },
+ {
+  "name": "il2cpp_class_get_nested_types",
+  "rva": 6917536
+ },
+ {
+  "name": "il2cpp_class_get_parent",
+  "rva": 6917552
+ },
+ {
+  "name": "il2cpp_class_get_properties",
+  "rva": 6917568
+ },
+ {
+  "name": "il2cpp_class_get_property_from_name",
+  "rva": 6917584
+ },
+ {
+  "name": "il2cpp_class_get_rank",
+  "rva": 6917600
+ },
+ {
+  "name": "il2cpp_class_get_static_field_data",
+  "rva": 8464
+ },
+ {
+  "name": "il2cpp_class_get_type",
+  "rva": 6096080
+ },
+ {
+  "name": "il2cpp_class_get_type_token",
+  "rva": 6917616
+ },
+ {
+  "name": "il2cpp_class_get_userdata_offset",
+  "rva": 6917632
+ },
+ {
+  "name": "il2cpp_class_has_attribute",
+  "rva": 6917648
+ },
+ {
+  "name": "il2cpp_class_has_parent",
+  "rva": 6917664
+ },
+ {
+  "name": "il2cpp_class_has_references",
+  "rva": 6917680
+ },
+ {
+  "name": "il2cpp_class_instance_size",
+  "rva": 6917696
+ },
+ {
+  "name": "il2cpp_class_is_abstract",
+  "rva": 6917712
+ },
+ {
+  "name": "il2cpp_class_is_assignable_from",
+  "rva": 6795248
+ },
+ {
+  "name": "il2cpp_class_is_blittable",
+  "rva": 6917728
+ },
+ {
+  "name": "il2cpp_class_is_enum",
+  "rva": 6917744
+ },
+ {
+  "name": "il2cpp_class_is_generic",
+  "rva": 6917760
+ },
+ {
+  "name": "il2cpp_class_is_inflated",
+  "rva": 6917776
+ },
+ {
+  "name": "il2cpp_class_is_inited",
+  "rva": 6917792
+ },
+ {
+  "name": "il2cpp_class_is_interface",
+  "rva": 6917808
+ },
+ {
+  "name": "il2cpp_class_is_subclass_of",
+  "rva": 6917840
+ },
+ {
+  "name": "il2cpp_class_is_valuetype",
+  "rva": 637408
+ },
+ {
+  "name": "il2cpp_class_num_fields",
+  "rva": 6917856
+ },
+ {
+  "name": "il2cpp_class_set_userdata",
+  "rva": 6917872
+ },
+ {
+  "name": "il2cpp_class_value_size",
+  "rva": 6917888
+ },
+ {
+  "name": "il2cpp_current_thread_get_frame_at",
+  "rva": 6917904
+ },
+ {
+  "name": "il2cpp_current_thread_get_stack_depth",
+  "rva": 6917920
+ },
+ {
+  "name": "il2cpp_current_thread_get_top_frame",
+  "rva": 6917952
+ },
+ {
+  "name": "il2cpp_current_thread_walk_frame_stack",
+  "rva": 6917968
+ },
+ {
+  "name": "il2cpp_custom_attrs_construct",
+  "rva": 6917984
+ },
+ {
+  "name": "il2cpp_custom_attrs_free",
+  "rva": 10976
+ },
+ {
+  "name": "il2cpp_custom_attrs_from_class",
+  "rva": 6918000
+ },
+ {
+  "name": "il2cpp_custom_attrs_from_field",
+  "rva": 6918016
+ },
+ {
+  "name": "il2cpp_custom_attrs_from_method",
+  "rva": 6918032
+ },
+ {
+  "name": "il2cpp_custom_attrs_get_attr",
+  "rva": 6918048
+ },
+ {
+  "name": "il2cpp_custom_attrs_has_attr",
+  "rva": 6918064
+ },
+ {
+  "name": "il2cpp_debug_foreach_method",
+  "rva": 6918080
+ },
+ {
+  "name": "il2cpp_debug_get_method_info",
+  "rva": 6918096
+ },
+ {
+  "name": "il2cpp_debugger_set_agent_options",
+  "rva": 10976
+ },
+ {
+  "name": "il2cpp_domain_assembly_open",
+  "rva": 6918112
+ },
+ {
+  "name": "il2cpp_domain_get",
+  "rva": 6918128
+ },
+ {
+  "name": "il2cpp_domain_get_assemblies",
+  "rva": 6918144
+ },
+ {
+  "name": "il2cpp_exception_from_name_msg",
+  "rva": 6918192
+ },
+ {
+  "name": "il2cpp_field_get_flags",
+  "rva": 6918208
+ },
+ {
+  "name": "il2cpp_field_get_from_reflection",
+  "rva": 6917520
+ },
+ {
+  "name": "il2cpp_field_get_name",
+  "rva": 6917200
+ },
+ {
+  "name": "il2cpp_field_get_object",
+  "rva": 6918224
+ },
+ {
+  "name": "il2cpp_field_get_offset",
+  "rva": 6918240
+ },
+ {
+  "name": "il2cpp_field_get_parent",
+  "rva": 6917504
+ },
+ {
+  "name": "il2cpp_field_get_type",
+  "rva": 6918256
+ },
+ {
+  "name": "il2cpp_field_get_value",
+  "rva": 6918272
+ },
+ {
+  "name": "il2cpp_field_get_value_object",
+  "rva": 6918288
+ },
+ {
+  "name": "il2cpp_field_has_attribute",
+  "rva": 6918304
+ },
+ {
+  "name": "il2cpp_field_is_literal",
+  "rva": 6918320
+ },
+ {
+  "name": "il2cpp_field_set_value",
+  "rva": 6918336
+ },
+ {
+  "name": "il2cpp_field_set_value_object",
+  "rva": 6918352
+ },
+ {
+  "name": "il2cpp_field_static_get_value",
+  "rva": 6918368
+ },
+ {
+  "name": "il2cpp_field_static_set_value",
+  "rva": 6918384
+ },
+ {
+  "name": "il2cpp_format_exception",
+  "rva": 6918400
+ },
+ {
+  "name": "il2cpp_format_stack_trace",
+  "rva": 6918560
+ },
+ {
+  "name": "il2cpp_free",
+  "rva": 6918720
+ },
+ {
+  "name": "il2cpp_free_captured_memory_snapshot",
+  "rva": 6918736
+ },
+ {
+  "name": "il2cpp_gc_alloc_fixed",
+  "rva": 6918752
+ },
+ {
+  "name": "il2cpp_gc_collect",
+  "rva": 6918768
+ },
+ {
+  "name": "il2cpp_gc_collect_a_little",
+  "rva": 6918784
+ },
+ {
+  "name": "il2cpp_gc_disable",
+  "rva": 6918800
+ },
+ {
+  "name": "il2cpp_gc_enable",
+  "rva": 6918816
+ },
+ {
+  "name": "il2cpp_gc_foreach_heap",
+  "rva": 6918832
+ },
+ {
+  "name": "il2cpp_gc_free_fixed",
+  "rva": 6918880
+ },
+ {
+  "name": "il2cpp_gc_get_heap_size",
+  "rva": 6918896
+ },
+ {
+  "name": "il2cpp_gc_get_max_time_slice_ns",
+  "rva": 6918912
+ },
+ {
+  "name": "il2cpp_gc_get_used_size",
+  "rva": 6918928
+ },
+ {
+  "name": "il2cpp_gc_has_strict_wbarriers",
+  "rva": 1392320
+ },
+ {
+  "name": "il2cpp_gc_is_disabled",
+  "rva": 6918944
+ },
+ {
+  "name": "il2cpp_gc_is_incremental",
+  "rva": 6918960
+ },
+ {
+  "name": "il2cpp_gc_set_external_allocation_tracker",
+  "rva": 10976
+ },
+ {
+  "name": "il2cpp_gc_set_external_wbarrier_tracker",
+  "rva": 10976
+ },
+ {
+  "name": "il2cpp_gc_set_max_time_slice_ns",
+  "rva": 6918976
+ },
+ {
+  "name": "il2cpp_gc_set_mode",
+  "rva": 6918992
+ },
+ {
+  "name": "il2cpp_gc_start_incremental_collection",
+  "rva": 6919008
+ },
+ {
+  "name": "il2cpp_gc_wbarrier_set_field",
+  "rva": 6919024
+ },
+ {
+  "name": "il2cpp_gchandle_foreach_get_target",
+  "rva": 6919040
+ },
+ {
+  "name": "il2cpp_gchandle_free",
+  "rva": 6919088
+ },
+ {
+  "name": "il2cpp_gchandle_get_target",
+  "rva": 6919104
+ },
+ {
+  "name": "il2cpp_gchandle_new",
+  "rva": 6919120
+ },
+ {
+  "name": "il2cpp_gchandle_new_weakref",
+  "rva": 6919136
+ },
+ {
+  "name": "il2cpp_get_corlib",
+  "rva": 6919184
+ },
+ {
+  "name": "il2cpp_get_exception_argument_null",
+  "rva": 6795600
+ },
+ {
+  "name": "il2cpp_image_get_assembly",
+  "rva": 6917504
+ },
+ {
+  "name": "il2cpp_image_get_class",
+  "rva": 6919200
+ },
+ {
+  "name": "il2cpp_image_get_class_count",
+  "rva": 6919216
+ },
+ {
+  "name": "il2cpp_image_get_entry_point",
+  "rva": 6919232
+ },
+ {
+  "name": "il2cpp_image_get_filename",
+  "rva": 6917200
+ },
+ {
+  "name": "il2cpp_image_get_name",
+  "rva": 6917200
+ },
+ {
+  "name": "il2cpp_init",
+  "rva": 6919248
+ },
+ {
+  "name": "il2cpp_init_utf16",
+  "rva": 6919296
+ },
+ {
+  "name": "il2cpp_is_debugger_attached",
+  "rva": 6919456
+ },
+ {
+  "name": "il2cpp_is_vm_thread",
+  "rva": 6919472
+ },
+ {
+  "name": "il2cpp_memory_pool_get_region_size",
+  "rva": 6919488
+ },
+ {
+  "name": "il2cpp_memory_pool_set_region_size",
+  "rva": 6919504
+ },
+ {
+  "name": "il2cpp_method_get_class",
+  "rva": 6797120
+ },
+ {
+  "name": "il2cpp_method_get_declaring_type",
+  "rva": 6797120
+ },
+ {
+  "name": "il2cpp_method_get_flags",
+  "rva": 6919520
+ },
+ {
+  "name": "il2cpp_method_get_from_reflection",
+  "rva": 6917504
+ },
+ {
+  "name": "il2cpp_method_get_name",
+  "rva": 6917520
+ },
+ {
+  "name": "il2cpp_method_get_object",
+  "rva": 6919568
+ },
+ {
+  "name": "il2cpp_method_get_param",
+  "rva": 6919584
+ },
+ {
+  "name": "il2cpp_method_get_param_count",
+  "rva": 6919600
+ },
+ {
+  "name": "il2cpp_method_get_param_name",
+  "rva": 6919616
+ },
+ {
+  "name": "il2cpp_method_get_return_type",
+  "rva": 6919632
+ },
+ {
+  "name": "il2cpp_method_get_token",
+  "rva": 6919648
+ },
+ {
+  "name": "il2cpp_method_has_attribute",
+  "rva": 6919664
+ },
+ {
+  "name": "il2cpp_method_is_generic",
+  "rva": 6919680
+ },
+ {
+  "name": "il2cpp_method_is_inflated",
+  "rva": 6919696
+ },
+ {
+  "name": "il2cpp_method_is_instance",
+  "rva": 6919712
+ },
+ {
+  "name": "il2cpp_monitor_enter",
+  "rva": 6919728
+ },
+ {
+  "name": "il2cpp_monitor_exit",
+  "rva": 6919744
+ },
+ {
+  "name": "il2cpp_monitor_pulse",
+  "rva": 6919760
+ },
+ {
+  "name": "il2cpp_monitor_pulse_all",
+  "rva": 6919776
+ },
+ {
+  "name": "il2cpp_monitor_try_enter",
+  "rva": 6919792
+ },
+ {
+  "name": "il2cpp_monitor_try_wait",
+  "rva": 6919808
+ },
+ {
+  "name": "il2cpp_monitor_wait",
+  "rva": 6919824
+ },
+ {
+  "name": "il2cpp_native_stack_trace",
+  "rva": 6919840
+ },
+ {
+  "name": "il2cpp_object_get_class",
+  "rva": 6917200
+ },
+ {
+  "name": "il2cpp_object_get_size",
+  "rva": 6920048
+ },
+ {
+  "name": "il2cpp_object_get_virtual_method",
+  "rva": 6920064
+ },
+ {
+  "name": "il2cpp_object_header_size",
+  "rva": 638304
+ },
+ {
+  "name": "il2cpp_object_new",
+  "rva": 6920080
+ },
+ {
+  "name": "il2cpp_object_unbox",
+  "rva": 6793808
+ },
+ {
+  "name": "il2cpp_offset_of_array_bounds_in_array_object_header",
+  "rva": 638304
+ },
+ {
+  "name": "il2cpp_offset_of_array_length_in_array_object_header",
+  "rva": 6920112
+ },
+ {
+  "name": "il2cpp_override_stack_backtrace",
+  "rva": 6920128
+ },
+ {
+  "name": "il2cpp_profiler_install",
+  "rva": 6920144
+ },
+ {
+  "name": "il2cpp_profiler_install_allocation",
+  "rva": 6920160
+ },
+ {
+  "name": "il2cpp_profiler_install_enter_leave",
+  "rva": 6920176
+ },
+ {
+  "name": "il2cpp_profiler_install_fileio",
+  "rva": 6920192
+ },
+ {
+  "name": "il2cpp_profiler_install_gc",
+  "rva": 6920208
+ },
+ {
+  "name": "il2cpp_profiler_install_thread",
+  "rva": 6920224
+ },
+ {
+  "name": "il2cpp_profiler_set_events",
+  "rva": 6920240
+ },
+ {
+  "name": "il2cpp_property_get_flags",
+  "rva": 6920256
+ },
+ {
+  "name": "il2cpp_property_get_get_method",
+  "rva": 6917504
+ },
+ {
+  "name": "il2cpp_property_get_name",
+  "rva": 6918256
+ },
+ {
+  "name": "il2cpp_property_get_parent",
+  "rva": 6917200
+ },
+ {
+  "name": "il2cpp_property_get_set_method",
+  "rva": 6917520
+ },
+ {
+  "name": "il2cpp_raise_exception",
+  "rva": 6920272
+ },
+ {
+  "name": "il2cpp_register_debugger_agent_transport",
+  "rva": 10976
+ },
+ {
+  "name": "il2cpp_register_log_callback",
+  "rva": 6920288
+ },
+ {
+  "name": "il2cpp_resolve_icall",
+  "rva": 6920304
+ },
+ {
+  "name": "il2cpp_runtime_class_init",
+  "rva": 6797440
+ },
+ {
+  "name": "il2cpp_runtime_invoke",
+  "rva": 6920320
+ },
+ {
+  "name": "il2cpp_runtime_invoke_convert_args",
+  "rva": 6920336
+ },
+ {
+  "name": "il2cpp_runtime_object_init",
+  "rva": 6920352
+ },
+ {
+  "name": "il2cpp_runtime_object_init_exception",
+  "rva": 6920368
+ },
+ {
+  "name": "il2cpp_runtime_unhandled_exception_policy_set",
+  "rva": 6920384
+ },
+ {
+  "name": "il2cpp_set_commandline_arguments",
+  "rva": 6920400
+ },
+ {
+  "name": "il2cpp_set_commandline_arguments_utf16",
+  "rva": 6920416
+ },
+ {
+  "name": "il2cpp_set_config",
+  "rva": 6920432
+ },
+ {
+  "name": "il2cpp_set_config_dir",
+  "rva": 6920448
+ },
+ {
+  "name": "il2cpp_set_config_utf16",
+  "rva": 6920464
+ },
+ {
+  "name": "il2cpp_set_data_dir",
+  "rva": 6920480
+ },
+ {
+  "name": "il2cpp_set_default_thread_affinity",
+  "rva": 5918544
+ },
+ {
+  "name": "il2cpp_set_find_plugin_callback",
+  "rva": 6920496
+ },
+ {
+  "name": "il2cpp_set_memory_callbacks",
+  "rva": 6920512
+ },
+ {
+  "name": "il2cpp_set_temp_dir",
+  "rva": 6920528
+ },
+ {
+  "name": "il2cpp_shutdown",
+  "rva": 6920544
+ },
+ {
+  "name": "il2cpp_start_gc_world",
+  "rva": 6920560
+ },
+ {
+  "name": "il2cpp_stats_dump_to_file",
+  "rva": 6920576
+ },
+ {
+  "name": "il2cpp_stats_get_value",
+  "rva": 6921184
+ },
+ {
+  "name": "il2cpp_stop_gc_world",
+  "rva": 6921328
+ },
+ {
+  "name": "il2cpp_string_chars",
+  "rva": 6921344
+ },
+ {
+  "name": "il2cpp_string_intern",
+  "rva": 6921360
+ },
+ {
+  "name": "il2cpp_string_is_interned",
+  "rva": 6921376
+ },
+ {
+  "name": "il2cpp_string_length",
+  "rva": 6921392
+ },
+ {
+  "name": "il2cpp_string_new",
+  "rva": 6921408
+ },
+ {
+  "name": "il2cpp_string_new_len",
+  "rva": 6921424
+ },
+ {
+  "name": "il2cpp_string_new_utf16",
+  "rva": 6921440
+ },
+ {
+  "name": "il2cpp_string_new_wrapper",
+  "rva": 6921408
+ },
+ {
+  "name": "il2cpp_thread_attach",
+  "rva": 6921456
+ },
+ {
+  "name": "il2cpp_thread_current",
+  "rva": 6921472
+ },
+ {
+  "name": "il2cpp_thread_detach",
+  "rva": 6921488
+ },
+ {
+  "name": "il2cpp_thread_get_frame_at",
+  "rva": 6921504
+ },
+ {
+  "name": "il2cpp_thread_get_stack_depth",
+  "rva": 6921520
+ },
+ {
+  "name": "il2cpp_thread_get_top_frame",
+  "rva": 6921536
+ },
+ {
+  "name": "il2cpp_thread_walk_frame_stack",
+  "rva": 6921552
+ },
+ {
+  "name": "il2cpp_type_equals",
+  "rva": 6921568
+ },
+ {
+  "name": "il2cpp_type_get_assembly_qualified_name",
+  "rva": 6921584
+ },
+ {
+  "name": "il2cpp_type_get_attrs",
+  "rva": 6921760
+ },
+ {
+  "name": "il2cpp_type_get_class_or_element_class",
+  "rva": 6921776
+ },
+ {
+  "name": "il2cpp_type_get_name",
+  "rva": 6921792
+ },
+ {
+  "name": "il2cpp_type_get_name_chunked",
+  "rva": 6921968
+ },
+ {
+  "name": "il2cpp_type_get_object",
+  "rva": 6921984
+ },
+ {
+  "name": "il2cpp_type_get_reflection_name",
+  "rva": 6922000
+ },
+ {
+  "name": "il2cpp_type_get_type",
+  "rva": 6922176
+ },
+ {
+  "name": "il2cpp_type_is_byref",
+  "rva": 6922192
+ },
+ {
+  "name": "il2cpp_type_is_pointer_type",
+  "rva": 6922208
+ },
+ {
+  "name": "il2cpp_type_is_static",
+  "rva": 6922224
+ },
+ {
+  "name": "il2cpp_unhandled_exception",
+  "rva": 6922240
+ },
+ {
+  "name": "il2cpp_unity_install_unitytls_interface",
+  "rva": 6922256
+ },
+ {
+  "name": "il2cpp_unity_liveness_allocate_struct",
+  "rva": 6922272
+ },
+ {
+  "name": "il2cpp_unity_liveness_calculation_from_root",
+  "rva": 6922288
+ },
+ {
+  "name": "il2cpp_unity_liveness_calculation_from_statics",
+  "rva": 6922304
+ },
+ {
+  "name": "il2cpp_unity_liveness_finalize",
+  "rva": 6922320
+ },
+ {
+  "name": "il2cpp_unity_liveness_free_struct",
+  "rva": 6922336
+ },
+ {
+  "name": "il2cpp_unity_set_android_network_up_state_func",
+  "rva": 6922352
+ },
+ {
+  "name": "il2cpp_value_box",
+  "rva": 6793296
+ },
+ {
+  "name": "jinfo_get_method",
+  "rva": 103472
+ },
+ {
+  "name": "mini_get_interp_callbacks",
+  "rva": 127632
+ },
+ {
+  "name": "mini_jit_info_table_find",
+  "rva": 127632
+ },
+ {
+  "name": "mono_arch_clear_breakpoint",
+  "rva": 10976
+ },
+ {
+  "name": "mono_arch_context_get_int_reg",
+  "rva": 127632
+ },
+ {
+  "name": "mono_arch_context_set_int_reg",
+  "rva": 10976
+ },
+ {
+  "name": "mono_arch_set_breakpoint",
+  "rva": 10976
+ },
+ {
+  "name": "mono_arch_setup_resume_sighandler_ctx",
+  "rva": 10976
+ },
+ {
+  "name": "mono_arch_skip_breakpoint",
+  "rva": 10976
+ },
+ {
+  "name": "mono_arch_skip_single_step",
+  "rva": 10976
+ },
+ {
+  "name": "mono_arch_start_single_stepping",
+  "rva": 10976
+ },
+ {
+  "name": "mono_arch_stop_single_stepping",
+  "rva": 10976
+ },
+ {
+  "name": "mono_array_element_size",
+  "rva": 6922368
+ },
+ {
+  "name": "mono_array_length",
+  "rva": 127632
+ },
+ {
+  "name": "mono_class_get_byref_type",
+  "rva": 6922384
+ },
+ {
+  "name": "mono_class_get_checked",
+  "rva": 127632
+ },
+ {
+  "name": "mono_class_get_context",
+  "rva": 6922400
+ },
+ {
+  "name": "mono_class_get_element_class",
+  "rva": 6917376
+ },
+ {
+  "name": "mono_class_get_flags",
+  "rva": 6917440
+ },
+ {
+  "name": "mono_class_get_image",
+  "rva": 6917200
+ },
+ {
+  "name": "mono_class_get_interfaces",
+  "rva": 6917456
+ },
+ {
+  "name": "mono_class_get_methods",
+  "rva": 6917488
+ },
+ {
+  "name": "mono_class_get_name",
+  "rva": 6917504
+ },
+ {
+  "name": "mono_class_get_namespace",
+  "rva": 6917520
+ },
+ {
+  "name": "mono_class_get_nested_types",
+  "rva": 6922416
+ },
+ {
+  "name": "mono_class_get_parent",
+  "rva": 6917552
+ },
+ {
+  "name": "mono_class_get_properties",
+  "rva": 6917568
+ },
+ {
+  "name": "mono_class_get_rank",
+  "rva": 6917600
+ },
+ {
+  "name": "mono_class_get_type",
+  "rva": 6096080
+ },
+ {
+  "name": "mono_class_get_type_token",
+  "rva": 6917616
+ },
+ {
+  "name": "mono_class_has_parent",
+  "rva": 6922432
+ },
+ {
+  "name": "mono_class_instance_size",
+  "rva": 6922464
+ },
+ {
+  "name": "mono_class_is_enum",
+  "rva": 6922496
+ },
+ {
+  "name": "mono_class_is_valuetype",
+  "rva": 637408
+ },
+ {
+  "name": "mono_class_num_fields",
+  "rva": 6917856
+ },
+ {
+  "name": "mono_class_num_methods",
+  "rva": 6922512
+ },
+ {
+  "name": "mono_class_num_properties",
+  "rva": 6922528
+ },
+ {
+  "name": "mono_class_value_size",
+  "rva": 6917888
+ },
+ {
+  "name": "mono_debug_find_method",
+  "rva": 127632
+ },
+ {
+  "name": "mono_debug_free_locals",
+  "rva": 10976
+ },
+ {
+  "name": "mono_debug_il_offset_from_address",
+  "rva": 127632
+ },
+ {
+  "name": "mono_debug_lookup_locals",
+  "rva": 127632
+ },
+ {
+  "name": "mono_domain_foreach",
+  "rva": 6922544
+ },
+ {
+  "name": "mono_domain_get",
+  "rva": 6918128
+ },
+ {
+  "name": "mono_domain_get_assemblies_iter",
+  "rva": 6922592
+ },
+ {
+  "name": "mono_domain_get_corlib",
+  "rva": 6922768
+ },
+ {
+  "name": "mono_domain_is_unloading",
+  "rva": 127632
+ },
+ {
+  "name": "mono_environment_exitcode_get",
+  "rva": 6922784
+ },
+ {
+  "name": "mono_environment_exitcode_set",
+  "rva": 6922800
+ },
+ {
+  "name": "mono_field_get_name",
+  "rva": 6917200
+ },
+ {
+  "name": "mono_field_get_offset",
+  "rva": 6918240
+ },
+ {
+  "name": "mono_field_get_parent",
+  "rva": 6917504
+ },
+ {
+  "name": "mono_field_get_type",
+  "rva": 6918256
+ },
+ {
+  "name": "mono_field_set_value",
+  "rva": 10976
+ },
+ {
+  "name": "mono_find_prev_seq_point_for_native_offset",
+  "rva": 127632
+ },
+ {
+  "name": "mono_free_method_signatures",
+  "rva": 6922816
+ },
+ {
+  "name": "mono_gc_register_root",
+  "rva": 6922896
+ },
+ {
+  "name": "mono_get_byte_class",
+  "rva": 6922928
+ },
+ {
+  "name": "mono_get_lmf_addr",
+  "rva": 127632
+ },
+ {
+  "name": "mono_get_root_domain",
+  "rva": 6918128
+ },
+ {
+  "name": "mono_get_runtime_build_info",
+  "rva": 6922944
+ },
+ {
+  "name": "mono_get_string_class",
+  "rva": 6922960
+ },
+ {
+  "name": "mono_image_get_assembly",
+  "rva": 6917504
+ },
+ {
+  "name": "mono_image_get_entry_point",
+  "rva": 6922976
+ },
+ {
+  "name": "mono_image_get_filename",
+  "rva": 6917200
+ },
+ {
+  "name": "mono_image_get_guid",
+  "rva": 6923008
+ },
+ {
+  "name": "mono_image_get_name",
+  "rva": 6917200
+ },
+ {
+  "name": "mono_image_is_dynamic",
+  "rva": 127632
+ },
+ {
+  "name": "mono_jit_find_compiled_method_with_jit_info",
+  "rva": 127632
+ },
+ {
+  "name": "mono_jit_info_get_method",
+  "rva": 127632
+ },
+ {
+  "name": "mono_jit_info_table_find",
+  "rva": 127632
+ },
+ {
+  "name": "mono_marshal_method_from_wrapper",
+  "rva": 127632
+ },
+ {
+  "name": "mono_metadata_free_mh",
+  "rva": 6918720
+ },
+ {
+  "name": "mono_metadata_generic_class_is_valuetype",
+  "rva": 6923024
+ },
+ {
+  "name": "mono_method_full_name",
+  "rva": 6923040
+ },
+ {
+  "name": "mono_method_get_class",
+  "rva": 6797120
+ },
+ {
+  "name": "mono_method_get_context",
+  "rva": 6923056
+ },
+ {
+  "name": "mono_method_get_declaring_generic_method",
+  "rva": 127632
+ },
+ {
+  "name": "mono_method_get_flags",
+  "rva": 6919520
+ },
+ {
+  "name": "mono_method_get_generic_container",
+  "rva": 6923088
+ },
+ {
+  "name": "mono_method_get_header_checked",
+  "rva": 127632
+ },
+ {
+  "name": "mono_method_get_name",
+  "rva": 6917520
+ },
+ {
+  "name": "mono_method_get_param_names",
+  "rva": 6923120
+ },
+ {
+  "name": "mono_method_get_token",
+  "rva": 6919648
+ },
+ {
+  "name": "mono_method_is_generic",
+  "rva": 6919680
+ },
+ {
+  "name": "mono_method_is_inflated",
+  "rva": 6919696
+ },
+ {
+  "name": "mono_object_get_type",
+  "rva": 6923216
+ },
+ {
+  "name": "mono_object_unbox_internal",
+  "rva": 6793808
+ },
+ {
+  "name": "mono_property_get_get_method",
+  "rva": 6917504
+ },
+ {
+  "name": "mono_property_get_name",
+  "rva": 6918256
+ },
+ {
+  "name": "mono_property_get_parent",
+  "rva": 6917200
+ },
+ {
+  "name": "mono_property_get_set_method",
+  "rva": 6917520
+ },
+ {
+  "name": "mono_restore_context",
+  "rva": 10976
+ },
+ {
+  "name": "mono_runtime_is_shutting_down",
+  "rva": 6923232
+ },
+ {
+  "name": "mono_runtime_quit",
+  "rva": 6920544
+ },
+ {
+  "name": "mono_set_is_debugger_attached",
+  "rva": 10976
+ },
+ {
+  "name": "mono_set_lmf",
+  "rva": 10976
+ },
+ {
+  "name": "mono_string_chars",
+  "rva": 6035696
+ },
+ {
+  "name": "mono_string_free",
+  "rva": 6923264
+ },
+ {
+  "name": "mono_string_length",
+  "rva": 81760
+ },
+ {
+  "name": "mono_string_new",
+  "rva": 6923280
+ },
+ {
+  "name": "mono_thread_attach",
+  "rva": 6921456
+ },
+ {
+  "name": "mono_thread_current",
+  "rva": 6921472
+ },
+ {
+  "name": "mono_thread_detach",
+  "rva": 6921488
+ },
+ {
+  "name": "mono_thread_get_main",
+  "rva": 6923296
+ },
+ {
+  "name": "mono_thread_set_name",
+  "rva": 6923312
+ },
+ {
+  "name": "mono_thread_state_init_from_current",
+  "rva": 127632
+ },
+ {
+  "name": "mono_thread_state_init_from_monoctx",
+  "rva": 127632
+ },
+ {
+  "name": "mono_thread_suspend_all_other_threads",
+  "rva": 10976
+ },
+ {
+  "name": "mono_type_full_name",
+  "rva": 6923360
+ },
+ {
+  "name": "mono_type_generic_inst_is_valuetype",
+  "rva": 6923504
+ },
+ {
+  "name": "mono_type_get_attrs",
+  "rva": 6921760
+ },
+ {
+  "name": "mono_type_get_class",
+  "rva": 6923520
+ },
+ {
+  "name": "mono_type_get_name_full",
+  "rva": 6923536
+ },
+ {
+  "name": "mono_type_get_type",
+  "rva": 6922176
+ },
+ {
+  "name": "mono_type_is_byref",
+  "rva": 6923680
+ },
+ {
+  "name": "mono_type_is_generic_parameter",
+  "rva": 6923696
+ },
+ {
+  "name": "mono_type_is_reference",
+  "rva": 6923728
+ },
+ {
+  "name": "mono_type_is_struct",
+  "rva": 6923776
+ },
+ {
+  "name": "mono_type_size",
+  "rva": 6923808
+ }
+]

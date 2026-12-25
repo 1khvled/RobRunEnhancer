@@ -1,0 +1,126 @@
+﻿rr_game.c:70: static void collect_hits(const char* name);
+rr_game.c:71: static void collect_candidates(const char* name);
+rr_game.c:73: static uint64_t resolve_class(const char* name);
+rr_game.c:228: static int class_named(uint64_t k, const char* want) {
+rr_game.c:231: if (!u_class_name(k, nm, sizeof(nm))) return 0;
+rr_game.c:236: if (!PL(c) || !class_named(u_klass(c), "BattleCameraModel")) return 0;
+rr_game.c:297: if (u_is(managed, "UnityEntry")) return managed;
+rr_game.c:299: if (u_is(managed, "UnityEntry")) return managed;
+rr_game.c:322: uint64_t model = u_is(game, "Game") ? rr_u64(game + RR_OFF_GAME_MODEL) : 0;
+rr_game.c:323: uint64_t battle_model = u_is(model, "GameModel") ? rr_u64(model + RR_OFF_GAME_BATTLE) : 0;
+rr_game.c:324: if (!u_is(battle_model, "BattleModel")) return 0;
+rr_game.c:326: uint64_t world = u_is(battle, "BattleEntitiesModel") ? rr_u64(battle + RR_OFF_BATTLE_WORLD) : 0;
+rr_game.c:327: if (!u_is(world, "WorldEntitiesModel")) return 0;
+rr_game.c:349: return class_named(k, want);
+rr_game.c:352: static int find_names(const char* name, uint64_t* out, int max) {
+rr_game.c:381: static uint64_t find_class(const char* name) {
+rr_game.c:383: int n = find_names(name, names, 8);
+rr_game.c:412: if (!u_is(state, "BattleCharacterStateModel")) return 0;
+rr_game.c:414: if (!u_is(hidden, "CharacterHideObjectStateModel")) return 0;
+rr_game.c:416: if (!u_is(data, "BattleEntityIdData") && !u_is(data, "IntData")) return 0;
+rr_game.c:428: if (key != id || !u_is(obj, "HideObjectModel")) continue;
+rr_game.c:689: if (!g_k_char || !class_named(g_k_char, "BattleCharacterModel")) {
+rr_game.c:690: g_k_char = resolve_class("BattleCharacterModel");
+rr_game.c:782: !class_named(rr_u64(g_aim_updater), "BattleAimTargetUpdater")))
+rr_game.c:805: if (u_is(timing, "TimeModel")) {
+rr_game.c:917: if (!u_class_name(k, nm, sizeof(nm))) return 0;
+rr_game.c:941: collect_hits("WorldEntitiesModel");
+rr_game.c:943: collect_candidates("WorldEntitiesModel");
+rr_game.c:1029: !class_named(rr_u64(updater), "BattleEntitiesUpdater")) return 0;
+rr_game.c:1031: if (!PL(model) || !class_named(rr_u64(model), "BattleModel") || rr_u64(model+RR_OFF_BATTLE_ENTITIES)!=battle) return 0;
+rr_game.c:1033: return PL(aim) && class_named(rr_u64(aim), "AimTargetModel");
+rr_game.c:1050: int valid=q->updater==2 ? (class_named(rr_u64(obj),"BattleAimTargetUpdater") &&
+rr_game.c:1051: class_named(rr_u64(rr_u64(obj+RR_OFF_AIM_BRAIN)),"CinemachineBrain"))
+rr_game.c:1053: : (class_named(rr_u64(obj),"BattleEntitiesModel") && PL(rr_u64(obj+RR_OFF_BATTLE_SLOTS)));
+rr_game.c:1159: if (j == count || !class_named(rr_u64(view), "BattleCharacterEntityView")) continue;
+rr_game.c:1258: collect_hits("BattleEntitiesModel");
+rr_game.c:1260: collect_candidates("BattleEntitiesModel");
+rr_game.c:1344: if (!u_class_name(dict_class, dict_name, sizeof(dict_name))) return -2;
+rr_game.c:1415: if (!u_is(obj, sources[s].klass)) continue;
+rr_game.c:1418: if (u_is(pos, "PositionModel")) position_offset = RR_OFF_POS_X;
+rr_game.c:1419: else if (u_is(pos, "InteractPositionModel")) position_offset = RR_OFF_INTERACT_POS_X;
+rr_game.c:1434: uint64_t data = u_is(state, "DoorStateModel") ? rr_u64(state + RR_OFF_DOOR_STATE_DATA) : 0;
+rr_game.c:1435: uint64_t value = u_is(data, "ReferenceData`1") ? rr_u64(data + RR_OFF_PRIM_VALUE) : 0;
+rr_game.c:1437: if (u_is(value, "DoorStateDescription") && u_string(rr_u64(value + 0x10), name, sizeof name))
+rr_game.c:1465: if (!u_is(func,"Func`1")) return 0;
+rr_game.c:1467: if (closure && u_is(target,closure)) return rr_u64(target+(uint64_t)direct_offset);
+rr_game.c:1468: if (!u_is(target,"<>c__DisplayClass5_0`1")) return 0;
+rr_game.c:1470: if (!u_is(en,"Enum`1")) return 0;
+rr_game.c:1472: if (!u_is(list,"List`1")) return 0;
+rr_game.c:1515: if (!u_is(obj,kind==1?"RandomLootObjectModel":"LootNodeModel")) { st[LST_CLASS]++; continue; }
+rr_game.c:1517: if (!u_is(desc,kind==1?"RandomLootObjectDescription":"LocationLootNodeDescription") ||
+rr_game.c:1527: if (!u_is(state,"BoolData") || !rr_read(state+0x18,&taken,1)) { st[LST_FLAG]++; continue; }
+rr_game.c:1529: if (!u_is(ref,"ReferenceData`1")) { st[LST_FLAG]++; continue; }
+rr_game.c:1532: if (!u_is(item,"LootObjectItemDescription")) { st[LST_LOOT]++; continue; }
+rr_game.c:1538: if (!u_is(emptyflag,"PrimitiveModel`1") || !u_is(data,"BoolData") ||
+rr_game.c:1543: if (!u_is(loot,"LootNodeLootDescription")) { st[LST_LOOT]++; continue; }
+rr_game.c:1547: if (!u_is(inventory,"InventoryItemDescription")) { st[LST_INV]++; continue; }
+rr_game.c:1604: if (!PL(seats) || !class_named(rr_u64(seats), "VehicleSeatsModel")) return 0;
+rr_game.c:1606: if (!PL(map) || !class_named(rr_u64(map), "ReferenceMapData`2")) return 0;
+rr_game.c:1608: if (!PL(list) || !class_named(rr_u64(list), "List`1")) return 0;
+rr_game.c:1617: if (!PL(seat) || !class_named(rr_u64(seat),"VehicleSeatData")) return 0;
+rr_game.c:1620: if (!PL(flag) || !class_named(rr_u64(flag),"BoolData") ||
+rr_game.c:1632: if (!u_is(transform, "Transform")) return;
+rr_game.c:1670: if (j==count || !class_named(rr_u64(view),kind?"HelicopterEntityView":"CarEntityView")) continue;
+rr_game.c:1683: if (!u_is(model, "PrimitiveModel`1")) return;
+rr_game.c:1685: if (!u_is(data, "ReferenceData`1")) return;
+rr_game.c:1687: if (!u_is(description, "PlayerRoleDescription")) return;
+rr_game.c:1709: if (id != key || !class_named(k, kind ? "HelicopterModel" : "CarModel")) continue;
+rr_game.c:1938: static void collect_hits(const char* name) {
+rr_game.c:1977: static void collect_candidates(const char* name) {
+rr_game.c:1991: if (class_named(k, name)) add_cand(k);
+rr_game.c:2048: collect_hits(name);
+rr_game.c:2050: collect_candidates(name);
+rr_game.c:2056: static uint64_t resolve_class(const char* name) {
+rr_game.c:2057: collect_hits(name);
+rr_game.c:2059: collect_candidates(name);
+rr_game.c:2787: rr_u64(aim+RR_OFF_AIM_BATTLE)==g_battle && class_named(rr_u64(aim),"BattleAimTargetUpdater")) {
+rr_game.c:2790: if (PL(brain) && class_named(rr_u64(brain),"CinemachineBrain") &&
+rr_game.c:2816: if (!g_k_char || !class_named(g_k_char, "BattleCharacterModel"))
+rr_game.c:2818: if (!g_k_char) g_k_char = resolve_class("BattleCharacterModel");
+rr_game.c:2820: if (!g_k_cam || !class_named(g_k_cam, "BattleCameraModel")) g_k_cam = 0;
+rr_game.c:2833: if (g_k_world && !class_named(g_k_world, "WorldEntitiesModel")) g_k_world = 0;
+rr_game.c:3071: if (u_is(private_data, "BattleCharacterPrivateData")) {
+rr_game.c:3073: if (u_is(health, "IntData") && rr_read(health + RR_OFF_PRIM_VALUE, &value, sizeof value) &&
+rr_game.c:3246: if (!world || world != g_world || !u_is(model, "TimeModel")) return 0;
+rr_game.c:3255: !u_is(simulated, "SetNow") || !u_is(player, "SetNow") ||
+rr_hiding.c:29: if (!u_is(dict, "Dictionary`2") || !rr_read(dict + U_DICT_COUNT, &n, 4) ||
+rr_hiding.c:47: if (id < 0 || !u_is(object, "HideObjectModel") ||
+rr_hiding.c:49: !u_is(desc, "LocationHideObjectDescription") ||
+rr_hiding.c:63: if (!u_is(world, "WorldEntitiesModel") ||
+rr_hiding.c:85: return u_is(object, "String") && rr_read(object + U_STR_LEN, &n, 4) &&
+rr_hiding.c:101: if (!u_is(model, "BattleCharacterSlotsModel") ||
+rr_hiding.c:112: if (!u_is(key, "BattleCharacterSlotDescription") || !u_is(slot, "BattleCharacterSlotModel") ||
+rr_hiding.c:115: if (!u_is(data, "BattleCharacterSlotData")) return -1;
+rr_hiding.c:117: if ((!u_is(value, "BattleEntityIdData") && !u_is(value, "IntData")) ||
+rr_hiding.c:151: uint64_t participants = u_is(room, "VoiceChatBattleRoomModel")
+rr_hiding.c:153: uint64_t map = u_is(participants, "VoiceChatParticipantsModel")
+rr_hiding.c:155: if (!u_is(map, "ConcurrentDictionary`2")) return 0;
+rr_hiding.c:157: if (!u_is(tables, "Tables") || !u_is(buckets, "Node[]") ||
+rr_hiding.c:164: if (!u_is(node, "Node") || nvisited >= RR_MAX_PLAYERS * 2) return 0;
+rr_hiding.c:173: if (!u_is(p, "VoiceChatBattleParticipantModel") ||
+rr_hiding.c:211: if (!u_is(battle_model, "BattleModel")) return 1;
+rr_hiding.c:213: if (!u_is(battle, "BattleEntitiesModel") ||
+rr_los.c:29: if(!PL(world)||!u_is(battle,"BattleEntitiesModel")||rr_u64(battle+0x60)!=world)return 0;
+rr_los.c:31: if(!u_is(scene,"PhysicsSceneModel"))return 0;
+rr_los.c:33: if(!u_is(data,"PhysicsData"))return 0;
+rr_los_capture.c:23: static int class_has(uint64_t obj,const char* expected) {
+rr_los_capture.c:24: char name[96];return PL(obj) && u_class_name(rr_u64(obj),name,sizeof(name)) && strstr(name,expected)!=NULL;
+rr_los_capture.c:36: if(!class_has(list,"PhysicsLinkedListData"))return NULL;
+rr_los_capture.c:47: if(!class_has(data,"PhysicsData"))return NULL;
+rr_los_capture.c:49: if(!class_has(tree,"BVHTreeData") || !class_has(shapes,"PhysicsStaticShapesData"))return NULL;
+rr_los_capture.c:99: if(!class_has(data,"PhysicsData"))return NULL;
+rr_los_capture.c:102: if(!class_has(tree,"BVHTreeData")||!class_has(shapes,"PhysicsShapesData")||!class_has(grid,"PhysicsRegularGridData"))return NULL;
+rr_los_capture.c:114: if(!class_has(itemlinks,"PhysicsLinkedListLinksData") || !r->dynamic_items || !next ||
+rr_los_capture.c:125: if(!class_has(boxlist,"PhysicsShapeLinkedListData"))goto fail;
+rr_unity.c:15: int u_class_name(uint64_t klass, char* out, size_t n) {
+rr_unity.c:19: uint64_t namep = rr_u64(klass + U_CLASS_NAME);
+rr_unity.c:42: int u_is(uint64_t obj, const char* qualified) {
+rr_unity.c:46: if (!u_class_name(k, name, sizeof(name))) return 0;
+robrun_offsets.h:65: #define RR_SF_WORLDMODEL            0x81D36C8u   /* 1/20 method refs */
+robrun_offsets.h:66: #define RR_SF_BATTLECAMERAMODEL     0x81CB420u   /* 2/17 method refs */
+robrun_offsets.h:67: #define RR_SF_WORLDENTITIESMODEL    0x81D0710u   /* 56/347 method refs */
+robrun_offsets.h:68: #define RR_SF_BATTLECHARACTERMODEL  0x8196748u   /* 1/106 method refs */
+rr_unity.h:22: #define U_CLASS_NAME        0x10u
+rr_unity.h:37: int u_class_name(uint64_t klass, char* out, size_t n);
+rr_unity.h:40: int u_is(uint64_t obj, const char* qualified);

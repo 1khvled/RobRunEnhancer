@@ -1,0 +1,27 @@
+import pickle
+root = r'C:\Users\Abdelli\Projects\RobRunEnhancer'
+old, new = pickle.load(open(root + r'\tools\types.pkl','rb'))
+def fields(t):
+    for f in t['fields']:
+        print('   ', hex(f[0]), f[1], f[2])
+def props(t): print('   props:', t['props'])
+print('=== OLD Game (27672) ===')
+fields(old[27672]); props(old[27672])
+print('=== OLD GameModel (27673) ===')
+fields(old[27673]); props(old[27673])
+print('=== OLD UnityEntry (27640) ===')
+fields(old[27640]); props(old[27640])
+print('=== NEW yim 5856 ===')
+fields(new[5856]); props(new[5856])
+print('=== NEW yvx 5896 ===')
+fields(new[5896]); props(new[5896])
+print('=== OLD BattleEntitiesModel (5546) fields ===')
+fields(old[5546])
+print('=== NEW fzy 6552 fields ===')
+fields(new[6552])
+print('=== OLD AimTargetModel (5536) ===')
+fields(old[5536]); props(old[5536])
+for r,mn,ps,raw in old[5536]['methods']: print('   ', r, mn, ps)
+print('=== NEW fzl 6547 ===')
+fields(new[6547]); props(new[6547])
+for r,mn,ps,raw in new[6547]['methods']: print('   ', r, mn, ps)

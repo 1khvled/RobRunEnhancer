@@ -1,0 +1,148 @@
+﻿=== orq$$vfjd RVA 0x12E8040 sig UnityEngine_Vector3_o orq__vfjd (orq_o* __this, const MethodInfo* method);
+   [rcx+0x0] movsd
+   [rcx+0x8] mov
+   [rdx+0x70] movsd
+   [rdx+0x78] mov
+=== orq$$vfje RVA 0x7D3170 sig void orq__vfje (orq_o* __this, float e, const MethodInfo* method);
+   [rcx+0x10] movss
+=== orq$$vfjy RVA 0xC76BE0 sig UnityEngine_Vector3_o orq__vfjy (orq_o* __this, const MethodInfo* method);
+   [rcx+0x0] movsd
+   [rcx+0x8] mov
+   [rdx+0x48] movsd
+   [rdx+0x50] mov
+=== orq$$qsl RVA 0x12E7E50 sig void orq__qsl (orq_o* __this, UnityEngine_Vector3_o e, UnityEngine_Quaternion_o i, const MethodInfo* method);
+   [r11+0x10] mov
+   [r11+0x18] mov
+   [rax+0x0] movups
+   [rax+0x8] mov
+   [rax+0x10] mov
+   [rax+0xb8] mov
+   [rax+0xe4] cmp
+   [rbx+0x14] movups
+   [rbx+0x60] movups
+   [rbx+0x70] movsd
+   [rbx+0x78] mov
+   [rdi+0x0] movups
+   [rsi+0x0] movsd
+   [rsi+0x8] mov
+   calls: 0x67b540, 0x67b880
+=== orq$$vfjf RVA 0xC76C60 sig void orq__vfjf (orq_o* __this, UnityEngine_Vector3_o e, const MethodInfo* method);
+   [rcx+0x48] movsd
+   [rcx+0x50] mov
+   [rdx+0x0] movsd
+   [rdx+0x8] mov
+=== orq$$.ctor RVA 0x748710 sig void orq___ctor (orq_o* __this, const MethodInfo* method);
+   [rax+0x0] cmp
+   [rdi+0x18] lea,mov
+   calls: 0x67b540, System.Delegate$$Combine, 0x674c80
+=== orq$$vfjz RVA 0x12E8270 sig void orq__vfjz (orq_o* __this, UnityEngine_Quaternion_o e, const MethodInfo* method);
+   [rcx+0x14] movups
+   [rdx+0x0] movups
+=== orq$$vfjo RVA 0x12E8070 sig void orq__vfjo (orq_o* __this, UnityEngine_Quaternion_o e, const MethodInfo* method);
+   [rcx+0x60] movups
+   [rdx+0x0] movups
+=== orq$$vhw RVA 0x12E8280 sig void orq__vhw (orq_o* __this, UnityEngine_Vector3_o e, UnityEngine_Quaternion_o i, const MethodInfo* method);
+   [r11+0x10] mov
+   [r11+0x18] mov
+   [rax+0x0] movups
+   [rax+0x8] mov
+   [rax+0x10] mov
+   [rax+0xb8] mov
+   [rax+0xe4] cmp
+   [rbx+0x14] movups
+   [rbx+0x60] movups
+   [rbx+0x70] movsd
+   [rbx+0x78] mov
+   [rdi+0x0] movups
+   [rsi+0x0] movsd
+   [rsi+0x8] mov
+   calls: 0x67b540, 0x67b880
+=== orq$$vfjq RVA 0xFA8460 sig UnityEngine_Vector3_o orq__vfjq (orq_o* __this, const MethodInfo* method);
+   [rcx+0x0] movsd
+   [rcx+0x8] mov
+   [rdx+0x54] movsd
+   [rdx+0x5c] mov
+=== orq$$vfjx RVA 0xD652A0 sig UnityEngine_Vector3_o orq__vfjx (orq_o* __this, const MethodInfo* method);
+   [rcx+0x0] movsd
+   [rcx+0x8] mov
+   [rdx+0x3c] movsd
+   [rdx+0x44] mov
+=== orq$$vfjl RVA 0xA724C0 sig void orq__vfjl (orq_o* __this, UnityEngine_Vector3_o e, const MethodInfo* method);
+   [rcx+0x24] movsd
+   [rcx+0x2c] mov
+   [rdx+0x0] movsd
+   [rdx+0x8] mov
+=== orq$$vfjt RVA 0x12E8080 sig void orq__vfjt (orq_o* __this, UnityEngine_Vector3_o e, const MethodInfo* method);
+   [rcx+0x70] movsd
+   [rcx+0x78] mov
+   [rdx+0x0] movsd
+   [rdx+0x8] mov
+=== orq$$.cctor RVA 0x12E7E10 sig void orq___cctor (const MethodInfo* method);
+   [rax+0xb8] mov
+   [rcx+0x0] movups
+   calls: 0x67b540
+=== orq$$vfjn RVA 0xAD7B20 sig UnityEngine_Vector3_o orq__vfjn (orq_o* __this, const MethodInfo* method);
+   [rcx+0x0] movsd
+   [rcx+0x8] mov
+   [rdx+0x30] movsd
+   [rdx+0x38] mov
+=== orq$$vfqg RVA 0x7D3110 sig float orq__vfqg (orq_o* __this, const MethodInfo* method);
+   [rcx+0x10] movss
+=== orq$$vfjv RVA 0xA724D0 sig UnityEngine_Vector3_o orq__vfjv (orq_o* __this, const MethodInfo* method);
+   [rcx+0x0] movsd
+   [rcx+0x8] mov
+   [rdx+0x24] movsd
+   [rdx+0x2c] mov
+=== orq$$vfjp RVA 0xD65230 sig void orq__vfjp (orq_o* __this, UnityEngine_Vector3_o e, const MethodInfo* method);
+   [rcx+0x3c] movsd
+   [rcx+0x44] mov
+   [rdx+0x0] movsd
+   [rdx+0x8] mov
+=== orq$$vfjb RVA 0x12E8030 sig UnityEngine_Quaternion_o orq__vfjb (orq_o* __this, const MethodInfo* method);
+   [rcx+0x0] movups
+   [rdx+0x60] movups
+=== orq$$xqy RVA 0x12E8460 sig void orq__xqy (orq_o* __this, UnityEngine_Vector3_o e, UnityEngine_Quaternion_o i, const MethodInfo* method);
+   [r11+0x10] mov
+   [r11+0x18] mov
+   [rax+0x0] movups
+   [rax+0x8] mov
+   [rax+0x10] mov
+   [rax+0xb8] mov
+   [rax+0xe4] cmp
+   [rbx+0x14] movups
+   [rbx+0x60] movups
+   [rbx+0x70] movsd
+   [rbx+0x78] mov
+   [rdi+0x0] movups
+   [rsi+0x0] movsd
+   [rsi+0x8] mov
+   calls: 0x67b540, 0x67b880
+=== orq$$vfjj RVA 0xFA8450 sig void orq__vfjj (orq_o* __this, UnityEngine_Vector3_o e, const MethodInfo* method);
+   [rcx+0x54] movsd
+   [rcx+0x5c] mov
+   [rdx+0x0] movsd
+   [rdx+0x8] mov
+=== orq$$vfjs RVA 0xAD7B10 sig void orq__vfjs (orq_o* __this, UnityEngine_Vector3_o e, const MethodInfo* method);
+   [rcx+0x30] movsd
+   [rcx+0x38] mov
+   [rdx+0x0] movsd
+   [rdx+0x8] mov
+=== orq$$vfjw RVA 0x12E8090 sig void orq__vfjw (orq_o* __this, UnityEngine_Vector3_o e, UnityEngine_Quaternion_o i, const MethodInfo* method);
+   [r11+0x10] mov
+   [r11+0x18] mov
+   [rax+0x0] movups
+   [rax+0x8] mov
+   [rax+0x10] mov
+   [rax+0xb8] mov
+   [rax+0xe4] cmp
+   [rbx+0x14] movups
+   [rbx+0x60] movups
+   [rbx+0x70] movsd
+   [rbx+0x78] mov
+   [rdi+0x0] movups
+   [rsi+0x0] movsd
+   [rsi+0x8] mov
+   calls: 0x67b540, 0x67b880
+=== orq$$vfji RVA 0x12E8060 sig UnityEngine_Quaternion_o orq__vfji (orq_o* __this, const MethodInfo* method);
+   [rcx+0x0] movups
+   [rdx+0x14] movups

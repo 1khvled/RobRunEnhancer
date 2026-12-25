@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RobRun</title>
+<style>
+/* ------------------------------------------------------------------ *
+ *  RobRun External - Elite Gaming Overlay (Neverlose / Skeet Style)  *
+ *  Precision fluid flexbox architecture. 100% auto-fitting.          *
+ * ------------------------------------------------------------------ */
+:root {
+  color-scheme: dark;
+  --accent: #00f0ff;
+  --accent-2: #3b82f6;
+  --accent-soft: rgba(0, 240, 255, 0.14);
+  --accent-faint: rgba(0, 240, 255, 0.05);
+  --accent-line: rgba(0, 240, 255, 0.35);
+  --accent-glow: rgba(0, 240, 255, 0.42);
+  --accent-ink: #04090e;
+  --bg-rgb: 8, 10, 15;
+  --ui-alpha: 0.92;
+  --rail: 136px;
+  --head-h: 36px;
+  --foot-h: 22px;
+  --card-bg: rgba(12, 15, 22, 0.94);
+  --card-border: rgba(255, 255, 255, 0.075);
+  --card-border-hover: rgba(255, 255, 255, 0.16);
+  --line-subtle: rgba(255, 255, 255, 0.035);
+  --text: #f0f3f8;
+  --text-muted: #8b97ab;
+  --text-faint: #556073;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  color: var(--text);
+  font: 11px/1.3 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+button, input, select, output { font: inherit; color: inherit; }
+input, select { user-select: text; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+.icon {
+  display: block;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Main Shell Container (100% Window Fit) ---------------------------- */
+#app {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: transparent;
+  background-image:
+    radial-gradient(1000px 600px at 0% 0%, var(--accent-faint), transparent 50%),
+    radial-gradient(800px 500px at 100% 100%, rgba(255, 255, 255, 0.015), transparent 50%),
+    linear-gradient(180deg, rgba(var(--bg-rgb), var(--ui-alpha)), rgba(var(--bg-rgb), calc(var(--ui-alpha) + 0.04)));
+  box-shadow: 0 24px 80px -10px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(36px) saturate(1.3);
+  -webkit-backdrop-filter: blur(36px) saturate(1.3);
+}
+
+#app::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 25%, var(--accent-2) 75%, transparent 100%);
+  opacity: 0.95;
+  filter: drop-shadow(0 0 5px var(--accent-glow));
+}
+
+/* Authentic Gaming Titlebar ---------------------------------------- */
+header#head {
+  position: relative;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 0 0 var(--head-h);
+  padding: 0 10px 0 12px;
+  border-bottom: 1px solid var(--line-subtle);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, transparent 100%);
+  cursor: grab;
+  touch-action: none;
+}
+header#head.dragging { cursor: grabbing; }
+
+.head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+  box-shadow: 0 0 8px -2px var(--accent-glow);
+}
+.brand-name {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.brand-tag {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 1px 4.5px;
+  border-radius: 3px;
+  background: var(--accent-faint);
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+}
+.brand-pulse {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--ok);
+  background: rgba(16, 185, 129, 0.1);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  margin-left: 2px;
+}
+.pulse-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 6px var(--ok);
+}
+
+.head-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 9px;
+  color: var(--text-faint);
+  letter-spacing: 0.06em;
+}
+
+.head-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.head-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 3px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.head-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--card-border-hover);
+  color: #fff;
+}
+.head-btn.primary {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+.head-btn.primary:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+.head-btn.close {
+  padding: 0 6px;
+  color: var(--text-muted);
+}
+.head-btn.close:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+}
+
+/* Body / Workspace ------------------------------------------------- */
+#body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Slim Left Navigation Rail ---------------------------------------- */
+aside#rail {
+  width: var(--rail);
+  flex: 0 0 var(--rail);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--line-subtle);
+  background: rgba(7, 9, 13, 0.95);
+  padding: 8px 6px 6px;
+}
+
+.rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.nav-category {
+  padding: 4px 8px 2px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.nav-category:not(:first-child) { margin-top: 6px; }
+
+nav button.nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+nav button.nav:hover {
+  background: rgba(255, 255, 255, 0.035);
+  color: #fff;
+}
+nav button.nav.active {
+  background: linear-gradient(90deg, var(--accent-soft) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border-color: rgba(0, 240, 255, 0.2);
+  color: #fff;
+  box-shadow: inset 0 0 10px -2px var(--accent-faint);
+}
+nav button.nav.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+nav button.nav svg {
+  color: var(--text-faint);
+  transition: color 0.12s;
+}
+nav button.nav:hover svg { color: var(--text); }
+nav button.nav.active svg {
+  color: var(--accent);
+  filter: drop-shadow(0 0 4px var(--accent-glow));
+}
+.nav-text {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rail-footer {
+  padding-top: 6px;
+  border-top: 1px solid var(--line-subtle);
+}
+.sys-card {
+  padding: 5px 7px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line-subtle);
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 8px;
+}
+.sys-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1.5;
+  color: var(--text-faint);
+}
+.sys-row b { color: var(--ok); font-weight: 600; }
+
+/* Main Content Workspace ------------------------------------------- */
+main#pages {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+section[role="tabpanel"] {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  animation: view-enter 0.12s ease-out;
+}
+section[hidden] { display: none !important; }
+
+/* Tactical Sub-Strip ----------------------------------------------- */
+.sub-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 18px;
+  margin-bottom: 6px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.sub-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.sub-active { color: #fff; font-weight: 800; }
+.sub-tag {
+  font-size: 7.5px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-faint);
+  border: 1px solid var(--accent-line);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+/* 2-Column Cheat Grid ---------------------------------------------- */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+.col-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+}
+
+/* GroupBox Card ---------------------------------------------------- */
+.groupbox {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
+  background: var(--card-bg);
+  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.12s;
+}
+.groupbox::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent) 0%, transparent 50%);
+  opacity: 0.65;
+}
+.groupbox:hover { border-color: var(--card-border-hover); }
+
+.gb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 9px;
+  border-bottom: 1px solid var(--line-subtle);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.015) 0%, transparent 100%);
+  flex: 0 0 24px;
+}
+.gb-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.gb-title svg { width: 11px; height: 11px; color: var(--accent); }
+.gb-tag {
+  font-size: 7.5px;
+  font-weight: 600;
+  color: var(--text-faint);
+  background: rgba(255, 255, 255, 0.035);
+  padding: 0.5px 4px;
+  border-radius: 2px;
+}
+
+.gb-body {
+  padding: 2px 0;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+/* Item Rows -------------------------------------------------------- */
+.item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 9px;
+  flex: 1;
+  max-height: 28px;
+  cursor: pointer;
+  transition: background 0.08s;
+}
+.item-row:hover { background: rgba(255, 255, 255, 0.025); }
+.item-row.static { cursor: default; }
+.item-row.static:hover { background: transparent; }
+
+.item-label {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.item-row:hover .item-label { color: #fff; }
+
+.row-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+/* Micro Switch Toggle ---------------------------------------------- */
+.sw-wrap {
+  position: relative;
+  width: 27px;
+  height: 14.5px;
+  flex: none;
+}
+.sw-wrap input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+.sw-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #12151d;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+  transition: all 0.14s ease;
+}
+.sw-track::after {
+  content: "";
+  position: absolute;
+  top: 1.5px;
+  left: 2px;
+  width: 9.5px;
+  height: 9.5px;
+  border-radius: 50%;
+  background: #7a869a;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.12s;
+}
+input[type=checkbox]:checked + .sw-track {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+input[type=checkbox]:checked + .sw-track::after {
+  transform: translateX(12.5px);
+  background: var(--accent-ink);
+}
+
+/* Inline Mini Color Swatch ----------------------------------------- */
+.mini-swatch {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  flex: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+.mini-swatch::-webkit-color-swatch-wrapper { padding: 0; }
+.mini-swatch::-webkit-color-swatch {
+  border: none;
+  border-radius: 2px;
+}
+.mini-swatch:hover {
+  border-color: #fff;
+  transform: scale(1.1);
+}
+
+/* Precision Slider Row --------------------------------------------- */
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2px 9px 3px;
+  flex: 1;
+  max-height: 34px;
+  cursor: default;
+}
+.slider-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.slider-val {
+  flex: none;
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 9px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  background: rgba(0, 0, 0, 0.45);
+  padding: 0.5px 5px;
+  border-radius: 2.5px;
+  border: 1px solid var(--line-subtle);
+}
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--pct, 50%), rgba(255, 255, 255, 0.08) var(--pct, 50%), rgba(255, 255, 255, 0.08) 100%);
+  outline: none;
+  cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 6px var(--accent-glow);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+/* Keybind & Select Controls ---------------------------------------- */
+.key-pill {
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.12s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.key-pill:hover, .key-pill.binding {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+.select-wrap {
+  position: relative;
+  width: 125px;
+}
+.select-wrap select {
+  width: 100%;
+  height: 20px;
+  padding: 0 18px 0 6px;
+  font-size: 10px;
+  font-weight: 500;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+.select-wrap select:focus { border-color: var(--accent); }
+.select-wrap svg {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 9px;
+  height: 9px;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+/* Info & Telemetry Lists ------------------------------------------- */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 3px 9px;
+  flex: 1;
+  min-height: 0;
+}
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  font-size: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+.info-row:last-child { border-bottom: none; }
+.info-key {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+}
+.info-val {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 1px 5px;
+  border-radius: 2.5px;
+  border: 1px solid var(--line-subtle);
+}
+.info-val.ok {
+  color: var(--ok);
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+.info-val.accent {
+  color: var(--accent);
+  background: var(--accent-faint);
+  border-color: var(--accent-line);
+}
+.info-hint {
+  font-size: 9.5px;
+  line-height: 1.35;
+  color: var(--text-muted);
+  padding: 5px 9px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.info-hint b { color: var(--accent); font-weight: 600; }
+
+kbd {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 8px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  display: inline-block;
+}
+
+/* Rarity Chips ----------------------------------------------------- */
+.chips-panel {
+  padding: 5px 9px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.chips-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 4px;
+}
+.chips-tools { display: flex; gap: 4px; }
+.chip-btn {
+  height: 17px;
+  padding: 0 5px;
+  font-size: 8px;
+  font-weight: 600;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.chip-btn:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+.chips-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2.5px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 9px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.1s;
+}
+.chip input { display: none; }
+.chip-dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: var(--tier);
+  box-shadow: 0 0 4px var(--tier);
+  opacity: 0.45;
+  transition: all 0.12s;
+}
+.chip:has(input:checked) {
+  border-color: var(--tier);
+  background: var(--tier-bg);
+  color: #fff;
+  font-weight: 600;
+}
+.chip:has(input:checked) .chip-dot { opacity: 1; transform: scale(1.2); }
+
+/* Scale Chips ---------------------------------------------------- */
+.scale-chips {
+  display: flex;
+  gap: 3px;
+}
+.scale-chip {
+  height: 20px;
+  padding: 0 6px;
+  font-size: 8.5px;
+  font-weight: 600;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--card-border);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.scale-chip:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.scale-chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+/* Theme Presets & Color Schemes ------------------------------------ */
+.theme-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 5px 9px;
+  flex: 1;
+  align-content: space-evenly;
+}
+.theme-tile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: all 0.1s;
+}
+.theme-tile:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--card-border-hover);
+}
+.theme-tile[data-active="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 8px -2px var(--accent-glow);
+}
+.theme-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 5px currentColor;
+}
+.theme-name {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.color-schemes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 5px 9px;
+  flex: 1;
+  align-content: space-evenly;
+}
+.scheme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: all 0.1s;
+  text-align: left;
+}
+.scheme-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--card-border-hover);
+}
+.scheme-strip {
+  display: flex;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.scheme-strip span { flex: 1; height: 100%; }
+.scheme-name {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.swatch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 9px;
+  flex: 1;
+  max-height: 28px;
+}
+.swatch-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.swatch-hex {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 8.5px;
+  color: var(--text-faint);
+}
+
+/* Footer Status Bar ------------------------------------------------ */
+footer#foot {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 var(--foot-h);
+  padding: 0 10px;
+  border-top: 1px solid var(--line-subtle);
+  background: rgba(6, 8, 12, 0.95);
+  font-size: 8.5px;
+  color: var(--text-faint);
+}
+.foot-keys {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.foot-keys span {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.foot-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.foot-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 5px var(--ok);
+}
+
+/* Toast Notifications ---------------------------------------------- */
+#toast {
+  position: fixed;
+  bottom: 28px;
+  right: 14px;
+  z-index: 100;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: rgba(10, 14, 20, 0.96);
+  border: 1px solid var(--accent);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8), 0 0 12px var(--accent-glow);
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: all 0.16s ease;
+}
+#toast.show { opacity: 1; transform: translateY(0); }
+
+/* Quick Search Overlay (Ctrl+K) ----------------------------------- */
+#palette {
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  width: 440px;
+  max-height: 320px;
+  z-index: 90;
+  border: 1px solid var(--card-border-hover);
+  border-radius: 6px;
+  background: rgba(10, 13, 19, 0.98);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 20px -6px var(--accent-glow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -6px);
+  transition: all 0.12s ease;
+  display: flex;
+  flex-direction: column;
+}
+#palette.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+.palette-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line-subtle);
+  background: rgba(0, 0, 0, 0.2);
+}
+.palette-head input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 11px;
+  color: #fff;
+}
+.palette-head input::placeholder { color: var(--text-faint); }
+#paletteList {
+  overflow-y: auto;
+  padding: 4px;
+  max-height: 260px;
+}
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  font-size: 10.5px;
+}
+.result:hover, .result[data-active="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: #fff;
+}
+.result-meta {
+  font-size: 8px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+}
+
+@keyframes view-enter {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- Vector Symbols -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16.2 16.2 4.3 4.3"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3.5v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4 17.5V20h16v-2.5"/></symbol>
+  <symbol id="i-load" viewBox="0 0 24 24"><path d="M12 14V3.5"/><path d="M7.5 8 12 3.5 16.5 8"/><path d="M4 17.5V20h16v-2.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M17.6 14.2A6 6 0 0 1 21 20"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M7.2 4h9.6L21 9.2 12 21 3 9.2 7.2 4Z"/><path d="M3 9.2h18M9 4l3 17 3-17"/></symbol>
+  <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><circle cx="12" cy="12" r="1.4"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18h1.4a2 2 0 0 0 1.5-3.3 1.8 1.8 0 0 1 1.3-3h1.9A2.9 2.9 0 0 0 21 11.9 9 9 0 0 0 12 3Z"/><circle cx="7.6" cy="10.2" r="1"/><circle cx="9.7" cy="6.6" r="1"/><circle cx="14.3" cy="6.6" r="1"/><circle cx="17" cy="10.2" r="1"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.6 4.6L18 9.2l-4.4 1.6L12 15.4l-1.6-4.6L6 9.2l4.4-1.6L12 3Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.2c0 4.4 2.9 7.7 7 9.8 4.1-2.1 7-5.4 7-9.8V6l-7-3Z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="m5.5 15-1-3.7L6.8 6h10.4l2.3 5.3-1 3.7"/><path d="M4 15h16v4H4z"/><path d="M7 19v1.5M17 19v1.5"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M4 16 16 4l4 4L8 20l-4-4Z"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 5h14M12 5v14M8.5 19h7"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-dial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m12 12 4-4"/><circle cx="12" cy="12" r="1.3"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="m12 12 7-7"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h.01M11 9h.01M15 9h.01M17 9h.01M7 13h.01M17 13h.01M9 13h6"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2"/><path d="M9 9h6v6H9zM9 2v3.5M15 2v3.5M9 18.5V22M15 18.5V22M2 9h3.5M2 15h3.5M18.5 9H22M18.5 15H22"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="12 4 15 12 12 20 9 12"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h2v4h-2"/></symbol>
+</svg>
+
+  <!-- Authentic Gaming Header -->
+  <header id="head">
+    <div class="head-left">
+      <div class="brand-logo" aria-hidden="true"><svg class="icon"><use href="#i-crosshair"/></svg></div>
+      <span class="brand-name">RobRun</span>
+      <span class="brand-tag">EXT</span>
+      <span class="brand-pulse"><span class="pulse-dot"></span>ACTIVE</span>
+    </div>
+
+    <div class="head-center">ROBRUN // ULTIMATE DIRECT3D 11 OVERLAY</div>
+
+    <div class="head-right">
+      <button class="head-btn" id="searchBtn" type="button" title="Quick Search (Ctrl+K)"><svg class="icon"><use href="#i-search"/></svg><span>Ctrl+K</span></button>
+      <button class="head-btn primary" id="saveTop" type="button" title="Save INI Profile"><svg class="icon"><use href="#i-save"/></svg><span>SAVE</span></button>
+      <button class="head-btn" id="loadTop" type="button" title="Reload INI Profile"><svg class="icon"><use href="#i-load"/></svg><span>LOAD</span></button>
+      <button class="head-btn close" id="close" type="button" title="Close Overlay"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+  </header>
+
+  <!-- Body -->
+  <div id="body">
+    <!-- Slim Left Navigation Rail -->
+    <aside id="rail">
+      <div class="rail-nav">
+        <span class="nav-category">Modules</span>
+        <nav role="tablist">
+          <button class="nav active" data-tab="visuals" role="tab" aria-selected="true" type="button">
+            <svg class="icon"><use href="#i-users"/></svg>
+            <span class="nav-text">Visuals</span>
+          </button>
+          <button class="nav" data-tab="aim" role="tab" aria-selected="false" type="button">
+            <svg class="icon"><use href="#i-crosshair"/></svg>
+            <span class="nav-text">Aimbot</span>
+          </button>
+          <button class="nav" data-tab="world" role="tab" aria-selected="false" type="button">
+            <svg class="icon"><use href="#i-gem"/></svg>
+            <span class="nav-text">World</span>
+          </button>
+          <span class="nav-category">Config</span>
+          <button class="nav" data-tab="colors" role="tab" aria-selected="false" type="button">
+            <svg class="icon"><use href="#i-palette"/></svg>
+            <span class="nav-text">Colors</span>
+          </button>
+          <button class="nav" data-tab="settings" role="tab" aria-selected="false" type="button">
+            <svg class="icon"><use href="#i-sparkle"/></svg>
+            <span class="nav-text">Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="rail-footer">
+        <div class="sys-card">
+          <div class="sys-row"><span>STATUS</span><b>ONLINE</b></div>
+          <div class="sys-row"><span>DRIVER</span><b>PASSIVE</b></div>
+          <div class="sys-row"><span>MENU</span><b>[F1]</b></div>
+        </div>
+      </div>
+    </aside>
+
+    <main id="pages">
+      <!-- 1. VISUALS -->
+      <section id="visuals" role="tabpanel">
+        <div class="sub-strip">
+          <div class="sub-left">
+            <span>OVERLAY</span><span style="opacity:0.4">/</span><span class="sub-active">VISUALS</span>
+          </div>
+          <span class="sub-tag">ESP &amp; ENTITIES</span>
+        </div>
+
+        <div class="columns">
+          <!-- Left Column -->
+          <div class="col-stack">
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-shield"/></svg>General Filters</span>
+                <span class="gb-tag">ESP</span>
+              </div>
+              <div class="gb-body">
+                <label class="item-row"><span class="item-label">Enable overlay</span><span class="sw-wrap"><input type="checkbox" data-key="enabled" checked><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Show own character</span><span class="sw-wrap"><input type="checkbox" data-key="show_self"><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Clan members</span><span class="sw-wrap"><input type="checkbox" data-key="show_clan" checked><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Police coworkers</span><span class="sw-wrap"><input type="checkbox" data-key="show_police" checked><span class="sw-track"></span></span></label>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-car"/></svg>Vehicles</span>
+                <span class="gb-tag">Transport</span>
+              </div>
+              <div class="gb-body">
+                <label class="item-row"><span class="item-label">Vehicle chams model</span><span class="sw-wrap"><input type="checkbox" data-key="vehicle_chams"><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Vehicle world markers</span><span class="sw-wrap"><input type="checkbox" data-key="show_vehicle_markers"><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Vehicle occupants</span><span class="sw-wrap"><input type="checkbox" data-key="show_vehicle_occupants"><span class="sw-track"></span></span></label>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-ruler"/></svg>Distance Limits &amp; Stroke</span>
+                <span class="gb-tag">Distance</span>
+              </div>
+              <div class="gb-body">
+                <label class="slider-row">
+                  <span class="slider-top"><span class="item-label">Max ESP distance</span><output class="slider-val"></output></span>
+                  <input type="range" min="0" max="2000" step="10" value="300" data-key="max_distance" data-scale="100" data-unit=" m">
+                </label>
+                <label class="slider-row">
+                  <span class="slider-top"><span class="item-label">Skeleton distance</span><output class="slider-val"></output></span>
+                  <input type="range" min="0" max="2000" step="10" value="150" data-key="skel_distance" data-scale="100" data-unit=" m">
+                </label>
+                <label class="slider-row">
+                  <span class="slider-top"><span class="item-label">Line thickness</span><output class="slider-val"></output></span>
+                  <input type="range" min="1" max="4" step="1" value="1" data-key="line_w" data-unit=" px">
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="col-stack">
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-layers"/></svg>Visual Styles</span>
+                <span class="gb-tag">Rendering</span>
+              </div>
+              <div class="gb-body">
+                <label class="item-row">
+                  <span class="item-label">2D Bounding boxes</span>
+                  <div class="row-tools">
+                    <input type="color" data-color="0" class="mini-swatch" value="#56a8ff" title="Marker Color">
+                    <span class="sw-wrap"><input type="checkbox" data-key="show_box" checked><span class="sw-track"></span></span>
+                  </div>
+                </label>
+                <label class="item-row">
+                  <span class="item-label">Bone skeleton</span>
+                  <div class="row-tools">
+                    <input type="color" data-color="0" class="mini-swatch" value="#56a8ff" title="Skeleton Color">
+                    <span class="sw-wrap"><input type="checkbox" data-key="show_skeleton" checked><span class="sw-track"></span></span>
+                  </div>
+                </label>
+                <label class="item-row">
+                  <span class="item-label">Head marker</span>
+                  <div class="row-tools">
+                    <input type="color" data-color="0" class="mini-swatch" value="#56a8ff" title="Head Color">
+                    <span class="sw-wrap"><input type="checkbox" data-key="show_head" checked><span class="sw-track"></span></span>
+                  </div>
+                </label>
+                <label class="item-row"><span class="item-label">Player chams</span><span class="sw-wrap"><input type="checkbox" data-key="cham_on"><span class="sw-track"></span></span></label>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-type"/></svg>Text Labels</span>
+                <span class="gb-tag">Tags</span>
+              </div>
+              <div class="gb-body">
+                <label class="item-row">
+                  <span class="item-label">Player name</span>
+                  <div class="row-tools">
+                    <input type="color" data-color="6" class="mini-swatch" value="#ffffff" title="Name Color">
+                    <span class="sw-wrap"><input type="checkbox" data-key="show_name" checked><span class="sw-track"></span></span>
+                  </div>
+                </label>
+                <label class="item-row">
+                  <span class="item-label">Held weapon</span>
+                  <div class="row-tools">
+                    <input type="color" data-color="7" class="mini-swatch" value="#ffffff" title="Weapon Color">
+                    <span class="sw-wrap"><input type="checkbox" data-key="show_weapon" checked><span class="sw-track"></span></span>
+                  </div>
+                </label>
+                <label class="item-row">
+                  <span class="item-label">Distance readout</span>
+                  <div class="row-tools">
+                    <input type="color" data-color="8" class="mini-swatch" value="#ffffff" title="Distance Color">
+                    <span class="sw-wrap"><input type="checkbox" data-key="show_distance" checked><span class="sw-track"></span></span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-shield"/></svg>Status &amp; Vitality</span>
+                <span class="gb-tag">Vitals</span>
+              </div>
+              <div class="gb-body">
+                <label class="item-row">
+                  <span class="item-label">Armor bar</span>
+                  <div class="row-tools">
+                    <input type="color" data-color="9" class="mini-swatch" value="#ffffff" title="Armor Color">
+                    <span class="sw-wrap"><input type="checkbox" data-key="show_armor" checked><span class="sw-track"></span></span>
+                  </div>
+                </label>
+                <label class="item-row"><span class="item-label">Crouch state</span><span class="sw-wrap"><input type="checkbox" data-key="show_crouch"><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Health text</span><span class="sw-wrap"><input type="checkbox" data-key="show_health"><span class="sw-track"></span></span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. AIMBOT -->
+      <section id="aim" role="tabpanel" hidden>
+        <div class="sub-strip">
+          <div class="sub-left">
+            <span>OVERLAY</span><span style="opacity:0.4">/</span><span class="sub-active">AIMBOT</span>
+          </div>
+          <span class="sub-tag">ASSISTANCE</span>
+        </div>
+
+        <div class="columns">
+          <!-- Left Column -->
+          <div class="col-stack">
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-crosshair"/></svg>Target Acquisition</span>
+                <span class="gb-tag">Aimbot</span>
+              </div>
+              <div class="gb-body">
+                <label class="item-row">
+                  <span class="item-label">Aim assist active</span>
+                  <div class="row-tools">
+                    <button class="key-pill" id="bind" type="button" title="Click to bind key">Alt</button>
+                    <span class="sw-wrap"><input type="checkbox" data-key="aa_on"><span class="sw-track"></span></span>
+                  </div>
+                </label>
+                <label class="item-row">
+                  <span class="item-label">Draw FOV circle</span>
+                  <div class="row-tools">
+                    <input type="color" data-color="14" class="mini-swatch" value="#dcdcdc" title="Aim Circle Color">
+                    <span class="sw-wrap"><input type="checkbox" data-key="aa_show_fov" checked><span class="sw-track"></span></span>
+                  </div>
+                </label>
+                <label class="item-row"><span class="item-label">Visible only (LOS check)</span><span class="sw-wrap"><input type="checkbox" data-key="aa_los_on"><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Prioritize closest target</span><span class="sw-wrap"><input type="checkbox" data-key="aa_closest_first"><span class="sw-track"></span></span></label>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-shield"/></svg>Target Restrictions</span>
+                <span class="gb-tag">Filter</span>
+              </div>
+              <div class="gb-body">
+                <label class="item-row"><span class="item-label">Target clan members</span><span class="sw-wrap"><input type="checkbox" data-key="aa_target_clan"><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Target police coworkers</span><span class="sw-wrap"><input type="checkbox" data-key="aa_target_police"><span class="sw-track"></span></span></label>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-cpu"/></svg>Engine Telemetry</span>
+                <span class="gb-tag">Kernel</span>
+              </div>
+              <div class="info-list">
+                <div class="info-row"><span class="info-key">Interpolation</span><span class="info-val accent">Linear Vector</span></div>
+                <div class="info-row"><span class="info-key">Visibility Engine</span><span class="info-val ok">Driver Raycast</span></div>
+                <div class="info-row"><span class="info-key">Safety Cutoff</span><span class="info-val">On-Dead Release</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="col-stack">
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-dial"/></svg>Activation &amp; Mechanics</span>
+                <span class="gb-tag">Binds</span>
+              </div>
+              <div class="gb-body">
+                <div class="item-row static">
+                  <span class="item-label">Target joint group</span>
+                  <div class="select-wrap">
+                    <select data-key="aa_bone">
+                      <option value="0">Head</option>
+                      <option value="1">Neck &amp; shoulders</option>
+                      <option value="2">Chest &amp; spine</option>
+                      <option value="3">Pelvis &amp; hips</option>
+                      <option value="4">Closest body joint</option>
+                      <option value="5">Arms</option>
+                      <option value="6">Legs</option>
+                      <option value="7">Face</option>
+                      <option value="8">Hands &amp; fingers</option>
+                      <option value="9">Feet &amp; toes</option>
+                    </select>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4"/></svg>
+                  </div>
+                </div>
+                <label class="slider-row">
+                  <span class="slider-top"><span class="item-label">Max engagement range</span><output class="slider-val"></output></span>
+                  <input type="range" min="0" max="1000" step="10" value="0" data-key="aa_dist" data-unit=" m">
+                </label>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-ruler"/></svg>Smoothing &amp; Calibration</span>
+                <span class="gb-tag">Precision</span>
+              </div>
+              <div class="gb-body">
+                <label class="slider-row">
+                  <span class="slider-top"><span class="item-label">FOV circle radius</span><output class="slider-val"></output></span>
+                  <input type="range" min="30" max="600" step="5" value="150" data-key="aa_fov_px" data-unit=" px">
+                </label>
+                <label class="slider-row">
+                  <span class="slider-top"><span class="item-label">Aim smoothing</span><output class="slider-val"></output></span>
+                  <input type="range" min="1" max="10" step="1" value="5" data-key="aa_smooth">
+                </label>
+                <label class="slider-row">
+                  <span class="slider-top"><span class="item-label">Mouse calibration</span><output class="slider-val"></output></span>
+                  <input type="range" min="10" max="2000" step="1" value="100" data-key="aa_aim_cal">
+                </label>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-info"/></svg>Calibration Guide</span>
+                <span class="gb-tag">Tips</span>
+              </div>
+              <div class="info-hint">
+                <b>Smoothing (1-10):</b> Lower values snap instantly; higher values humanize tracking.<br>
+                <b>Calibration:</b> Fine-tunes angular mouse delta scaling for your sensitivity.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <!-- 3. WORLD & LOOT -->
+      <section id="world" role="tabpanel" hidden>
+        <div class="sub-strip">
+          <div class="sub-left">
+            <span>OVERLAY</span><span style="opacity:0.4">/</span><span class="sub-active">WORLD</span>
+          </div>
+          <span class="sub-tag">LOOT &amp; RADAR</span>
+        </div>
+
+        <div class="columns">
+          <!-- Left Column -->
+          <div class="col-stack">
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-box"/></svg>Item Sources</span>
+                <span class="gb-tag">World</span>
+              </div>
+              <div class="gb-body">
+                <label class="item-row"><span class="item-label">Loose ground items</span><span class="sw-wrap"><input type="checkbox" data-key="show_loot"><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Resource loot nodes</span><span class="sw-wrap"><input type="checkbox" data-key="show_loot_nodes"><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Storage containers &amp; safes</span><span class="sw-wrap"><input type="checkbox" data-key="show_containers"><span class="sw-track"></span></span></label>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-car"/></svg>Access &amp; Drops</span>
+                <span class="gb-tag">Entities</span>
+              </div>
+              <div class="gb-body">
+                <label class="item-row"><span class="item-label">Doors &amp; keycard access</span><span class="sw-wrap"><input type="checkbox" data-key="show_doors"><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Player dropped loot</span><span class="sw-wrap"><input type="checkbox" data-key="show_dropped_loot"><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Vehicle loot</span><span class="sw-wrap"><input type="checkbox" data-key="show_vehicle_loot"><span class="sw-track"></span></span></label>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-shield"/></svg>Loot Filter Modes</span>
+                <span class="gb-tag">Culling</span>
+              </div>
+              <div class="info-list">
+                <div class="info-row"><span class="info-key">Loot ESP Distance</span><span class="info-val accent">Sync Max ESP (300m)</span></div>
+                <div class="info-row"><span class="info-key">Empty Containers</span><span class="info-val ok">Auto-Culled</span></div>
+                <div class="info-row"><span class="info-key">Keycard Doors</span><span class="info-val">Distance &amp; Lock Status</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="col-stack">
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-gem"/></svg>Rarity Tier Filter</span>
+                <span class="gb-tag">Tiers</span>
+              </div>
+              <div class="chips-panel">
+                <div class="chips-header">
+                  <span>Active Tiers</span>
+                  <div class="chips-tools">
+                    <button type="button" class="chip-btn" id="lootAll">Select All</button>
+                    <button type="button" class="chip-btn" id="lootNone">Clear</button>
+                  </div>
+                </div>
+                <div class="chips-grid">
+                  <label class="chip" style="--tier:#94a3b8;--tier-bg:rgba(148,163,184,0.18)">
+                    <input type="checkbox" data-key="loot_tier_none" checked><span class="chip-dot"></span>No Rarity
+                  </label>
+                  <label class="chip" style="--tier:#e2e8f0;--tier-bg:rgba(226,232,240,0.18)">
+                    <input type="checkbox" data-key="loot_tier_common" checked><span class="chip-dot"></span>Common
+                  </label>
+                  <label class="chip" style="--tier:#10b981;--tier-bg:rgba(16,185,129,0.18)">
+                    <input type="checkbox" data-key="loot_tier_uncommon" checked><span class="chip-dot"></span>Uncommon
+                  </label>
+                  <label class="chip" style="--tier:#3b82f6;--tier-bg:rgba(59,130,246,0.18)">
+                    <input type="checkbox" data-key="loot_tier_rare" checked><span class="chip-dot"></span>Rare
+                  </label>
+                  <label class="chip" style="--tier:#a855f7;--tier-bg:rgba(168,85,247,0.18)">
+                    <input type="checkbox" data-key="loot_tier_epic" checked><span class="chip-dot"></span>Epic
+                  </label>
+                  <label class="chip" style="--tier:#f59e0b;--tier-bg:rgba(245,158,11,0.18)">
+                    <input type="checkbox" data-key="loot_tier_legendary" checked><span class="chip-dot"></span>Legendary
+                  </label>
+                  <label class="chip" style="--tier:#f43f5e;--tier-bg:rgba(244,63,94,0.18)">
+                    <input type="checkbox" data-key="loot_tier_exotic" checked><span class="chip-dot"></span>Exotic
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-radar"/></svg>Tactical 2D Radar</span>
+                <span class="gb-tag">HUD</span>
+              </div>
+              <div class="gb-body">
+                <label class="item-row"><span class="item-label">Enable tactical radar</span><span class="sw-wrap"><input type="checkbox" data-key="radar_on" checked><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Include world markers</span><span class="sw-wrap"><input type="checkbox" data-key="radar_world"><span class="sw-track"></span></span></label>
+                <label class="slider-row">
+                  <span class="slider-top"><span class="item-label">Radar range</span><output class="slider-val"></output></span>
+                  <input type="range" min="25" max="500" step="5" value="150" data-key="radar_range" data-unit=" m">
+                </label>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-compass"/></svg>Radar Layout &amp; HUD</span>
+                <span class="gb-tag">Anchor</span>
+              </div>
+              <div class="info-list">
+                <div class="info-row"><span class="info-key">Screen Position</span><span class="info-val">Top Right (180px)</span></div>
+                <div class="info-row"><span class="info-key">Direction Tracking</span><span class="info-val ok">North Aligned</span></div>
+                <div class="info-row"><span class="info-key">Entity Sweep Rate</span><span class="info-val accent">60 Hz Sync</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. COLORS -->
+      <section id="colors" role="tabpanel" hidden>
+        <div class="sub-strip">
+          <div class="sub-left">
+            <span>OVERLAY</span><span style="opacity:0.4">/</span><span class="sub-active">COLORS</span>
+          </div>
+          <span class="sub-tag">PALETTES</span>
+        </div>
+
+        <div class="columns">
+          <!-- Left Column -->
+          <div class="col-stack">
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-palette"/></svg>Entity Markers</span>
+                <span class="gb-tag">Markers</span>
+              </div>
+              <div class="gb-body">
+                <div class="swatch-row">
+                  <div class="swatch-info"><span class="item-label">Default marker</span><span class="swatch-hex">#56A8FF</span></div>
+                  <input type="color" value="#56a8ff" data-color="0" class="mini-swatch">
+                </div>
+                <div class="swatch-row">
+                  <div class="swatch-info"><span class="item-label">Downed player</span><span class="swatch-hex">#FFFFFF</span></div>
+                  <input type="color" value="#ffffff" data-color="5" class="mini-swatch">
+                </div>
+                <div class="swatch-row">
+                  <div class="swatch-info"><span class="item-label">Name text</span><span class="swatch-hex">#FFFFFF</span></div>
+                  <input type="color" value="#ffffff" data-color="6" class="mini-swatch">
+                </div>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-type"/></svg>Labels &amp; Aim Reticle</span>
+                <span class="gb-tag">HUD &amp; Aim</span>
+              </div>
+              <div class="gb-body">
+                <div class="swatch-row">
+                  <div class="swatch-info"><span class="item-label">Weapon text</span><span class="swatch-hex">#FFFFFF</span></div>
+                  <input type="color" value="#ffffff" data-color="7" class="mini-swatch">
+                </div>
+                <div class="swatch-row">
+                  <div class="swatch-info"><span class="item-label">Distance text</span><span class="swatch-hex">#FFFFFF</span></div>
+                  <input type="color" value="#ffffff" data-color="8" class="mini-swatch">
+                </div>
+                <div class="swatch-row">
+                  <div class="swatch-info"><span class="item-label">Armor text</span><span class="swatch-hex">#FFFFFF</span></div>
+                  <input type="color" value="#ffffff" data-color="9" class="mini-swatch">
+                </div>
+                <div class="swatch-row">
+                  <div class="swatch-info"><span class="item-label">Aim FOV circle</span><span class="swatch-hex">#DCDCDC</span></div>
+                  <input type="color" value="#dcdcdc" data-color="14" class="mini-swatch">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="col-stack">
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-palette"/></svg>Color Presets</span>
+                <span class="gb-tag">1-Click</span>
+              </div>
+              <div class="color-schemes">
+                <button type="button" class="scheme-card" id="csCyber">
+                  <div class="scheme-strip">
+                    <span style="background:#00F0FF"></span><span style="background:#FF0055"></span><span style="background:#FFE600"></span><span style="background:#00FF66"></span>
+                  </div>
+                  <span class="scheme-name">Neon Cyber</span>
+                </button>
+                <button type="button" class="scheme-card" id="csIce">
+                  <div class="scheme-strip">
+                    <span style="background:#38BDF8"></span><span style="background:#94A3B8"></span><span style="background:#BAE6FD"></span><span style="background:#0284C7"></span>
+                  </div>
+                  <span class="scheme-name">Glacier Ice</span>
+                </button>
+                <button type="button" class="scheme-card" id="csViper">
+                  <div class="scheme-strip">
+                    <span style="background:#EF4444"></span><span style="background:#F97316"></span><span style="background:#FCA5A5"></span><span style="background:#DC2626"></span>
+                  </div>
+                  <span class="scheme-name">Crimson Threat</span>
+                </button>
+                <button type="button" class="scheme-card" id="csViolet">
+                  <div class="scheme-strip">
+                    <span style="background:#A855F7"></span><span style="background:#EC4899"></span><span style="background:#C084FC"></span><span style="background:#9333EA"></span>
+                  </div>
+                  <span class="scheme-name">Royal Violet</span>
+                </button>
+                <button type="button" class="scheme-card" id="csEmerald">
+                  <div class="scheme-strip">
+                    <span style="background:#10B981"></span><span style="background:#F59E0B"></span><span style="background:#34D399"></span><span style="background:#059669"></span>
+                  </div>
+                  <span class="scheme-name">Cyber Emerald</span>
+                </button>
+                <button type="button" class="scheme-card" id="csClassic">
+                  <div class="scheme-strip">
+                    <span style="background:#56A8FF"></span><span style="background:#FFFFFF"></span><span style="background:#FFFFFF"></span><span style="background:#DCDCDC"></span>
+                  </div>
+                  <span class="scheme-name">Default Stock</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-shield"/></svg>In-Game Role Overrides</span>
+                <span class="gb-tag">Reference</span>
+              </div>
+              <div class="info-list">
+                <div class="info-row"><span class="info-key"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#5AAAFF;"></span>Police Units</span><span class="info-val" style="color:#5AAAFF">#5AAAFF</span></div>
+                <div class="info-row"><span class="info-key"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF5656;"></span>Robber Teams</span><span class="info-val" style="color:#FF5656">#FF5656</span></div>
+                <div class="info-row"><span class="info-key"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#DCDCDC;"></span>Civilians / Hubbers</span><span class="info-val" style="color:#DCDCDC">#DCDCDC</span></div>
+                <div class="info-row"><span class="info-key"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#DA99FF;"></span>Clan Allies</span><span class="info-val" style="color:#DA99FF">#DA99FF</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SETTINGS / APPEARANCE -->
+      <section id="settings" role="tabpanel" hidden>
+        <div class="sub-strip">
+          <div class="sub-left">
+            <span>OVERLAY</span><span style="opacity:0.4">/</span><span class="sub-active">SETTINGS</span>
+          </div>
+          <span class="sub-tag">CONFIGURATION</span>
+        </div>
+
+        <div class="columns">
+          <!-- Left Column -->
+          <div class="col-stack">
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-sparkle"/></svg>Accent Theme Presets</span>
+                <span class="gb-tag">Themes</span>
+              </div>
+              <div class="theme-grid">
+                <button type="button" class="theme-tile" data-accent="#00f0ff" data-bg="#080a0f">
+                  <span class="theme-dot" style="background:#00f0ff;color:#00f0ff"></span>
+                  <span class="theme-name">Neon Cyan</span>
+                </button>
+                <button type="button" class="theme-tile" data-accent="#3b82f6" data-bg="#090d16">
+                  <span class="theme-dot" style="background:#3b82f6;color:#3b82f6"></span>
+                  <span class="theme-name">Cobalt Blue</span>
+                </button>
+                <button type="button" class="theme-tile" data-accent="#10b981" data-bg="#08140f">
+                  <span class="theme-dot" style="background:#10b981;color:#10b981"></span>
+                  <span class="theme-name">Cyber Emerald</span>
+                </button>
+                <button type="button" class="theme-tile" data-accent="#8b5cf6" data-bg="#0e0a18">
+                  <span class="theme-dot" style="background:#8b5cf6;color:#8b5cf6"></span>
+                  <span class="theme-name">Royal Violet</span>
+                </button>
+                <button type="button" class="theme-tile" data-accent="#ef4444" data-bg="#16080a">
+                  <span class="theme-dot" style="background:#ef4444;color:#ef4444"></span>
+                  <span class="theme-name">Crimson Blood</span>
+                </button>
+                <button type="button" class="theme-tile" data-accent="#f59e0b" data-bg="#140f06">
+                  <span class="theme-dot" style="background:#f59e0b;color:#f59e0b"></span>
+                  <span class="theme-name">Solar Amber</span>
+                </button>
+                <button type="button" class="theme-tile" data-accent="#f43f5e" data-bg="#160810">
+                  <span class="theme-dot" style="background:#f43f5e;color:#f43f5e"></span>
+                  <span class="theme-name">Neon Rose</span>
+                </button>
+                <button type="button" class="theme-tile" data-accent="#94a3b8" data-bg="#0f172a">
+                  <span class="theme-dot" style="background:#94a3b8;color:#94a3b8"></span>
+                  <span class="theme-name">Titanium Slate</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-palette"/></svg>Custom Acrylic Glass</span>
+                <span class="gb-tag">Styling</span>
+              </div>
+              <div class="gb-body">
+                <div class="swatch-row">
+                  <div class="swatch-info"><span class="item-label">Accent glow color</span><span class="swatch-hex" id="accentHex">#00F0FF</span></div>
+                  <input type="color" id="accentPicker" value="#00f0ff" class="mini-swatch">
+                </div>
+                <div class="swatch-row">
+                  <div class="swatch-info"><span class="item-label">Window background tint</span><span class="swatch-hex" id="bgHex">#080A0F</span></div>
+                  <input type="color" id="bgPicker" value="#080a0f" class="mini-swatch">
+                </div>
+                <label class="slider-row">
+                  <span class="slider-top"><span class="item-label">Menu opacity</span><output class="slider-val"></output></span>
+                  <input type="range" min="20" max="100" step="1" value="90" data-key="ui_opacity" data-unit="%">
+                </label>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-ruler"/></svg>UI Scaling &amp; Sizing</span>
+                <span class="gb-tag">Display</span>
+              </div>
+              <div class="gb-body">
+                <div class="item-row static" style="gap:5px;">
+                  <span class="item-label">Zoom Scale</span>
+                  <div class="scale-chips" id="scaleChips">
+                    <button type="button" class="scale-chip active" data-zoom="1">100%</button>
+                    <button type="button" class="scale-chip" data-zoom="0.9">90%</button>
+                    <button type="button" class="scale-chip" data-zoom="0.8">80%</button>
+                    <button type="button" class="scale-chip" data-zoom="1.1">110%</button>
+                  </div>
+                </div>
+                <div class="info-row"><span class="info-key">DPI Awareness</span><span class="info-val ok">Per-Monitor V2</span></div>
+                <div class="info-row"><span class="info-key">Viewport Auto-Fit</span><span class="info-val accent">Fluid 100%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="col-stack">
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-save"/></svg>Profile &amp; Configuration</span>
+                <span class="gb-tag">INI</span>
+              </div>
+              <div class="gb-body">
+                <div class="item-row static">
+                  <span class="item-label">Active Config File</span>
+                  <span style="font-family:monospace;font-size:10px;color:var(--accent);">RobRun.ini</span>
+                </div>
+                <div class="item-row static">
+                  <span class="item-label">Auto-save on exit</span>
+                  <span class="info-val ok" style="font-size:8.5px;">ENABLED</span>
+                </div>
+                <div class="item-row static" style="gap:6px;padding:4px 9px;">
+                  <button type="button" class="head-btn primary" id="saveAlt" style="flex:1;height:24px;justify-content:center;">Save RobRun.ini</button>
+                  <button type="button" class="head-btn" id="loadAlt" style="flex:1;height:24px;justify-content:center;">Reload INI</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-keyboard"/></svg>Keyboard Hotkeys</span>
+                <span class="gb-tag">Controls</span>
+              </div>
+              <div class="info-list">
+                <div class="info-row"><span class="info-key"><kbd>F1</kbd> Menu Toggle</span><span class="info-val accent">Show / Hide UI</span></div>
+                <div class="info-row"><span class="info-key"><kbd>INS</kbd> ESP Toggle</span><span class="info-val ok">Master Switch</span></div>
+                <div class="info-row"><span class="info-key"><kbd>END</kbd> Safe Unload</span><span class="info-val">Exit Overlay</span></div>
+                <div class="info-row"><span class="info-key"><kbd>Ctrl+K</kbd> Quick Search</span><span class="info-val">Spotlight Jump</span></div>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-cpu"/></svg>Engine &amp; Driver Status</span>
+                <span class="gb-tag">Diagnostics</span>
+              </div>
+              <div class="info-list">
+                <div class="info-row"><span class="info-key">DirectX 11 Hook</span><span class="info-val ok">Present Hook (144 FPS)</span></div>
+                <div class="info-row"><span class="info-key">WebView2 Engine</span><span class="info-val ok">Direct Composition</span></div>
+                <div class="info-row"><span class="info-key">Shared Memory Bridge</span><span class="info-val accent">Protocol v16 Active</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer id="foot">
+    <div class="foot-keys">
+      <span><kbd>F1</kbd> Menu</span>
+      <span><kbd>INS</kbd> ESP</span>
+      <span><kbd>END</kbd> Unload</span>
+      <span><kbd>Ctrl+K</kbd> Search</span>
+    </div>
+    <div class="foot-status">
+      <span class="foot-dot"></span>
+      <span>DRIVER HOOK LOADED</span>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" role="status"></div>
+
+  <!-- Search Palette (Ctrl+K) -->
+  <div id="palette" aria-hidden="true">
+    <div class="palette-head">
+      <input type="text" id="search" placeholder="Type to search settings (Bone, FOV, Armor, Chams)...">
+      <kbd>Esc</kbd>
+    </div>
+    <div id="paletteList" role="listbox"></div>
+  </div>
+
+</div>
+
+<!-- JavaScript Logic -->
+<script>
+"use strict";
+
+const bridge = window.chrome && window.chrome.webview;
+const send = message => { if (bridge && bridge.postMessage) bridge.postMessage(message); };
+const $ = id => document.getElementById(id);
+const all = (selector, root) => Array.prototype.slice.call((root || document).querySelectorAll(selector));
+
+/* Tab Management & Deep-linking */
+const tabAliases = {
+  players: "visuals",
+  labels: "visuals",
+  visuals: "visuals",
+  aim: "aim",
+  loot: "world",
+  radar: "world",
+  world: "world",
+  colors: "colors",
+  settings: "settings",
+  appearance: "settings"
+};
+
+const tabs = all("nav button.nav");
+const pages = all("main section[role=tabpanel]");
+
+function activate(tab, pushHash) {
+  if (!tab) return;
+  tabs.forEach(t => {
+    const isTarget = t === tab;
+    t.classList.toggle("active", isTarget);
+    t.setAttribute("aria-selected", String(isTarget));
+  });
+  const pageId = tab.dataset.tab;
+  pages.forEach(p => {
+    const isMatch = p.id === pageId;
+    p.hidden = !isMatch;
+  });
+  if (pushHash && history.replaceState) {
+    history.replaceState(null, "", "#" + pageId);
+  }
+}
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => activate(tab, true));
+});
+
+function handleHash() {
+  const raw = (location.hash || "").replace(/^#/, "").toLowerCase();
+  const targetId = tabAliases[raw] || "visuals";
+  const targetTab = tabs.find(t => t.dataset.tab === targetId);
+  if (targetTab) activate(targetTab, false);
+}
+window.addEventListener("hashchange", handleHash);
+handleHash();
+
+/* Titlebar Action Buttons */
+$("close").addEventListener("click", () => send("close:"));
+if ($("saveTop")) $("saveTop").addEventListener("click", () => send("act:save"));
+if ($("loadTop")) $("loadTop").addEventListener("click", () => send("act:load"));
+if ($("saveAlt")) $("saveAlt").addEventListener("click", () => send("act:save"));
+if ($("loadAlt")) $("loadAlt").addEventListener("click", () => send("act:load"));
+
+/* Window Drag Handling */
+(function setupDragging() {
+  const head = $("head");
+  let dragging = false;
+  let startX = 0, startY = 0;
+
+  head.addEventListener("mousedown", e => {
+    if (e.target.closest("button, input, select, a, .head-btn")) return;
+    dragging = true;
+    startX = e.screenX;
+    startY = e.screenY;
+    head.classList.add("dragging");
+    e.preventDefault();
+  });
+
+  window.addEventListener("mousemove", e => {
+    if (!dragging) return;
+    const dx = e.screenX - startX;
+    const dy = e.screenY - startY;
+    if (dx !== 0 || dy !== 0) {
+      send(`drag:${startX},${startY},${dx},${dy}`);
+      startX = e.screenX;
+      startY = e.screenY;
+    }
+  });
+
+  window.addEventListener("mouseup", () => {
+    if (!dragging) return;
+    dragging = false;
+    head.classList.remove("dragging");
+    send("dragend:");
+  });
+})();
+
+/* Controls & Color Slots Sync */
+const controls = all("[data-key]");
+const swatches = all("[data-color]");
+
+function paintRange(input) {
+  const min = Number(input.min);
+  const max = Number(input.max);
+  const val = Number(input.value);
+  const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+  input.style.setProperty("--pct", pct.toFixed(2) + "%");
+  const output = input.closest(".slider-row") && input.closest(".slider-row").querySelector("output");
+  if (!output) return;
+  const unit = input.dataset.unit || "";
+  output.textContent = unit === " m" && val === 0 ? "Unlimited" : val + unit;
+}
+
+for (const input of controls) {
+  if (input.type === "range") paintRange(input);
+  const evt = input.type === "range" ? "input" : "change";
+  input.addEventListener(evt, () => {
+    if (input.type === "range") paintRange(input);
+    const raw = input.type === "checkbox"
+      ? (input.checked ? 1 : 0)
+      : Math.round(Number(input.value) * Number(input.dataset.scale || 1));
+    send("set:" + input.dataset.key + ":" + raw);
+    if (input.dataset.key.startsWith("ui_")) syncThemeFromDom();
+  });
+}
+
+for (const input of swatches) {
+  input.addEventListener("input", () => {
+    const hex = input.value;
+    const slot = input.dataset.color;
+    // Sync all swatches with the same slot
+    all(`[data-color="${slot}"]`).forEach(other => {
+      if (other !== input) other.value = hex;
+    });
+    const pairs = hex.slice(1).match(/../g) || ["00", "00", "00"];
+    const rgb = pairs.map(p => parseInt(p, 16));
+    const hexLabel = input.closest(".swatch-row") && input.closest(".swatch-row").querySelector(".swatch-hex");
+    if (hexLabel) hexLabel.textContent = hex.toUpperCase();
+    send("col:" + slot + ":" + rgb.join(","));
+  });
+}
+
+function applyColorSlot(slot, hex) {
+  all(`input[data-color="${slot}"]`).forEach(input => {
+    input.value = hex;
+    const hexLabel = input.closest(".swatch-row") && input.closest(".swatch-row").querySelector(".swatch-hex");
+    if (hexLabel) hexLabel.textContent = hex.toUpperCase();
+  });
+  const pairs = hex.slice(1).match(/../g) || ["00", "00", "00"];
+  const rgb = pairs.map(p => parseInt(p, 16));
+  send("col:" + slot + ":" + rgb.join(","));
+}
+
+const colorSchemes = {
+  csCyber: { 0: "#00f0ff", 5: "#ff0055", 6: "#ffffff", 7: "#ffe600", 8: "#00ff66", 9: "#00f0ff", 14: "#00f0ff" },
+  csIce: { 0: "#38bdf8", 5: "#94a3b8", 6: "#f8fafc", 7: "#bae6fd", 8: "#e2e8f0", 9: "#0284c7", 14: "#38bdf8" },
+  csViper: { 0: "#ef4444", 5: "#f97316", 6: "#ffffff", 7: "#fca5a5", 8: "#fecdd3", 9: "#dc2626", 14: "#ef4444" },
+  csViolet: { 0: "#a855f7", 5: "#ec4899", 6: "#ffffff", 7: "#c084fc", 8: "#e9d5ff", 9: "#9333ea", 14: "#a855f7" },
+  csEmerald: { 0: "#10b981", 5: "#f59e0b", 6: "#ffffff", 7: "#34d399", 8: "#a7f3d0", 9: "#059669", 14: "#10b981" },
+  csClassic: { 0: "#56a8ff", 5: "#ffffff", 6: "#ffffff", 7: "#ffffff", 8: "#ffffff", 9: "#ffffff", 14: "#dcdcdc" }
+};
+for (const id in colorSchemes) {
+  const btn = $(id);
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const scheme = colorSchemes[id];
+      for (const slot in scheme) applyColorSlot(slot, scheme[slot]);
+      toast("Color scheme applied");
+    });
+  }
+}
+
+/* Loot All / None */
+const lootKeys = ["loot_tier_none", "loot_tier_common", "loot_tier_uncommon", "loot_tier_rare", "loot_tier_epic", "loot_tier_legendary", "loot_tier_exotic"];
+function toggleAllLoot(val) {
+  lootKeys.forEach(k => {
+    const input = document.querySelector(`[data-key="${k}"]`);
+    if (input && input.checked !== val) {
+      input.checked = val;
+      send("set:" + k + ":" + (val ? 1 : 0));
+    }
+  });
+  toast(val ? "All loot tiers enabled" : "Loot tiers cleared");
+}
+$("lootAll").addEventListener("click", () => toggleAllLoot(true));
+$("lootNone").addEventListener("click", () => toggleAllLoot(false));
+
+/* Aim Keybind */
+const keyNames = {
+  1: "LMB", 2: "RMB", 4: "MMB", 5: "Mouse 4", 6: "Mouse 5", 9: "Tab",
+  16: "Shift", 17: "Ctrl", 18: "Alt", 20: "Caps Lock", 32: "Space",
+  13: "Enter", 27: "Esc", 192: "`", 189: "-", 187: "="
+};
+let aimKey = 0x12, binding = false;
+function keyName(val) {
+  if (val >= 112 && val <= 123) return "F" + (val - 111);
+  if (val >= 48 && val <= 90) return String.fromCharCode(val);
+  return keyNames[val] || ("0x" + val.toString(16).toUpperCase());
+}
+function paintKey() {
+  const btn = $("bind");
+  if (!btn) return;
+  btn.textContent = binding ? "Press key..." : keyName(aimKey);
+  btn.classList.toggle("binding", binding);
+}
+$("bind").addEventListener("click", () => {
+  binding = true;
+  paintKey();
+});
+window.addEventListener("keydown", e => {
+  if (!binding) return;
+  e.preventDefault();
+  e.stopPropagation();
+  let code = e.keyCode;
+  if (code === 27) { binding = false; paintKey(); return; }
+  aimKey = code;
+  binding = false;
+  paintKey();
+  send("set:aa_key:" + code);
+  toast("Aim hold key set to " + keyName(code));
+});
+window.addEventListener("mousedown", e => {
+  if (!binding) return;
+  if (e.target.closest("#bind")) return;
+  e.preventDefault();
+  let code = e.button === 0 ? 1 : (e.button === 1 ? 4 : (e.button === 2 ? 2 : 0));
+  if (code) {
+    aimKey = code;
+    binding = false;
+    paintKey();
+    send("set:aa_key:" + code);
+    toast("Aim hold key set to " + keyName(code));
+  }
+});
+
+/* Acrylic & Theme Sync */
+function hexToRgb(hex) {
+  const m = (hex || "").replace("#", "").match(/../g);
+  if (!m || m.length < 3) return [0, 240, 255];
+  return [parseInt(m[0], 16), parseInt(m[1], 16), parseInt(m[2], 16)];
+}
+function rgbToInt(r, g, b) {
+  return ((r & 0xff) << 16) | ((g & 0xff) << 8) | (b & 0xff);
+}
+function syncThemeFromDom() {
+  const accent = $("accentPicker").value;
+  const bg = $("bgPicker").value;
+  const op = document.querySelector('[data-key="ui_opacity"]').value;
+  document.documentElement.style.setProperty("--accent", accent);
+  document.documentElement.style.setProperty("--accent-soft", accent + "24");
+  document.documentElement.style.setProperty("--accent-faint", accent + "0d");
+  document.documentElement.style.setProperty("--accent-line", accent + "55");
+  document.documentElement.style.setProperty("--accent-glow", accent + "66");
+  const [br, bgG, bb] = hexToRgb(bg);
+  document.documentElement.style.setProperty("--bg-rgb", `${br}, ${bgG}, ${bb}`);
+  document.documentElement.style.setProperty("--ui-alpha", (op / 100).toFixed(2));
+  $("accentHex").textContent = accent.toUpperCase();
+  $("bgHex").textContent = bg.toUpperCase();
+
+  const [ar, ag, ab] = hexToRgb(accent);
+  send("set:ui_accent:" + rgbToInt(ar, ag, ab));
+  send("set:ui_bg:" + rgbToInt(br, bgG, bb));
+}
+$("accentPicker").addEventListener("input", syncThemeFromDom);
+$("bgPicker").addEventListener("input", syncThemeFromDom);
+
+/* Theme Preset Tiles */
+all(".theme-tile").forEach(tile => {
+  tile.addEventListener("click", () => {
+    all(".theme-tile").forEach(t => t.removeAttribute("data-active"));
+    tile.setAttribute("data-active", "true");
+    $("accentPicker").value = tile.dataset.accent;
+    $("bgPicker").value = tile.dataset.bg;
+    syncThemeFromDom();
+    toast("Theme preset applied");
+  });
+});
+
+/* UI Scaling Chips */
+all("#scaleChips .scale-chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    all("#scaleChips .scale-chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const zoom = btn.dataset.zoom;
+    document.body.style.zoom = zoom;
+    toast("UI zoom set to " + Math.round(Number(zoom) * 100) + "%");
+  });
+});
+
+/* Toast Engine */
+let toastTimer = null;
+function toast(msg) {
+  const t = $("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* Quick Search Palette (Ctrl+K) */
+const index = [];
+function indexControl(el, titleOverride) {
+  const page = el.closest("section[role=tabpanel]");
+  if (!page) return;
+  const gb = el.closest(".groupbox");
+  const gbTitle = gb ? (gb.querySelector(".gb-title") || {}).textContent || "" : "";
+  const labelEl = el.closest(".item-row, .slider-row, .swatch-row");
+  const labelText = labelEl ? (labelEl.querySelector(".item-label") || {}).textContent || "" : "";
+  const title = titleOverride || labelText || el.dataset.key || "";
+  if (!title) return;
+  index.push({
+    title: title.trim(),
+    meta: (page.id + " // " + gbTitle).trim(),
+    page: page.id,
+    el: labelEl || el,
+    query: (title + " " + gbTitle + " " + page.id).toLowerCase()
+  });
+}
+all("main [data-key]").forEach(c => indexControl(c));
+all("main [data-color]").forEach(c => indexControl(c));
+
+const searchBtn = $("searchBtn");
+const palette = $("palette");
+const searchInput = $("search");
+const paletteList = $("paletteList");
+
+function openSearch() {
+  palette.classList.add("open");
+  palette.setAttribute("aria-hidden", "false");
+  searchInput.value = "";
+  renderSearchResults("");
+  setTimeout(() => searchInput.focus(), 50);
+}
+function closeSearch() {
+  palette.classList.remove("open");
+  palette.setAttribute("aria-hidden", "true");
+}
+if (searchBtn) searchBtn.addEventListener("click", openSearch);
+
+window.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
+    e.preventDefault();
+    if (palette.classList.contains("open")) closeSearch();
+    else openSearch();
+  } else if (e.key === "Escape" && palette.classList.contains("open")) {
+    closeSearch();
+  }
+});
+
+function renderSearchResults(q) {
+  const norm = q.trim().toLowerCase();
+  paletteList.innerHTML = "";
+  const matches = norm ? index.filter(item => item.query.includes(norm)).slice(0, 8) : index.slice(0, 8);
+  matches.forEach(item => {
+    const btn = document.createElement("button");
+    btn.className = "result";
+    btn.type = "button";
+    btn.innerHTML = `<span>${item.title}</span><span class="result-meta">${item.meta}</span>`;
+    btn.addEventListener("click", () => {
+      closeSearch();
+      const tab = tabs.find(t => t.dataset.tab === item.page);
+      if (tab) activate(tab, true);
+      setTimeout(() => {
+        item.el.scrollIntoView({ block: "center", behavior: "smooth" });
+        item.el.style.outline = "2px solid var(--accent)";
+        setTimeout(() => item.el.style.outline = "", 1500);
+      }, 100);
+    });
+    paletteList.appendChild(btn);
+  });
+}
+searchInput.addEventListener("input", e => renderSearchResults(e.target.value));
+
+/* Backend State Reception */
+function applyState(config) {
+  for (const input of controls) {
+    const val = config[input.dataset.key];
+    if (val === undefined || val === null) continue;
+    if (input.type === "checkbox") input.checked = Boolean(val);
+    else input.value = val / Number(input.dataset.scale || 1);
+    if (input.type === "range") paintRange(input);
+  }
+  if (config.colors) {
+    for (const input of swatches) {
+      const rgb = config.colors[input.dataset.color];
+      if (!rgb || rgb.length < 3) continue;
+      const hex = "#" + rgb.map(x => ("0" + Number(x).toString(16)).slice(-2)).join("");
+      input.value = hex;
+      const hexLabel = input.closest(".swatch-row") && input.closest(".swatch-row").querySelector(".swatch-hex");
+      if (hexLabel) hexLabel.textContent = hex.toUpperCase();
+    }
+  }
+  if (typeof config.aa_key === "number") {
+    aimKey = config.aa_key;
+    paintKey();
+  }
+  if (typeof config.ui_accent === "number") {
+    const hex = "#" + ("000000" + (config.ui_accent & 0xffffff).toString(16)).slice(-6);
+    $("accentPicker").value = hex;
+  }
+  if (typeof config.ui_bg === "number") {
+    const hex = "#" + ("000000" + (config.ui_bg & 0xffffff).toString(16)).slice(-6);
+    $("bgPicker").value = hex;
+  }
+  syncThemeFromDom();
+}
+
+window.addEventListener("message", e => {
+  const data = typeof e.data === "string" ? e.data : "";
+  if (data.startsWith("state:")) {
+    try {
+      applyState(JSON.parse(data.slice(6)));
+    } catch (err) {
+      console.error("State parse error", err);
+    }
+  } else if (data.startsWith("toast:")) {
+    toast(data.slice(6));
+  }
+});
+
+// Hello handshake with WebView2
+send("hello:");
+</script>
+</body>
+</html>

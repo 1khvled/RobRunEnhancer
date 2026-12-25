@@ -1,0 +1,153 @@
+======== OLD ========
+
+--- old Game [27672]
+OLD #27672 Game ns='Game' kind=class f28 m17 p5 base='' ifaces=[]
+   F: 0x10:ViewContainer _viewContainer; 0x18:IScheduler _scheduler; 0x20:List<IUpdater> _updaters; 0x28:InputDeviceResolver _inputDeviceResolver; 0x30:IHttpTransport _httpTransport; 0x38:ConnectGameLoggerModel _connectGameLogger; 0x40:BuiltInStartGameProcessor _builtInStartGameProcessor; 0x48:IEosPlatformInterfaceProvider _eosPlatformInterfaceProvider; 0x50:IEosAuthorizer _eosAuthorizer; 0x58:AnalyticsProviders _analyticsProviders; 0x60:IUpdater _builtInUpdater; 0x68:IUpdater _loadingScreenViewUpdater; 0x70:StopwatchNow _realNow; 0x78:GameErrorHandler _gameErrorHandler; 0x80:GameExceptionHandlersBinder _gameExceptionHandlersBinder; 0x88:ISteamAdapter _steamAdapter; 0x90:ProxyConfigProvider _proxyConfigProvider; 0x98:StartGameProcessor _startGameProcessor; 0xa0:RoomConnections _roomConnections; 0xa8:ClientHost _userHost; 0xb0:ClientHost _regionHost; 0xb8:ClientHost _battleHost; 0xc0:IServerAdapter _serverAdapter; 0xc8:IDisposableUpdater _streamerModeUpdater; 0xd0:ScreensUpdater _screensUpdater; 0xd8:BuiltInModel <BuiltInModel>k__BackingField; 0xe0:GameModel <GameModel>k__BackingField; 0xe8:IPaymentsProcessor <PaymentsProcessor>k__BackingField
+   P: BuiltInModel BuiltInModel; GameModel GameModel; IPaymentsProcessor PaymentsProcessor; RoomConnections RoomConnections; bool IsConnectionKeptOnPause
+   M: BuiltInModel get_BuiltInModel(); GameModel get_GameModel(); void set_GameModel(GameModel); IPaymentsProcessor get_PaymentsProcessor(); void set_PaymentsProcessor(IPaymentsProcessor); RoomConnections get_RoomConnections(); void .ctor(IScheduler, ViewContainer); void Start(); void FailStart(StartGameError); void Init(GameConfig, References, ValueFileStorage); void Stop(); void Pause(); bool get_IsConnectionKeptOnPause() [S]; void Unpause(); void ApplicationQuit(); void Update(); void CloseSystemScreensWhenGameEnded()
+
+--- old GameModel [27673]
+OLD #27673 GameModel ns='Game' kind=class f20 m24 p20 base='IDevelopGameModel' ifaces=[]
+   F: 0x10:BattleModel _battleModel; 0x18:RealmModel _realmModel; 0x20:UserTimeModel <UserTimeModel>k__BackingField; 0x28:UserTimeModel <RegionUserTimeModel>k__BackingField; 0x30:GlobalModel <GlobalModel>k__BackingField; 0x38:InitedModel <UserInitedModel>k__BackingField; 0x40:InitedModel <RegionUserInitedModel>k__BackingField; 0x48:RegionUserBanModel <RegionUserBanModel>k__BackingField; 0x50:StartGameModel <StartGameModel>k__BackingField; 0x58:LoadScreensModel <LoadScreensModel>k__BackingField; 0x60:ConnectionState <ConnectionState>k__BackingField; 0x68:ReconnectDialogModel <ReconnectDialogModel>k__BackingField; 0x70:MobileConnectionDialogModel <MobileConnectionDialogModel>k__BackingField; 0x78:ReloadAddressablesDialogModel <ReloadAddressablesDialogModel>k__BackingField; 0x80:HardwareWarningDialogModel <HardwareWarningDialogModel>k__BackingField; 0x88:NetworkStatusModel <NetworkStatusModel>k__BackingField; 0x90:ReceivedRequestsModel <UserReceivedRequestsModel>k__BackingField; 0x98:ReceivedRequestsModel <RegionUserReceivedRequestsModel>k__BackingField; 0xa0:IData <UserData>k__BackingField; 0xa8:IData <RegionUserData>k__BackingField
+   P: UserTimeModel UserTimeModel; UserTimeModel RegionUserTimeModel; GlobalModel GlobalModel; InitedModel UserInitedModel; InitedModel RegionUserInitedModel; RegionUserBanModel RegionUserBanModel; StartGameModel StartGameModel; LoadScreensModel LoadScreensModel; ConnectionState ConnectionState; ReconnectDialogModel ReconnectDialogModel; MobileConnectionDialogModel MobileConnectionDialogModel; ReloadAddressablesDialogModel ReloadAddressablesDialogModel; HardwareWarningDialogModel HardwareWarningDialogModel; NetworkStatusModel NetworkStatusModel; ReceivedRequestsModel UserReceivedRequestsModel; ReceivedRequestsModel RegionUserReceivedRequestsModel; IData UserData; IData RegionUserData; BattleModel Game.IDevelopGameModel.BattleModel; RealmModel Game.IDevelopGameModel.RealmModel
+   M: void .ctor(BuiltInModel, INow, UserClientData, RegionUserClientData, RealmInfoModel, IRealmInfoSourceMode, BuiltInScreenContent, InputActions, ISteamAdapter, IReadOnlyDictionary<, string); UserTimeModel get_UserTimeModel(); UserTimeModel get_RegionUserTimeModel(); GlobalModel get_GlobalModel(); InitedModel get_UserInitedModel(); InitedModel get_RegionUserInitedModel(); RegionUserBanModel get_RegionUserBanModel(); StartGameModel get_StartGameModel(); LoadScreensModel get_LoadScreensModel(); ConnectionState get_ConnectionState(); ReconnectDialogModel get_ReconnectDialogModel(); MobileConnectionDialogMo get_MobileConnectionDialogModel(); ReloadAddressablesDialog get_ReloadAddressablesDialogModel(); HardwareWarningDialogMod get_HardwareWarningDialogModel(); NetworkStatusModel get_NetworkStatusModel(); ReceivedRequestsModel get_UserReceivedRequestsModel(); ReceivedRequestsModel get_RegionUserReceivedRequestsModel(); IData get_UserData(); void set_UserData(IData); IData get_RegionUserData(); BattleModel Game.IDevelopGameModel.get_BattleModel(); RealmModel Game.IDevelopGameModel.get_RealmModel(); void SetBattleModel(BattleModel); void SetRealmModel(RealmModel)
+
+--- old UnityEntry [27640]
+OLD #27640 UnityEntry ns='Start' kind=class f2 m9 p2 base='MonoBehaviour' ifaces=[]
+   F: 0x20:ViewContainer _viewContainer; 0x28:Game _game
+   P: Game Game; Options Options
+   M: void Awake(); void ApplyDeepLinkConfig(string); void Update(); void OnApplicationPause(bool); void OnApplicationQuit(); void OnDestroy(); Game get_Game(); Options get_Options(); void .ctor()
+
+--- old VoiceChatBattleParticipantModel [5849]
+OLD #5849 VoiceChatBattleParticipantModel ns='Game.Battle.VoiceChat' kind=class f4 m9 p4 base='VoiceChatRoomParticipantModel' ifaces=[]
+   F: 0x38:BattleCharacterSlotDescription <SlotDescription>k__BackingField; 0x40:Nullable<Vector3> <Position>k__BackingField; 0x50:Nullable<Vector3> <SoundEmitterPosition>k__BackingField; 0x60:bool <IsPostingAudio>k__BackingField
+   P: BattleCharacterSlotDescription SlotDescription; Nullable<Vector3> Position; Nullable<Vector3> SoundEmitterPosition; bool IsPostingAudio
+   M: BattleCharacterSlotDescr get_SlotDescription(); void set_SlotDescription(BattleCharacterSlotD); Nullable<Vector3> get_Position(); void set_Position(Nullable<Vector3>); Nullable<Vector3> get_SoundEmitterPosition(); void set_SoundEmitterPosition(Nullable<Vector3>); bool get_IsPostingAudio(); void set_IsPostingAudio(bool); void .ctor(ProductUserId)
+
+--- old VoiceChatBattleRoomModel [5850]
+OLD #5850 VoiceChatBattleRoomModel ns='Game.Battle.VoiceChat' kind=class f0 m2 p0 base='VoiceChatRoomModel' ifaces=[]
+   F: 
+   P: 
+   M: void .ctor(string); VoiceChatRoomParticipant CreateParticipantModel(ProductUserId)
+
+--- old VoiceChatRoomModel [10055]
+OLD #10055 VoiceChatRoomModel ns='Game.Global.VoiceChat' kind=class f7 m7 p3 base='' ifaces=[]
+   F: 0x10:string <RoomName>k__BackingField; 0x18:bool <HasActiveInput>k__BackingField; 0x19:bool <HasInputBlock>k__BackingField; 0x20:VoiceChatRoomNotificationsModel NotificationsModel; 0x28:VoiceChatRoomCredentialsModel Credentials; 0x30:VoiceChatRoomConnectionModel ConnectionModel; 0x38:VoiceChatParticipantsModel ParticipantsModel
+   P: string RoomName; bool HasActiveInput; bool HasInputBlock
+   M: string get_RoomName(); bool get_HasActiveInput(); void set_HasActiveInput(bool); bool get_HasInputBlock(); void set_HasInputBlock(bool); void .ctor(string); VoiceChatRoomParticipant CreateParticipantModel(ProductUserId)
+
+--- old VoiceChatRoomParticipantModel [10057]
+OLD #10057 VoiceChatRoomParticipantModel ns='Game.Global.VoiceChat' kind=class f6 m10 p6 base='' ifaces=[]
+   F: 0x10:ProductUserId <ProductUserId>k__BackingField; 0x18:string <ProductUserIdString>k__BackingField; 0x20:bool <IsMuted>k__BackingField; 0x21:bool <IsSpeaking>k__BackingField; 0x28:AudioInputBuffer <AudioBuffer>k__BackingField; 0x30:long <LastActiveSpeakingTs>k__BackingField
+   P: ProductUserId ProductUserId; string ProductUserIdString; bool IsMuted; bool IsSpeaking; AudioInputBuffer AudioBuffer; long LastActiveSpeakingTs
+   M: ProductUserId get_ProductUserId(); string get_ProductUserIdString(); bool get_IsMuted(); void set_IsMuted(bool); bool get_IsSpeaking(); void set_IsSpeaking(bool); AudioInputBuffer get_AudioBuffer(); long get_LastActiveSpeakingTs(); void set_LastActiveSpeakingTs(long); void .ctor(ProductUserId)
+
+--- old VoiceChatParticipantsModel [10052]
+OLD #10052 VoiceChatParticipantsModel ns='Game.Global.VoiceChat' kind=class f2 m10 p0 base='IEnumerable<VoiceChatRoomParticipantModel>' ifaces=['IEnumerable']
+   F: 0x10:ConcurrentDictionary<ProductUserId, VoiceCha _participantIdToModels; 0x18:ConcurrentDictionary<string, VoiceChatRoomPa _participantStringIdToModels
+   P: 
+   M: void Add(VoiceChatRoomPartici); void Remove(VoiceChatRoomPartici); bool Contains(ProductUserId); bool Contains(string); bool TryGetParticipant(ProductUserId, out VoiceChatRoomPar); bool TryGetParticipant(string, out VoiceChatRoomPar); void Clear(); IEnumerator<VoiceChatRoo GetEnumerator(); IEnumerator System.Collections.IEnumerable.GetEnumerator(); void .ctor()
+
+--- old AimTargetModel [5536]
+OLD #5536 AimTargetModel ns='Game.Battle' kind=class f3 m14 p5 base='' ifaces=[]
+   F: 0x10:int <CharacterId>k__BackingField; 0x14:AimTargetModel.Type <TargetType>k__BackingField; 0x18:int <OverlayId>k__BackingField
+   P: bool HasTarget; int CharacterId; AimTargetModel.Type TargetType; bool HasOverlayTarget; int OverlayId
+   M: bool get_HasTarget(); int get_CharacterId(); void set_CharacterId(int); AimTargetModel.Type get_TargetType(); void set_TargetType(AimTargetModel.Type); bool get_HasOverlayTarget(); int get_OverlayId(); void set_OverlayId(int); void SetTarget(int); void SetTarget(AimTargetModel.Type); void SetOverlayTarget(int); void Clear(); AimTargetModel.Dangerous GetDangerousLevelBasedOnRoles(ICharacterSlotsModel, ClanBattleTeamsCache, PlayerRoleDescriptio, BattleCharacterModel, ClanModel, PartyModel, RegionUserBattleRoom) [S]; void .ctor()
+
+======== NEW ========
+
+--- new yiu [5855]
+NEW #5855 yiu ns='' kind=class f31 m34 p5 base='' ifaces=[]
+   F: 0x10:umq sswo; 0x18:ufh sswd; 0x20:List<pjm> sswt; 0x28:IHttpTransport ssww; 0x30:IHttpTransport sswu; 0x38:yly sswm; 0x40:pjw sswk; 0x48:yzv sswc; 0x50:pqj sswr; 0x58:ynu sswa; 0x60:myz sswh; 0x68:pkn sswg; 0x70:yvd ssue; 0x78:pzd ssui; 0x80:yiq <ssuz>k__BackingField; 0x88:pjm ssuv; 0x90:yve ssul; 0x98:yve ssun; 0xa0:umq ssus; 0xa8:abi ssux; 0xb0:yzj ssup; 0xb8:yim <ssuy>k__BackingField; 0xc0:kma <ssuf>k__BackingField; 0xc8:khk ssuq; 0xd0:khk ssuj; 0xd8:pjm ssub; 0xe0:umr ssuo; 0xe8:yia ssud; 0xf0:ufa ssut; 0xf8:yvb ssuw; 0x100:umq ssuu
+   P: yiq ssuz; yim ssuy; kma ssuf; umr yymw; bool yymu
+   M: void qij(); void xet(); void ztqk(); kma ztqo(); void ztqd(kma); void pwd(); void jh(ukz, lhh, kmk); void de(ukz, lhh, kmk); void vmg(); void ztqu(StartGameError); void ztqm(ukz, lhh, kmk); void ywq(); void ztji(); void ztqa(); umr ztqt(); void jek(); void lfa(StartGameError); bool ztqr() [S]; void xhx(); void ztqw(); void .ctor(pqj, pkn); void yfc(); void ztqh(); void ztqb(yim); yim ztqj(); void ypx(); yiq ztqq(); void omh(); void ztje(); void oua(); void izg(); void yxd(); void ztqc(); void ztqg()
+
+--- new yim [5856]
+NEW #5856 yim ns='' kind=class f20 m30 p20 base='yik' ifaces=[]
+   F: 0x10:yxt ssum; 0x18:arp <ssuk>k__BackingField; 0x20:mwt <ssuc>k__BackingField; 0x28:pzw <ssur>k__BackingField; 0x30:pzw <ssua>k__BackingField; 0x38:mhj <ssuh>k__BackingField; 0x40:mhj <ssug>k__BackingField; 0x48:ymr <ssme>k__BackingField; 0x50:moc <ssmi>k__BackingField; 0x58:mwg <ssmz>k__BackingField; 0x60:uud <ssmv>k__BackingField; 0x68:ynv <ssml>k__BackingField; 0x70:ynf <ssmn>k__BackingField; 0x78:ylh <ssms>k__BackingField; 0x80:ynr <ssmx>k__BackingField; 0x88:arp <ssmp>k__BackingField; 0x90:pyv <ssmy>k__BackingField; 0x98:pyv <ssmf>k__BackingField; 0xa0:fzg ssmq; 0xa8:fqf <ssmj>k__BackingField
+   P: arp ssuk; mwt ssuc; pzw ssur; pzw ssua; mhj ssuh; mhj ssug; ymr ssme; moc ssmi; mwg ssmz; uud ssmv; ynv ssml; ynf ssmn; ylh ssms; ynr ssmx; arp ssmp; pyv ssmy; pyv ssmf; fqf ssmj; fzg yymm; yxt yymk
+   M: void jqi(fzg); pzw ztjn(); void .ctor(yiq, INow, xbo, xju, mmv, mwa, BuiltInScreenContent, uyg, myz, IReadOnlyDictionary<, string); moc ztjf(); ynv ztjb(); pzw ztjs(); void per(fzg); void lmd(yxt); pyv ztju(); ynf ztjo(); void ztja(fzg); uud ztjj(); fzg ztjc(); mhj ztjp(); void oft(yxt); void ztjh(yxt); ymr ztjy(); mhj ztjx(); ynr ztjt(); fqf ztjk(); mwg ztjq(); yxt ztjr(); pyv ztjm(); arp ztjw(); ylh ztjd(); void fsr(fzg); void vhe(fzg); mwt ztjl(); void ztjv(arp); arp ztjz()
+
+--- new yik [5857]
+NEW #5857 yik ns='' kind=interface f0 m7 p7 base='' ifaces=[]
+   F: 
+   P: mwt ssuc; fzg yymc; yxt yymr; moc ssmi; mhj ssug; arp ssmp; uud ssmv
+   M: mwt ztjl(); fzg ztjg(); yxt ztbe(); moc ztjf(); mhj ztjp(); arp ztjw(); uud ztjj()
+
+--- new owf [9651]
+NEW #9651 owf ns='' kind=class f2 m9 p2 base='MonoBehaviour' ifaces=[]
+   F: 0x20:bum <xyzx>k__BackingField; 0x28:owx <xyzp>k__BackingField
+   P: bum xyzx; owx xyzp
+   M: void vfei(owx); void qbl(); bum vygh(); owx vfee(); void sbp(); void .ctor(); void luf(); void OnDrawGizmos(); void vygg(bum)
+
+--- new pkl [5648]
+NEW #5648 pkl ns='' kind=class f2 m16 p2 base='MonoBehaviour' ifaces=[]
+   F: 0x20:pkn slah; 0x28:yiu slag
+   P: yiu yyut; Options yyuw
+   M: void Awake(); yiu zdqf(); void ffr(); void sak(); void OnApplicationQuit(); void OnApplicationPause(bool); void vnx(string); void ngc(); void OnDestroy(); void .ctor(); Options zdqq(); void fuc(); void Update(); void qpr(); void pm(); void zdqy(string)
+
+--- new mgu [13298]
+NEW #13298 mgu ns='' kind=class f2 m6 p2 base='mtw' ifaces=[]
+   F: 0x20:mjr <pyqa>k__BackingField; 0x28:mjr <pyqh>k__BackingField
+   P: mjr pyqa; mjr pyqh
+   M: mjr lzyr(); void lno(); void lzyh(); mjr lzya(); void .ctor(); void qnq()
+
+--- new mtw [13059]
+NEW #13059 mtw ns='' kind=class f3 m8 p4 base='mtd' ifaces=[]
+   F: 0x10:mtt <pxmj>k__BackingField; 0x14:mtt <pxmb>k__BackingField; 0x18:mtu <pxmo>k__BackingField
+   P: mtt yqnq; mtt pxmb; mtu yqnf; bool yqnj
+   M: mtt lerp(); void lery(mtt); mtt lerq(); void lerj(mtt); mtu lers(); void lerx(mtu); bool lerf(); void .ctor()
+
+--- new fwu [6951]
+NEW #6951 fwu ns='' kind=class f0 m2 p0 base='maf' ifaces=[]
+   F: 
+   P: 
+   M: void .ctor(string); maj zame(ProductUserId)
+
+--- new maf [13238]
+NEW #13238 maf ns='' kind=class f10 m11 p6 base='' ifaces=[]
+   F: 0x10:bool <pyem>k__BackingField; 0x11:bool <pyek>k__BackingField; 0x12:bool <pyec>k__BackingField; 0x18:string <pyer>k__BackingField; 0x20:string <pyea>k__BackingField; 0x28:string <pyeh>k__BackingField; 0x30:maq pyeg; 0x38:may pyie; 0x40:map pyii; 0x48:mas pyiz
+   P: bool pyem; bool pyek; bool pyec; string pyer; string pyea; string pyeh
+   M: bool lzza(); void lzzh(bool); bool lzzg(); void lzve(bool); bool lzvi(); void lzvz(bool); string lzvv(); string lzvl(); string lzvn(); void .ctor(string); maj zame(ProductUserId)
+
+--- new maj [13240]
+NEW #13240 maj ns='' kind=class f7 m12 p7 base='' ifaces=[]
+   F: 0x10:string <pyif>k__BackingField; 0x18:bool <pyiq>k__BackingField; 0x19:bool <pyij>k__BackingField; 0x1a:bool <pyib>k__BackingField; 0x20:long <pyio>k__BackingField; 0x28:ukc <pyid>k__BackingField; 0x30:ProductUserId <pyit>k__BackingField
+   P: string pyif; bool pyiq; bool pyij; bool pyib; long pyio; ukc pyid; ProductUserId pyit
+   M: string lzvs(); bool lzvx(); void lzvp(bool); bool lzvy(); void lzvf(bool); bool lzvq(); void lzvj(bool); long lzvb(); void lzvo(long); ukc lzvd(); ProductUserId lzvt(); void .ctor(ProductUserId)
+
+--- new ksm [13482]
+NEW #13482 ksm ns='' kind=class f6 m11 p6 base='mtw' ifaces=[]
+   F: 0x20:long <pqnh>k__BackingField; 0x28:bool <pqng>k__BackingField; 0x29:bool <pqse>k__BackingField; 0x2a:bool <pqsi>k__BackingField; 0x30:mjr <pqsz>k__BackingField; 0x38:mjr <pqsv>k__BackingField
+   P: long pqnh; bool pqng; bool pqse; bool pqsi; mjr pqsz; mjr pqsv
+   M: long lvfg(); void lvqe(long); bool lvqi(); void lvqz(bool); bool lvqv(); void lvql(bool); bool lvqn(); void lvqs(bool); mjr lvqx(); mjr lvqp(); void .ctor()
+
+--- new ylf [5926]
+NEW #5926 ylf ns='' kind=class f6 m13 p6 base='' ifaces=[]
+   F: 0x10:long <sxpj>k__BackingField; 0x18:GameStartStep <sxpb>k__BackingField; 0x1c:bool sxpo; 0x20:string <sxpd>k__BackingField; 0x28:float <sxpt>k__BackingField; 0x2c:bool <sxpw>k__BackingField
+   P: long sxpj; GameStartStep sxpb; string sxpd; float sxpt; bool sxpw; bool yykj
+   M: long ztri(); string ztrn(); void .ctor(); void ztrz(long); void ztrs(string); GameStartStep ztrv(); bool ztrq(); void ztrp(float); void ztrl(GameStartStep); void ztrj(); void ztrf(bool); float ztrx(); bool ztry()
+
+--- new wxn [11411]
+NEW #11411 wxn ns='' kind=class f3 m9 p5 base='' ifaces=[]
+   F: 0x10:int <xchz>k__BackingField; 0x14:int <xchv>k__BackingField; 0x18:int <xchl>k__BackingField
+   P: bool yfbf; bool yfbq; int xchz; int xchv; int xchl
+   M: bool vwiw(); bool vwiu(); int vwim(); void vwik(int); int vwic(); void vwir(int); int vwia(); void vwih(int); void .ctor()
+
+--- new fir [6539]
+NEW #6539 fir ns='' kind=class f4 m26 p6 base='' ifaces=[]
+   F: 0x10:int <sqdf>k__BackingField; 0x14:int <sqdq>k__BackingField; 0x18:fir.fik <sqdj>k__BackingField; 0x1c:fir.fik <sqdb>k__BackingField
+   P: bool yyaj; int sqdf; int sqdq; bool yyab; fir.fik sqdj; fir.fik sqdb
+   M: void zkzb(fir.fik); void jrh(fir.fik); fir.fic zkzu(svs, fnx, lpd, sqq, rwr, kcm, npq) [S]; void zkzt(int); fir.fik zkzf(); void bad(int); fir.fic jtw(svs, fnx, lpd, sqq, rwr, kcm, npq) [S]; void zkzq(fir.fik); void zkzw(); bool zkzl(); fir.fic qsk(svs, fnx, lpd, sqq, rwr, kcm, npq) [S]; void zkzd(fir.fik); void lba(int); void zkzs(int); void zkzp(int); void vln(int); fir.fik zkzj(); void .ctor(); void ons(fir.fik); void qql(); int zkzx(); int zkzn(); void itu(int); bool zkzy(); void zkzo(int); fir.fic tf(svs, fnx, lpd, sqq, rwr, kcm, npq) [S]
+
+--- new mas [13235]
+NEW #13235 mas ns='' kind=class f2 m18 p0 base='IEnumerable<maj>' ifaces=['IEnumerable']
+   F: 0x10:ConcurrentDictionary<ProductUserId, maj> pyep; 0x18:ConcurrentDictionary<string, maj> pyey
+   P: 
+   M: void lziw(maj); void npl(); bool lziu(ProductUserId); bool lzic(string, out maj); bool zlr(ProductUserId); bool lzik(ProductUserId, out maj); bool lzim(string); void lzit(maj); void lzir(); IEnumerator lzia(); void lnq(maj); bool nti(string); bool jpk(ProductUserId); bool oot(ProductUserId); bool xnt(ProductUserId); void qjs(maj); void .ctor(); IEnumerator<maj> GetEnumerator()
+
+--- new orq [9782]
+NEW #9782 orq ns='' kind=class f10 m24 p9 base='' ifaces=[]
+   F: 0x0:Quaternion xyaq [static]; 0x10:float <xyaj>k__BackingField; 0x14:Quaternion <xyab>k__BackingField; 0x24:Vector3 <xyao>k__BackingField; 0x30:Vector3 <xyad>k__BackingField; 0x3c:Vector3 <xyat>k__BackingField; 0x48:Vector3 <xyaw>k__BackingField; 0x54:Vector3 <xyau>k__BackingField; 0x60:Quaternion <xyam>k__BackingField; 0x70:Vector3 <xyak>k__BackingField
+   P: float xyaj; Quaternion xyab; Vector3 xyao; Vector3 xyad; Vector3 xyat; Vector3 xyaw; Vector3 xyau; Quaternion xyam; Vector3 xyak
+   M: Vector3 vfjd(); void vfje(float); Vector3 vfjy(); void qsl(Vector3, Quaternion); void vfjf(Vector3); void .ctor(); void vfjz(Quaternion); void vfjo(Quaternion); void vhw(Vector3, Quaternion); Vector3 vfjq(); Vector3 vfjx(); void vfjl(Vector3); void vfjt(Vector3); void .cctor() [S]; Vector3 vfjn(); float vfqg(); Vector3 vfjv(); void vfjp(Vector3); Quaternion vfjb(); void xqy(Vector3, Quaternion); void vfjj(Vector3); void vfjs(Vector3); void vfjw(Vector3, Quaternion); Quaternion vfji()

@@ -1,0 +1,1405 @@
+﻿========== WorldEntitiesModel -> lgg (3364 -> 3365) f284 -> f284
+ OLD fields:
+  o  0 0x10    Dictionary<int, BattleCharacterModel>    _notSpawnedBattleCharacters
+  o  1 0x18    Dictionary<int, BattleCharacterModel>    _battleCharacters
+  o  2 0x20    Dictionary<int, ContainerModel>          _containers
+  o  3 0x28    Dictionary<int, AccessEntityModel>       _accessEntities
+  o  4 0x30    Dictionary<int, SecurityAlarmModel>      _securityAlarms
+  o  5 0x38    Dictionary<int, ILootModel>              _loots
+  o  6 0x40    Dictionary<int, IVehicleLootModel>       _vehicleLoots
+  o  7 0x48    Dictionary<int, DoorModel>               _doors
+  o  8 0x50    Dictionary<int, KinematicObjectsControll _kinematicObjectsControllers
+  o  9 0x58    Dictionary<int, VehicleModel>            _vehicles
+  o 10 0x60    Dictionary<int, CarModel>                _cars
+  o 11 0x68    Dictionary<int, HelicopterModel>         _helicopters
+  o 12 0x70    Dictionary<int, BreakableColliderSetMode _breakableColliderSets
+  o 13 0x78    Dictionary<int, OpenCloseRequestModel>   _openCloseRequests
+  o 14 0x80    Dictionary<int, UnlockEntityModel>       _unlockEntities
+  o 15 0x88    Dictionary<int, BreachEntityModel>       _breachEntities
+  o 16 0x90    Dictionary<int, MetalDetectorModel>      _metalDetectors
+  o 17 0x98    Dictionary<int, StaticLootObjectModel>   _staticLootObjects
+  o 18 0xa0    Dictionary<int, RandomLootObjectModel>   _randomLootObjects
+  o 19 0xa8    Dictionary<int, IInteractEntityModel>    _interactEntities
+  o 20 0xb0    Dictionary<int, LootNodeModel>           _lootNodes
+  o 21 0xb8    Dictionary<int, SecurityPanelModel>      _securityPanels
+  o 22 0xc0    Dictionary<int, VehicleTrunkModel>       _vehicleTrunks
+  o 23 0xc8    Dictionary<int, CargoModel>              _cargos
+  o 24 0xd0    Dictionary<int, CollectionTableRewardMod _collectionCargos
+  o 25 0xd8    Dictionary<int, ICollectionTableModel>   _collections
+  o 26 0xe0    Dictionary<int, CargoOpenWorkbenchModel> _cargoOpenWorkbenches
+  o 27 0xe8    Dictionary<int, CargoOpenWorkbenchSlotMo _cargoOpenWorkbenchSlots
+  o 28 0xf0    Dictionary<int, CargoExchangeWorkbenchMo _cargoExchangeWorkbenches
+  o 29 0xf8    Dictionary<int, CargoExchangeWorkbenchSl _cargoExchangeWorkbenchSlots
+  o 30 0x100   Dictionary<int, IBuildingCargoModel>     _buildingCargos
+  o 31 0x108   Dictionary<int, SubscribeEntityModel>    _subscribeEntities
+  o 32 0x110   Dictionary<int, SafeDoorModel>           _safeDoors
+  o 33 0x118   Dictionary<int, SafeClosePanelModel>     _safeClosePanels
+  o 34 0x120   Dictionary<int, VigilantNpcModel>        _vigilantNpc
+  o 35 0x128   Dictionary<int, StorageBoxModel>         _storages
+  o 36 0x130   Dictionary<int, StorageBoxInventoryModel _storageInventories
+  o 37 0x138   Dictionary<int, PlotContainerInventoryMo _plotContainerInventories
+  o 38 0x140   Dictionary<int, PlotContainerModel>      _plotContainers
+  o 39 0x148   Dictionary<int, ShelvingModel>           _shelvings
+  o 40 0x150   Dictionary<int, PlotModel>               _plots
+  o 41 0x158   Dictionary<int, IMoneyWorkbenchModel>    _moneyWorkbenches
+  o 42 0x160   Dictionary<int, LootEntityInventoryModel _lootInventories
+  o 43 0x168   Dictionary<int, ContainerEntityInventory _containerInventories
+  o 44 0x170   Dictionary<int, VehicleLootEntityInvento _vehicleLootInventories
+  o 45 0x178   Dictionary<int, CargoOpenWorkbenchSlotEn _cargoOpenWorkbenchSlotInventories
+  o 46 0x180   Dictionary<int, BollardModel>            _bollards
+  o 47 0x188   Dictionary<int, VehicleSpawnerModel>     _vehicleSpawnerModel
+  o 48 0x190   Dictionary<int, IBuildingModel>          _buildings
+  o 49 0x198   Dictionary<int, EnterLeaveVehicleRequest _enterLeaveVehicleRequests
+  o 50 0x1a0   Dictionary<int, GrenadeModel>            _grenades
+  o 51 0x1a8   Dictionary<int, CargoInventorySlotModel> _cargoInventorySlots
+  o 52 0x1b0   Dictionary<int, HideObjectModel>         _hideObjects
+  o 53 0x1b8   Dictionary<int, CargoExchangerModel>     _cargoExchangers
+  o 54 0x1c0   Dictionary<int, PlayerObserverModel>     _playerObservers
+  o 55 0x1c8   Dictionary<int, SettlementCashModel>     _settlementCashModels
+  o 56 0x1d0   Dictionary<int, IPlotVehicleModel>       _plotVehicles
+  o 57 0x1d8   Dictionary<int, IPlotCarModel>           _plotCars
+  o 58 0x1e0   Dictionary<int, PlotHelicopterModel>     _plotHelicopters
+  o 59 0x1e8   Dictionary<int, PlotVehicleTrunkModel>   _plotVehicleTrunks
+  o 60 0x1f0   Dictionary<int, VehicleTrunkInventoriesM _vehicleTrunkInventories
+  o 61 0x1f8   Dictionary<int, PlotBuilderSlotModel>    _plotBuilderSlots
+  o 62 0x200   Dictionary<int, PlotCarGarageModel>      _carGarages
+  o 63 0x208   Dictionary<int, PlotHelicopterGarageMode _helicopterGarages
+  o 64 0x210   Dictionary<int, LocationDoorModel>       _locationDoors
+  o 65 0x218   Dictionary<int, BuilderDoorModel>        _builderDoors
+  o 66 0x220   Dictionary<int, FurnitureLootModel>      _furnitureLoots
+  o 67 0x228   Dictionary<int, FurnitureLootEntityInven _furnitureLootEntityInventories
+  o 68 0x230   Dictionary<int, IInventoryModel>         _furnitureLootInventories
+  o 69 0x238   Dictionary<int, BuildingLootModel>       _buildingLoots
+  o 70 0x240   Dictionary<int, BuilderLootEntityInvento _builderLootEntityInventories
+  o 71 0x248   Dictionary<int, IInventoryModel>         _builderLootInventories
+  o 72 0x250   Dictionary<int, WindowBlindsModel>       _windowBlindsModel
+  o 73 0x258   Dictionary<int, CumulativeChargerModel>  _cumulativeChargersModel
+  o 74 0x260   Dictionary<int, LocationEventCargoSpawnP _locationEventCargoSpawnPoints
+  o 75 0x268   Dictionary<int, CashLootNodeModel>       _cashLootNodes
+  o 76 0x270   Dictionary<int, PointOfInterestModel>    _pointsOfInterest
+  o 77 0x278   Dictionary<int, DefenseBlockPublicModel> _defenseBlockPublicModels
+  o 78 0x280   Dictionary<int, DefenseBlockPrivateModel _defenseBlockPrivateModels
+  o 79 0x288   Dictionary<int, WaterZoneModel>          _waterZones
+  o 80 0x290   Dictionary<int, FirstAidCabinetModel>    _firstAidCabinetModels
+  o 81 0x298   Dictionary<int, HoldingCellModel>        _holdingCells
+  o 82 0x2a0   Dictionary<int, BuyerModel>              _buyers
+  o 83 0x2a8   Dictionary<int, BuyerEntityInventoryMode _buyerInventories
+  o 84 0x2b0   Dictionary<int, CopEquipBoxModel>        _copEquipBoxes
+  o 85 0x2b8   Dictionary<int, CopRewardBoxModel>       _copRewardBoxes
+  o 86 0x2c0   Dictionary<int, CargoProductionWorkbench _cargoProductionWorkbenches
+  o 87 0x2c8   Dictionary<int, CargoProductionWorkbench _cargoProductionWorkbenchResultCargoSlots
+  o 88 0x2d0   Dictionary<int, CargoChargeWorkbenchMode _cargoChargeWorkbenches
+  o 89 0x2d8   Dictionary<int, CryptoWorkbenchPublicMod _cryptoWorkbenchPublicModels
+  o 90 0x2e0   Dictionary<int, CryptoWorkbenchPrivateMo _cryptoWorkbenchPrivateModels
+  o 91 0x2e8   Dictionary<int, ArchitectTableModel>     _architectTables
+  o 92 0x2f0   Dictionary<int, PlotLootModel>           _plotLoots
+  o 93 0x2f8   Dictionary<int, LaunderingCableModel>    _plotLaunderingCables
+  o 94 0x300   Dictionary<int, PersonalRepositoryModel> _personalRepositoryModels
+  o 95 0x308   Dictionary<int, PoliceBadgeRepositoryMod _policeBadgeRepositoryModels
+  o 96 0x310   Dictionary<int, LootableObjectGroupModel _lootableObjectGroups
+  o 97 0x318   WorldEntitiesSetModel                    _bots
+  o 98 0x320   Dictionary<LocationSecurityAlarmDescript _alarmLocationDescription
+  o 99 0x328   Dictionary<LocationContainerDescription, _locationContainers
+  o100 0x330   Dictionary<BreakableColliderSetDescripti _locationBreakableColliderSets
+  o101 0x338   Dictionary<int, BreakableColliderModel>  _breakableColliderModels
+  o102 0x340   Dictionary<LocationVigilantNpcDescriptio _vigilantNpcBuildings
+  o103 0x348   Dictionary<int, IBuildingModel>          _buildingsByLootNodes
+  o104 0x350   Dictionary<int, IBuildingModel>          _buildingsByCumulativeChargers
+  o105 0x358   Dictionary<int, IBuildingModel>          _lootObjectsBuildings
+  o106 0x360   Dictionary<int, IBuildingModel>          _cargoBuildings
+  o107 0x368   Dictionary<int, IBuildingModel>          _safeDoorBuildings
+  o108 0x370   Dictionary<int, IBuildingModel>          _securityAlarmBuildings
+  o109 0x378   Dictionary<LocationBuildingDescription,  _locationBuildings
+  o110 0x380   Dictionary<PlotSlotDescription, PlotMode _slotPlotModels
+  o111 0x388   Dictionary<int, PlotSlotDescription>     _plotSlotByEntity
+  o112 0x390   Dictionary<ValueTuple<PlotSlotDescriptio _plotKinematicObjectsControllerIds
+  o113 0x398   Dictionary<int, ValueTuple<PlotSlotDescr _plotKinematicObjectsControllerKeys
+  o114 0x3a0   Dictionary<int, ContainerModel>          _containerByInventory
+  o115 0x3a8   Dictionary<int, BuyerModel>              _buyerByInventory
+  o116 0x3b0   Dictionary<int, CargoOpenWorkbenchSlotMo _cargoOpenWorkbenchSlotByInventory
+  o117 0x3b8   Dictionary<int, StorageBoxModel>         _storageByInventory
+  o118 0x3c0   Dictionary<int, PlotContainerModel>      _plotContainerByInventory
+  o119 0x3c8   Dictionary<int, CargoOpenWorkbenchModel> _cargoOpenWorkbenchBySlot
+  o120 0x3d0   Dictionary<int, LocationNpcDescription>  _npcDescriptions
+  o121 0x3d8   Dictionary<CargoInventorySlotModel, int> _cargoInventorySlotIds
+  o122 0x3e0   Dictionary<int, VehicleTrunkInventoriesM _vehicleTrunkInventoriesModelByCargoInventorySlot
+  o123 0x3e8   Dictionary<int, VehicleLootEntityInvento _vehicleLootInventoryByCargoInventorySlot
+  o124 0x3f0   Dictionary<int, LocationCargoSellerDescr _cargoSellers
+  o125 0x3f8   Dictionary<int, LocationPlanningBoardDes _planningBoardDescriptions
+  o126 0x400   Dictionary<int, OutbuildingSlotDescripti _outbuildingByPlotCar
+  o127 0x408   Dictionary<int, OutbuildingSlotDescripti _outbuildingByPlotHelicopter
+  o128 0x410   Dictionary<int, OutbuildingSlotDescripti _outbuildingByCargoProductionWorkbench
+  o129 0x418   Dictionary<int, FurnitureLootEntityInven _furnitureLootInventoryByPageInventory
+  o130 0x420   Dictionary<int, FurnitureLootEntityInven _furnitureLootInventoryByCargoInventorySlot
+  o131 0x428   Dictionary<int, BuilderLootEntityInvento _builderLootInventoryByPageInventory
+  o132 0x430   Dictionary<int, BuilderLootEntityInvento _builderLootInventoryByCargoInventorySlot
+  o133 0x438   Dictionary<int, BuildingLootModel>       _buildingLootByInventory
+  o134 0x440   Dictionary<int, IPositionModel>          _builderLootInventoryOwnerPositions
+  o135 0x448   Dictionary<int, int>                     _plotBuilderSlotsEntityIdToParentSlotsEntityId
+  o136 0x450   Dictionary<int, ShelvingModel>           _shelvingByCargoInventorySlot
+  o137 0x458   Dictionary<int, DefenseBlockPublicModel> _defenseBlockPublicModelsByEntity
+  o138 0x460   Dictionary<int, LocationBarterTraderDesc _barterTraders
+  o139 0x468   Dictionary<int, LocationCharacterLaunder _characterLaunderers
+  o140 0x470   Dictionary<int, LocationCashWithdrawalDe _cashWithdrawal
+  o141 0x478   Dictionary<int, LocationBankManagerDescr _bankManagers
+  o142 0x480   Dictionary<int, CargoProductionWorkbench _cargoProductionWorkbenchByResultCargoSlot
+  o143 0x488   Dictionary<int, RouletteModel>           _rouletteModels
+  o144 0x490   ReadOnly.Dictionary<int, BattleCharacter <NotSpawnedBattleCharacters>k__BackingField
+  o145 0x498   ReadOnly.Dictionary<int, BattleCharacter <BattleCharacters>k__BackingField
+  o146 0x4a0   ReadOnly.Dictionary<int, ContainerModel> <Containers>k__BackingField
+  o147 0x4a8   ReadOnly.Dictionary<int, AccessEntityMod <AccessEntities>k__BackingField
+  o148 0x4b0   ReadOnly.Dictionary<int, ILootModel>     <Loots>k__BackingField
+  o149 0x4b8   ReadOnly.Dictionary<int, IVehicleLootMod <VehicleLoots>k__BackingField
+  o150 0x4c0   ReadOnly.Dictionary<int, DoorModel>      <Doors>k__BackingField
+  o151 0x4c8   ReadOnly.Dictionary<int, KinematicObject <KinematicObjectsControllers>k__BackingField
+  o152 0x4d0   ReadOnly.Dictionary<int, VehicleModel>   <Vehicles>k__BackingField
+  o153 0x4d8   ReadOnly.Dictionary<int, CarModel>       <Cars>k__BackingField
+  o154 0x4e0   ReadOnly.Dictionary<int, HelicopterModel <Helicopters>k__BackingField
+  o155 0x4e8   ReadOnly.Dictionary<int, BreakableCollid <BreakableColliderSets>k__BackingField
+  o156 0x4f0   ReadOnly.Dictionary<int, IBuildingModel> <Buildings>k__BackingField
+  o157 0x4f8   ReadOnly.Dictionary<int, MetalDetectorMo <MetalDetectors>k__BackingField
+  o158 0x500   ReadOnly.Dictionary<int, StaticLootObjec <StaticLootObjects>k__BackingField
+  o159 0x508   ReadOnly.Dictionary<int, RandomLootObjec <RandomLootObjects>k__BackingField
+  o160 0x510   ReadOnly.Dictionary<int, LootNodeModel>  <LootNodes>k__BackingField
+  o161 0x518   ReadOnly.Dictionary<int, SecurityPanelMo <SecurityPanels>k__BackingField
+  o162 0x520   ReadOnly.Dictionary<int, VehicleTrunkMod <VehicleTrunks>k__BackingField
+  o163 0x528   ReadOnly.Dictionary<int, CargoModel>     <Cargos>k__BackingField
+  o164 0x530   ReadOnly.Dictionary<int, CollectionTable <CollectionCargos>k__BackingField
+  o165 0x538   ReadOnly.Dictionary<int, ICollectionTabl <Collections>k__BackingField
+  o166 0x540   ReadOnly.Dictionary<int, IMoneyWorkbench <MoneyWorkbenches>k__BackingField
+  o167 0x548   ReadOnly.Dictionary<int, CargoOpenWorkbe <CargoOpenWorkbenches>k__BackingField
+  o168 0x550   ReadOnly.Dictionary<int, CargoOpenWorkbe <CargoOpenWorkbenchSlots>k__BackingField
+  o169 0x558   ReadOnly.Dictionary<int, CargoExchangeWo <CargoExchangeWorkbenches>k__BackingField
+  o170 0x560   ReadOnly.Dictionary<int, CargoExchangeWo <CargoExchangeWorkbenchSlots>k__BackingField
+  o171 0x568   ReadOnly.Dictionary<int, IBuildingCargoM <BuildingCargos>k__BackingField
+  o172 0x570   ReadOnly.Dictionary<int, StorageBoxModel <Storages>k__BackingField
+  o173 0x578   ReadOnly.Dictionary<int, StorageBoxInven <StorageInventories>k__BackingField
+  o174 0x580   ReadOnly.Dictionary<int, PlotContainerIn <PlotContainerInventories>k__BackingField
+  o175 0x588   ReadOnly.Dictionary<int, PlotContainerMo <PlotContainers>k__BackingField
+  o176 0x590   ReadOnly.Dictionary<int, ShelvingModel>  <Shelvings>k__BackingField
+  o177 0x598   ReadOnly.Dictionary<int, HideObjectModel <HideObjects>k__BackingField
+  o178 0x5a0   ReadOnly.Dictionary<int, PlayerObserverM <PlayerObservers>k__BackingField
+  o179 0x5a8   ReadOnly.Dictionary<int, OpenCloseReques <OpenCloseRequests>k__BackingField
+  o180 0x5b0   ReadOnly.Dictionary<int, UnlockEntityMod <UnlockEntities>k__BackingField
+  o181 0x5b8   ReadOnly.Dictionary<int, BreachEntityMod <BreachEntities>k__BackingField
+  o182 0x5c0   ReadOnly.Dictionary<int, EnterLeaveVehic <EnterLeaveVehicleRequests>k__BackingField
+  o183 0x5c8   ReadOnly.Dictionary<int, IInteractEntity <InteractEntities>k__BackingField
+  o184 0x5d0   ReadOnly.Dictionary<int, SubscribeEntity <SubscribeEntities>k__BackingField
+  o185 0x5d8   ReadOnly.Dictionary<int, SafeDoorModel>  <SafeDoors>k__BackingField
+  o186 0x5e0   ReadOnly.Dictionary<int, SafeClosePanelM <SafeClosePanels>k__BackingField
+  o187 0x5e8   ReadOnly.Dictionary<int, VigilantNpcMode <VigilantNpc>k__BackingField
+  o188 0x5f0   ReadOnly.Dictionary<int, SecurityAlarmMo <SecurityAlarms>k__BackingField
+  o189 0x5f8   ReadOnly.Dictionary<int, PlotModel>      <Plots>k__BackingField
+  o190 0x600   ReadOnly.Dictionary<int, LootEntityInven <LootInventories>k__BackingField
+  o191 0x608   ReadOnly.Dictionary<int, ContainerEntity <ContainerInventories>k__BackingField
+  o192 0x610   ReadOnly.Dictionary<int, VehicleLootEnti <VehicleLootInventories>k__BackingField
+  o193 0x618   ReadOnly.Dictionary<int, CargoOpenWorkbe <CargoOpenWorkbenchSlotInventories>k__BackingField
+  o194 0x620   ReadOnly.Dictionary<int, BollardModel>   <Bollards>k__BackingField
+  o195 0x628   ReadOnly.Dictionary<int, VehicleSpawnerM <VehicleSpawners>k__BackingField
+  o196 0x630   ReadOnly.Dictionary<int, GrenadeModel>   <Grenades>k__BackingField
+  o197 0x638   ReadOnly.Dictionary<int, CargoInventoryS <CargoInventorySlots>k__BackingField
+  o198 0x640   ReadOnly.Dictionary<int, CargoExchangerM <CargoExchangers>k__BackingField
+  o199 0x648   ReadOnly.Dictionary<int, PlotBuilderSlot <PlotBuilderSlots>k__BackingField
+  o200 0x650   ReadOnly.Dictionary<int, BuildingLootMod <BuildingLootByInventory>k__BackingField
+  o201 0x658   ReadOnly.Dictionary<int, int>            <PlotBuilderSlotsEntityIdToParentSlotsEntityId>k__BackingField
+  o202 0x660   ReadOnly.Dictionary<int, SettlementCashM <SettlementCashModels>k__BackingField
+  o203 0x668   ReadOnly.Dictionary<int, IPlotVehicleMod <PlotVehicles>k__BackingField
+  o204 0x670   ReadOnly.Dictionary<int, IPlotCarModel>  <PlotCars>k__BackingField
+  o205 0x678   ReadOnly.Dictionary<int, PlotHelicopterM <PlotHelicopters>k__BackingField
+  o206 0x680   ReadOnly.Dictionary<int, PlotVehicleTrun <PlotVehicleTrunks>k__BackingField
+  o207 0x688   ReadOnly.Dictionary<int, VehicleTrunkInv <VehicleTrunkInventories>k__BackingField
+  o208 0x690   ReadOnly.Dictionary<int, PlotCarGarageMo <CarGarages>k__BackingField
+  o209 0x698   ReadOnly.Dictionary<int, PlotHelicopterG <HelicopterGarages>k__BackingField
+  o210 0x6a0   ReadOnly.Dictionary<int, LocationDoorMod <LocationDoors>k__BackingField
+  o211 0x6a8   ReadOnly.Dictionary<int, BuilderDoorMode <BuilderDoors>k__BackingField
+  o212 0x6b0   ReadOnly.Dictionary<int, FurnitureLootMo <FurnitureLoots>k__BackingField
+  o213 0x6b8   ReadOnly.Dictionary<int, FurnitureLootEn <FurnitureLootEntityInventories>k__BackingField
+  o214 0x6c0   ReadOnly.Dictionary<int, IInventoryModel <FurnitureLootInventories>k__BackingField
+  o215 0x6c8   ReadOnly.Dictionary<int, BuildingLootMod <BuildingLoots>k__BackingField
+  o216 0x6d0   ReadOnly.Dictionary<int, BuilderLootEnti <BuilderLootEntityInventories>k__BackingField
+  o217 0x6d8   ReadOnly.Dictionary<int, IInventoryModel <BuilderLootInventories>k__BackingField
+  o218 0x6e0   ReadOnly.Dictionary<int, CumulativeCharg <CumulativeChargers>k__BackingField
+  o219 0x6e8   ReadOnly.Dictionary<int, WaterZoneModel> <WaterZones>k__BackingField
+  o220 0x6f0   ReadOnly.Dictionary<int, LocationEventCa <LocationEventCargoSpawnPoints>k__BackingField
+  o221 0x6f8   ReadOnly.Dictionary<int, CashLootNodeMod <CashLootNodes>k__BackingField
+  o222 0x700   ReadOnly.Dictionary<int, PointOfInterest <PointsOfInterest>k__BackingField
+  o223 0x708   ReadOnly.Dictionary<int, DefenseBlockPub <DefenseBlockPublicModels>k__BackingField
+  o224 0x710   ReadOnly.Dictionary<int, DefenseBlockPri <DefenseBlockPrivateModels>k__BackingField
+  o225 0x718   ReadOnly.Dictionary<int, DefenseBlockPub <DefenseBlockPublicModelsByEntity>k__BackingField
+  o226 0x720   ReadOnly.Dictionary<int, FirstAidCabinet <FirstAidCabinetModels>k__BackingField
+  o227 0x728   ReadOnly.Dictionary<int, HoldingCellMode <HoldingCells>k__BackingField
+  o228 0x730   ReadOnly.Dictionary<int, BuyerModel>     <Buyers>k__BackingField
+  o229 0x738   ReadOnly.Dictionary<int, BuyerEntityInve <BuyerInventories>k__BackingField
+  o230 0x740   ReadOnly.Dictionary<int, CopEquipBoxMode <CopEquipBoxes>k__BackingField
+  o231 0x748   ReadOnly.Dictionary<int, CopRewardBoxMod <CopRewardBoxes>k__BackingField
+  o232 0x750   ReadOnly.Dictionary<int, CargoProduction <CargoProductionWorkbenches>k__BackingField
+  o233 0x758   ReadOnly.Dictionary<int, CargoProduction <CargoProductionWorkbenchResultCargoSlots>k__BackingField
+  o234 0x760   ReadOnly.Dictionary<int, CargoChargeWork <CargoChargeWorkbenches>k__BackingField
+  o235 0x768   ReadOnly.Dictionary<int, CryptoWorkbench <CryptoWorkbenchPublicModels>k__BackingField
+  o236 0x770   ReadOnly.Dictionary<int, CryptoWorkbench <CryptoWorkbenchPrivateModels>k__BackingField
+  o237 0x778   ReadOnly.Dictionary<int, ArchitectTableM <ArchitectTables>k__BackingField
+  o238 0x780   ReadOnly.Dictionary<int, PlotLootModel>  <PlotLoots>k__BackingField
+  o239 0x788   ReadOnly.Dictionary<int, LaunderingCable <PlotLaunderingCables>k__BackingField
+  o240 0x790   ReadOnly.Dictionary<int, PersonalReposit <PersonalRepositories>k__BackingField
+  o241 0x798   ReadOnly.Dictionary<int, PoliceBadgeRepo <PoliceBadgeRepositories>k__BackingField
+  o242 0x7a0   ReadOnly.Dictionary<int, LootableObjectG <LootableObjectGroups>k__BackingField
+  o243 0x7a8   ReadOnly.Dictionary<LocationContainerDes <LocationContainers>k__BackingField
+  o244 0x7b0   ReadOnly.Dictionary<BreakableColliderSet <LocationBreakableColliderSets>k__BackingField
+  o245 0x7b8   ReadOnly.Dictionary<int, BreakableCollid <BreakableColliderModels>k__BackingField
+  o246 0x7c0   ReadOnly.Dictionary<LocationSecurityAlar <LocationSecurityAlarms>k__BackingField
+  o247 0x7c8   ReadOnly.Dictionary<LocationVigilantNpcD <VigilantNpcBuildings>k__BackingField
+  o248 0x7d0   ReadOnly.Dictionary<int, IBuildingModel> <BuildingsByLootNodes>k__BackingField
+  o249 0x7d8   ReadOnly.Dictionary<int, IBuildingModel> <BuildingsByCumulativeChargers>k__BackingField
+  o250 0x7e0   ReadOnly.Dictionary<int, IBuildingModel> <LootObjectsBuildings>k__BackingField
+  o251 0x7e8   ReadOnly.Dictionary<int, IBuildingModel> <CargoBuildings>k__BackingField
+  o252 0x7f0   ReadOnly.Dictionary<int, IBuildingModel> <SafeDoorBuildings>k__BackingField
+  o253 0x7f8   ReadOnly.Dictionary<int, IBuildingModel> <SecurityAlarmBuildings>k__BackingField
+  o254 0x800   ReadOnly.Dictionary<LocationBuildingDesc <LocationBuildings>k__BackingField
+  o255 0x808   ReadOnly.Dictionary<PlotSlotDescription, <SlotPlotModels>k__BackingField
+  o256 0x810   ReadOnly.Dictionary<int, PlotSlotDescrip <PlotSlotByEntity>k__BackingField
+  o257 0x818   ReadOnly.Dictionary<ValueTuple<PlotSlotD <PlotKinematicObjectsControllerIds>k__BackingField
+  o258 0x820   ReadOnly.Dictionary<int, ContainerModel> <ContainerByInventory>k__BackingField
+  o259 0x828   ReadOnly.Dictionary<int, BuyerModel>     <BuyerByInventory>k__BackingField
+  o260 0x830   ReadOnly.Dictionary<int, CargoOpenWorkbe <CargoOpenWorkbenchSlotByInventory>k__BackingField
+  o261 0x838   ReadOnly.Dictionary<int, StorageBoxModel <StorageByInventory>k__BackingField
+  o262 0x840   ReadOnly.Dictionary<int, PlotContainerMo <PlotContainerByInventory>k__BackingField
+  o263 0x848   ReadOnly.Dictionary<int, CargoOpenWorkbe <CargoOpenWorkbenchBySlot>k__BackingField
+  o264 0x850   ReadOnly.Dictionary<int, LocationNpcDesc <NpcDescriptions>k__BackingField
+  o265 0x858   ReadOnly.Dictionary<CargoInventorySlotMo <CargoInventorySlotIds>k__BackingField
+  o266 0x860   ReadOnly.Dictionary<int, VehicleTrunkInv <VehicleTrunkInventoriesModelByCargoInventorySlot>k__BackingField
+  o267 0x868   ReadOnly.Dictionary<int, VehicleLootEnti <VehicleLootInventoryByCargoInventorySlot>k__BackingField
+  o268 0x870   ReadOnly.Dictionary<int, LocationCargoSe <CargoSellers>k__BackingField
+  o269 0x878   ReadOnly.Dictionary<int, LocationPlannin <PlanningBoardDescriptions>k__BackingField
+  o270 0x880   ReadOnly.Dictionary<int, OutbuildingSlot <OutbuildingByPlotCar>k__BackingField
+  o271 0x888   ReadOnly.Dictionary<int, OutbuildingSlot <OutbuildingByPlotHelicopter>k__BackingField
+  o272 0x890   ReadOnly.Dictionary<int, OutbuildingSlot <OutbuildingByCargoProductionWorkbench>k__BackingField
+  o273 0x898   ReadOnly.Dictionary<int, FurnitureLootEn <FurnitureLootInventoryByPageInventory>k__BackingField
+  o274 0x8a0   ReadOnly.Dictionary<int, FurnitureLootEn <FurnitureLootInventoryByCargoInventorySlot>k__BackingField
+  o275 0x8a8   ReadOnly.Dictionary<int, BuilderLootEnti <BuilderLootInventoryByPageInventory>k__BackingField
+  o276 0x8b0   ReadOnly.Dictionary<int, BuilderLootEnti <BuilderLootInventoryByCargoInventorySlot>k__BackingField
+  o277 0x8b8   ReadOnly.Dictionary<int, ShelvingModel>  <ShelvingByCargoInventorySlot>k__BackingField
+  o278 0x8c0   ReadOnly.Dictionary<int, LocationBarterT <BarterTraders>k__BackingField
+  o279 0x8c8   ReadOnly.Dictionary<int, LocationCharact <CharacterLaunderers>k__BackingField
+  o280 0x8d0   ReadOnly.Dictionary<int, LocationCashWit <CashWithdrawal>k__BackingField
+  o281 0x8d8   ReadOnly.Dictionary<int, LocationBankMan <BankManagers>k__BackingField
+  o282 0x8e0   ReadOnly.Dictionary<int, CargoProduction <CargoProductionWorkbenchByResultCargoSlot>k__BackingField
+  o283 0x8e8   ReadOnly.Dictionary<int, RouletteModel>  <RouletteModels>k__BackingField
+ NEW fields:
+  n  0 0x10    Dictionary<int, sqq>                     nwru                     (oldtype Dictionary<int, sqq>)
+  n  1 0x18    Dictionary<int, sqq>                     nwrm                     (oldtype Dictionary<int, sqq>)
+  n  2 0x20    Dictionary<int, sip>                     nwrk                     (oldtype Dictionary<int, sip>)
+  n  3 0x28    Dictionary<int, sjf>                     nwrc                     (oldtype Dictionary<int, sjf>)
+  n  4 0x30    Dictionary<int, nsh>                     nwrr                     (oldtype Dictionary<int, nsh>)
+  n  5 0x38    Dictionary<int, nwp>                     nwra                     (oldtype Dictionary<int, nwp>)
+  n  6 0x40    Dictionary<int, niu>                     nwrh                     (oldtype Dictionary<int, niu>)
+  n  7 0x48    Dictionary<int, nhc>                     nwrg                     (oldtype Dictionary<int, nhc>)
+  n  8 0x50    Dictionary<int, nmv>                     nwae                     (oldtype Dictionary<int, nmv>)
+  n  9 0x58    Dictionary<int, nzl>                     nwai                     (oldtype Dictionary<int, nzl>)
+  n 10 0x60    Dictionary<int, ssf>                     nwaz                     (oldtype Dictionary<int, ssf>)
+  n 11 0x68    Dictionary<int, nrv>                     nwav                     (oldtype Dictionary<int, nrv>)
+  n 12 0x70    Dictionary<int, syy>                     nwal                     (oldtype Dictionary<int, syy>)
+  n 13 0x78    Dictionary<int, ndc>                     nwan                     (oldtype Dictionary<int, ndc>)
+  n 14 0x80    Dictionary<int, nzj>                     nwas                     (oldtype Dictionary<int, nzj>)
+  n 15 0x88    Dictionary<int, syt>                     nwax                     (oldtype Dictionary<int, syt>)
+  n 16 0x90    Dictionary<int, ntp>                     nwap                     (oldtype Dictionary<int, ntp>)
+  n 17 0x98    Dictionary<int, nwz>                     nway                     (oldtype Dictionary<int, nwz>)
+  n 18 0xa0    Dictionary<int, nwv>                     nwaf                     (oldtype Dictionary<int, nwv>)
+  n 19 0xa8    Dictionary<int, nku>                     nwaq                     (oldtype Dictionary<int, nku>)
+  n 20 0xb0    Dictionary<int, nwx>                     nwaj                     (oldtype Dictionary<int, nwx>)
+  n 21 0xb8    Dictionary<int, nsr>                     nwab                     (oldtype Dictionary<int, nsr>)
+  n 22 0xc0    Dictionary<int, nil>                     nwao                     (oldtype Dictionary<int, nil>)
+  n 23 0xc8    Dictionary<int, snp>                     nwad                     (oldtype Dictionary<int, snp>)
+  n 24 0xd0    Dictionary<int, sib>                     nwat                     (oldtype Dictionary<int, sib>)
+  n 25 0xd8    Dictionary<int, sid>                     nwaw                     (oldtype Dictionary<int, sid>)
+  n 26 0xe0    Dictionary<int, slo>                     nwau                     (oldtype Dictionary<int, slo>)
+  n 27 0xe8    Dictionary<int, slq>                     nwam                     (oldtype Dictionary<int, slq>)
+  n 28 0xf0    Dictionary<int, sni>                     nwak                     (oldtype Dictionary<int, sni>)
+  n 29 0xf8    Dictionary<int, slh>                     nwac                     (oldtype Dictionary<int, slh>)
+  n 30 0x100   Dictionary<int, sxw>                     nwar                     (oldtype Dictionary<int, sxw>)
+  n 31 0x108   Dictionary<int, nni>                     nwaa                     (oldtype Dictionary<int, nni>)
+  n 32 0x110   Dictionary<int, nxe>                     nwah                     (oldtype Dictionary<int, nxe>)
+  n 33 0x118   Dictionary<int, nxi>                     nwag                     (oldtype Dictionary<int, nxi>)
+  n 34 0x120   Dictionary<int, nek>                     nwhe                     (oldtype Dictionary<int, nek>)
+  n 35 0x128   Dictionary<int, nnv>                     nwhi                     (oldtype Dictionary<int, nnv>)
+  n 36 0x130   Dictionary<int, nnl>                     nwhz                     (oldtype Dictionary<int, nnl>)
+  n 37 0x138   Dictionary<int, njm>                     nwhv                     (oldtype Dictionary<int, njm>)
+  n 38 0x140   Dictionary<int, nju>                     nwhl                     (oldtype Dictionary<int, nju>)
+  n 39 0x148   Dictionary<int, nsy>                     nwhn                     (oldtype Dictionary<int, nsy>)
+  n 40 0x150   Dictionary<int, njv>                     nwhs                     (oldtype Dictionary<int, njv>)
+  n 41 0x158   Dictionary<int, ntz>                     nwhx                     (oldtype Dictionary<int, ntz>)
+  n 42 0x160   Dictionary<int, nwf>                     nwhp                     (oldtype Dictionary<int, nwf>)
+  n 43 0x168   Dictionary<int, siy>                     nwhy                     (oldtype Dictionary<int, siy>)
+  n 44 0x170   Dictionary<int, nik>                     nwhf                     (oldtype Dictionary<int, nik>)
+  n 45 0x178   Dictionary<int, slf>                     nwhq                     (oldtype Dictionary<int, slf>)
+  n 46 0x180   Dictionary<int, syw>                     nwhj                     (oldtype Dictionary<int, syw>)
+  n 47 0x188   Dictionary<int, niy>                     nwhb                     (oldtype Dictionary<int, niy>)
+  n 48 0x190   Dictionary<int, sxp>                     nwho                     (oldtype Dictionary<int, sxp>)
+  n 49 0x198   Dictionary<int, nhv>                     nwhd                     (oldtype Dictionary<int, nhv>)
+  n 50 0x1a0   Dictionary<int, nrh>                     nwht                     (oldtype Dictionary<int, nrh>)
+  n 51 0x1a8   Dictionary<int, sld>                     nwhw                     (oldtype Dictionary<int, sld>)
+  n 52 0x1b0   Dictionary<int, ncc>                     nwhu                     (oldtype Dictionary<int, ncc>)
+  n 53 0x1b8   Dictionary<int, sla>                     nwhm                     (oldtype Dictionary<int, sla>)
+  n 54 0x1c0   Dictionary<int, nbw>                     nwhk                     (oldtype Dictionary<int, nbw>)
+  n 55 0x1c8   Dictionary<int, nst>                     nwhc                     (oldtype Dictionary<int, nst>)
+  n 56 0x1d0   Dictionary<int, nqr>                     nwhr                     (oldtype Dictionary<int, nqr>)
+  n 57 0x1d8   Dictionary<int, njk>                     nwha                     (oldtype Dictionary<int, njk>)
+  n 58 0x1e0   Dictionary<int, njq>                     nwhh                     (oldtype Dictionary<int, njq>)
+  n 59 0x1e8   Dictionary<int, nqb>                     nwhg                     (oldtype Dictionary<int, nqb>)
+  n 60 0x1f0   Dictionary<int, niv>                     nwge                     (oldtype Dictionary<int, niv>)
+  n 61 0x1f8   Dictionary<int, sph>                     nwgi                     (oldtype Dictionary<int, sph>)
+  n 62 0x200   Dictionary<int, njg>                     nwgz                     (oldtype Dictionary<int, njg>)
+  n 63 0x208   Dictionary<int, njy>                     nwgv                     (oldtype Dictionary<int, njy>)
+  n 64 0x210   Dictionary<int, nwa>                     nwgl                     (oldtype Dictionary<int, nwa>)
+  n 65 0x218   Dictionary<int, syz>                     nwgn                     (oldtype Dictionary<int, syz>)
+  n 66 0x220   Dictionary<int, naz>                     nwgs                     (oldtype Dictionary<int, naz>)
+  n 67 0x228   Dictionary<int, nai>                     nwgx                     (oldtype Dictionary<int, nai>)
+  n 68 0x230   Dictionary<int, nkv>                     nwgp                     (oldtype Dictionary<int, nkv>)
+  n 69 0x238   Dictionary<int, sxj>                     nwgy                     (oldtype Dictionary<int, sxj>)
+  n 70 0x240   Dictionary<int, sxf>                     nwgf                     (oldtype Dictionary<int, sxf>)
+  n 71 0x248   Dictionary<int, nkv>                     nwgq                     (oldtype Dictionary<int, nkv>)
+  n 72 0x250   Dictionary<int, nel>                     nwgj                     (oldtype Dictionary<int, nel>)
+  n 73 0x258   Dictionary<int, sez>                     nwgb                     (oldtype Dictionary<int, sez>)
+  n 74 0x260   Dictionary<int, nwk>                     nwgo                     (oldtype Dictionary<int, nwk>)
+  n 75 0x268   Dictionary<int, sle>                     nwgd                     (oldtype Dictionary<int, sle>)
+  n 76 0x270   Dictionary<int, nqn>                     nwgt                     (oldtype Dictionary<int, nqn>)
+  n 77 0x278   Dictionary<int, ngs>                     nwgw                     (oldtype Dictionary<int, ngs>)
+  n 78 0x280   Dictionary<int, ngn>                     nwgu                     (oldtype Dictionary<int, ngn>)
+  n 79 0x288   Dictionary<int, ned>                     nwgm                     (oldtype Dictionary<int, ned>)
+  n 80 0x290   Dictionary<int, nav>                     nwgk                     (oldtype Dictionary<int, nav>)
+  n 81 0x298   Dictionary<int, nco>                     nwgc                     (oldtype Dictionary<int, nco>)
+  n 82 0x2a0   Dictionary<int, ssh>                     nwgr                     (oldtype Dictionary<int, ssh>)
+  n 83 0x2a8   Dictionary<int, sxe>                     nwga                     (oldtype Dictionary<int, sxe>)
+  n 84 0x2b0   Dictionary<int, set>                     nwgh                     (oldtype Dictionary<int, set>)
+  n 85 0x2b8   Dictionary<int, seb>                     nwgg                     (oldtype Dictionary<int, seb>)
+  n 86 0x2c0   Dictionary<int, slp>                     nuee                     (oldtype Dictionary<int, slp>)
+  n 87 0x2c8   Dictionary<int, sln>                     nuei                     (oldtype Dictionary<int, sln>)
+  n 88 0x2d0   Dictionary<int, snx>                     nuez                     (oldtype Dictionary<int, snx>)
+  n 89 0x2d8   Dictionary<int, sel>                     nuev                     (oldtype Dictionary<int, sel>)
+  n 90 0x2e0   Dictionary<int, sev>                     nuel                     (oldtype Dictionary<int, sev>)
+  n 91 0x2e8   Dictionary<int, sqc>                     nuen                     (oldtype Dictionary<int, sqc>)
+  n 92 0x2f0   Dictionary<int, njl>                     nues                     (oldtype Dictionary<int, njl>)
+  n 93 0x2f8   Dictionary<int, nuf>                     nuex                     (oldtype Dictionary<int, nuf>)
+  n 94 0x300   Dictionary<int, ndv>                     nuep                     (oldtype Dictionary<int, ndv>)
+  n 95 0x308   Dictionary<int, nql>                     nuey                     (oldtype Dictionary<int, nql>)
+  n 96 0x310   Dictionary<int, ntg>                     nuef                     (oldtype Dictionary<int, ntg>)
+  n 97 0x318   lgh                                      nueq                     (oldtype lgh)
+  n 98 0x320   Dictionary<zfh, nsh>                     nuej                     (oldtype Dictionary<zfh, nsh>)
+  n 99 0x328   Dictionary<vfb, sip>                     nueb                     (oldtype Dictionary<vfb, sip>)
+  n100 0x330   Dictionary<lst, syy>                     nueo                     (oldtype Dictionary<lst, syy>)
+  n101 0x338   Dictionary<int, syb>                     nued                     (oldtype Dictionary<int, syb>)
+  n102 0x340   Dictionary<zvx, sxp>                     nuet                     (oldtype Dictionary<zvx, sxp>)
+  n103 0x348   Dictionary<int, sxp>                     nuew                     (oldtype Dictionary<int, sxp>)
+  n104 0x350   Dictionary<int, sxp>                     nueu                     (oldtype Dictionary<int, sxp>)
+  n105 0x358   Dictionary<int, sxp>                     nuem                     (oldtype Dictionary<int, sxp>)
+  n106 0x360   Dictionary<int, sxp>                     nuek                     (oldtype Dictionary<int, sxp>)
+  n107 0x368   Dictionary<int, sxp>                     nuec                     (oldtype Dictionary<int, sxp>)
+  n108 0x370   Dictionary<int, sxp>                     nuer                     (oldtype Dictionary<int, sxp>)
+  n109 0x378   Dictionary<lve, sxp>                     nuea                     (oldtype Dictionary<lve, sxp>)
+  n110 0x380   Dictionary<ihl, njv>                     nueh                     (oldtype Dictionary<ihl, njv>)
+  n111 0x388   Dictionary<int, ihl>                     nueg                     (oldtype Dictionary<int, ihl>)
+  n112 0x390   Dictionary<ValueTuple<ihl, int>, int>    nuie                     (oldtype Dictionary<ValueTuple<ihl, int>, int>)
+  n113 0x398   Dictionary<int, ValueTuple<ihl, int>>    nuii                     (oldtype Dictionary<int, ValueTuple<ihl, int>>)
+  n114 0x3a0   Dictionary<int, sip>                     nuiz                     (oldtype Dictionary<int, sip>)
+  n115 0x3a8   Dictionary<int, ssh>                     nuiv                     (oldtype Dictionary<int, ssh>)
+  n116 0x3b0   Dictionary<int, slq>                     nuil                     (oldtype Dictionary<int, slq>)
+  n117 0x3b8   Dictionary<int, nnv>                     nuin                     (oldtype Dictionary<int, nnv>)
+  n118 0x3c0   Dictionary<int, nju>                     nuis                     (oldtype Dictionary<int, nju>)
+  n119 0x3c8   Dictionary<int, slo>                     nuix                     (oldtype Dictionary<int, slo>)
+  n120 0x3d0   Dictionary<int, zaw>                     nuip                     (oldtype Dictionary<int, zaw>)
+  n121 0x3d8   Dictionary<sld, int>                     nuiy                     (oldtype Dictionary<sld, int>)
+  n122 0x3e0   Dictionary<int, niv>                     nuif                     (oldtype Dictionary<int, niv>)
+  n123 0x3e8   Dictionary<int, nik>                     nuiq                     (oldtype Dictionary<int, nik>)
+  n124 0x3f0   Dictionary<int, vci>                     nuij                     (oldtype Dictionary<int, vci>)
+  n125 0x3f8   Dictionary<int, iat>                     nuib                     (oldtype Dictionary<int, iat>)
+  n126 0x400   Dictionary<int, llt>                     nuio                     (oldtype Dictionary<int, llt>)
+  n127 0x408   Dictionary<int, llt>                     nuid                     (oldtype Dictionary<int, llt>)
+  n128 0x410   Dictionary<int, llt>                     nuit                     (oldtype Dictionary<int, llt>)
+  n129 0x418   Dictionary<int, nai>                     nuiw                     (oldtype Dictionary<int, nai>)
+  n130 0x420   Dictionary<int, nai>                     nuiu                     (oldtype Dictionary<int, nai>)
+  n131 0x428   Dictionary<int, sxf>                     nuim                     (oldtype Dictionary<int, sxf>)
+  n132 0x430   Dictionary<int, sxf>                     nuik                     (oldtype Dictionary<int, sxf>)
+  n133 0x438   Dictionary<int, sxj>                     nuic                     (oldtype Dictionary<int, sxj>)
+  n134 0x440   Dictionary<int, nqe>                     nuir                     (oldtype Dictionary<int, nqe>)
+  n135 0x448   Dictionary<int, int>                     nuia                     (oldtype Dictionary<int, int>)
+  n136 0x450   Dictionary<int, nsy>                     nuih                     (oldtype Dictionary<int, nsy>)
+  n137 0x458   Dictionary<int, ngs>                     nuig                     (oldtype Dictionary<int, ngs>)
+  n138 0x460   Dictionary<int, lyz>                     nuze                     (oldtype Dictionary<int, lyz>)
+  n139 0x468   Dictionary<int, vty>                     nuzi                     (oldtype Dictionary<int, vty>)
+  n140 0x470   Dictionary<int, vkp>                     nuzz                     (oldtype Dictionary<int, vkp>)
+  n141 0x478   Dictionary<int, lyq>                     nuzv                     (oldtype Dictionary<int, lyq>)
+  n142 0x480   Dictionary<int, slp>                     nuzl                     (oldtype Dictionary<int, slp>)
+  n143 0x488   Dictionary<int, nxn>                     nuzn                     (oldtype Dictionary<int, nxn>)
+  n144 0x490   ReadOnly.Dictionary<int, sqq>            <nuzs>k__BackingField    (oldtype ReadOnly.Dictionary<int, sqq>)
+  n145 0x498   ReadOnly.Dictionary<int, sqq>            <nuzx>k__BackingField    (oldtype ReadOnly.Dictionary<int, sqq>)
+  n146 0x4a0   ReadOnly.Dictionary<int, sip>            <nuzp>k__BackingField    (oldtype ReadOnly.Dictionary<int, sip>)
+  n147 0x4a8   ReadOnly.Dictionary<int, sjf>            <nuzy>k__BackingField    (oldtype ReadOnly.Dictionary<int, sjf>)
+  n148 0x4b0   ReadOnly.Dictionary<int, nwp>            <nuzf>k__BackingField    (oldtype ReadOnly.Dictionary<int, nwp>)
+  n149 0x4b8   ReadOnly.Dictionary<int, niu>            <nuzq>k__BackingField    (oldtype ReadOnly.Dictionary<int, niu>)
+  n150 0x4c0   ReadOnly.Dictionary<int, nhc>            <nuzj>k__BackingField    (oldtype ReadOnly.Dictionary<int, nhc>)
+  n151 0x4c8   ReadOnly.Dictionary<int, nmv>            <nuzb>k__BackingField    (oldtype ReadOnly.Dictionary<int, nmv>)
+  n152 0x4d0   ReadOnly.Dictionary<int, nzl>            <nuzo>k__BackingField    (oldtype ReadOnly.Dictionary<int, nzl>)
+  n153 0x4d8   ReadOnly.Dictionary<int, ssf>            <nuzd>k__BackingField    (oldtype ReadOnly.Dictionary<int, ssf>)
+  n154 0x4e0   ReadOnly.Dictionary<int, nrv>            <nuzt>k__BackingField    (oldtype ReadOnly.Dictionary<int, nrv>)
+  n155 0x4e8   ReadOnly.Dictionary<int, syy>            <nuzw>k__BackingField    (oldtype ReadOnly.Dictionary<int, syy>)
+  n156 0x4f0   ReadOnly.Dictionary<int, sxp>            <nuzu>k__BackingField    (oldtype ReadOnly.Dictionary<int, sxp>)
+  n157 0x4f8   ReadOnly.Dictionary<int, ntp>            <nuzm>k__BackingField    (oldtype ReadOnly.Dictionary<int, ntp>)
+  n158 0x500   ReadOnly.Dictionary<int, nwz>            <nuzk>k__BackingField    (oldtype ReadOnly.Dictionary<int, nwz>)
+  n159 0x508   ReadOnly.Dictionary<int, nwv>            <nuzc>k__BackingField    (oldtype ReadOnly.Dictionary<int, nwv>)
+  n160 0x510   ReadOnly.Dictionary<int, nwx>            <nuzr>k__BackingField    (oldtype ReadOnly.Dictionary<int, nwx>)
+  n161 0x518   ReadOnly.Dictionary<int, nsr>            <nuza>k__BackingField    (oldtype ReadOnly.Dictionary<int, nsr>)
+  n162 0x520   ReadOnly.Dictionary<int, nil>            <nuzh>k__BackingField    (oldtype ReadOnly.Dictionary<int, nil>)
+  n163 0x528   ReadOnly.Dictionary<int, snp>            <nuzg>k__BackingField    (oldtype ReadOnly.Dictionary<int, snp>)
+  n164 0x530   ReadOnly.Dictionary<int, sib>            <nuve>k__BackingField    (oldtype ReadOnly.Dictionary<int, sib>)
+  n165 0x538   ReadOnly.Dictionary<int, sid>            <nuvi>k__BackingField    (oldtype ReadOnly.Dictionary<int, sid>)
+  n166 0x540   ReadOnly.Dictionary<int, ntz>            <nuvz>k__BackingField    (oldtype ReadOnly.Dictionary<int, ntz>)
+  n167 0x548   ReadOnly.Dictionary<int, slo>            <nuvv>k__BackingField    (oldtype ReadOnly.Dictionary<int, slo>)
+  n168 0x550   ReadOnly.Dictionary<int, slq>            <nuvl>k__BackingField    (oldtype ReadOnly.Dictionary<int, slq>)
+  n169 0x558   ReadOnly.Dictionary<int, sni>            <nuvn>k__BackingField    (oldtype ReadOnly.Dictionary<int, sni>)
+  n170 0x560   ReadOnly.Dictionary<int, slh>            <nuvs>k__BackingField    (oldtype ReadOnly.Dictionary<int, slh>)
+  n171 0x568   ReadOnly.Dictionary<int, sxw>            <nuvx>k__BackingField    (oldtype ReadOnly.Dictionary<int, sxw>)
+  n172 0x570   ReadOnly.Dictionary<int, nnv>            <nuvp>k__BackingField    (oldtype ReadOnly.Dictionary<int, nnv>)
+  n173 0x578   ReadOnly.Dictionary<int, nnl>            <nuvy>k__BackingField    (oldtype ReadOnly.Dictionary<int, nnl>)
+  n174 0x580   ReadOnly.Dictionary<int, njm>            <nuvf>k__BackingField    (oldtype ReadOnly.Dictionary<int, njm>)
+  n175 0x588   ReadOnly.Dictionary<int, nju>            <nuvq>k__BackingField    (oldtype ReadOnly.Dictionary<int, nju>)
+  n176 0x590   ReadOnly.Dictionary<int, nsy>            <nuvj>k__BackingField    (oldtype ReadOnly.Dictionary<int, nsy>)
+  n177 0x598   ReadOnly.Dictionary<int, ncc>            <nuvb>k__BackingField    (oldtype ReadOnly.Dictionary<int, ncc>)
+  n178 0x5a0   ReadOnly.Dictionary<int, nbw>            <nuvo>k__BackingField    (oldtype ReadOnly.Dictionary<int, nbw>)
+  n179 0x5a8   ReadOnly.Dictionary<int, ndc>            <nuvd>k__BackingField    (oldtype ReadOnly.Dictionary<int, ndc>)
+  n180 0x5b0   ReadOnly.Dictionary<int, nzj>            <nuvt>k__BackingField    (oldtype ReadOnly.Dictionary<int, nzj>)
+  n181 0x5b8   ReadOnly.Dictionary<int, syt>            <nuvw>k__BackingField    (oldtype ReadOnly.Dictionary<int, syt>)
+  n182 0x5c0   ReadOnly.Dictionary<int, nhv>            <nuvu>k__BackingField    (oldtype ReadOnly.Dictionary<int, nhv>)
+  n183 0x5c8   ReadOnly.Dictionary<int, nku>            <nuvm>k__BackingField    (oldtype ReadOnly.Dictionary<int, nku>)
+  n184 0x5d0   ReadOnly.Dictionary<int, nni>            <nuvk>k__BackingField    (oldtype ReadOnly.Dictionary<int, nni>)
+  n185 0x5d8   ReadOnly.Dictionary<int, nxe>            <nuvc>k__BackingField    (oldtype ReadOnly.Dictionary<int, nxe>)
+  n186 0x5e0   ReadOnly.Dictionary<int, nxi>            <nuvr>k__BackingField    (oldtype ReadOnly.Dictionary<int, nxi>)
+  n187 0x5e8   ReadOnly.Dictionary<int, nek>            <nuva>k__BackingField    (oldtype ReadOnly.Dictionary<int, nek>)
+  n188 0x5f0   ReadOnly.Dictionary<int, nsh>            <nuvh>k__BackingField    (oldtype ReadOnly.Dictionary<int, nsh>)
+  n189 0x5f8   ReadOnly.Dictionary<int, njv>            <nuvg>k__BackingField    (oldtype ReadOnly.Dictionary<int, njv>)
+  n190 0x600   ReadOnly.Dictionary<int, nwf>            <nule>k__BackingField    (oldtype ReadOnly.Dictionary<int, nwf>)
+  n191 0x608   ReadOnly.Dictionary<int, siy>            <nuli>k__BackingField    (oldtype ReadOnly.Dictionary<int, siy>)
+  n192 0x610   ReadOnly.Dictionary<int, nik>            <nulz>k__BackingField    (oldtype ReadOnly.Dictionary<int, nik>)
+  n193 0x618   ReadOnly.Dictionary<int, slf>            <nulv>k__BackingField    (oldtype ReadOnly.Dictionary<int, slf>)
+  n194 0x620   ReadOnly.Dictionary<int, syw>            <null>k__BackingField    (oldtype ReadOnly.Dictionary<int, syw>)
+  n195 0x628   ReadOnly.Dictionary<int, niy>            <nuln>k__BackingField    (oldtype ReadOnly.Dictionary<int, niy>)
+  n196 0x630   ReadOnly.Dictionary<int, nrh>            <nuls>k__BackingField    (oldtype ReadOnly.Dictionary<int, nrh>)
+  n197 0x638   ReadOnly.Dictionary<int, sld>            <nulx>k__BackingField    (oldtype ReadOnly.Dictionary<int, sld>)
+  n198 0x640   ReadOnly.Dictionary<int, sla>            <nulp>k__BackingField    (oldtype ReadOnly.Dictionary<int, sla>)
+  n199 0x648   ReadOnly.Dictionary<int, sph>            <nuly>k__BackingField    (oldtype ReadOnly.Dictionary<int, sph>)
+  n200 0x650   ReadOnly.Dictionary<int, sxj>            <nulf>k__BackingField    (oldtype ReadOnly.Dictionary<int, sxj>)
+  n201 0x658   ReadOnly.Dictionary<int, int>            <nulq>k__BackingField    (oldtype ReadOnly.Dictionary<int, int>)
+  n202 0x660   ReadOnly.Dictionary<int, nst>            <nulj>k__BackingField    (oldtype ReadOnly.Dictionary<int, nst>)
+  n203 0x668   ReadOnly.Dictionary<int, nqr>            <nulb>k__BackingField    (oldtype ReadOnly.Dictionary<int, nqr>)
+  n204 0x670   ReadOnly.Dictionary<int, njk>            <nulo>k__BackingField    (oldtype ReadOnly.Dictionary<int, njk>)
+  n205 0x678   ReadOnly.Dictionary<int, njq>            <nuld>k__BackingField    (oldtype ReadOnly.Dictionary<int, njq>)
+  n206 0x680   ReadOnly.Dictionary<int, nqb>            <nult>k__BackingField    (oldtype ReadOnly.Dictionary<int, nqb>)
+  n207 0x688   ReadOnly.Dictionary<int, niv>            <nulw>k__BackingField    (oldtype ReadOnly.Dictionary<int, niv>)
+  n208 0x690   ReadOnly.Dictionary<int, njg>            <nulu>k__BackingField    (oldtype ReadOnly.Dictionary<int, njg>)
+  n209 0x698   ReadOnly.Dictionary<int, njy>            <nulm>k__BackingField    (oldtype ReadOnly.Dictionary<int, njy>)
+  n210 0x6a0   ReadOnly.Dictionary<int, nwa>            <nulk>k__BackingField    (oldtype ReadOnly.Dictionary<int, nwa>)
+  n211 0x6a8   ReadOnly.Dictionary<int, syz>            <nulc>k__BackingField    (oldtype ReadOnly.Dictionary<int, syz>)
+  n212 0x6b0   ReadOnly.Dictionary<int, naz>            <nulr>k__BackingField    (oldtype ReadOnly.Dictionary<int, naz>)
+  n213 0x6b8   ReadOnly.Dictionary<int, nai>            <nula>k__BackingField    (oldtype ReadOnly.Dictionary<int, nai>)
+  n214 0x6c0   ReadOnly.Dictionary<int, nkv>            <nulh>k__BackingField    (oldtype ReadOnly.Dictionary<int, nkv>)
+  n215 0x6c8   ReadOnly.Dictionary<int, sxj>            <nulg>k__BackingField    (oldtype ReadOnly.Dictionary<int, sxj>)
+  n216 0x6d0   ReadOnly.Dictionary<int, sxf>            <nune>k__BackingField    (oldtype ReadOnly.Dictionary<int, sxf>)
+  n217 0x6d8   ReadOnly.Dictionary<int, nkv>            <nuni>k__BackingField    (oldtype ReadOnly.Dictionary<int, nkv>)
+  n218 0x6e0   ReadOnly.Dictionary<int, sez>            <nunz>k__BackingField    (oldtype ReadOnly.Dictionary<int, sez>)
+  n219 0x6e8   ReadOnly.Dictionary<int, ned>            <nunv>k__BackingField    (oldtype ReadOnly.Dictionary<int, ned>)
+  n220 0x6f0   ReadOnly.Dictionary<int, nwk>            <nunl>k__BackingField    (oldtype ReadOnly.Dictionary<int, nwk>)
+  n221 0x6f8   ReadOnly.Dictionary<int, sle>            <nunn>k__BackingField    (oldtype ReadOnly.Dictionary<int, sle>)
+  n222 0x700   ReadOnly.Dictionary<int, nqn>            <nuns>k__BackingField    (oldtype ReadOnly.Dictionary<int, nqn>)
+  n223 0x708   ReadOnly.Dictionary<int, ngs>            <nunx>k__BackingField    (oldtype ReadOnly.Dictionary<int, ngs>)
+  n224 0x710   ReadOnly.Dictionary<int, ngn>            <nunp>k__BackingField    (oldtype ReadOnly.Dictionary<int, ngn>)
+  n225 0x718   ReadOnly.Dictionary<int, ngs>            <nuny>k__BackingField    (oldtype ReadOnly.Dictionary<int, ngs>)
+  n226 0x720   ReadOnly.Dictionary<int, nav>            <nunf>k__BackingField    (oldtype ReadOnly.Dictionary<int, nav>)
+  n227 0x728   ReadOnly.Dictionary<int, nco>            <nunq>k__BackingField    (oldtype ReadOnly.Dictionary<int, nco>)
+  n228 0x730   ReadOnly.Dictionary<int, ssh>            <nunj>k__BackingField    (oldtype ReadOnly.Dictionary<int, ssh>)
+  n229 0x738   ReadOnly.Dictionary<int, sxe>            <nunb>k__BackingField    (oldtype ReadOnly.Dictionary<int, sxe>)
+  n230 0x740   ReadOnly.Dictionary<int, set>            <nuno>k__BackingField    (oldtype ReadOnly.Dictionary<int, set>)
+  n231 0x748   ReadOnly.Dictionary<int, seb>            <nund>k__BackingField    (oldtype ReadOnly.Dictionary<int, seb>)
+  n232 0x750   ReadOnly.Dictionary<int, slp>            <nunt>k__BackingField    (oldtype ReadOnly.Dictionary<int, slp>)
+  n233 0x758   ReadOnly.Dictionary<int, sln>            <nunw>k__BackingField    (oldtype ReadOnly.Dictionary<int, sln>)
+  n234 0x760   ReadOnly.Dictionary<int, snx>            <nunu>k__BackingField    (oldtype ReadOnly.Dictionary<int, snx>)
+  n235 0x768   ReadOnly.Dictionary<int, sel>            <nunm>k__BackingField    (oldtype ReadOnly.Dictionary<int, sel>)
+  n236 0x770   ReadOnly.Dictionary<int, sev>            <nunk>k__BackingField    (oldtype ReadOnly.Dictionary<int, sev>)
+  n237 0x778   ReadOnly.Dictionary<int, sqc>            <nunc>k__BackingField    (oldtype ReadOnly.Dictionary<int, sqc>)
+  n238 0x780   ReadOnly.Dictionary<int, njl>            <nunr>k__BackingField    (oldtype ReadOnly.Dictionary<int, njl>)
+  n239 0x788   ReadOnly.Dictionary<int, nuf>            <nuna>k__BackingField    (oldtype ReadOnly.Dictionary<int, nuf>)
+  n240 0x790   ReadOnly.Dictionary<int, ndv>            <nunh>k__BackingField    (oldtype ReadOnly.Dictionary<int, ndv>)
+  n241 0x798   ReadOnly.Dictionary<int, nql>            <nung>k__BackingField    (oldtype ReadOnly.Dictionary<int, nql>)
+  n242 0x7a0   ReadOnly.Dictionary<int, ntg>            <nuse>k__BackingField    (oldtype ReadOnly.Dictionary<int, ntg>)
+  n243 0x7a8   ReadOnly.Dictionary<vfb, sip>            <nusi>k__BackingField    (oldtype ReadOnly.Dictionary<vfb, sip>)
+  n244 0x7b0   ReadOnly.Dictionary<lst, syy>            <nusz>k__BackingField    (oldtype ReadOnly.Dictionary<lst, syy>)
+  n245 0x7b8   ReadOnly.Dictionary<int, syb>            <nusv>k__BackingField    (oldtype ReadOnly.Dictionary<int, syb>)
+  n246 0x7c0   ReadOnly.Dictionary<zfh, nsh>            <nusl>k__BackingField    (oldtype ReadOnly.Dictionary<zfh, nsh>)
+  n247 0x7c8   ReadOnly.Dictionary<zvx, sxp>            <nusn>k__BackingField    (oldtype ReadOnly.Dictionary<zvx, sxp>)
+  n248 0x7d0   ReadOnly.Dictionary<int, sxp>            <nuss>k__BackingField    (oldtype ReadOnly.Dictionary<int, sxp>)
+  n249 0x7d8   ReadOnly.Dictionary<int, sxp>            <nusx>k__BackingField    (oldtype ReadOnly.Dictionary<int, sxp>)
+  n250 0x7e0   ReadOnly.Dictionary<int, sxp>            <nusp>k__BackingField    (oldtype ReadOnly.Dictionary<int, sxp>)
+  n251 0x7e8   ReadOnly.Dictionary<int, sxp>            <nusy>k__BackingField    (oldtype ReadOnly.Dictionary<int, sxp>)
+  n252 0x7f0   ReadOnly.Dictionary<int, sxp>            <nusf>k__BackingField    (oldtype ReadOnly.Dictionary<int, sxp>)
+  n253 0x7f8   ReadOnly.Dictionary<int, sxp>            <nusq>k__BackingField    (oldtype ReadOnly.Dictionary<int, sxp>)
+  n254 0x800   ReadOnly.Dictionary<lve, sxp>            <nusj>k__BackingField    (oldtype ReadOnly.Dictionary<lve, sxp>)
+  n255 0x808   ReadOnly.Dictionary<ihl, njv>            <nusb>k__BackingField    (oldtype ReadOnly.Dictionary<ihl, njv>)
+  n256 0x810   ReadOnly.Dictionary<int, ihl>            <nuso>k__BackingField    (oldtype ReadOnly.Dictionary<int, ihl>)
+  n257 0x818   ReadOnly.Dictionary<ValueTuple<ihl, int> <nusd>k__BackingField    (oldtype ReadOnly.Dictionary<ValueTuple<ihl, int>, int>)
+  n258 0x820   ReadOnly.Dictionary<int, sip>            <nust>k__BackingField    (oldtype ReadOnly.Dictionary<int, sip>)
+  n259 0x828   ReadOnly.Dictionary<int, ssh>            <nusw>k__BackingField    (oldtype ReadOnly.Dictionary<int, ssh>)
+  n260 0x830   ReadOnly.Dictionary<int, slq>            <nusu>k__BackingField    (oldtype ReadOnly.Dictionary<int, slq>)
+  n261 0x838   ReadOnly.Dictionary<int, nnv>            <nusm>k__BackingField    (oldtype ReadOnly.Dictionary<int, nnv>)
+  n262 0x840   ReadOnly.Dictionary<int, nju>            <nusk>k__BackingField    (oldtype ReadOnly.Dictionary<int, nju>)
+  n263 0x848   ReadOnly.Dictionary<int, slo>            <nusc>k__BackingField    (oldtype ReadOnly.Dictionary<int, slo>)
+  n264 0x850   ReadOnly.Dictionary<int, zaw>            <nusr>k__BackingField    (oldtype ReadOnly.Dictionary<int, zaw>)
+  n265 0x858   ReadOnly.Dictionary<sld, int>            <nusa>k__BackingField    (oldtype ReadOnly.Dictionary<sld, int>)
+  n266 0x860   ReadOnly.Dictionary<int, niv>            <nush>k__BackingField    (oldtype ReadOnly.Dictionary<int, niv>)
+  n267 0x868   ReadOnly.Dictionary<int, nik>            <nusg>k__BackingField    (oldtype ReadOnly.Dictionary<int, nik>)
+  n268 0x870   ReadOnly.Dictionary<int, vci>            <nuxe>k__BackingField    (oldtype ReadOnly.Dictionary<int, vci>)
+  n269 0x878   ReadOnly.Dictionary<int, iat>            <nuxi>k__BackingField    (oldtype ReadOnly.Dictionary<int, iat>)
+  n270 0x880   ReadOnly.Dictionary<int, llt>            <nuxz>k__BackingField    (oldtype ReadOnly.Dictionary<int, llt>)
+  n271 0x888   ReadOnly.Dictionary<int, llt>            <nuxv>k__BackingField    (oldtype ReadOnly.Dictionary<int, llt>)
+  n272 0x890   ReadOnly.Dictionary<int, llt>            <nuxl>k__BackingField    (oldtype ReadOnly.Dictionary<int, llt>)
+  n273 0x898   ReadOnly.Dictionary<int, nai>            <nuxn>k__BackingField    (oldtype ReadOnly.Dictionary<int, nai>)
+  n274 0x8a0   ReadOnly.Dictionary<int, nai>            <nuxs>k__BackingField    (oldtype ReadOnly.Dictionary<int, nai>)
+  n275 0x8a8   ReadOnly.Dictionary<int, sxf>            <nuxx>k__BackingField    (oldtype ReadOnly.Dictionary<int, sxf>)
+  n276 0x8b0   ReadOnly.Dictionary<int, sxf>            <nuxp>k__BackingField    (oldtype ReadOnly.Dictionary<int, sxf>)
+  n277 0x8b8   ReadOnly.Dictionary<int, nsy>            <nuxy>k__BackingField    (oldtype ReadOnly.Dictionary<int, nsy>)
+  n278 0x8c0   ReadOnly.Dictionary<int, lyz>            <nuxf>k__BackingField    (oldtype ReadOnly.Dictionary<int, lyz>)
+  n279 0x8c8   ReadOnly.Dictionary<int, vty>            <nuxq>k__BackingField    (oldtype ReadOnly.Dictionary<int, vty>)
+  n280 0x8d0   ReadOnly.Dictionary<int, vkp>            <nuxj>k__BackingField    (oldtype ReadOnly.Dictionary<int, vkp>)
+  n281 0x8d8   ReadOnly.Dictionary<int, lyq>            <nuxb>k__BackingField    (oldtype ReadOnly.Dictionary<int, lyq>)
+  n282 0x8e0   ReadOnly.Dictionary<int, slp>            <nuxo>k__BackingField    (oldtype ReadOnly.Dictionary<int, slp>)
+  n283 0x8e8   ReadOnly.Dictionary<int, nxn>            <nuxd>k__BackingField    (oldtype ReadOnly.Dictionary<int, nxn>)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: False
+   MULTI old _notSpawnedBattleCharacters        @0x10   type Dictionary<int, sqq> -> [(0, '0x10'), (1, '0x18')]
+   MULTI old _battleCharacters                  @0x18   type Dictionary<int, sqq> -> [(0, '0x10'), (1, '0x18')]
+   MULTI old _containers                        @0x20   type Dictionary<int, sip> -> [(2, '0x20'), (114, '0x3a0')]
+   MISS old _accessEntities                    @0x28   type Dictionary<int, AccessEntityModel>
+   MISS old _securityAlarms                    @0x30   type Dictionary<int, SecurityAlarmModel>
+   MAP old _loots                             @0x38   Dictionary<int, nwp>                   -> new n5 @0x38   nwra
+   MAP old _vehicleLoots                      @0x40   Dictionary<int, niu>                   -> new n6 @0x40   nwrh
+   MAP old _doors                             @0x48   Dictionary<int, nhc>                   -> new n7 @0x48   nwrg
+   MISS old _kinematicObjectsControllers       @0x50   type Dictionary<int, KinematicObjectsControllerModel>
+   MISS old _vehicles                          @0x58   type Dictionary<int, VehicleModel>
+   MAP old _cars                              @0x60   Dictionary<int, ssf>                   -> new n10 @0x60   nwaz
+   MAP old _helicopters                       @0x68   Dictionary<int, nrv>                   -> new n11 @0x68   nwav
+   MISS old _breakableColliderSets             @0x70   type Dictionary<int, BreakableColliderSetModel>
+   MISS old _openCloseRequests                 @0x78   type Dictionary<int, OpenCloseRequestModel>
+   MISS old _unlockEntities                    @0x80   type Dictionary<int, UnlockEntityModel>
+   MISS old _breachEntities                    @0x88   type Dictionary<int, BreachEntityModel>
+   MISS old _metalDetectors                    @0x90   type Dictionary<int, MetalDetectorModel>
+   MISS old _staticLootObjects                 @0x98   type Dictionary<int, StaticLootObjectModel>
+   MAP old _randomLootObjects                 @0xa0   Dictionary<int, nwv>                   -> new n18 @0xa0   nwaf
+   MISS old _interactEntities                  @0xa8   type Dictionary<int, IInteractEntityModel>
+   MAP old _lootNodes                         @0xb0   Dictionary<int, nwx>                   -> new n20 @0xb0   nwaj
+   MISS old _securityPanels                    @0xb8   type Dictionary<int, SecurityPanelModel>
+   MISS old _vehicleTrunks                     @0xc0   type Dictionary<int, VehicleTrunkModel>
+   MISS old _cargos                            @0xc8   type Dictionary<int, CargoModel>
+   MISS old _collectionCargos                  @0xd0   type Dictionary<int, CollectionTableRewardModel>
+   MISS old _collections                       @0xd8   type Dictionary<int, ICollectionTableModel>
+   MISS old _cargoOpenWorkbenches              @0xe0   type Dictionary<int, CargoOpenWorkbenchModel>
+   MISS old _cargoOpenWorkbenchSlots           @0xe8   type Dictionary<int, CargoOpenWorkbenchSlotModel>
+   MISS old _cargoExchangeWorkbenches          @0xf0   type Dictionary<int, CargoExchangeWorkbenchModel>
+   MISS old _cargoExchangeWorkbenchSlots       @0xf8   type Dictionary<int, CargoExchangeWorkbenchSlotModel>
+   MISS old _buildingCargos                    @0x100  type Dictionary<int, IBuildingCargoModel>
+   MISS old _subscribeEntities                 @0x108  type Dictionary<int, SubscribeEntityModel>
+   MISS old _safeDoors                         @0x110  type Dictionary<int, SafeDoorModel>
+   MISS old _safeClosePanels                   @0x118  type Dictionary<int, SafeClosePanelModel>
+   MISS old _vigilantNpc                       @0x120  type Dictionary<int, VigilantNpcModel>
+   MISS old _storages                          @0x128  type Dictionary<int, StorageBoxModel>
+   MISS old _storageInventories                @0x130  type Dictionary<int, StorageBoxInventoryModel>
+   MISS old _plotContainerInventories          @0x138  type Dictionary<int, PlotContainerInventoryModel>
+   MISS old _plotContainers                    @0x140  type Dictionary<int, PlotContainerModel>
+   MISS old _shelvings                         @0x148  type Dictionary<int, ShelvingModel>
+   MISS old _plots                             @0x150  type Dictionary<int, PlotModel>
+   MISS old _moneyWorkbenches                  @0x158  type Dictionary<int, IMoneyWorkbenchModel>
+   MISS old _lootInventories                   @0x160  type Dictionary<int, LootEntityInventoryModel>
+   MISS old _containerInventories              @0x168  type Dictionary<int, ContainerEntityInventoryModel>
+   MISS old _vehicleLootInventories            @0x170  type Dictionary<int, VehicleLootEntityInventoryModel>
+   MISS old _cargoOpenWorkbenchSlotInventories @0x178  type Dictionary<int, CargoOpenWorkbenchSlotEntityInventoryModel>
+   MISS old _bollards                          @0x180  type Dictionary<int, BollardModel>
+   MISS old _vehicleSpawnerModel               @0x188  type Dictionary<int, VehicleSpawnerModel>
+   MISS old _buildings                         @0x190  type Dictionary<int, IBuildingModel>
+   MISS old _enterLeaveVehicleRequests         @0x198  type Dictionary<int, EnterLeaveVehicleRequestModel>
+   MISS old _grenades                          @0x1a0  type Dictionary<int, GrenadeModel>
+   MISS old _cargoInventorySlots               @0x1a8  type Dictionary<int, CargoInventorySlotModel>
+   MAP old _hideObjects                       @0x1b0  Dictionary<int, ncc>                   -> new n52 @0x1b0  nwhu
+   MISS old _cargoExchangers                   @0x1b8  type Dictionary<int, CargoExchangerModel>
+   MISS old _playerObservers                   @0x1c0  type Dictionary<int, PlayerObserverModel>
+   MISS old _settlementCashModels              @0x1c8  type Dictionary<int, SettlementCashModel>
+   MISS old _plotVehicles                      @0x1d0  type Dictionary<int, IPlotVehicleModel>
+   MISS old _plotCars                          @0x1d8  type Dictionary<int, IPlotCarModel>
+   MISS old _plotHelicopters                   @0x1e0  type Dictionary<int, PlotHelicopterModel>
+   MISS old _plotVehicleTrunks                 @0x1e8  type Dictionary<int, PlotVehicleTrunkModel>
+   MISS old _vehicleTrunkInventories           @0x1f0  type Dictionary<int, VehicleTrunkInventoriesModel>
+   MISS old _plotBuilderSlots                  @0x1f8  type Dictionary<int, PlotBuilderSlotModel>
+   MISS old _carGarages                        @0x200  type Dictionary<int, PlotCarGarageModel>
+   MISS old _helicopterGarages                 @0x208  type Dictionary<int, PlotHelicopterGarageModel>
+   MISS old _locationDoors                     @0x210  type Dictionary<int, LocationDoorModel>
+   MISS old _builderDoors                      @0x218  type Dictionary<int, BuilderDoorModel>
+   MISS old _furnitureLoots                    @0x220  type Dictionary<int, FurnitureLootModel>
+   MISS old _furnitureLootEntityInventories    @0x228  type Dictionary<int, FurnitureLootEntityInventoryModel>
+   MISS old _furnitureLootInventories          @0x230  type Dictionary<int, IInventoryModel>
+   MISS old _buildingLoots                     @0x238  type Dictionary<int, BuildingLootModel>
+   MISS old _builderLootEntityInventories      @0x240  type Dictionary<int, BuilderLootEntityInventoryModel>
+   MISS old _builderLootInventories            @0x248  type Dictionary<int, IInventoryModel>
+   MISS old _windowBlindsModel                 @0x250  type Dictionary<int, WindowBlindsModel>
+   MISS old _cumulativeChargersModel           @0x258  type Dictionary<int, CumulativeChargerModel>
+   MISS old _locationEventCargoSpawnPoints     @0x260  type Dictionary<int, LocationEventCargoSpawnPointModel>
+   MISS old _cashLootNodes                     @0x268  type Dictionary<int, CashLootNodeModel>
+   MISS old _pointsOfInterest                  @0x270  type Dictionary<int, PointOfInterestModel>
+   MISS old _defenseBlockPublicModels          @0x278  type Dictionary<int, DefenseBlockPublicModel>
+   MISS old _defenseBlockPrivateModels         @0x280  type Dictionary<int, DefenseBlockPrivateModel>
+   MISS old _waterZones                        @0x288  type Dictionary<int, WaterZoneModel>
+   MISS old _firstAidCabinetModels             @0x290  type Dictionary<int, FirstAidCabinetModel>
+   MISS old _holdingCells                      @0x298  type Dictionary<int, HoldingCellModel>
+   MISS old _buyers                            @0x2a0  type Dictionary<int, BuyerModel>
+   MISS old _buyerInventories                  @0x2a8  type Dictionary<int, BuyerEntityInventoryModel>
+   MISS old _copEquipBoxes                     @0x2b0  type Dictionary<int, CopEquipBoxModel>
+   MISS old _copRewardBoxes                    @0x2b8  type Dictionary<int, CopRewardBoxModel>
+   MISS old _cargoProductionWorkbenches        @0x2c0  type Dictionary<int, CargoProductionWorkbenchModel>
+   MISS old _cargoProductionWorkbenchResultCargoSlots @0x2c8  type Dictionary<int, CargoProductionWorkbenchResultCargoSlotModel>
+   MISS old _cargoChargeWorkbenches            @0x2d0  type Dictionary<int, CargoChargeWorkbenchModel>
+   MISS old _cryptoWorkbenchPublicModels       @0x2d8  type Dictionary<int, CryptoWorkbenchPublicModel>
+   MISS old _cryptoWorkbenchPrivateModels      @0x2e0  type Dictionary<int, CryptoWorkbenchPrivateModel>
+   MISS old _architectTables                   @0x2e8  type Dictionary<int, ArchitectTableModel>
+   MISS old _plotLoots                         @0x2f0  type Dictionary<int, PlotLootModel>
+   MISS old _plotLaunderingCables              @0x2f8  type Dictionary<int, LaunderingCableModel>
+   MISS old _personalRepositoryModels          @0x300  type Dictionary<int, PersonalRepositoryModel>
+   MISS old _policeBadgeRepositoryModels       @0x308  type Dictionary<int, PoliceBadgeRepositoryModel>
+   MISS old _lootableObjectGroups              @0x310  type Dictionary<int, LootableObjectGroupModel>
+   MISS old _bots                              @0x318  type WorldEntitiesSetModel
+   MISS old _alarmLocationDescription          @0x320  type Dictionary<LocationSecurityAlarmDescription, SecurityAlarmModel>
+   MISS old _locationContainers                @0x328  type Dictionary<LocationContainerDescription, sip>
+   MISS old _locationBreakableColliderSets     @0x330  type Dictionary<BreakableColliderSetDescription, BreakableColliderSetModel>
+   MISS old _breakableColliderModels           @0x338  type Dictionary<int, BreakableColliderModel>
+   MISS old _vigilantNpcBuildings              @0x340  type Dictionary<LocationVigilantNpcDescription, IBuildingModel>
+   MISS old _buildingsByLootNodes              @0x348  type Dictionary<int, IBuildingModel>
+   MISS old _buildingsByCumulativeChargers     @0x350  type Dictionary<int, IBuildingModel>
+   MISS old _lootObjectsBuildings              @0x358  type Dictionary<int, IBuildingModel>
+   MISS old _cargoBuildings                    @0x360  type Dictionary<int, IBuildingModel>
+   MISS old _safeDoorBuildings                 @0x368  type Dictionary<int, IBuildingModel>
+   MISS old _securityAlarmBuildings            @0x370  type Dictionary<int, IBuildingModel>
+   MISS old _locationBuildings                 @0x378  type Dictionary<LocationBuildingDescription, IBuildingModel>
+   MISS old _slotPlotModels                    @0x380  type Dictionary<PlotSlotDescription, PlotModel>
+   MISS old _plotSlotByEntity                  @0x388  type Dictionary<int, PlotSlotDescription>
+   MISS old _plotKinematicObjectsControllerIds @0x390  type Dictionary<ValueTuple<PlotSlotDescription, int>, int>
+   MISS old _plotKinematicObjectsControllerKeys @0x398  type Dictionary<int, ValueTuple<PlotSlotDescription, int>>
+   MULTI old _containerByInventory              @0x3a0  type Dictionary<int, sip> -> [(2, '0x20'), (114, '0x3a0')]
+   MISS old _buyerByInventory                  @0x3a8  type Dictionary<int, BuyerModel>
+   MISS old _cargoOpenWorkbenchSlotByInventory @0x3b0  type Dictionary<int, CargoOpenWorkbenchSlotModel>
+   MISS old _storageByInventory                @0x3b8  type Dictionary<int, StorageBoxModel>
+   MISS old _plotContainerByInventory          @0x3c0  type Dictionary<int, PlotContainerModel>
+   MISS old _cargoOpenWorkbenchBySlot          @0x3c8  type Dictionary<int, CargoOpenWorkbenchModel>
+   MISS old _npcDescriptions                   @0x3d0  type Dictionary<int, LocationNpcDescription>
+   MISS old _cargoInventorySlotIds             @0x3d8  type Dictionary<CargoInventorySlotModel, int>
+   MISS old _vehicleTrunkInventoriesModelByCargoInventorySlot @0x3e0  type Dictionary<int, VehicleTrunkInventoriesModel>
+   MISS old _vehicleLootInventoryByCargoInventorySlot @0x3e8  type Dictionary<int, VehicleLootEntityInventoryModel>
+   MISS old _cargoSellers                      @0x3f0  type Dictionary<int, LocationCargoSellerDescription>
+   MISS old _planningBoardDescriptions         @0x3f8  type Dictionary<int, LocationPlanningBoardDescription>
+   MISS old _outbuildingByPlotCar              @0x400  type Dictionary<int, OutbuildingSlotDescription>
+   MISS old _outbuildingByPlotHelicopter       @0x408  type Dictionary<int, OutbuildingSlotDescription>
+   MISS old _outbuildingByCargoProductionWorkbench @0x410  type Dictionary<int, OutbuildingSlotDescription>
+   MISS old _furnitureLootInventoryByPageInventory @0x418  type Dictionary<int, FurnitureLootEntityInventoryModel>
+   MISS old _furnitureLootInventoryByCargoInventorySlot @0x420  type Dictionary<int, FurnitureLootEntityInventoryModel>
+   MISS old _builderLootInventoryByPageInventory @0x428  type Dictionary<int, BuilderLootEntityInventoryModel>
+   MISS old _builderLootInventoryByCargoInventorySlot @0x430  type Dictionary<int, BuilderLootEntityInventoryModel>
+   MISS old _buildingLootByInventory           @0x438  type Dictionary<int, BuildingLootModel>
+   MAP old _builderLootInventoryOwnerPositions @0x440  Dictionary<int, nqe>                   -> new n134 @0x440  nuir
+   MAP old _plotBuilderSlotsEntityIdToParentSlotsEntityId @0x448  Dictionary<int, int>                   -> new n135 @0x448  nuia
+   MISS old _shelvingByCargoInventorySlot      @0x450  type Dictionary<int, ShelvingModel>
+   MISS old _defenseBlockPublicModelsByEntity  @0x458  type Dictionary<int, DefenseBlockPublicModel>
+   MISS old _barterTraders                     @0x460  type Dictionary<int, LocationBarterTraderDescription>
+   MISS old _characterLaunderers               @0x468  type Dictionary<int, LocationCharacterLaunderingDescription>
+   MISS old _cashWithdrawal                    @0x470  type Dictionary<int, LocationCashWithdrawalDescription>
+   MISS old _bankManagers                      @0x478  type Dictionary<int, LocationBankManagerDescription>
+   MISS old _cargoProductionWorkbenchByResultCargoSlot @0x480  type Dictionary<int, CargoProductionWorkbenchModel>
+   MISS old _rouletteModels                    @0x488  type Dictionary<int, RouletteModel>
+   MULTI old <NotSpawnedBattleCharacters>k__BackingField @0x490  type ReadOnly.Dictionary<int, sqq> -> [(144, '0x490'), (145, '0x498')]
+   MULTI old <BattleCharacters>k__BackingField  @0x498  type ReadOnly.Dictionary<int, sqq> -> [(144, '0x490'), (145, '0x498')]
+   MULTI old <Containers>k__BackingField        @0x4a0  type ReadOnly.Dictionary<int, sip> -> [(146, '0x4a0'), (258, '0x820')]
+   MISS old <AccessEntities>k__BackingField    @0x4a8  type ReadOnly.Dictionary<int, AccessEntityModel>
+   MAP old <Loots>k__BackingField             @0x4b0  ReadOnly.Dictionary<int, nwp>          -> new n148 @0x4b0  <nuzf>k__BackingField
+   MAP old <VehicleLoots>k__BackingField      @0x4b8  ReadOnly.Dictionary<int, niu>          -> new n149 @0x4b8  <nuzq>k__BackingField
+   MAP old <Doors>k__BackingField             @0x4c0  ReadOnly.Dictionary<int, nhc>          -> new n150 @0x4c0  <nuzj>k__BackingField
+   MISS old <KinematicObjectsControllers>k__BackingField @0x4c8  type ReadOnly.Dictionary<int, KinematicObjectsControllerModel>
+   MISS old <Vehicles>k__BackingField          @0x4d0  type ReadOnly.Dictionary<int, VehicleModel>
+   MAP old <Cars>k__BackingField              @0x4d8  ReadOnly.Dictionary<int, ssf>          -> new n153 @0x4d8  <nuzd>k__BackingField
+   MAP old <Helicopters>k__BackingField       @0x4e0  ReadOnly.Dictionary<int, nrv>          -> new n154 @0x4e0  <nuzt>k__BackingField
+   MISS old <BreakableColliderSets>k__BackingField @0x4e8  type ReadOnly.Dictionary<int, BreakableColliderSetModel>
+   MISS old <Buildings>k__BackingField         @0x4f0  type ReadOnly.Dictionary<int, IBuildingModel>
+   MISS old <MetalDetectors>k__BackingField    @0x4f8  type ReadOnly.Dictionary<int, MetalDetectorModel>
+   MISS old <StaticLootObjects>k__BackingField @0x500  type ReadOnly.Dictionary<int, StaticLootObjectModel>
+   MAP old <RandomLootObjects>k__BackingField @0x508  ReadOnly.Dictionary<int, nwv>          -> new n159 @0x508  <nuzc>k__BackingField
+   MAP old <LootNodes>k__BackingField         @0x510  ReadOnly.Dictionary<int, nwx>          -> new n160 @0x510  <nuzr>k__BackingField
+   MISS old <SecurityPanels>k__BackingField    @0x518  type ReadOnly.Dictionary<int, SecurityPanelModel>
+   MISS old <VehicleTrunks>k__BackingField     @0x520  type ReadOnly.Dictionary<int, VehicleTrunkModel>
+   MISS old <Cargos>k__BackingField            @0x528  type ReadOnly.Dictionary<int, CargoModel>
+   MISS old <CollectionCargos>k__BackingField  @0x530  type ReadOnly.Dictionary<int, CollectionTableRewardModel>
+   MISS old <Collections>k__BackingField       @0x538  type ReadOnly.Dictionary<int, ICollectionTableModel>
+   MISS old <MoneyWorkbenches>k__BackingField  @0x540  type ReadOnly.Dictionary<int, IMoneyWorkbenchModel>
+   MISS old <CargoOpenWorkbenches>k__BackingField @0x548  type ReadOnly.Dictionary<int, CargoOpenWorkbenchModel>
+   MISS old <CargoOpenWorkbenchSlots>k__BackingField @0x550  type ReadOnly.Dictionary<int, CargoOpenWorkbenchSlotModel>
+   MISS old <CargoExchangeWorkbenches>k__BackingField @0x558  type ReadOnly.Dictionary<int, CargoExchangeWorkbenchModel>
+   MISS old <CargoExchangeWorkbenchSlots>k__BackingField @0x560  type ReadOnly.Dictionary<int, CargoExchangeWorkbenchSlotModel>
+   MISS old <BuildingCargos>k__BackingField    @0x568  type ReadOnly.Dictionary<int, IBuildingCargoModel>
+   MISS old <Storages>k__BackingField          @0x570  type ReadOnly.Dictionary<int, StorageBoxModel>
+   MISS old <StorageInventories>k__BackingField @0x578  type ReadOnly.Dictionary<int, StorageBoxInventoryModel>
+   MISS old <PlotContainerInventories>k__BackingField @0x580  type ReadOnly.Dictionary<int, PlotContainerInventoryModel>
+   MISS old <PlotContainers>k__BackingField    @0x588  type ReadOnly.Dictionary<int, PlotContainerModel>
+   MISS old <Shelvings>k__BackingField         @0x590  type ReadOnly.Dictionary<int, ShelvingModel>
+   MAP old <HideObjects>k__BackingField       @0x598  ReadOnly.Dictionary<int, ncc>          -> new n177 @0x598  <nuvb>k__BackingField
+   MISS old <PlayerObservers>k__BackingField   @0x5a0  type ReadOnly.Dictionary<int, PlayerObserverModel>
+   MISS old <OpenCloseRequests>k__BackingField @0x5a8  type ReadOnly.Dictionary<int, OpenCloseRequestModel>
+   MISS old <UnlockEntities>k__BackingField    @0x5b0  type ReadOnly.Dictionary<int, UnlockEntityModel>
+   MISS old <BreachEntities>k__BackingField    @0x5b8  type ReadOnly.Dictionary<int, BreachEntityModel>
+   MISS old <EnterLeaveVehicleRequests>k__BackingField @0x5c0  type ReadOnly.Dictionary<int, EnterLeaveVehicleRequestModel>
+   MISS old <InteractEntities>k__BackingField  @0x5c8  type ReadOnly.Dictionary<int, IInteractEntityModel>
+   MISS old <SubscribeEntities>k__BackingField @0x5d0  type ReadOnly.Dictionary<int, SubscribeEntityModel>
+   MISS old <SafeDoors>k__BackingField         @0x5d8  type ReadOnly.Dictionary<int, SafeDoorModel>
+   MISS old <SafeClosePanels>k__BackingField   @0x5e0  type ReadOnly.Dictionary<int, SafeClosePanelModel>
+   MISS old <VigilantNpc>k__BackingField       @0x5e8  type ReadOnly.Dictionary<int, VigilantNpcModel>
+   MISS old <SecurityAlarms>k__BackingField    @0x5f0  type ReadOnly.Dictionary<int, SecurityAlarmModel>
+   MISS old <Plots>k__BackingField             @0x5f8  type ReadOnly.Dictionary<int, PlotModel>
+   MISS old <LootInventories>k__BackingField   @0x600  type ReadOnly.Dictionary<int, LootEntityInventoryModel>
+   MISS old <ContainerInventories>k__BackingField @0x608  type ReadOnly.Dictionary<int, ContainerEntityInventoryModel>
+   MISS old <VehicleLootInventories>k__BackingField @0x610  type ReadOnly.Dictionary<int, VehicleLootEntityInventoryModel>
+   MISS old <CargoOpenWorkbenchSlotInventories>k__BackingField @0x618  type ReadOnly.Dictionary<int, CargoOpenWorkbenchSlotEntityInventoryModel>
+   MISS old <Bollards>k__BackingField          @0x620  type ReadOnly.Dictionary<int, BollardModel>
+   MISS old <VehicleSpawners>k__BackingField   @0x628  type ReadOnly.Dictionary<int, VehicleSpawnerModel>
+   MISS old <Grenades>k__BackingField          @0x630  type ReadOnly.Dictionary<int, GrenadeModel>
+   MISS old <CargoInventorySlots>k__BackingField @0x638  type ReadOnly.Dictionary<int, CargoInventorySlotModel>
+   MISS old <CargoExchangers>k__BackingField   @0x640  type ReadOnly.Dictionary<int, CargoExchangerModel>
+   MISS old <PlotBuilderSlots>k__BackingField  @0x648  type ReadOnly.Dictionary<int, PlotBuilderSlotModel>
+   MISS old <BuildingLootByInventory>k__BackingField @0x650  type ReadOnly.Dictionary<int, BuildingLootModel>
+   MAP old <PlotBuilderSlotsEntityIdToParentSlotsEntityId>k__BackingField @0x658  ReadOnly.Dictionary<int, int>          -> new n201 @0x658  <nulq>k__BackingField
+   MISS old <SettlementCashModels>k__BackingField @0x660  type ReadOnly.Dictionary<int, SettlementCashModel>
+   MISS old <PlotVehicles>k__BackingField      @0x668  type ReadOnly.Dictionary<int, IPlotVehicleModel>
+   MISS old <PlotCars>k__BackingField          @0x670  type ReadOnly.Dictionary<int, IPlotCarModel>
+   MISS old <PlotHelicopters>k__BackingField   @0x678  type ReadOnly.Dictionary<int, PlotHelicopterModel>
+   MISS old <PlotVehicleTrunks>k__BackingField @0x680  type ReadOnly.Dictionary<int, PlotVehicleTrunkModel>
+   MISS old <VehicleTrunkInventories>k__BackingField @0x688  type ReadOnly.Dictionary<int, VehicleTrunkInventoriesModel>
+   MISS old <CarGarages>k__BackingField        @0x690  type ReadOnly.Dictionary<int, PlotCarGarageModel>
+   MISS old <HelicopterGarages>k__BackingField @0x698  type ReadOnly.Dictionary<int, PlotHelicopterGarageModel>
+   MISS old <LocationDoors>k__BackingField     @0x6a0  type ReadOnly.Dictionary<int, LocationDoorModel>
+   MISS old <BuilderDoors>k__BackingField      @0x6a8  type ReadOnly.Dictionary<int, BuilderDoorModel>
+   MISS old <FurnitureLoots>k__BackingField    @0x6b0  type ReadOnly.Dictionary<int, FurnitureLootModel>
+   MISS old <FurnitureLootEntityInventories>k__BackingField @0x6b8  type ReadOnly.Dictionary<int, FurnitureLootEntityInventoryModel>
+   MISS old <FurnitureLootInventories>k__BackingField @0x6c0  type ReadOnly.Dictionary<int, IInventoryModel>
+   MISS old <BuildingLoots>k__BackingField     @0x6c8  type ReadOnly.Dictionary<int, BuildingLootModel>
+   MISS old <BuilderLootEntityInventories>k__BackingField @0x6d0  type ReadOnly.Dictionary<int, BuilderLootEntityInventoryModel>
+   MISS old <BuilderLootInventories>k__BackingField @0x6d8  type ReadOnly.Dictionary<int, IInventoryModel>
+   MISS old <CumulativeChargers>k__BackingField @0x6e0  type ReadOnly.Dictionary<int, CumulativeChargerModel>
+   MISS old <WaterZones>k__BackingField        @0x6e8  type ReadOnly.Dictionary<int, WaterZoneModel>
+   MISS old <LocationEventCargoSpawnPoints>k__BackingField @0x6f0  type ReadOnly.Dictionary<int, LocationEventCargoSpawnPointModel>
+   MISS old <CashLootNodes>k__BackingField     @0x6f8  type ReadOnly.Dictionary<int, CashLootNodeModel>
+   MISS old <PointsOfInterest>k__BackingField  @0x700  type ReadOnly.Dictionary<int, PointOfInterestModel>
+   MISS old <DefenseBlockPublicModels>k__BackingField @0x708  type ReadOnly.Dictionary<int, DefenseBlockPublicModel>
+   MISS old <DefenseBlockPrivateModels>k__BackingField @0x710  type ReadOnly.Dictionary<int, DefenseBlockPrivateModel>
+   MISS old <DefenseBlockPublicModelsByEntity>k__BackingField @0x718  type ReadOnly.Dictionary<int, DefenseBlockPublicModel>
+   MISS old <FirstAidCabinetModels>k__BackingField @0x720  type ReadOnly.Dictionary<int, FirstAidCabinetModel>
+   MISS old <HoldingCells>k__BackingField      @0x728  type ReadOnly.Dictionary<int, HoldingCellModel>
+   MISS old <Buyers>k__BackingField            @0x730  type ReadOnly.Dictionary<int, BuyerModel>
+   MISS old <BuyerInventories>k__BackingField  @0x738  type ReadOnly.Dictionary<int, BuyerEntityInventoryModel>
+   MISS old <CopEquipBoxes>k__BackingField     @0x740  type ReadOnly.Dictionary<int, CopEquipBoxModel>
+   MISS old <CopRewardBoxes>k__BackingField    @0x748  type ReadOnly.Dictionary<int, CopRewardBoxModel>
+   MISS old <CargoProductionWorkbenches>k__BackingField @0x750  type ReadOnly.Dictionary<int, CargoProductionWorkbenchModel>
+   MISS old <CargoProductionWorkbenchResultCargoSlots>k__BackingField @0x758  type ReadOnly.Dictionary<int, CargoProductionWorkbenchResultCargoSlotModel>
+   MISS old <CargoChargeWorkbenches>k__BackingField @0x760  type ReadOnly.Dictionary<int, CargoChargeWorkbenchModel>
+   MISS old <CryptoWorkbenchPublicModels>k__BackingField @0x768  type ReadOnly.Dictionary<int, CryptoWorkbenchPublicModel>
+   MISS old <CryptoWorkbenchPrivateModels>k__BackingField @0x770  type ReadOnly.Dictionary<int, CryptoWorkbenchPrivateModel>
+   MISS old <ArchitectTables>k__BackingField   @0x778  type ReadOnly.Dictionary<int, ArchitectTableModel>
+   MISS old <PlotLoots>k__BackingField         @0x780  type ReadOnly.Dictionary<int, PlotLootModel>
+   MISS old <PlotLaunderingCables>k__BackingField @0x788  type ReadOnly.Dictionary<int, LaunderingCableModel>
+   MISS old <PersonalRepositories>k__BackingField @0x790  type ReadOnly.Dictionary<int, PersonalRepositoryModel>
+   MISS old <PoliceBadgeRepositories>k__BackingField @0x798  type ReadOnly.Dictionary<int, PoliceBadgeRepositoryModel>
+   MISS old <LootableObjectGroups>k__BackingField @0x7a0  type ReadOnly.Dictionary<int, LootableObjectGroupModel>
+   MISS old <LocationContainers>k__BackingField @0x7a8  type ReadOnly.Dictionary<LocationContainerDescription, sip>
+   MISS old <LocationBreakableColliderSets>k__BackingField @0x7b0  type ReadOnly.Dictionary<BreakableColliderSetDescription, BreakableColliderSetModel>
+   MISS old <BreakableColliderModels>k__BackingField @0x7b8  type ReadOnly.Dictionary<int, BreakableColliderModel>
+   MISS old <LocationSecurityAlarms>k__BackingField @0x7c0  type ReadOnly.Dictionary<LocationSecurityAlarmDescription, SecurityAlarmModel>
+   MISS old <VigilantNpcBuildings>k__BackingField @0x7c8  type ReadOnly.Dictionary<LocationVigilantNpcDescription, IBuildingModel>
+   MISS old <BuildingsByLootNodes>k__BackingField @0x7d0  type ReadOnly.Dictionary<int, IBuildingModel>
+   MISS old <BuildingsByCumulativeChargers>k__BackingField @0x7d8  type ReadOnly.Dictionary<int, IBuildingModel>
+   MISS old <LootObjectsBuildings>k__BackingField @0x7e0  type ReadOnly.Dictionary<int, IBuildingModel>
+   MISS old <CargoBuildings>k__BackingField    @0x7e8  type ReadOnly.Dictionary<int, IBuildingModel>
+   MISS old <SafeDoorBuildings>k__BackingField @0x7f0  type ReadOnly.Dictionary<int, IBuildingModel>
+   MISS old <SecurityAlarmBuildings>k__BackingField @0x7f8  type ReadOnly.Dictionary<int, IBuildingModel>
+   MISS old <LocationBuildings>k__BackingField @0x800  type ReadOnly.Dictionary<LocationBuildingDescription, IBuildingModel>
+   MISS old <SlotPlotModels>k__BackingField    @0x808  type ReadOnly.Dictionary<PlotSlotDescription, PlotModel>
+   MISS old <PlotSlotByEntity>k__BackingField  @0x810  type ReadOnly.Dictionary<int, PlotSlotDescription>
+   MISS old <PlotKinematicObjectsControllerIds>k__BackingField @0x818  type ReadOnly.Dictionary<ValueTuple<PlotSlotDescription, int>, int>
+   MULTI old <ContainerByInventory>k__BackingField @0x820  type ReadOnly.Dictionary<int, sip> -> [(146, '0x4a0'), (258, '0x820')]
+   MISS old <BuyerByInventory>k__BackingField  @0x828  type ReadOnly.Dictionary<int, BuyerModel>
+   MISS old <CargoOpenWorkbenchSlotByInventory>k__BackingField @0x830  type ReadOnly.Dictionary<int, CargoOpenWorkbenchSlotModel>
+   MISS old <StorageByInventory>k__BackingField @0x838  type ReadOnly.Dictionary<int, StorageBoxModel>
+   MISS old <PlotContainerByInventory>k__BackingField @0x840  type ReadOnly.Dictionary<int, PlotContainerModel>
+   MISS old <CargoOpenWorkbenchBySlot>k__BackingField @0x848  type ReadOnly.Dictionary<int, CargoOpenWorkbenchModel>
+   MISS old <NpcDescriptions>k__BackingField   @0x850  type ReadOnly.Dictionary<int, LocationNpcDescription>
+   MISS old <CargoInventorySlotIds>k__BackingField @0x858  type ReadOnly.Dictionary<CargoInventorySlotModel, int>
+   MISS old <VehicleTrunkInventoriesModelByCargoInventorySlot>k__BackingField @0x860  type ReadOnly.Dictionary<int, VehicleTrunkInventoriesModel>
+   MISS old <VehicleLootInventoryByCargoInventorySlot>k__BackingField @0x868  type ReadOnly.Dictionary<int, VehicleLootEntityInventoryModel>
+   MISS old <CargoSellers>k__BackingField      @0x870  type ReadOnly.Dictionary<int, LocationCargoSellerDescription>
+   MISS old <PlanningBoardDescriptions>k__BackingField @0x878  type ReadOnly.Dictionary<int, LocationPlanningBoardDescription>
+   MISS old <OutbuildingByPlotCar>k__BackingField @0x880  type ReadOnly.Dictionary<int, OutbuildingSlotDescription>
+   MISS old <OutbuildingByPlotHelicopter>k__BackingField @0x888  type ReadOnly.Dictionary<int, OutbuildingSlotDescription>
+   MISS old <OutbuildingByCargoProductionWorkbench>k__BackingField @0x890  type ReadOnly.Dictionary<int, OutbuildingSlotDescription>
+   MISS old <FurnitureLootInventoryByPageInventory>k__BackingField @0x898  type ReadOnly.Dictionary<int, FurnitureLootEntityInventoryModel>
+   MISS old <FurnitureLootInventoryByCargoInventorySlot>k__BackingField @0x8a0  type ReadOnly.Dictionary<int, FurnitureLootEntityInventoryModel>
+   MISS old <BuilderLootInventoryByPageInventory>k__BackingField @0x8a8  type ReadOnly.Dictionary<int, BuilderLootEntityInventoryModel>
+   MISS old <BuilderLootInventoryByCargoInventorySlot>k__BackingField @0x8b0  type ReadOnly.Dictionary<int, BuilderLootEntityInventoryModel>
+   MISS old <ShelvingByCargoInventorySlot>k__BackingField @0x8b8  type ReadOnly.Dictionary<int, ShelvingModel>
+   MISS old <BarterTraders>k__BackingField     @0x8c0  type ReadOnly.Dictionary<int, LocationBarterTraderDescription>
+   MISS old <CharacterLaunderers>k__BackingField @0x8c8  type ReadOnly.Dictionary<int, LocationCharacterLaunderingDescription>
+   MISS old <CashWithdrawal>k__BackingField    @0x8d0  type ReadOnly.Dictionary<int, LocationCashWithdrawalDescription>
+   MISS old <BankManagers>k__BackingField      @0x8d8  type ReadOnly.Dictionary<int, LocationBankManagerDescription>
+   MISS old <CargoProductionWorkbenchByResultCargoSlot>k__BackingField @0x8e0  type ReadOnly.Dictionary<int, CargoProductionWorkbenchModel>
+   MISS old <RouletteModels>k__BackingField    @0x8e8  type ReadOnly.Dictionary<int, RouletteModel>
+========== RandomLootObjectModel -> nwv (3808 -> 3809) f2 -> f2
+ OLD fields:
+  o  0 0x18    IPrimitiveData<LootObjectItemDescription _item
+  o  1 0x20    RandomLootObjectDescription              <Description>k__BackingField
+ NEW fields:
+  n  0 0x18    ard<zcv>                                 nkad                     (oldtype ard<zcv>)
+  n  1 0x20    zcn                                      <nkat>k__BackingField    (oldtype zcn)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: True
+   MAP old _item                              @0x18   ard<zcv>                               -> new n0 @0x18   nkad
+   MAP old <Description>k__BackingField       @0x20   zcn                                    -> new n1 @0x20   <nkat>k__BackingField
+========== RandomLootObjectDescription -> zcn (1886 -> 1887) f8 -> f8
+ OLD fields:
+  o  0 0x20    int                                      <EntityId>k__BackingField
+  o  1 0x24    Vector3                                  <Position>k__BackingField
+  o  2 0x30    Quaternion                               <Orientation>k__BackingField
+  o  3 0x40    Vector3                                  <InteractPoint>k__BackingField
+  o  4 0x50    HashSet<PhysicsBodyId>                   <InteractIgnoreStaticBodies>k__BackingField
+  o  5 0x58    InteractDescription                      <InteractDescription>k__BackingField
+  o  6 0x60    Func<LocationSecurityAlarmDescription>   <SecurityAlarmDescriptionFunc>k__BackingField
+  o  7 0x68    Lazy<HashSet<PlayerRoleDescription>>     <AvailableForUseRolesLazy>k__BackingField
+ NEW fields:
+  n  0 0x20    int                                      <npio>k__BackingField    (oldtype int)
+  n  1 0x24    Vector3                                  <npid>k__BackingField    (oldtype Vector3)
+  n  2 0x30    Quaternion                               <npit>k__BackingField    (oldtype Quaternion)
+  n  3 0x40    Vector3                                  <npiw>k__BackingField    (oldtype Vector3)
+  n  4 0x50    HashSet<lmw>                             <npiu>k__BackingField    (oldtype HashSet<lmw>)
+  n  5 0x58    viw                                      <npim>k__BackingField    (oldtype viw)
+  n  6 0x60    Func<zfh>                                <npik>k__BackingField    (oldtype Func<zfh>)
+  n  7 0x68    Lazy<HashSet<lpd>>                       <npic>k__BackingField    (oldtype Lazy<HashSet<lpd>>)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: False
+   MAP old <EntityId>k__BackingField          @0x20   int                                    -> new n0 @0x20   <npio>k__BackingField
+   MULTI old <Position>k__BackingField          @0x24   type Vector3 -> [(1, '0x24'), (3, '0x40')]
+   MAP old <Orientation>k__BackingField       @0x30   Quaternion                             -> new n2 @0x30   <npit>k__BackingField
+   MULTI old <InteractPoint>k__BackingField     @0x40   type Vector3 -> [(1, '0x24'), (3, '0x40')]
+   MISS old <InteractIgnoreStaticBodies>k__BackingField @0x50   type HashSet<PhysicsBodyId>
+   MISS old <InteractDescription>k__BackingField @0x58   type InteractDescription
+   MISS old <SecurityAlarmDescriptionFunc>k__BackingField @0x60   type Func<LocationSecurityAlarmDescription>
+   MAP old <AvailableForUseRolesLazy>k__BackingField @0x68   Lazy<HashSet<lpd>>                     -> new n7 @0x68   <npic>k__BackingField
+========== LootNodeModel -> nwx (3812 -> 3813) f5 -> f5
+ OLD fields:
+  o  0 0x10    LocationLootNodeDescription              <Description>k__BackingField
+  o  1 0x18    LootNodeStepsModel                       <StepsModel>k__BackingField
+  o  2 0x20    IPrimitiveModel<UnlockStateDescription>  <UnlockState>k__BackingField
+  o  3 0x28    LootNodeResetModel                       <ResetModel>k__BackingField
+  o  4 0x30    IPrimitiveModel<bool>                    <IsEmptyModel>k__BackingField
+ NEW fields:
+  n  0 0x10    zct                                      <nkhe>k__BackingField    (oldtype zct)
+  n  1 0x18    nwn                                      <nkhi>k__BackingField    (oldtype nwn)
+  n  2 0x20    nfc<vfu>                                 <nkhz>k__BackingField    (oldtype nfc<vfu>)
+  n  3 0x28    nws                                      <nkhv>k__BackingField    (oldtype nws)
+  n  4 0x30    nfc<bool>                                <nkhl>k__BackingField    (oldtype nfc<bool>)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: False
+   MAP old <Description>k__BackingField       @0x10   zct                                    -> new n0 @0x10   <nkhe>k__BackingField
+   MISS old <StepsModel>k__BackingField        @0x18   type LootNodeStepsModel
+   MISS old <UnlockState>k__BackingField       @0x20   type nfc<UnlockStateDescription>
+   MISS old <ResetModel>k__BackingField        @0x28   type LootNodeResetModel
+   MAP old <IsEmptyModel>k__BackingField      @0x30   nfc<bool>                              -> new n4 @0x30   <nkhl>k__BackingField
+========== LocationLootNodeDescription -> zct (1897 -> 1898) f12 -> f12
+ OLD fields:
+  o  0 0x20    int                                      <EntityId>k__BackingField
+  o  1 0x28    Func<LootNodeDescription>                <LootNodeDescriptionFunc>k__BackingField
+  o  2 0x30    Func<LootNodeLootDescription>            <LootNodeLootDescriptionFunc>k__BackingField
+  o  3 0x38    Vector3                                  <Position>k__BackingField
+  o  4 0x44    Quaternion                               <Orientation>k__BackingField
+  o  5 0x54    Vector3                                  <InteractPoint>k__BackingField
+  o  6 0x60    HashSet<PhysicsBodyId>                   <InteractIgnoreStaticBodies>k__BackingField
+  o  7 0x68    InteractDescription                      <InteractDescription>k__BackingField
+  o  8 0x70    Func<LocationSecurityAlarmDescription>   <SecurityAlarmDescriptionFunc>k__BackingField
+  o  9 0x78    float                                    <SpawnProbability>k__BackingField
+  o 10 0x7c    bool                                     <IsSpawnGuaranteed>k__BackingField
+  o 11 0x80    Lazy<HashSet<PlayerRoleDescription>>     <AvailableForUseRolesLazy>k__BackingField
+ NEW fields:
+  n  0 0x20    int                                      <npzw>k__BackingField    (oldtype int)
+  n  1 0x28    Func<zcu>                                <npzu>k__BackingField    (oldtype Func<zcu>)
+  n  2 0x30    Func<zcm>                                <npzm>k__BackingField    (oldtype Func<zcm>)
+  n  3 0x38    Vector3                                  <npzk>k__BackingField    (oldtype Vector3)
+  n  4 0x44    Quaternion                               <npzc>k__BackingField    (oldtype Quaternion)
+  n  5 0x54    Vector3                                  <npzr>k__BackingField    (oldtype Vector3)
+  n  6 0x60    HashSet<lmw>                             <npza>k__BackingField    (oldtype HashSet<lmw>)
+  n  7 0x68    viw                                      <npzh>k__BackingField    (oldtype viw)
+  n  8 0x70    Func<zfh>                                <npzg>k__BackingField    (oldtype Func<zfh>)
+  n  9 0x78    float                                    <npve>k__BackingField    (oldtype float)
+  n 10 0x7c    bool                                     <npvi>k__BackingField    (oldtype bool)
+  n 11 0x80    Lazy<HashSet<lpd>>                       <npvz>k__BackingField    (oldtype Lazy<HashSet<lpd>>)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: False
+   MAP old <EntityId>k__BackingField          @0x20   int                                    -> new n0 @0x20   <npzw>k__BackingField
+   MISS old <LootNodeDescriptionFunc>k__BackingField @0x28   type Func<LootNodeDescription>
+   MAP old <LootNodeLootDescriptionFunc>k__BackingField @0x30   Func<zcm>                              -> new n2 @0x30   <npzm>k__BackingField
+   MULTI old <Position>k__BackingField          @0x38   type Vector3 -> [(3, '0x38'), (5, '0x54')]
+   MAP old <Orientation>k__BackingField       @0x44   Quaternion                             -> new n4 @0x44   <npzc>k__BackingField
+   MULTI old <InteractPoint>k__BackingField     @0x54   type Vector3 -> [(3, '0x38'), (5, '0x54')]
+   MISS old <InteractIgnoreStaticBodies>k__BackingField @0x60   type HashSet<PhysicsBodyId>
+   MISS old <InteractDescription>k__BackingField @0x68   type InteractDescription
+   MISS old <SecurityAlarmDescriptionFunc>k__BackingField @0x70   type Func<LocationSecurityAlarmDescription>
+   MAP old <SpawnProbability>k__BackingField  @0x78   float                                  -> new n9 @0x78   <npve>k__BackingField
+   MAP old <IsSpawnGuaranteed>k__BackingField @0x7c   bool                                   -> new n10 @0x7c   <npvi>k__BackingField
+   MAP old <AvailableForUseRolesLazy>k__BackingField @0x80   Lazy<HashSet<lpd>>                     -> new n11 @0x80   <npvz>k__BackingField
+========== BoolData -> arw (32135 -> 35293) f0 -> f0
+ OLD fields:
+ NEW fields:
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: True
+========== LootObjectItemDescription -> zcv (1884 -> 1885) f8 -> f8
+ OLD fields:
+  o  0 0x20    Func<InventoryItemDescription>           <ItemDescriptionFunc>k__BackingField
+  o  1 0x28    int                                      <Count>k__BackingField
+  o  2 0x2c    int                                      <Durability>k__BackingField
+  o  3 0x30    int                                      <TakeTime>k__BackingField
+  o  4 0x38    Func<LootObjectCollidersDescription>     <LootObjectCollidersFunc>k__BackingField
+  o  5 0x40    Func<InventoryItemDescription>           <CostItemDescriptionFunc>k__BackingField
+  o  6 0x48    Func<GrandHeistDescription>              <GrandHeistDescriptionFunc>k__BackingField
+  o  7 0x50    Func<AchievementDescription>             <StealingAchievementDescriptionFunc>k__BackingField
+ NEW fields:
+  n  0 0x20    Func<vee>                                <npin>k__BackingField    (oldtype Func<vee>)
+  n  1 0x28    int                                      <npis>k__BackingField    (oldtype int)
+  n  2 0x2c    int                                      <npix>k__BackingField    (oldtype int)
+  n  3 0x30    int                                      <npip>k__BackingField    (oldtype int)
+  n  4 0x38    Func<zcb>                                <npiy>k__BackingField    (oldtype Func<zcb>)
+  n  5 0x40    Func<vee>                                <npif>k__BackingField    (oldtype Func<vee>)
+  n  6 0x48    Func<vln>                                <npiq>k__BackingField    (oldtype Func<vln>)
+  n  7 0x50    Func<lfz>                                <npij>k__BackingField    (oldtype Func<lfz>)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: False
+   MULTI old <ItemDescriptionFunc>k__BackingField @0x20   type Func<vee> -> [(0, '0x20'), (5, '0x40')]
+   MULTI old <Count>k__BackingField             @0x28   type int -> [(1, '0x28'), (2, '0x2c'), (3, '0x30')]
+   MULTI old <Durability>k__BackingField        @0x2c   type int -> [(1, '0x28'), (2, '0x2c'), (3, '0x30')]
+   MULTI old <TakeTime>k__BackingField          @0x30   type int -> [(1, '0x28'), (2, '0x2c'), (3, '0x30')]
+   MISS old <LootObjectCollidersFunc>k__BackingField @0x38   type Func<LootObjectCollidersDescription>
+   MULTI old <CostItemDescriptionFunc>k__BackingField @0x40   type Func<vee> -> [(0, '0x20'), (5, '0x40')]
+   MISS old <GrandHeistDescriptionFunc>k__BackingField @0x48   type Func<GrandHeistDescription>
+   MISS old <StealingAchievementDescriptionFunc>k__BackingField @0x50   type Func<AchievementDescription>
+========== LootNodeLootDescription -> zcm (1900 -> 1901) f5 -> f5
+ OLD fields:
+  o  0 0x20    int                                      <StepsAmountFrom>k__BackingField
+  o  1 0x24    int                                      <StepsAmountTo>k__BackingField
+  o  2 0x28    int                                      <StepItemAmountFrom>k__BackingField
+  o  3 0x2c    int                                      <StepItemAmountTo>k__BackingField
+  o  4 0x30    Func<InventoryItemDescription>           <ItemFunc>k__BackingField
+ NEW fields:
+  n  0 0x20    int                                      <npvp>k__BackingField    (oldtype int)
+  n  1 0x24    int                                      <npvy>k__BackingField    (oldtype int)
+  n  2 0x28    int                                      <npvf>k__BackingField    (oldtype int)
+  n  3 0x2c    int                                      <npvq>k__BackingField    (oldtype int)
+  n  4 0x30    Func<vee>                                <npvj>k__BackingField    (oldtype Func<vee>)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: True
+   MULTI old <StepsAmountFrom>k__BackingField   @0x20   type int -> [(0, '0x20'), (1, '0x24'), (2, '0x28'), (3, '0x2c')]
+   MULTI old <StepsAmountTo>k__BackingField     @0x24   type int -> [(0, '0x20'), (1, '0x24'), (2, '0x28'), (3, '0x2c')]
+   MULTI old <StepItemAmountFrom>k__BackingField @0x28   type int -> [(0, '0x20'), (1, '0x24'), (2, '0x28'), (3, '0x2c')]
+   MULTI old <StepItemAmountTo>k__BackingField  @0x2c   type int -> [(0, '0x20'), (1, '0x24'), (2, '0x28'), (3, '0x2c')]
+   MAP old <ItemFunc>k__BackingField          @0x30   Func<vee>                              -> new n4 @0x30   <npvj>k__BackingField
+========== InventoryItemDescription -> vee (2011 -> 2012) f63 -> f63
+ OLD fields:
+  o  0 0x20    InventoryItemType                        <Type>k__BackingField
+  o  1 0x24    InventoryItemCellsSize                   <CellsSize>k__BackingField
+  o  2 0x2c    int                                      <StackSize>k__BackingField
+  o  3 0x30    RarityItem                               <Rarity>k__BackingField
+  o  4 0x34    bool                                     <IsStackable>k__BackingField
+  o  5 0x38    Func<UsableItemDescription>              <UsableItemFunc>k__BackingField
+  o  6 0x40    Func<ThrowableItemDescription>           <ThrowableItemFunc>k__BackingField
+  o  7 0x48    Func<ArmorDescription>                   <ArmorFunc>k__BackingField
+  o  8 0x50    Func<WeaponDescription>                  <WeaponFunc>k__BackingField
+  o  9 0x58    int                                      <InventoryLines>k__BackingField
+  o 10 0x5c    bool                                     <IsBackpack>k__BackingField
+  o 11 0x60    int                                      <PocketCount>k__BackingField
+  o 12 0x64    bool                                     <IsBelt>k__BackingField
+  o 13 0x68    Func<AmmoDescription>                    <AmmoFunc>k__BackingField
+  o 14 0x70    bool                                     <IsKey>k__BackingField
+  o 15 0x78    Func<int>                                <BasePriceFunc>k__BackingField
+  o 16 0x80    Func<InventoryItemSellPriceModifier>     <SellPriceModifierFunc>k__BackingField
+  o 17 0x88    Func<int>                                <SellPriceFunc>k__BackingField
+  o 18 0x90    int                                      <Durability>k__BackingField
+  o 19 0x94    bool                                     <HasDurability>k__BackingField
+  o 20 0x95    bool                                     <IsSellAvailable>k__BackingField
+  o 21 0x98    Func<CarSlotDescription>                 <CarFunc>k__BackingField
+  o 22 0xa0    Func<HelicopterSlotDescription>          <HelicopterFunc>k__BackingField
+  o 23 0xa8    Func<MainBuildingDescription>            <MainBuildingDescriptionFunc>k__BackingField
+  o 24 0xb0    Func<CompoundWallDescription>            <CompoundWallDescriptionFunc>k__BackingField
+  o 25 0xb8    Func<OutbuildingDescription>             <OutbuildingDescriptionFunc>k__BackingField
+  o 26 0xc0    Func<CollectionTableDescription>         <CollectionTableFunc>k__BackingField
+  o 27 0xc8    Func<CargoOpenWorkbenchDescription>      <CargoOpenWorkbenchDescriptionFunc>k__BackingField
+  o 28 0xd0    Func<CargoExchangeWorkbenchDescription>  <CargoExchangeWorkbenchDescriptionFunc>k__BackingField
+  o 29 0xd8    Func<CargoChargeWorkbenchDescription>    <CargoChargeWorkbenchDescriptionFunc>k__BackingField
+  o 30 0xe0    Func<StorageDescription>                 <StorageDescriptionFunc>k__BackingField
+  o 31 0xe8    Func<ShelvingDescription>                <ShelvingDescriptionFunc>k__BackingField
+  o 32 0xf0    Func<CargoOpenWorkbenchUpgradeDescriptio <CargoOpenWorkbenchUpgradeDescriptionFunc>k__BackingField
+  o 33 0xf8    Func<CargoExchangeWorkbenchUpgradeDescri <CargoExchangeWorkbenchUpgradeDescriptionFunc>k__BackingField
+  o 34 0x100   Func<CollectionTableUpgradeSlotDescripti <CollectionTableUpgradeSlotDescriptionFunc>k__BackingField
+  o 35 0x108   Func<MoneyWorkbenchUpgradeDescription>   <MoneyWorkbenchUpgradeDescriptionFunc>k__BackingField
+  o 36 0x110   Func<AlarmCarUpgradeDescription>         <AlarmCarUpgradeDescriptionFunc>k__BackingField
+  o 37 0x118   Func<PoliceRadioCarUpgradeDescription>   <PoliceRadioCarUpgradeDescriptionFunc>k__BackingField
+  o 38 0x120   Func<HornCarUpgradeDescription>          <HornCarUpgradeDescriptionFunc>k__BackingField
+  o 39 0x128   Func<EcuCarUpgradeDescription>           <EcuCarUpgradeDescriptionFunc>k__BackingField
+  o 40 0x130   Func<TurbochargerCarUpgradeDescription>  <TurbochargerCarUpgradeDescriptionFunc>k__BackingField
+  o 41 0x138   Func<EngineCoolingCarUpgradeDescription> <EngineCoolingCarUpgradeDescriptionFunc>k__BackingField
+  o 42 0x140   Func<NitroCarUpgradeDescription>         <NitroCarUpgradeDescriptionFunc>k__BackingField
+  o 43 0x148   Func<SuspensionCarUpgradeDescription>    <SuspensionCarUpgradeDescriptionFunc>k__BackingField
+  o 44 0x150   Func<SteeringRackCarUpgradeDescription>  <SteeringRackCarUpgradeDescriptionFunc>k__BackingField
+  o 45 0x158   Func<TrunkInventoryCarUpgradeDescription <TrunkInventoryCarUpgradeDescriptionFunc>k__BackingField
+  o 46 0x160   Func<TrunkCargoInventoryCarUpgradeDescri <TrunkCargoInventoryCarUpgradeDescriptionFunc>k__BackingField
+  o 47 0x168   Func<CumulativeItemDescription>          <CumulativeItemDescriptionFunc>k__BackingField
+  o 48 0x170   Func<DefenseBlockDefenseModuleDescriptio <DefenseBlockDefenseModuleDescriptionFunc>k__BackingField
+  o 49 0x178   Func<DefenseBlockSpecialModuleDescriptio <DefenseBlockSpecialModuleDescriptionFunc>k__BackingField
+  o 50 0x180   Func<PlotBuildingDecoderDescription>     <PlotBuildingDecoderDescriptionFunc>k__BackingField
+  o 51 0x188   Func<FirstAidCabinetDescription>         <FirstAidCabinetDescriptionFunc>k__BackingField
+  o 52 0x190   Func<BillOfSaleDescription>              <BillOfSaleDescriptionFunc>k__BackingField
+  o 53 0x198   Func<PoliceBadgeDescription>             <PoliceBadgeDescriptionFunc>k__BackingField
+  o 54 0x1a0   Func<CargoProductionWorkbenchDescription <CargoProductionWorkbenchDescriptionFunc>k__BackingField
+  o 55 0x1a8   Func<CargoProductionWorkbenchResultWeigh <CargoProductionWorkbenchResultWeightsUpgradeDescriptionFunc>k__BackingField
+  o 56 0x1b0   Func<CargoChargeWorkbenchSpeedupUpgradeD <CargoChargeWorkbenchSpeedupUpgradeDescriptionFunc>k__BackingField
+  o 57 0x1b8   Func<CryptoWorkbenchDescription>         <CryptoWorkbenchDescriptionFunc>k__BackingField
+  o 58 0x1c0   Func<VideoCardDescription>               <VideoCardDescriptionFunc>k__BackingField
+  o 59 0x1c8   Func<CryptoWorkbenchEfficiencyUpgradeDes <CryptoWorkbenchEfficiencyUpgradeDescriptionFunc>k__BackingField
+  o 60 0x1d0   Func<CryptoWorkbenchSpeedupUpgradeDescri <CryptoWorkbenchSpeedupUpgradeDescriptionFunc>k__BackingField
+  o 61 0x1d8   Func<RouletteChipDescription>            <RouletteChipDescriptionFunc>k__BackingField
+  o 62 0x1e0   Func<BoltCutterDescription>              <BoltCutterDescriptionFunc>k__BackingField
+ NEW fields:
+  n  0 0x20    vez                                      <npur>k__BackingField    (oldtype vez)
+  n  1 0x24    zgh                                      <npua>k__BackingField    (oldtype zgh)
+  n  2 0x2c    int                                      <npuh>k__BackingField    (oldtype int)
+  n  3 0x30    veq                                      <npug>k__BackingField    (oldtype veq)
+  n  4 0x34    bool                                     <npme>k__BackingField    (oldtype bool)
+  n  5 0x38    Func<vet>                                <npmi>k__BackingField    (oldtype Func<vet>)
+  n  6 0x40    Func<veo>                                <npmz>k__BackingField    (oldtype Func<veo>)
+  n  7 0x48    Func<zgn>                                <npmv>k__BackingField    (oldtype Func<zgn>)
+  n  8 0x50    Func<zib>                                <npml>k__BackingField    (oldtype Func<zib>)
+  n  9 0x58    int                                      <npmn>k__BackingField    (oldtype int)
+  n 10 0x5c    bool                                     <npms>k__BackingField    (oldtype bool)
+  n 11 0x60    int                                      <npmx>k__BackingField    (oldtype int)
+  n 12 0x64    bool                                     <npmp>k__BackingField    (oldtype bool)
+  n 13 0x68    Func<zgv>                                <npmy>k__BackingField    (oldtype Func<zgv>)
+  n 14 0x70    bool                                     <npmf>k__BackingField    (oldtype bool)
+  n 15 0x78    Func<int>                                <npmq>k__BackingField    (oldtype Func<int>)
+  n 16 0x80    Func<vei>                                <npmj>k__BackingField    (oldtype Func<vei>)
+  n 17 0x88    Func<int>                                <npmb>k__BackingField    (oldtype Func<int>)
+  n 18 0x90    int                                      <npmo>k__BackingField    (oldtype int)
+  n 19 0x94    bool                                     <npmd>k__BackingField    (oldtype bool)
+  n 20 0x95    bool                                     <npmt>k__BackingField    (oldtype bool)
+  n 21 0x98    Func<vgb>                                <npmw>k__BackingField    (oldtype Func<vgb>)
+  n 22 0xa0    Func<vvi>                                <npmu>k__BackingField    (oldtype Func<vvi>)
+  n 23 0xa8    Func<llq>                                <npmm>k__BackingField    (oldtype Func<llq>)
+  n 24 0xb0    Func<lli>                                <npmk>k__BackingField    (oldtype Func<lli>)
+  n 25 0xb8    Func<llo>                                <npmc>k__BackingField    (oldtype Func<llo>)
+  n 26 0xc0    Func<vji>                                <npmr>k__BackingField    (oldtype Func<vji>)
+  n 27 0xc8    Func<vca>                                <npma>k__BackingField    (oldtype Func<vca>)
+  n 28 0xd0    Func<vrh>                                <npmh>k__BackingField    (oldtype Func<vrh>)
+  n 29 0xd8    Func<vaj>                                <npmg>k__BackingField    (oldtype Func<vaj>)
+  n 30 0xe0    Func<zpm>                                <npke>k__BackingField    (oldtype Func<zpm>)
+  n 31 0xe8    Func<zyj>                                <npki>k__BackingField    (oldtype Func<zyj>)
+  n 32 0xf0    Func<vrz>                                <npkz>k__BackingField    (oldtype Func<vrz>)
+  n 33 0xf8    Func<vaz>                                <npkv>k__BackingField    (oldtype Func<vaz>)
+  n 34 0x100   Func<vjv>                                <npkl>k__BackingField    (oldtype Func<vjv>)
+  n 35 0x108   Func<zmm>                                <npkn>k__BackingField    (oldtype Func<zmm>)
+  n 36 0x110   Func<len>                                <npks>k__BackingField    (oldtype Func<len>)
+  n 37 0x118   Func<led>                                <npkx>k__BackingField    (oldtype Func<led>)
+  n 38 0x120   Func<lej>                                <npkp>k__BackingField    (oldtype Func<lej>)
+  n 39 0x128   Func<lef>                                <npky>k__BackingField    (oldtype Func<lef>)
+  n 40 0x130   Func<ler>                                <npkf>k__BackingField    (oldtype Func<ler>)
+  n 41 0x138   Func<leq>                                <npkq>k__BackingField    (oldtype Func<leq>)
+  n 42 0x140   Func<leo>                                <npkj>k__BackingField    (oldtype Func<leo>)
+  n 43 0x148   Func<lew>                                <npkb>k__BackingField    (oldtype Func<lew>)
+  n 44 0x150   Func<let>                                <npko>k__BackingField    (oldtype Func<let>)
+  n 45 0x158   Func<lek>                                <npkd>k__BackingField    (oldtype Func<lek>)
+  n 46 0x160   Func<leu>                                <npkt>k__BackingField    (oldtype Func<leu>)
+  n 47 0x168   Func<zgf>                                <npkw>k__BackingField    (oldtype Func<zgf>)
+  n 48 0x170   Func<vsa>                                <npku>k__BackingField    (oldtype Func<vsa>)
+  n 49 0x178   Func<vxi>                                <npkm>k__BackingField    (oldtype Func<vxi>)
+  n 50 0x180   Func<llu>                                <npkk>k__BackingField    (oldtype Func<llu>)
+  n 51 0x188   Func<vlk>                                <npkc>k__BackingField    (oldtype Func<vlk>)
+  n 52 0x190   Func<zgs>                                <npkr>k__BackingField    (oldtype Func<zgs>)
+  n 53 0x198   Func<vyo>                                <npka>k__BackingField    (oldtype Func<vyo>)
+  n 54 0x1a0   Func<vcn>                                <npkh>k__BackingField    (oldtype Func<vcn>)
+  n 55 0x1a8   Func<vcp>                                <npkg>k__BackingField    (oldtype Func<vcp>)
+  n 56 0x1b0   Func<vao>                                <npce>k__BackingField    (oldtype Func<vao>)
+  n 57 0x1b8   Func<vpt>                                <npci>k__BackingField    (oldtype Func<vpt>)
+  n 58 0x1c0   Func<vph>                                <npcz>k__BackingField    (oldtype Func<vph>)
+  n 59 0x1c8   Func<vpw>                                <npcv>k__BackingField    (oldtype Func<vpw>)
+  n 60 0x1d0   Func<vpm>                                <npcl>k__BackingField    (oldtype Func<vpm>)
+  n 61 0x1d8   Func<zqf>                                <npcn>k__BackingField    (oldtype Func<zqf>)
+  n 62 0x1e0   Func<iru>                                <npcs>k__BackingField    (oldtype Func<iru>)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: False
+   MISS old <Type>k__BackingField              @0x20   type InventoryItemType
+   MISS old <CellsSize>k__BackingField         @0x24   type InventoryItemCellsSize
+   MULTI old <StackSize>k__BackingField         @0x2c   type int -> [(2, '0x2c'), (9, '0x58'), (11, '0x60'), (18, '0x90')]
+   MISS old <Rarity>k__BackingField            @0x30   type RarityItem
+   MULTI old <IsStackable>k__BackingField       @0x34   type bool -> [(4, '0x34'), (10, '0x5c'), (12, '0x64'), (14, '0x70'), (19, '0x94'), (20, '0x95')]
+   MISS old <UsableItemFunc>k__BackingField    @0x38   type Func<UsableItemDescription>
+   MISS old <ThrowableItemFunc>k__BackingField @0x40   type Func<ThrowableItemDescription>
+   MISS old <ArmorFunc>k__BackingField         @0x48   type Func<ArmorDescription>
+   MISS old <WeaponFunc>k__BackingField        @0x50   type Func<WeaponDescription>
+   MULTI old <InventoryLines>k__BackingField    @0x58   type int -> [(2, '0x2c'), (9, '0x58'), (11, '0x60'), (18, '0x90')]
+   MULTI old <IsBackpack>k__BackingField        @0x5c   type bool -> [(4, '0x34'), (10, '0x5c'), (12, '0x64'), (14, '0x70'), (19, '0x94'), (20, '0x95')]
+   MULTI old <PocketCount>k__BackingField       @0x60   type int -> [(2, '0x2c'), (9, '0x58'), (11, '0x60'), (18, '0x90')]
+   MULTI old <IsBelt>k__BackingField            @0x64   type bool -> [(4, '0x34'), (10, '0x5c'), (12, '0x64'), (14, '0x70'), (19, '0x94'), (20, '0x95')]
+   MISS old <AmmoFunc>k__BackingField          @0x68   type Func<AmmoDescription>
+   MULTI old <IsKey>k__BackingField             @0x70   type bool -> [(4, '0x34'), (10, '0x5c'), (12, '0x64'), (14, '0x70'), (19, '0x94'), (20, '0x95')]
+   MULTI old <BasePriceFunc>k__BackingField     @0x78   type Func<int> -> [(15, '0x78'), (17, '0x88')]
+   MISS old <SellPriceModifierFunc>k__BackingField @0x80   type Func<InventoryItemSellPriceModifier>
+   MULTI old <SellPriceFunc>k__BackingField     @0x88   type Func<int> -> [(15, '0x78'), (17, '0x88')]
+   MULTI old <Durability>k__BackingField        @0x90   type int -> [(2, '0x2c'), (9, '0x58'), (11, '0x60'), (18, '0x90')]
+   MULTI old <HasDurability>k__BackingField     @0x94   type bool -> [(4, '0x34'), (10, '0x5c'), (12, '0x64'), (14, '0x70'), (19, '0x94'), (20, '0x95')]
+   MULTI old <IsSellAvailable>k__BackingField   @0x95   type bool -> [(4, '0x34'), (10, '0x5c'), (12, '0x64'), (14, '0x70'), (19, '0x94'), (20, '0x95')]
+   MISS old <CarFunc>k__BackingField           @0x98   type Func<CarSlotDescription>
+   MISS old <HelicopterFunc>k__BackingField    @0xa0   type Func<HelicopterSlotDescription>
+   MISS old <MainBuildingDescriptionFunc>k__BackingField @0xa8   type Func<MainBuildingDescription>
+   MISS old <CompoundWallDescriptionFunc>k__BackingField @0xb0   type Func<CompoundWallDescription>
+   MISS old <OutbuildingDescriptionFunc>k__BackingField @0xb8   type Func<OutbuildingDescription>
+   MISS old <CollectionTableFunc>k__BackingField @0xc0   type Func<CollectionTableDescription>
+   MISS old <CargoOpenWorkbenchDescriptionFunc>k__BackingField @0xc8   type Func<CargoOpenWorkbenchDescription>
+   MISS old <CargoExchangeWorkbenchDescriptionFunc>k__BackingField @0xd0   type Func<CargoExchangeWorkbenchDescription>
+   MISS old <CargoChargeWorkbenchDescriptionFunc>k__BackingField @0xd8   type Func<CargoChargeWorkbenchDescription>
+   MISS old <StorageDescriptionFunc>k__BackingField @0xe0   type Func<StorageDescription>
+   MISS old <ShelvingDescriptionFunc>k__BackingField @0xe8   type Func<ShelvingDescription>
+   MISS old <CargoOpenWorkbenchUpgradeDescriptionFunc>k__BackingField @0xf0   type Func<CargoOpenWorkbenchUpgradeDescription>
+   MISS old <CargoExchangeWorkbenchUpgradeDescriptionFunc>k__BackingField @0xf8   type Func<CargoExchangeWorkbenchUpgradeDescription>
+   MISS old <CollectionTableUpgradeSlotDescriptionFunc>k__BackingField @0x100  type Func<CollectionTableUpgradeSlotDescription>
+   MISS old <MoneyWorkbenchUpgradeDescriptionFunc>k__BackingField @0x108  type Func<MoneyWorkbenchUpgradeDescription>
+   MISS old <AlarmCarUpgradeDescriptionFunc>k__BackingField @0x110  type Func<AlarmCarUpgradeDescription>
+   MISS old <PoliceRadioCarUpgradeDescriptionFunc>k__BackingField @0x118  type Func<PoliceRadioCarUpgradeDescription>
+   MISS old <HornCarUpgradeDescriptionFunc>k__BackingField @0x120  type Func<HornCarUpgradeDescription>
+   MISS old <EcuCarUpgradeDescriptionFunc>k__BackingField @0x128  type Func<EcuCarUpgradeDescription>
+   MISS old <TurbochargerCarUpgradeDescriptionFunc>k__BackingField @0x130  type Func<TurbochargerCarUpgradeDescription>
+   MISS old <EngineCoolingCarUpgradeDescriptionFunc>k__BackingField @0x138  type Func<EngineCoolingCarUpgradeDescription>
+   MISS old <NitroCarUpgradeDescriptionFunc>k__BackingField @0x140  type Func<NitroCarUpgradeDescription>
+   MISS old <SuspensionCarUpgradeDescriptionFunc>k__BackingField @0x148  type Func<SuspensionCarUpgradeDescription>
+   MISS old <SteeringRackCarUpgradeDescriptionFunc>k__BackingField @0x150  type Func<SteeringRackCarUpgradeDescription>
+   MISS old <TrunkInventoryCarUpgradeDescriptionFunc>k__BackingField @0x158  type Func<TrunkInventoryCarUpgradeDescription>
+   MISS old <TrunkCargoInventoryCarUpgradeDescriptionFunc>k__BackingField @0x160  type Func<TrunkCargoInventoryCarUpgradeDescription>
+   MISS old <CumulativeItemDescriptionFunc>k__BackingField @0x168  type Func<CumulativeItemDescription>
+   MISS old <DefenseBlockDefenseModuleDescriptionFunc>k__BackingField @0x170  type Func<DefenseBlockDefenseModuleDescription>
+   MISS old <DefenseBlockSpecialModuleDescriptionFunc>k__BackingField @0x178  type Func<DefenseBlockSpecialModuleDescription>
+   MISS old <PlotBuildingDecoderDescriptionFunc>k__BackingField @0x180  type Func<PlotBuildingDecoderDescription>
+   MISS old <FirstAidCabinetDescriptionFunc>k__BackingField @0x188  type Func<FirstAidCabinetDescription>
+   MISS old <BillOfSaleDescriptionFunc>k__BackingField @0x190  type Func<BillOfSaleDescription>
+   MISS old <PoliceBadgeDescriptionFunc>k__BackingField @0x198  type Func<PoliceBadgeDescription>
+   MISS old <CargoProductionWorkbenchDescriptionFunc>k__BackingField @0x1a0  type Func<CargoProductionWorkbenchDescription>
+   MISS old <CargoProductionWorkbenchResultWeightsUpgradeDescriptionFunc>k__BackingField @0x1a8  type Func<CargoProductionWorkbenchResultWeightsUpgradeDescription>
+   MISS old <CargoChargeWorkbenchSpeedupUpgradeDescriptionFunc>k__BackingField @0x1b0  type Func<CargoChargeWorkbenchSpeedupUpgradeDescription>
+   MISS old <CryptoWorkbenchDescriptionFunc>k__BackingField @0x1b8  type Func<CryptoWorkbenchDescription>
+   MISS old <VideoCardDescriptionFunc>k__BackingField @0x1c0  type Func<VideoCardDescription>
+   MISS old <CryptoWorkbenchEfficiencyUpgradeDescriptionFunc>k__BackingField @0x1c8  type Func<CryptoWorkbenchEfficiencyUpgradeDescription>
+   MISS old <CryptoWorkbenchSpeedupUpgradeDescriptionFunc>k__BackingField @0x1d0  type Func<CryptoWorkbenchSpeedupUpgradeDescription>
+   MISS old <RouletteChipDescriptionFunc>k__BackingField @0x1d8  type Func<RouletteChipDescription>
+   MISS old <BoltCutterDescriptionFunc>k__BackingField @0x1e0  type Func<BoltCutterDescription>
+========== DoorStateDescription -> vno (2155 -> 2156) f4 -> f4
+ OLD fields:
+  o  0 0x0     Enum<DoorStateDescription>               _enum
+  o  1 0x8     DoorStateDescription                     <OpenedForward>k__BackingField
+  o  2 0x10    DoorStateDescription                     <OpenedBackward>k__BackingField
+  o  3 0x18    DoorStateDescription                     <Closed>k__BackingField
+ NEW fields:
+  n  0 0x0     acw<vno>                                 nyda                     (oldtype acw<vno>)
+  n  1 0x8     vno                                      <nydh>k__BackingField    (oldtype vno)
+  n  2 0x10    vno                                      <nydg>k__BackingField    (oldtype vno)
+  n  3 0x18    vno                                      <nyte>k__BackingField    (oldtype vno)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: True
+   MAP old _enum                              @0x0    acw<vno>                               -> new n0 @0x0    nyda
+   MULTI old <OpenedForward>k__BackingField     @0x8    type vno -> [(1, '0x8'), (2, '0x10'), (3, '0x18')]
+   MULTI old <OpenedBackward>k__BackingField    @0x10   type vno -> [(1, '0x8'), (2, '0x10'), (3, '0x18')]
+   MULTI old <Closed>k__BackingField            @0x18   type vno -> [(1, '0x8'), (2, '0x10'), (3, '0x18')]
+========== CarDescription -> vgs (2666 -> 2667) f28 -> f28
+ OLD fields:
+  o  0 0x20    Func<VehicleSeatsDescription>            <SeatsFunc>k__BackingField
+  o  1 0x28    Func<VehicleCollidersDescription>        <CollidersDescriptionFunc>k__BackingField
+  o  2 0x30    Func<CarSteeringDescription>             <SteeringFunc>k__BackingField
+  o  3 0x38    Func<CarTireFrictionDescription>         <TireFrictionFunc>k__BackingField
+  o  4 0x40    Func<VehicleSuspensionDescription>       <SuspensionFunc>k__BackingField
+  o  5 0x48    Func<CarTransmissionDescription>         <TransmissionFunc>k__BackingField
+  o  6 0x50    Func<VehicleInteractDescription>         <InteractFunc>k__BackingField
+  o  7 0x58    Func<CarSlotDescription>                 <CarSlotFunc>k__BackingField
+  o  8 0x60    Func<CarPhysicsDragDescription>          <PhysicsDragFunc>k__BackingField
+  o  9 0x68    Func<CarPhysicsDescription>              <PhysicsDescriptionFunc>k__BackingField
+  o 10 0x70    Func<CarBonnetToTrunkCollisionDescriptio <BonnetToTrunkCollisionDescriptionFunc>k__BackingField
+  o 11 0x78    Func<CarWheelsBaseDescription>           <WheelsBaseDescriptionFunc>k__BackingField
+  o 12 0x80    Func<CarHandlingDescription>             <HandlingDescriptionFunc>k__BackingField
+  o 13 0x88    Func<CarInteractionPointsDescription>    <InteractionPointsDescriptionFunc>k__BackingField
+  o 14 0x90    Func<CarBurnoutDescription>              <BurnoutFunc>k__BackingField
+  o 15 0x98    Func<CarUpgradesDescription>             <UpgradesFunc>k__BackingField
+  o 16 0xa0    Func<VehicleDrownPointsDescription>      <DrownPointsFunc>k__BackingField
+  o 17 0xa8    Func<VehicleEngineDescription>           <EngineFunc>k__BackingField
+  o 18 0xb0    Func<PoliceCarTrunkDescription>          <PoliceCarTrunkFunc>k__BackingField
+  o 19 0xb8    bool                                     <AvailableOnStart>k__BackingField
+  o 20 0xbc    int                                      <CryptoCoinsPrice>k__BackingField
+  o 21 0xc0    int                                      <CompensationCryptoCoins>k__BackingField
+  o 22 0xc4    int                                      <ImprisonmentYearsRequired>k__BackingField
+  o 23 0xc8    VehicleGroupType                         <GroupType>k__BackingField
+  o 24 0xc9    bool                                     <IsHidden>k__BackingField
+  o 25 0xd0    CarPhysics                               _physics
+  o 26 0xd8    CarHandling                              _handling
+  o 27 0xe0    CarWheels                                _wheels
+ NEW fields:
+  n  0 0x20    Func<znf>                                <njiv>k__BackingField    (oldtype Func<znf>)
+  n  1 0x28    Func<zlv>                                <njil>k__BackingField    (oldtype Func<zlv>)
+  n  2 0x30    Func<vgo>                                <njin>k__BackingField    (oldtype Func<vgo>)
+  n  3 0x38    Func<vgt>                                <njis>k__BackingField    (oldtype Func<vgt>)
+  n  4 0x40    Func<zlp>                                <njix>k__BackingField    (oldtype Func<zlp>)
+  n  5 0x48    Func<liu>                                <njip>k__BackingField    (oldtype Func<liu>)
+  n  6 0x50    Func<zls>                                <njiy>k__BackingField    (oldtype Func<zls>)
+  n  7 0x58    Func<vgb>                                <njif>k__BackingField    (oldtype Func<vgb>)
+  n  8 0x60    Func<vgq>                                <njiq>k__BackingField    (oldtype Func<vgq>)
+  n  9 0x68    Func<vgf>                                <njij>k__BackingField    (oldtype Func<vgf>)
+  n 10 0x70    Func<vgv>                                <njib>k__BackingField    (oldtype Func<vgv>)
+  n 11 0x78    Func<vgw>                                <njio>k__BackingField    (oldtype Func<vgw>)
+  n 12 0x80    Func<vgx>                                <njid>k__BackingField    (oldtype Func<vgx>)
+  n 13 0x88    Func<vgp>                                <njit>k__BackingField    (oldtype Func<vgp>)
+  n 14 0x90    Func<vgl>                                <njiw>k__BackingField    (oldtype Func<vgl>)
+  n 15 0x98    Func<ley>                                <njiu>k__BackingField    (oldtype Func<ley>)
+  n 16 0xa0    Func<zlt>                                <njim>k__BackingField    (oldtype Func<zlt>)
+  n 17 0xa8    Func<zll>                                <njik>k__BackingField    (oldtype Func<zll>)
+  n 18 0xb0    Func<zlr>                                <njic>k__BackingField    (oldtype Func<zlr>)
+  n 19 0xb8    bool                                     <njir>k__BackingField    (oldtype bool)
+  n 20 0xbc    int                                      <njia>k__BackingField    (oldtype int)
+  n 21 0xc0    int                                      <njih>k__BackingField    (oldtype int)
+  n 22 0xc4    int                                      <njig>k__BackingField    (oldtype int)
+  n 23 0xc8    zln                                      <njze>k__BackingField    (oldtype zln)
+  n 24 0xc9    bool                                     <njzi>k__BackingField    (oldtype bool)
+  n 25 0xd0    lzp                                      njzz                     (oldtype lzp)
+  n 26 0xd8    lzx                                      njzv                     (oldtype lzx)
+  n 27 0xe0    lzy                                      njzl                     (oldtype lzy)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: False
+   MISS old <SeatsFunc>k__BackingField         @0x20   type Func<VehicleSeatsDescription>
+   MISS old <CollidersDescriptionFunc>k__BackingField @0x28   type Func<VehicleCollidersDescription>
+   MISS old <SteeringFunc>k__BackingField      @0x30   type Func<CarSteeringDescription>
+   MISS old <TireFrictionFunc>k__BackingField  @0x38   type Func<CarTireFrictionDescription>
+   MISS old <SuspensionFunc>k__BackingField    @0x40   type Func<VehicleSuspensionDescription>
+   MISS old <TransmissionFunc>k__BackingField  @0x48   type Func<CarTransmissionDescription>
+   MISS old <InteractFunc>k__BackingField      @0x50   type Func<VehicleInteractDescription>
+   MISS old <CarSlotFunc>k__BackingField       @0x58   type Func<CarSlotDescription>
+   MISS old <PhysicsDragFunc>k__BackingField   @0x60   type Func<CarPhysicsDragDescription>
+   MISS old <PhysicsDescriptionFunc>k__BackingField @0x68   type Func<CarPhysicsDescription>
+   MISS old <BonnetToTrunkCollisionDescriptionFunc>k__BackingField @0x70   type Func<CarBonnetToTrunkCollisionDescription>
+   MISS old <WheelsBaseDescriptionFunc>k__BackingField @0x78   type Func<CarWheelsBaseDescription>
+   MISS old <HandlingDescriptionFunc>k__BackingField @0x80   type Func<CarHandlingDescription>
+   MISS old <InteractionPointsDescriptionFunc>k__BackingField @0x88   type Func<CarInteractionPointsDescription>
+   MISS old <BurnoutFunc>k__BackingField       @0x90   type Func<CarBurnoutDescription>
+   MISS old <UpgradesFunc>k__BackingField      @0x98   type Func<CarUpgradesDescription>
+   MISS old <DrownPointsFunc>k__BackingField   @0xa0   type Func<VehicleDrownPointsDescription>
+   MISS old <EngineFunc>k__BackingField        @0xa8   type Func<VehicleEngineDescription>
+   MISS old <PoliceCarTrunkFunc>k__BackingField @0xb0   type Func<PoliceCarTrunkDescription>
+   MULTI old <AvailableOnStart>k__BackingField  @0xb8   type bool -> [(19, '0xb8'), (24, '0xc9')]
+   MULTI old <CryptoCoinsPrice>k__BackingField  @0xbc   type int -> [(20, '0xbc'), (21, '0xc0'), (22, '0xc4')]
+   MULTI old <CompensationCryptoCoins>k__BackingField @0xc0   type int -> [(20, '0xbc'), (21, '0xc0'), (22, '0xc4')]
+   MULTI old <ImprisonmentYearsRequired>k__BackingField @0xc4   type int -> [(20, '0xbc'), (21, '0xc0'), (22, '0xc4')]
+   MISS old <GroupType>k__BackingField         @0xc8   type VehicleGroupType
+   MULTI old <IsHidden>k__BackingField          @0xc9   type bool -> [(19, '0xb8'), (24, '0xc9')]
+   MISS old _physics                           @0xd0   type CarPhysics
+   MISS old _handling                          @0xd8   type CarHandling
+   MISS old _wheels                            @0xe0   type CarWheels
+========== HelicopterDescription -> vzr (2085 -> 2086) f20 -> f20
+ OLD fields:
+  o  0 0x20    Lazy<VehicleSeatsDescription>            <SeatsDescriptionLazy>k__BackingField
+  o  1 0x28    Func<VehicleCollidersDescription>        <CollidersDescriptionFunc>k__BackingField
+  o  2 0x30    Func<HelicopterRotorsDescription>        <RotorsDescriptionFunc>k__BackingField
+  o  3 0x38    Func<VehicleEngineDescription>           <EngineFunc>k__BackingField
+  o  4 0x40    Func<VehicleInteractDescription>         <InteractFunc>k__BackingField
+  o  5 0x48    Func<VehicleSuspensionDescription>       <SuspensionFunc>k__BackingField
+  o  6 0x50    Func<HelicopterChassisDescription>       <ChassisFunc>k__BackingField
+  o  7 0x58    VehicleGroupType                         <GroupType>k__BackingField
+  o  8 0x60    Func<HelicopterSlotDescription>          <HelicopterSlotFunc>k__BackingField
+  o  9 0x68    bool                                     <AvailableOnStart>k__BackingField
+  o 10 0x6c    int                                      <CryptoCoinsPrice>k__BackingField
+  o 11 0x70    int                                      <CompensationCryptoCoins>k__BackingField
+  o 12 0x74    int                                      <ImprisonmentYearsRequired>k__BackingField
+  o 13 0x78    bool                                     <IsHidden>k__BackingField
+  o 14 0x80    Func<HelicopterPhysicsDescription>       <PhysicsDescriptionFunc>k__BackingField
+  o 15 0x88    Lazy<HelicopterDescription.HelicopterPhy _helicopterPhysics
+  o 16 0x90    Func<HelicopterHandlingDescription>      <HandlingFunc>k__BackingField
+  o 17 0x98    Func<HelicopterWheelsBaseDescription>    <WheelsBaseFunc>k__BackingField
+  o 18 0xa0    Func<VehicleDrownPointsDescription>      <DrownPointsFunc>k__BackingField
+  o 19 0xa8    Func<HelicopterInteractionPointsDescript <InteractionPointsDescriptionFunc>k__BackingField
+ NEW fields:
+  n  0 0x20    Lazy<znf>                                <nylh>k__BackingField    (oldtype Lazy<znf>)
+  n  1 0x28    Func<zlv>                                <nylg>k__BackingField    (oldtype Func<zlv>)
+  n  2 0x30    Func<vve>                                <nyne>k__BackingField    (oldtype Func<vve>)
+  n  3 0x38    Func<zll>                                <nyni>k__BackingField    (oldtype Func<zll>)
+  n  4 0x40    Func<zls>                                <nynz>k__BackingField    (oldtype Func<zls>)
+  n  5 0x48    Func<zlp>                                <nynv>k__BackingField    (oldtype Func<zlp>)
+  n  6 0x50    Func<vzm>                                <nynl>k__BackingField    (oldtype Func<vzm>)
+  n  7 0x58    zln                                      <nynn>k__BackingField    (oldtype zln)
+  n  8 0x60    Func<vvi>                                <nyns>k__BackingField    (oldtype Func<vvi>)
+  n  9 0x68    bool                                     <nynx>k__BackingField    (oldtype bool)
+  n 10 0x6c    int                                      <nynp>k__BackingField    (oldtype int)
+  n 11 0x70    int                                      <nyny>k__BackingField    (oldtype int)
+  n 12 0x74    int                                      <nynf>k__BackingField    (oldtype int)
+  n 13 0x78    bool                                     <nynq>k__BackingField    (oldtype bool)
+  n 14 0x80    Func<vzg>                                <nynj>k__BackingField    (oldtype Func<vzg>)
+  n 15 0x88    Lazy<vzr.vzc>                            nynb                     (oldtype Lazy<vzr.vzc>)
+  n 16 0x90    Func<vza>                                <nyno>k__BackingField    (oldtype Func<vza>)
+  n 17 0x98    Func<vvz>                                <nynd>k__BackingField    (oldtype Func<vvz>)
+  n 18 0xa0    Func<zlt>                                <nynt>k__BackingField    (oldtype Func<zlt>)
+  n 19 0xa8    Func<vzh>                                <nynw>k__BackingField    (oldtype Func<vzh>)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: False
+   MISS old <SeatsDescriptionLazy>k__BackingField @0x20   type Lazy<VehicleSeatsDescription>
+   MISS old <CollidersDescriptionFunc>k__BackingField @0x28   type Func<VehicleCollidersDescription>
+   MISS old <RotorsDescriptionFunc>k__BackingField @0x30   type Func<HelicopterRotorsDescription>
+   MISS old <EngineFunc>k__BackingField        @0x38   type Func<VehicleEngineDescription>
+   MISS old <InteractFunc>k__BackingField      @0x40   type Func<VehicleInteractDescription>
+   MISS old <SuspensionFunc>k__BackingField    @0x48   type Func<VehicleSuspensionDescription>
+   MISS old <ChassisFunc>k__BackingField       @0x50   type Func<HelicopterChassisDescription>
+   MISS old <GroupType>k__BackingField         @0x58   type VehicleGroupType
+   MISS old <HelicopterSlotFunc>k__BackingField @0x60   type Func<HelicopterSlotDescription>
+   MULTI old <AvailableOnStart>k__BackingField  @0x68   type bool -> [(9, '0x68'), (13, '0x78')]
+   MULTI old <CryptoCoinsPrice>k__BackingField  @0x6c   type int -> [(10, '0x6c'), (11, '0x70'), (12, '0x74')]
+   MULTI old <CompensationCryptoCoins>k__BackingField @0x70   type int -> [(10, '0x6c'), (11, '0x70'), (12, '0x74')]
+   MULTI old <ImprisonmentYearsRequired>k__BackingField @0x74   type int -> [(10, '0x6c'), (11, '0x70'), (12, '0x74')]
+   MULTI old <IsHidden>k__BackingField          @0x78   type bool -> [(9, '0x68'), (13, '0x78')]
+   MISS old <PhysicsDescriptionFunc>k__BackingField @0x80   type Func<HelicopterPhysicsDescription>
+   MISS old _helicopterPhysics                 @0x88   type Lazy<HelicopterDescription.HelicopterPhysics>
+   MISS old <HandlingFunc>k__BackingField      @0x90   type Func<HelicopterHandlingDescription>
+   MISS old <WheelsBaseFunc>k__BackingField    @0x98   type Func<HelicopterWheelsBaseDescription>
+   MISS old <DrownPointsFunc>k__BackingField   @0xa0   type Func<VehicleDrownPointsDescription>
+   MISS old <InteractionPointsDescriptionFunc>k__BackingField @0xa8   type Func<HelicopterInteractionPointsDescription>
+========== VehicleSeatsModel -> nio (3405 -> 3406) f4 -> f4
+ OLD fields:
+  o  0 0x10    ReferenceMapData<VehicleSeatSlotDescript _data
+  o  1 0x18    ReadOnly.Dictionary<VehicleSeatSlotDescr _description
+  o  2 0x20    VehicleTransformModel                    _transform
+  o  3 0x28    VehicleSeatTypeDescription               <Type>k__BackingField
+ NEW fields:
+  n  0 0x10    arj<znp, xof>                            nujr                     (oldtype arj<znp, xof>)
+  n  1 0x18    ReadOnly.Dictionary<znp, zns>            nuja                     (oldtype ReadOnly.Dictionary<znp, zns>)
+  n  2 0x20    nin                                      nujh                     (oldtype nin)
+  n  3 0x28    zny                                      <nujg>k__BackingField    (oldtype zny)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: False
+   MISS old _data                              @0x10   type arj<VehicleSeatSlotDescription, xof>
+   MISS old _description                       @0x18   type ReadOnly.Dictionary<VehicleSeatSlotDescription, VehicleSeatDescription>
+   MAP old _transform                         @0x20   nin                                    -> new n2 @0x20   nujh
+   MISS old <Type>k__BackingField              @0x28   type VehicleSeatTypeDescription
+========== VehicleSeatData -> xof (5089 -> 5090) f2 -> f2
+ OLD fields:
+  o  0 0x20    IPrimitiveData<bool>                     <Occupied>k__BackingField
+  o  1 0x28    IPrimitiveData<int>                      <EntityId>k__BackingField
+ NEW fields:
+  n  0 0x20    ard<bool>                                <sekz>k__BackingField    (oldtype ard<bool>)
+  n  1 0x28    ard<int>                                 <sekv>k__BackingField    (oldtype ard<int>)
+ ALIASED TYPE COMPARE:
+   same order+offsets with aliased types: True
+   MAP old <Occupied>k__BackingField          @0x20   ard<bool>                              -> new n0 @0x20   <sekz>k__BackingField
+   MAP old <EntityId>k__BackingField          @0x28   ard<int>                               -> new n1 @0x28   <sekv>k__BackingField

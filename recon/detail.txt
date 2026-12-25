@@ -1,0 +1,261 @@
+﻿==================== BattleCameraModel -> orq oldN [7965] newN [9782]
+OLD BattleCameraModel f8 m17 p7 base=''
+  O  0 +0x0    Quaternion                                     _flip
+  O  1 +0x10   Vector3                                        <Position>k__BackingField
+  O  2 +0x1c   Quaternion                                     <Orientation>k__BackingField
+  O  3 +0x2c   Quaternion                                     <LookAtCameraOrientation>k__BackingField
+  O  4 +0x3c   Vector3                                        <Forward>k__BackingField
+  O  5 +0x48   Vector3                                        <Right>k__BackingField
+  O  6 +0x54   Vector3                                        <Up>k__BackingField
+  O  7 +0x60   float                                          <DistanceToFollowTarget>k__BackingField
+NEW orq f10 m24 p9 base=''
+  N  0 +0x0    Quaternion                                     xyaq
+  N  1 +0x10   float                                          <xyaj>k__BackingField
+  N  2 +0x14   Quaternion                                     <xyab>k__BackingField
+  N  3 +0x24   Vector3                                        <xyao>k__BackingField
+  N  4 +0x30   Vector3                                        <xyad>k__BackingField
+  N  5 +0x3c   Vector3                                        <xyat>k__BackingField
+  N  6 +0x48   Vector3                                        <xyaw>k__BackingField
+  N  7 +0x54   Vector3                                        <xyau>k__BackingField
+  N  8 +0x60   Quaternion                                     <xyam>k__BackingField
+  N  9 +0x70   Vector3                                        <xyak>k__BackingField
+  OLD methods:
+     {'ret': 'Vector3', 'name': 'get_Position', 'params': [], 'static': False}
+     {'ret': 'void', 'name': 'set_Position', 'params': ['Vector3'], 'static': False}
+     {'ret': 'Quaternion', 'name': 'get_Orientation', 'params': [], 'static': False}
+     {'ret': 'void', 'name': 'set_Orientation', 'params': ['Quaternion'], 'static': False}
+     {'ret': 'Quaternion', 'name': 'get_LookAtCameraOrientation', 'params': [], 'static': False}
+     {'ret': 'void', 'name': 'set_LookAtCameraOrientation', 'params': ['Quaternion'], 'static': False}
+     {'ret': 'Vector3', 'name': 'get_Forward', 'params': [], 'static': False}
+     {'ret': 'void', 'name': 'set_Forward', 'params': ['Vector3'], 'static': False}
+     {'ret': 'Vector3', 'name': 'get_Right', 'params': [], 'static': False}
+     {'ret': 'void', 'name': 'set_Right', 'params': ['Vector3'], 'static': False}
+     {'ret': 'Vector3', 'name': 'get_Up', 'params': [], 'static': False}
+     {'ret': 'void', 'name': 'set_Up', 'params': ['Vector3'], 'static': False}
+     {'ret': 'float', 'name': 'get_DistanceToFollowTarget', 'params': [], 'static': False}
+     {'ret': 'void', 'name': 'set_DistanceToFollowTarget', 'params': ['float'], 'static': False}
+     {'ret': 'void', 'name': 'SetPositionAndRotation', 'params': ['Vector3', 'Quaternion'], 'static': False}
+     {'ret': 'void', 'name': '.ctor', 'params': [], 'static': False}
+     {'ret': 'void', 'name': '.cctor', 'params': [], 'static': True}
+  NEW methods:
+     {'ret': 'Vector3', 'name': 'vfjd', 'params': [], 'static': False}
+     {'ret': 'void', 'name': 'vfje', 'params': ['float'], 'static': False}
+     {'ret': 'Vector3', 'name': 'vfjy', 'params': [], 'static': False}
+     {'ret': 'void', 'name': 'qsl', 'params': ['Vector3', 'Quaternion'], 'static': False}
+     {'ret': 'void', 'name': 'vfjf', 'params': ['Vector3'], 'static': False}
+     {'ret': 'void', 'name': '.ctor', 'params': [], 'static': False}
+     {'ret': 'void', 'name': 'vfjz', 'params': ['Quaternion'], 'static': False}
+     {'ret': 'void', 'name': 'vfjo', 'params': ['Quaternion'], 'static': False}
+     {'ret': 'void', 'name': 'vhw', 'params': ['Vector3', 'Quaternion'], 'static': False}
+     {'ret': 'Vector3', 'name': 'vfjq', 'params': [], 'static': False}
+     {'ret': 'Vector3', 'name': 'vfjx', 'params': [], 'static': False}
+     {'ret': 'void', 'name': 'vfjl', 'params': ['Vector3'], 'static': False}
+     {'ret': 'void', 'name': 'vfjt', 'params': ['Vector3'], 'static': False}
+     {'ret': 'void', 'name': '.cctor', 'params': [], 'static': True}
+     {'ret': 'Vector3', 'name': 'vfjn', 'params': [], 'static': False}
+     {'ret': 'float', 'name': 'vfqg', 'params': [], 'static': False}
+     {'ret': 'Vector3', 'name': 'vfjv', 'params': [], 'static': False}
+     {'ret': 'void', 'name': 'vfjp', 'params': ['Vector3'], 'static': False}
+     {'ret': 'Quaternion', 'name': 'vfjb', 'params': [], 'static': False}
+     {'ret': 'void', 'name': 'xqy', 'params': ['Vector3', 'Quaternion'], 'static': False}
+     {'ret': 'void', 'name': 'vfjj', 'params': ['Vector3'], 'static': False}
+     {'ret': 'void', 'name': 'vfjs', 'params': ['Vector3'], 'static': False}
+     {'ret': 'void', 'name': 'vfjw', 'params': ['Vector3', 'Quaternion'], 'static': False}
+     {'ret': 'Quaternion', 'name': 'vfji', 'params': [], 'static': False}
+  OLD props: [{'name': 'Position', 'type': 'Vector3'}, {'name': 'Orientation', 'type': 'Quaternion'}, {'name': 'LookAtCameraOrientation', 'type': 'Quaternion'}, {'name': 'Forward', 'type': 'Vector3'}, {'name': 'Right', 'type': 'Vector3'}, {'name': 'Up', 'type': 'Vector3'}, {'name': 'DistanceToFollowTarget', 'type': 'float'}]
+  NEW props: [{'name': 'xyaj', 'type': 'float'}, {'name': 'xyab', 'type': 'Quaternion'}, {'name': 'xyao', 'type': 'Vector3'}, {'name': 'xyad', 'type': 'Vector3'}, {'name': 'xyat', 'type': 'Vector3'}, {'name': 'xyaw', 'type': 'Vector3'}, {'name': 'xyau', 'type': 'Vector3'}, {'name': 'xyam', 'type': 'Quaternion'}, {'name': 'xyak', 'type': 'Vector3'}]
+==================== BattleAimTargetUpdater -> ood oldN [7828] newN [9578]
+OLD BattleAimTargetUpdater f10 m3 p0 base='IUpdater'
+  O  0 +0x10   PhysicsSceneModel                              _physicsSceneModel
+  O  1 +0x18   HitBoxesModel                                  _hitBoxesModel
+  O  2 +0x20   PhysicsBodiesModel                             _physicsBodiesModel
+  O  3 +0x28   AimTargetModel                                 _aimTargetModel
+  O  4 +0x30   IBattleEntitiesModel                           _battleEntitiesModel
+  O  5 +0x38   PlayerRotationInputModel                       _playerRotationInput
+  O  6 +0x40   RaycastModel                                   _raycastModel
+  O  7 +0x48   CinemachineBrain                               _cinemachineBrain
+  O  8 +0x50   WeaponViewDescriptions                         _weaponViewDescriptions
+  O  9 +0x58   float                                          _maxRaycastDistance
+NEW ood f12 m3 p0 base='pjm'
+  N  0 +0x10   nyz                                            xpdj
+  N  1 +0x18   nct                                            xpdb
+  N  2 +0x20   ndi                                            xpdo
+  N  3 +0x28   fxm                                            xpdd
+  N  4 +0x30   nbg                                            xpdt
+  N  5 +0x38   bmd                                            xpdw
+  N  6 +0x40   CinemachineBrain                               xpdu
+  N  7 +0x48   CinemachineBrain                               xpdm
+  N  8 +0x50   tbm                                            xpdk
+  N  9 +0x58   tbm                                            xpdc
+  N 10 +0x60   fir                                            xpdr
+  N 11 +0x68   float                                          xpda
+  OLD methods:
+     {'ret': 'void', 'name': '.ctor', 'params': ['PhysicsSceneModel', 'HitBoxesModel', 'IBattleEntitiesModel', 'BattleModel', 'CinemachineBrain', 'RaycastModel', 'WeaponViewDescriptions'], 'static': False}
+     {'ret': 'void', 'name': 'Update', 'params': [], 'static': False}
+     {'ret': 'void', 'name': 'RaycastTarget', 'params': [], 'static': False}
+  NEW methods:
+     {'ret': 'void', 'name': 'vyrj', 'params': [], 'static': False}
+     {'ret': 'void', 'name': '.ctor', 'params': ['nbg', 'nct', 'fxm', 'fzg', 'CinemachineBrain', 'nyz', 'bmd'], 'static': False}
+     {'ret': 'void', 'name': 'zoyw', 'params': [], 'static': False}
+  OLD props: []
+  NEW props: []
+==================== WorldEntitiesModel -> lgg oldN [3364] newN [3365]
+   O  0 +0x10   Dictionary<int, BattleCharacterModel>        _notSpawnedBattleCharacters
+   O  1 +0x18   Dictionary<int, BattleCharacterModel>        _battleCharacters
+   O  2 +0x20   Dictionary<int, ContainerModel>              _containers
+   O  3 +0x28   Dictionary<int, AccessEntityModel>           _accessEntities
+   O  4 +0x30   Dictionary<int, SecurityAlarmModel>          _securityAlarms
+   O  5 +0x38   Dictionary<int, ILootModel>                  _loots
+   O  6 +0x40   Dictionary<int, IVehicleLootModel>           _vehicleLoots
+   O  7 +0x48   Dictionary<int, DoorModel>                   _doors
+   O  8 +0x50   Dictionary<int, KinematicObjectsControllerModel> _kinematicObjectsControllers
+   O  9 +0x58   Dictionary<int, VehicleModel>                _vehicles
+   O 10 +0x60   Dictionary<int, CarModel>                    _cars
+   O 11 +0x68   Dictionary<int, HelicopterModel>             _helicopters
+   O 12 +0x70   Dictionary<int, BreakableColliderSetModel>   _breakableColliderSets
+   O 13 +0x78   Dictionary<int, OpenCloseRequestModel>       _openCloseRequests
+   O 14 +0x80   Dictionary<int, UnlockEntityModel>           _unlockEntities
+   N  0 +0x10   Dictionary<int, sqq>                         nwru
+   N  1 +0x18   Dictionary<int, sqq>                         nwrm
+   N  2 +0x20   Dictionary<int, sip>                         nwrk
+   N  3 +0x28   Dictionary<int, sjf>                         nwrc
+   N  4 +0x30   Dictionary<int, nsh>                         nwrr
+   N  5 +0x38   Dictionary<int, nwp>                         nwra
+   N  6 +0x40   Dictionary<int, niu>                         nwrh
+   N  7 +0x48   Dictionary<int, nhc>                         nwrg
+   N  8 +0x50   Dictionary<int, nmv>                         nwae
+   N  9 +0x58   Dictionary<int, nzl>                         nwai
+   N 10 +0x60   Dictionary<int, ssf>                         nwaz
+   N 11 +0x68   Dictionary<int, nrv>                         nwav
+   N 12 +0x70   Dictionary<int, syy>                         nwal
+   N 13 +0x78   Dictionary<int, ndc>                         nwan
+   N 14 +0x80   Dictionary<int, nzj>                         nwas
+   OLDoff 0 0x10 Dictionary<int, BattleCharacterModel> _notSpawnedBattleCharacters
+   OLDoff 1 0x18 Dictionary<int, BattleCharacterModel> _battleCharacters
+   OLDoff 2 0x20 Dictionary<int, ContainerModel> _containers
+   OLDoff 38 0x140 Dictionary<int, PlotContainerModel> _plotContainers
+   OLDoff 99 0x328 Dictionary<LocationContainerDescription, ContainerModel> _locationContainers
+   OLDoff 114 0x3a0 Dictionary<int, ContainerModel> _containerByInventory
+   OLDoff 118 0x3c0 Dictionary<int, PlotContainerModel> _plotContainerByInventory
+   OLDoff 144 0x490 ReadOnly.Dictionary<int, BattleCharacterModel> <NotSpawnedBattleCharacters>k__BackingField
+   OLDoff 145 0x498 ReadOnly.Dictionary<int, BattleCharacterModel> <BattleCharacters>k__BackingField
+   OLDoff 146 0x4a0 ReadOnly.Dictionary<int, ContainerModel> <Containers>k__BackingField
+   OLDoff 175 0x588 ReadOnly.Dictionary<int, PlotContainerModel> <PlotContainers>k__BackingField
+   OLDoff 243 0x7a8 ReadOnly.Dictionary<LocationContainerDescription, ContainerModel> <LocationContainers>k__BackingField
+   OLDoff 258 0x820 ReadOnly.Dictionary<int, ContainerModel> <ContainerByInventory>k__BackingField
+   OLDoff 262 0x840 ReadOnly.Dictionary<int, PlotContainerModel> <PlotContainerByInventory>k__BackingField
+   NEWoff 0 0x10 Dictionary<int, sqq> nwru
+   NEWoff 1 0x18 Dictionary<int, sqq> nwrm
+   NEWoff 2 0x20 Dictionary<int, sip> nwrk
+   NEWoff 99 0x328 Dictionary<vfb, sip> nueb
+   NEWoff 114 0x3a0 Dictionary<int, sip> nuiz
+   NEWoff 144 0x490 ReadOnly.Dictionary<int, sqq> <nuzs>k__BackingField
+   NEWoff 145 0x498 ReadOnly.Dictionary<int, sqq> <nuzx>k__BackingField
+   NEWoff 146 0x4a0 ReadOnly.Dictionary<int, sip> <nuzp>k__BackingField
+   NEWoff 243 0x7a8 ReadOnly.Dictionary<vfb, sip> <nusi>k__BackingField
+   NEWoff 258 0x820 ReadOnly.Dictionary<int, sip> <nust>k__BackingField
+==================== BattleCharacterPrivateData -> xxh oldN [4921] newN [4922]
+   OLD cand 3 0x38 IPrimitiveData<int> <Health>k__BackingField
+   OLD cand 35 0x138 IPrimitiveData<int> <HideObjectEntityId>k__BackingField
+   OLD cand 38 0x150 IPrimitiveData<int> <InteractEntityId>k__BackingField
+   OLD cand 53 0x1c8 IPrimitiveData<int> <StaminaDirectionChangeAmount>k__BackingField
+   OLD cand 55 0x1d8 IPrimitiveData<int> <DetentionPoints>k__BackingField
+   NEW ard<int> 3 0x38 <ngjq>k__BackingField
+   NEW ard<int> 35 0x138 <ngbw>k__BackingField
+   NEW ard<int> 38 0x150 <ngbk>k__BackingField
+   NEW ard<int> 53 0x1c8 <ngoy>k__BackingField
+   NEW ard<int> 55 0x1d8 <ngoq>k__BackingField
+   same offset order? True
+     0 O +0x20   InventoryItemsData                     <InventoryItems>k__Backi | N +0x20   xfu                            <ngjp>k__BackingField
+     1 O +0x28   EquipSlotsDelaysData                   <EquipSlotsDelays>k__Bac | N +0x28   xfs                            <ngjy>k__BackingField
+     2 O +0x30   IPrimitiveData<bool>                   <EquipIntentionAfterEqui | N +0x30   ard<bool>                      <ngjf>k__BackingField
+     3 O +0x38   IPrimitiveData<int>                    <Health>k__BackingField  | N +0x38   ard<int>                       <ngjq>k__BackingField
+     4 O +0x40   IPrimitiveData<long>                   <IndexRollback>k__Backin | N +0x40   ard<long>                      <ngjj>k__BackingField
+     5 O +0x48   DamageData                             <DamageData>k__BackingFi | N +0x48   xfi                            <ngjb>k__BackingField
+     6 O +0x50   IPrimitiveData<long>                   <SprintTransitionEndTs>k | N +0x50   ard<long>                      <ngjo>k__BackingField
+     7 O +0x58   IPrimitiveData<long>                   <SprintCooldownEndTs>k__ | N +0x58   ard<long>                      <ngjd>k__BackingField
+     8 O +0x60   IPrimitiveData<bool>                   <ReloadIntention>k__Back | N +0x60   ard<bool>                      <ngjt>k__BackingField
+     9 O +0x68   IPrimitiveData<bool>                   <TargetAiming>k__Backing | N +0x68   ard<bool>                      <ngjw>k__BackingField
+    10 O +0x70   IPrimitiveData<bool>                   <Aiming>k__BackingField  | N +0x70   ard<bool>                      <ngju>k__BackingField
+    11 O +0x78   IPrimitiveData<long>                   <AimStateEndTs>k__Backin | N +0x78   ard<long>                      <ngjm>k__BackingField
+    12 O +0x80   IPrimitiveData<long>                   <AimCooldownEndTs>k__Bac | N +0x80   ard<long>                      <ngjk>k__BackingField
+    13 O +0x88   IPrimitiveData<AimStateDescription>    <AimState>k__BackingFiel | N +0x88   ard<iry>                       <ngjc>k__BackingField
+    14 O +0x90   IPrimitiveData<AimModeDescription>     <AimMode>k__BackingField | N +0x90   ard<irp>                       <ngjr>k__BackingField
+    15 O +0x98   IPrimitiveData<long>                   <HitsMask>k__BackingFiel | N +0x98   ard<long>                      <ngja>k__BackingField
+    16 O +0xa0   IPrimitiveData<long>                   <HitsTs>k__BackingField  | N +0xa0   ard<long>                      <ngjh>k__BackingField
+    17 O +0xa8   IPrimitiveData<long>                   <NonLethalHitTs>k__Backi | N +0xa8   ard<long>                      <ngjg>k__BackingField
+    18 O +0xb0   IPrimitiveData<long>                   <Seed>k__BackingField    | N +0xb0   ard<long>                      <ngbe>k__BackingField
+    19 O +0xb8   IPrimitiveData<float>                  <WeaponSpread>k__Backing | N +0xb8   ard<float>                     <ngbi>k__BackingField
+    20 O +0xc0   IPrimitiveData<bool>                   <CrouchIntention>k__Back | N +0xc0   ard<bool>                      <ngbz>k__BackingField
+    21 O +0xc8   IPrimitiveData<QuickSlotDescription>   <SelectedQuickSlot>k__Ba | N +0xc8   ard<vef>                       <ngbv>k__BackingField
+    22 O +0xd0   IPrimitiveData<bool>                   <CheatSprintEnabled>k__B | N +0xd0   ard<bool>                      <ngbl>k__BackingField
+    23 O +0xd8   IPrimitiveData<bool>                   <MovementInertiaDisabled | N +0xd8   ard<bool>                      <ngbn>k__BackingField
+    24 O +0xe0   IPrimitiveData<long>                   <VehicleLeaveTs>k__Backi | N +0xe0   ard<long>                      <ngbs>k__BackingField
+    25 O +0xe8   IPrimitiveData<ItemActionTypeDescripti <ContextMenuUseItemActio | N +0xe8   ard<vex>                       <ngbx>k__BackingField
+    26 O +0xf0   IPrimitiveData<QuickSlotDescription>   <ItemUseRememberedQuickS | N +0xf0   ard<vef>                       <ngbp>k__BackingField
+    27 O +0xf8   IPrimitiveData<InventorySlotDescriptio <ItemUseTargetInventoryS | N +0xf8   ard<ves>                       <ngby>k__BackingField
+    28 O +0x100  IPrimitiveData<long>                   <InventoryUseItemTs>k__B | N +0x100  ard<long>                      <ngbf>k__BackingField
+    29 O +0x108  IPrimitiveData<ItemActionTypeDescripti <ParamItemActionType>k__ | N +0x108  ard<vex>                       <ngbq>k__BackingField
+    30 O +0x110  IPrimitiveData<InventorySlotDescriptio <ParamSourceInventorySlo | N +0x110  ard<ves>                       <ngbj>k__BackingField
+    31 O +0x118  IPrimitiveData<PocketSlotDescription>  <ParamSourcePocketSlot>k | N +0x118  ard<vep>                       <ngbb>k__BackingField
+    32 O +0x120  IPrimitiveData<InventorySlotDescriptio <ParamTargetInventorySlo | N +0x120  ard<ves>                       <ngbo>k__BackingField
+    33 O +0x128  IPrimitiveData<EquipSlotDescription>   <ParamTargetEquipSlot>k_ | N +0x128  ard<zgu>                       <ngbd>k__BackingField
+    34 O +0x130  CopInfoData                            <CopInfo>k__BackingField | N +0x130  xym                            <ngbt>k__BackingField
+    35 O +0x138  IPrimitiveData<int>                    <HideObjectEntityId>k__B | N +0x138  ard<int>                       <ngbw>k__BackingField
+    36 O +0x140  IPrimitiveData<long>                   <SurrenderCooldownTs>k__ | N +0x140  ard<long>                      <ngbu>k__BackingField
+    37 O +0x148  IPrimitiveData<long>                   <TeleportTs>k__BackingFi | N +0x148  ard<long>                      <ngbm>k__BackingField
+    38 O +0x150  IPrimitiveData<int>                    <InteractEntityId>k__Bac | N +0x150  ard<int>                       <ngbk>k__BackingField
+    39 O +0x158  IPrimitiveData<QuickSlotDescription>   <LastQuickSlot>k__Backin | N +0x158  ard<vef>                       <ngbc>k__BackingField
+    40 O +0x160  IPrimitiveData<bool>                   <IsLastQuickSlotEmptyHan | N +0x160  ard<bool>                      <ngbr>k__BackingField
+    41 O +0x168  IPrimitiveData<bool>                   <FallDamageTrackActive>k | N +0x168  ard<bool>                      <ngba>k__BackingField
+    42 O +0x170  IPrimitiveData<float>                  <FallDamageTrackStartPos | N +0x170  ard<float>                     <ngbh>k__BackingField
+    43 O +0x178  ReferenceMapData<UsableItemTypeDescrip <UsableItemCooldown>k__B | N +0x178  arj<vew, ard<long>>            <ngbg>k__BackingField
+    44 O +0x180  ReferenceMapData<ThrowableItemTypeDesc <ThrowableItemCooldown>k | N +0x180  arj<ved, ard<long>>            <ngoe>k__BackingField
+    45 O +0x188  ReferenceMapData<TimeEffectTypeDescrip <TimeEffects>k__BackingF | N +0x188  arj<zpi, xot>                  <ngoi>k__BackingField
+    46 O +0x190  IPrimitiveData<long>                   <LastBlindedStateStartTi | N +0x190  ard<long>                      <ngoz>k__BackingField
+    47 O +0x198  IPrimitiveData<long>                   <MainMenuExitTs>k__Backi | N +0x198  ard<long>                      <ngov>k__BackingField
+    48 O +0x1a0  IPrimitiveData<MainMenuExitReasonDescr <MainMenuExitReason>k__B | N +0x1a0  ard<iau>                       <ngol>k__BackingField
+    49 O +0x1a8  CharacterControllerData                <CharacterControllerData | N +0x1a8  xyv                            <ngon>k__BackingField
+    50 O +0x1b0  BattleEntityIdData                     <CharacterControllerWate | N +0x1b0  xpz                            <ngos>k__BackingField
+    51 O +0x1b8  IPrimitiveData<DamageZoneEffectDescrip <DamageZoneEffect>k__Bac | N +0x1b8  ard<vpv>                       <ngox>k__BackingField
+    52 O +0x1c0  TimestampData                          <StaminaDirectionChangeT | N +0x1c0  xbq                            <ngop>k__BackingField
+    53 O +0x1c8  IPrimitiveData<int>                    <StaminaDirectionChangeA | N +0x1c8  ard<int>                       <ngoy>k__BackingField
+    54 O +0x1d0  IPrimitiveData<bool>                   <StaminaDecreaseDirectio | N +0x1d0  ard<bool>                      <ngof>k__BackingField
+    55 O +0x1d8  IPrimitiveData<int>                    <DetentionPoints>k__Back | N +0x1d8  ard<int>                       <ngoq>k__BackingField
+    56 O +0x1e0  IPrimitiveData<long>                   <DetentionPointDecreaseT | N +0x1e0  ard<long>                      <ngoj>k__BackingField
+==================== BattleCharacterSlotData -> xpe oldN [4923] newN [4924]
+     0 O +0x20   IPrimitiveData<int>                            <EntityId>k__BackingField | N +0x20   ard<int>                       <ngom>k__BackingField
+     1 O +0x28   IPrimitiveData<long>                           <PublicId>k__BackingField | N +0x28   ard<long>                      <ngok>k__BackingField
+     2 O +0x30   IPrimitiveData<string>                         <ClanTag>k__BackingField | N +0x30   ard<string>                    <ngoc>k__BackingField
+     3 O +0x38   IPrimitiveData<string>                         <EOSProductUserId>k__BackingField | N +0x38   ard<string>                    <ngor>k__BackingField
+     4 O +0x40   IPrimitiveData<bool>                           <HasChatAccess>k__BackingField | N +0x40   ard<bool>                      <ngoa>k__BackingField
+==================== BattleEntitiesModel -> fzy oldN [5546] newN [6552]
+   OLD 8 0x50 Dictionary<int, IEntityModel> _models
+   OLD 10 0x60 WorldEntitiesModel _worldEntitiesModel
+   OLD 16 0x80 ClientCharacterSlotsModel _characterSlotModel
+   OLD 28 0xe0 ReadOnlyDictionaryNonAlloc<int, IEntityModel> <EntityModels>k__BackingField
+   NEW 2 0x20 lgg sqws
+   NEW 8 0x50 Dictionary<int, tzv> sqwj
+   NEW 10 0x60 nsw sqwo
+   NEW 16 0x80 ozj sqwk
+   NEW 17 0x88 ppi sqwc
+   NEW 25 0xc8 qb<int, tzv> <squv>k__BackingField
+==================== InVehicleModel -> ncx oldN [3916] newN [3917]
+     0 O +0x10   IPrimitiveData<int>                      _entityId            | N +0x10   ard<int>                       ncph
+     1 O +0x18   IPrimitiveData<VehicleSeatSlotDescription> _seatSlot            | N +0x18   ard<znp>                       ncpg
+     2 O +0x20   IPrimitiveData<VehicleTypeDescription>   _vehicleType         | N +0x20   ard<zly>                       ncye
+==================== VehicleSeatsModel -> nio oldN [3405] newN [3406]
+     0 O +0x10   ReferenceMapData<VehicleSeatSlotDescription, VehicleSeatData> _data                | N +0x10   arj<znp, xof>                      nujr
+     1 O +0x18   ReadOnly.Dictionary<VehicleSeatSlotDescription, VehicleSeatDescription> _description         | N +0x18   ReadOnly.Dictionary<znp, zns>      nuja
+     2 O +0x20   VehicleTransformModel                              _transform           | N +0x20   nin                                nujh
+     3 O +0x28   VehicleSeatTypeDescription                         <Type>k__BackingField | N +0x28   zny                                <nujg>k__BackingField
+==================== ContainerModel -> sip oldN [4073] newN [4074]
+     0 O +0x10   int                                      <Id>k__BackingField  | N +0x10   int                            <ncgw>k__BackingField
+     1 O +0x18   LocationContainerDescription             <Description>k__BackingField | N +0x18   vfb                            <ncgu>k__BackingField
+     2 O +0x20   IPositionModel                           <InteractPositionModel>k__BackingField | N +0x20   nqe                            <ncgm>k__BackingField
+     3 O +0x28   IPositionModel                           <PositionModel>k__BackingField | N +0x28   nqe                            <ncgk>k__BackingField
+     4 O +0x30   IPrimitiveModel<UnlockStateDescription>  <UnlockState>k__BackingField | N +0x30   nfc<vfu>                       <ncgc>k__BackingField
+     5 O +0x38   IPrimitiveModel<bool>                    <IsEmpty>k__BackingField | N +0x38   nfc<bool>                      <ncgr>k__BackingField
+     6 O +0x40   IPrimitiveModel<long>                    <DrillEndTs>k__BackingField | N +0x40   nfc<long>                      <ncga>k__BackingField
+     7 O +0x48   CashWithdrawalEventModel                 <CashWithdrawalEventToggle>k__BackingField | N +0x48   svg                            <ncgh>k__BackingField
+     8 O +0x50   NoReplicationPrimitiveModel<int>         <DrillInitiatorEntityId>k__BackingField | N +0x50   nfr<int>                       <ncgg>k__BackingField

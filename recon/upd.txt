@@ -1,0 +1,62 @@
+﻿OLD 7965 BattleCameraModel | OLD 7966 BattleCameraModelUpdater class f3 m2
+   of 0x10 BattleCameraModel _model
+   of 0x18 Transform _camera
+   of 0x20 CinemachineThirdPersonFollow _characterFollowCamera
+   om {'ret': 'void', 'name': '.ctor', 'params': ['BattleCameraModel', 'Transform', 'CinemachineThirdPersonFollow'], 'static': False}
+   om {'ret': 'void', 'name': 'Update', 'params': [], 'static': False}
+
+NEW 9778 orx class f4 m9 p4 base='MonoBehaviour'
+NEW 9779 ory.orp struct f2 m0 p0 base=''
+NEW 9780 ory class f5 m6 p0 base='pjm'
+NEW 9781 orf class f4 m9 p4 base='MonoBehaviour'
+NEW 9782 orq class f10 m24 p9 base=''
+NEW 9783 oro.orj struct f2 m1 p0 base=''
+NEW 9784 oro.orb struct f3 m0 p0 base=''
+NEW 9785 oro class f5 m3 p0 base='pjm'
+NEW 9786 orw.ord struct f2 m1 p0 base=''
+NEW 9787 orw.ort struct f2 m0 p0 base=''
+NEW 9788 orw class f26 m33 p0 base='pjm'
+NEW 9789 orm.oru struct f2 m1 p0 base=''
+FIELD-ORQ 6568 fzg class f201 m201 [('0x358', 'orq', '<sqgh>k__BackingField')]
+FIELD-ORQ 6753 ffv.ffz struct f2 m1 [('0x8', 'orq', 'soxs')]
+FIELD-ORQ 6754 ffv class f5 m2 [('0x28', 'orq', 'soxf')]
+FIELD-ORQ 7096 fap.fax struct f2 m1 [('0x8', 'orq', 'strv')]
+FIELD-ORQ 7097 fap class f3 m7 [('0x18', 'orq', 'strx')]
+FIELD-ORQ 7098 faf.fay struct f2 m1 [('0x8', 'orq', 'strf')]
+FIELD-ORQ 7267 qvr class f14 m6 [('0x40', 'orq', 'swhg')]
+FIELD-ORQ 7299 qnz class f23 m64 [('0x18', 'orq', 'sunw')]
+FIELD-ORQ 7639 qul class f9 m3 [('0x38', 'orq', 'skcw')]
+FIELD-ORQ 7832 qgd class f41 m61 [('0x58', 'orq', 'sryy')]
+FIELD-ORQ 7870 jii class f8 m11 [('0x18', 'orq', 'srdc')]
+FIELD-ORQ 7871 jiz class f9 m10 [('0x18', 'orq', 'srtv')]
+FIELD-ORQ 7874 jin class f9 m6 [('0x38', 'orq', 'srtk')]
+FIELD-ORQ 7890 jic class f9 m4 [('0x38', 'orq', 'srkd')]
+FIELD-ORQ 7902 jzx class f19 m19 [('0x30', 'orq', 'srru')]
+FIELD-ORQ 7923 jvz class f9 m3 [('0x10', 'orq', 'srhg'), ('0x18', 'orq', 'srge')]
+FIELD-ORQ 7924 jvv class f9 m3 [('0x48', 'orq', 'srgd'), ('0x50', 'orq', 'srgt')]
+FIELD-ORQ 7926 jvn class f9 m4 [('0x18', 'orq', 'srgc'), ('0x20', 'orq', 'srgr')]
+FIELD-ORQ 7927 jvs class f7 m3 [('0x38', 'orq', 'saep')]
+FIELD-ORQ 7928 jvx class f9 m3 [('0x40', 'orq', 'saet'), ('0x48', 'orq', 'saew')]
+FIELD-ORQ 7930 jvy class f7 m4 [('0x10', 'orq', 'saec')]
+FIELD-ORQ 7932 jvq class f6 m3 [('0x18', 'orq', 'saiv')]
+FIELD-ORQ 7933 jvj class f8 m3 [('0x20', 'orq', 'saif')]
+FIELD-ORQ 7934 jvb class f8 m3 [('0x40', 'orq', 'saic')]
+FIELD-ORQ 8200 jbm class f10 m6 [('0x88', 'orq', 'shcx')]
+FIELD-ORQ 8201 jbk class f12 m9 [('0xa0', 'orq', 'shcc')]
+FIELD-ORQ 8207 joe class f7 m1 [('0x30', 'orq', 'shan'), ('0x38', 'orq', 'shas')]
+FIELD-ORQ 8247 jdo.jdb struct f2 m1 [('0x8', 'orq', 'sgly')]
+FIELD-ORQ 9605 odw.odt struct f2 m1 [('0x0', 'orq', 'xpks')]
+FIELD-ORQ 9699 oms class f10 m3 [('0x10', 'orq', 'xyfu')]
+FIELD-ORQ 9784 oro.orb struct f3 m0 [('0x20', 'orq', 'xyag')]
+FIELD-ORQ 9785 oro class f5 m3 [('0x18', 'orq', 'xyhi'), ('0x20', 'orq', 'xyhz'), ('0x28', 'orq', 'xyhv')]
+FIELD-ORQ 9956 dvl.dvv struct f2 m1 [('0x8', 'orq', 'xqvc')]
+FIELD-ORQ 10352 duy class f5 m3 [('0x10', 'orq', 'xonr')]
+FIELD-ORQ 10452 drl class f13 m14 [('0x38', 'orq', 'xorc')]
+FIELD-ORQ 10464 drw.drt struct f2 m1 [('0x0', 'orq', 'xohw')]
+FIELD-ORQ 10934 tom class f8 m10 [('0x28', 'orq', 'xuyu')]
+FIELD-ORQ 10983 ttt class f18 m8 [('0x90', 'orq', 'xukq')]
+FIELD-ORQ 11024 tun class f9 m7 [('0x18', 'orq', 'xmzd')]
+--- new 9783 details
+   nf 0x0 Transform xyac
+   nf 0x8 CinemachineThirdPersonFollow xyar
+   nm {'ret': 'void', 'name': '.ctor', 'params': ['Transform', 'CinemachineThirdPersonFollow'], 'static': False}

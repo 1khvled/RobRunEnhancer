@@ -1,0 +1,331 @@
+﻿========== BattleModel -> fzg (5556 -> 6568) f201 -> f201
+   same order+offsets with aliased types: False
+   MISS old _battleRoomModel                   @0x10   type RegionUserBattleRoomModel
+   MISS old _battleConnectionModel             @0x18   type BattleConnectionModel
+   MISS old RobberLocationEventModels          @0x20   type IRobberLocationEventModels
+   MISS old LocationSafeDoorModel              @0x28   type LocationSafeDoorModel
+   MISS old <RealmVersion>k__BackingField      @0x30   type RealmVersion
+   MAP old <Time>k__BackingField              @0x38   pzt                                    -> new n146 @0x4a0  <sjib>k__BackingField
+   MISS old <PlayerRotationInput>k__BackingField @0x40   type PlayerRotationInputModel
+   MISS old <PlayerMovementInput>k__BackingField @0x48   type PlayerMovementInputModel
+   MISS old <BattleInputModel>k__BackingField  @0x50   type BattleInputModel
+   MISS old <UISoundModel>k__BackingField      @0x58   type BattleUISoundModel
+   MISS old <DebugNetModel>k__BackingField     @0x60   type DebugNetModel
+   MISS old <CarStatsModel>k__BackingField     @0x68   type CarStatsDebugModel
+   MISS old <HelicopterStatsModel>k__BackingField @0x70   type HelicopterStatsDebugModel
+   MISS old <VehicleStatsModel>k__BackingField @0x78   type VehicleStatsModel
+   MISS old <CheatSpawnCarModel>k__BackingField @0x80   type CheatSpawnCarModel
+   MISS old <CheatSpawnHelicopterModel>k__BackingField @0x88   type CheatSpawnHelicopterModel
+   MAP old <BattleEntitiesModel>k__BackingField @0x90   fxm                                    -> new n46 @0x180  <sqaw>k__BackingField
+   MISS old <BattleSettings>k__BackingField    @0x98   type BattleSettingsDescription
+   MISS old <DataModels>k__BackingField        @0xa0   type IDataModels
+   MISS old <ClanBattleCharacterTeamModel>k__BackingField @0xa8   type IClanBattleCharacterTeamModel
+   MISS old <InterpolationStatsModel>k__BackingField @0xb0   type InterpolationStatsModel
+   MISS old <InputsStatsModel>k__BackingField  @0xb8   type InputsStatsModel
+   MISS old <PacketStatsModel>k__BackingField  @0xc0   type PacketStatsModel
+   MISS old <ConnectionStatsModel>k__BackingField @0xc8   type ConnectionStatsModel
+   MISS old <LocationHits>k__BackingField      @0xd0   type LocationHitsModel
+   MISS old <CharactersShotsModel>k__BackingField @0xd8   type CharactersShotsModel
+   MISS old <CharactersMeleeAttackModel>k__BackingField @0xe0   type CharactersMeleeAttackModel
+   MISS old <SprintInputModel>k__BackingField  @0xe8   type InputModel
+   MISS old <AimInputModel>k__BackingField     @0xf0   type InputModel
+   MISS old <AutoAimIntentionModel>k__BackingField @0xf8   type AutoAimIntentionModel
+   MISS old <CrouchInputModel>k__BackingField  @0x100  type InputModel
+   MISS old <JumpInputModel>k__BackingField    @0x108  type InputModel
+   MISS old <ShotInputModel>k__BackingField    @0x110  type InputModel
+   MISS old <AimModeInputModel>k__BackingField @0x118  type InputModel
+   MISS old <MeleeAttackInputModel>k__BackingField @0x120  type InputModel
+   MISS old <UseInputModel>k__BackingField     @0x128  type InputModel
+   MISS old <UseHoldingInputModel>k__BackingField @0x130  type InputModel
+   MISS old <InVehicleUseInputModel>k__BackingField @0x138  type InputModel
+   MISS old <BackInputModel>k__BackingField    @0x140  type InputModel
+   MISS old <LeaveVehicle>k__BackingField      @0x148  type InputModel
+   MISS old <GetOutHideObject>k__BackingField  @0x150  type InputModel
+   MISS old <CarSirenInputModel>k__BackingField @0x158  type InputModel
+   MISS old <ChatInputModel>k__BackingField    @0x160  type InputModel
+   MISS old <LeftShoulderViewInputModel>k__BackingField @0x168  type InputModel
+   MISS old <QuickSlotsInputModel>k__BackingField @0x170  type QuickSlotsInputModel
+   MISS old <InventoryDialogModel>k__BackingField @0x178  type InventoryDialogModel
+   MISS old <InventoryModels>k__BackingField   @0x180  type InventoryModels
+   MISS old <ProlongedInteractionDialogModel>k__BackingField @0x188  type ProlongedInteractionDialogModel
+   MISS old <MarkersModel>k__BackingField      @0x190  type MarkersModel
+   MAP old <AimTargetModel>k__BackingField    @0x198  fir                                    -> new n49 @0x198  <sqak>k__BackingField
+   MISS old <TargetModel>k__BackingField       @0x1a0  type TargetModel
+   MISS old <InVehicleTargetModel>k__BackingField @0x1a8  type TargetModel
+   MISS old <InteractAreasNearPlayerModel>k__BackingField @0x1b0  type InteractAreasNearPlayerModel
+   MISS old <PreferredTargetModel>k__BackingField @0x1b8  type PreferredTargetModel
+   MISS old <ShotBlockedModel>k__BackingField  @0x1c0  type ShotBlockedModel
+   MISS old <PlayerContextMenu>k__BackingField @0x1c8  type PlayerContextMenuModel
+   MISS old <CarHandBrakeInputModel>k__BackingField @0x1d0  type InputModel
+   MISS old <MapDialogModel>k__BackingField    @0x1d8  type MapDialogModel
+   MISS old <MapMarkersModel>k__BackingField   @0x1e0  type MapMarkersModel
+   MISS old <MapConfigModel>k__BackingField    @0x1e8  type MapConfigModel
+   MISS old <ShotIntentionModel>k__BackingField @0x1f0  type ShotIntentionModel
+   MISS old <AutomaticShotParamsModel>k__BackingField @0x1f8  type ShotParamsModel
+   MISS old <SingleShotParamsModel>k__BackingField @0x200  type ShotParamsModel
+   MISS old <ShotInputLockModel>k__BackingField @0x208  type ShotInputLockModel
+   MISS old <SprintIntentionModel>k__BackingField @0x210  type InputIntentionModel
+   MISS old <NetworkConnectionStatusModel>k__BackingField @0x218  type NetworkConnectionStatusModel
+   MISS old <DeathScreenModel>k__BackingField  @0x220  type DeathScreenModel
+   MISS old <OpenInventoryInputModel>k__BackingField @0x228  type InputModel
+   MISS old <OpenMapInputModel>k__BackingField @0x230  type InputModel
+   MISS old <OpenEmotionDialogInputModel>k__BackingField @0x238  type InputModel
+   MISS old <UnlockRequirementItemPositionModel>k__BackingField @0x240  type UnlockRequirementItemPositionModel
+   MAP old <CharacterSlotsModel>k__BackingField @0x248  ppi                                    -> new n71 @0x248  <sqht>k__BackingField
+   MISS old <PredictionExtraTimeModel>k__BackingField @0x250  type PredictionExtraTimeModel
+   MISS old <TargetHintObjectsModel>k__BackingField @0x258  type TargetHintObjectsModel
+   MISS old <SurrenderInputModel>k__BackingField @0x260  type SurrenderInputModel
+   MISS old <OfferBribeInputModel>k__BackingField @0x268  type InputModel
+   MISS old <SurrenderOrderInputModel>k__BackingField @0x270  type InputModel
+   MISS old <HideAndSeekNotificationModel>k__BackingField @0x278  type HideAndSeekNotificationModel
+   MISS old <SurrenderArrestingInputModel>k__BackingField @0x280  type InputModel
+   MISS old <BecomeRobberNotificationModel>k__BackingField @0x288  type BecomeRobberNotificationModel
+   MISS old <BecomeRobberInputModel>k__BackingField @0x290  type InputHoldModel
+   MISS old <PartyBuffModel>k__BackingField    @0x298  type PartyBuffModel
+   MISS old <ResourceNotificationModel>k__BackingField @0x2a0  type ResourceNotificationModel
+   MISS old <IncomingDebugShots>k__BackingField @0x2a8  type IIncomingDebugShotsModel
+   MISS old <IncomingPhysicsDebugData>k__BackingField @0x2b0  type IIncomingPhysicsDebugDataModel
+   MISS old <ForceKnockoutEndInputModel>k__BackingField @0x2b8  type InputModel
+   MISS old <ObserverRequestModel>k__BackingField @0x2c0  type ObserverRequestModel
+   MISS old <DeferredOpenModel>k__BackingField @0x2c8  type DeferredOpenModel
+   MISS old <CarTrunkDistanceOpenModel>k__BackingField @0x2d0  type CarTrunkDistanceOpenModel
+   MISS old <CarUpgradesHolderOpenModel>k__BackingField @0x2d8  type CarUpgradesHolderOpenModel
+   MISS old <ShelvingsOpenModel>k__BackingField @0x2e0  type ShelvingsOpenModel
+   MISS old <Markers3DModel>k__BackingField    @0x2e8  type Markers3DModel
+   MISS old <MailIndicationModel>k__BackingField @0x2f0  type MailIndicationModel
+   MISS old <DropCargoInputModel>k__BackingField @0x2f8  type InputModel
+   MISS old <EmotionDialogModel>k__BackingField @0x300  type EmotionDialogModel
+   MISS old <PingMarkerCollidersModel>k__BackingField @0x308  type PingMarkerCollidersModel
+   MISS old <PingInputModel>k__BackingField    @0x310  type InputModel
+   MISS old <ProlongedActionProcessModel>k__BackingField @0x318  type ProlongedActionProcessModel
+   MISS old <BollardInputModel>k__BackingField @0x320  type InputModel
+   MISS old <BollardActiveModel>k__BackingField @0x328  type BollardActiveModel
+   MISS old <SelectedCargoModel>k__BackingField @0x330  type SelectedCargoModel
+   MISS old <VehiclesModel>k__BackingField     @0x338  type VehiclesClientModel
+   MISS old <DelayedResponsesModel>k__BackingField @0x340  type IDelayedResponsesModel
+   MISS old <LaptopDialogModel>k__BackingField @0x348  type LaptopDialogModel
+   MISS old <AchievementsDialogModel>k__BackingField @0x350  type AchievementsDialogModel
+   MAP old <BattleCameraModel>k__BackingField @0x358  orq                                    -> new n105 @0x358  <sqgh>k__BackingField
+   MISS old <CheatModel>k__BackingField        @0x360  type ICheatModel
+   MISS old <MapBuildingsModel>k__BackingField @0x368  type MapBuildingsModel
+   MISS old <SettlementHelperModel>k__BackingField @0x370  type ISettlementHelperModel
+   MISS old <SettlementModel>k__BackingField   @0x378  type SettlementModel
+   MISS old <SettlementBonusModel>k__BackingField @0x380  type SettlementBonusModel
+   MISS old <WorldWaterZonesModel>k__BackingField @0x388  type WorldWaterZonesClientModel
+   MISS old <MixingCameraBlendModel>k__BackingField @0x390  type MixingCameraBlendModel
+   MISS old <CharactersInVehiclesModel>k__BackingField @0x398  type CharacterInVehiclesModel
+   MISS old <PlotsViewModel>k__BackingField    @0x3a0  type LocationPlotsViewsModel
+   MISS old <RenderersCullingRoomsViewModel>k__BackingField @0x3a8  type RenderersCullingRoomsViewModel
+   MISS old <LocationPlotSpotsModel>k__BackingField @0x3b0  type LocationPlotSpotsModel
+   MISS old <CarLandingCameraShakeModel>k__BackingField @0x3b8  type CarLandingCameraShakeModel
+   MISS old <CompassMarkersModel>k__BackingField @0x3c0  type CompassMarkersModel
+   MISS old <MapDistrictNamesModel>k__BackingField @0x3c8  type MapDistrictNamesModel
+   MISS old <ClanBattleModel>k__BackingField   @0x3d0  type ClanBattleModel
+   MISS old <GrenadesExplosionsModel>k__BackingField @0x3d8  type GrenadesExplosionsModel
+   MISS old <GrenadeCameraShakingModel>k__BackingField @0x3e0  type GrenadeCameraShakingModel
+   MISS old <ClanBattleDialogModel>k__BackingField @0x3e8  type ClanBattleDialogModel
+   MISS old <OpenClanBattleDialogInputModel>k__BackingField @0x3f0  type InputModel
+   MISS old <OpenClanShowdownInputModel>k__BackingField @0x3f8  type InputModel
+   MISS old <ClanBattleTeamsCacheModel>k__BackingField @0x400  type ClanBattleTeamsCacheModel
+   MISS old <CargoExchangerDialogModel>k__BackingField @0x408  type CargoExchangerDialogModel
+   MISS old <CurrencyExchangeDialogModel>k__BackingField @0x410  type CurrencyExchangeDialogModel
+   MISS old <TaxCollectionDialogModel>k__BackingField @0x418  type TaxCollectionDialogModel
+   MISS old <RenameInputModel>k__BackingField  @0x420  type InputModel
+   MISS old <TaxPointMarkerModel>k__BackingField @0x428  type TaxPointMarkerModel
+   MISS old <GrenadePathModel>k__BackingField  @0x430  type GrenadePathModel
+   MISS old <OverlayModel>k__BackingField      @0x438  type OverlayModel
+   MISS old <RegularGridModel>k__BackingField  @0x440  type RegularGridModel
+   MISS old <PartyMemberAccessModel>k__BackingField @0x448  type IPartyMemberAccessModel
+   MISS old <ObserverModel>k__BackingField     @0x450  type ObserverInputModel
+   MISS old <MinimapRenderersModel>k__BackingField @0x458  type MinimapRenderersModel
+   MISS old <ModelLODControllerModel>k__BackingField @0x460  type HashSet<ValueTuple<LODRule, LODUpdater>>
+   MISS old <ViewLODControllerModel>k__BackingField @0x468  type HashSet<ValueTuple<LODRule, LODUpdater>>
+   MISS old <VehiclesCollisionsModel>k__BackingField @0x470  type IVehiclesCollisionsModel
+   MISS old <VehicleCollisionsWithBreakableCollidersModel>k__BackingField @0x478  type IVehicleCollisionsWithBreakableCollidersModel
+   MISS old <TooltipModel>k__BackingField      @0x480  type TooltipModel
+   MISS old <MeshTransformationTool>k__BackingField @0x488  type MeshTransformationTool
+   MISS old <BurnoutSmokeVfxModel>k__BackingField @0x490  type BurnoutSmokeVfxModel
+   MISS old <VehicleOwnersModel>k__BackingField @0x498  type VehicleOwnersModel
+   MAP old <PlayerBattleModel>k__BackingField @0x4a0  nbc                                    -> new n166 @0x540  <sjzx>k__BackingField
+   MISS old <CoinsModel>k__BackingField        @0x4a8  type ICoinsReadonlyModel
+   MISS old <CryptoCoinsModel>k__BackingField  @0x4b0  type ICoinsReadonlyModel
+   MISS old <ImprisonmentYearsModel>k__BackingField @0x4b8  type IImprisonmentYearsReadonlyModel
+   MISS old <ClaimedImprisonmentYearsModel>k__BackingField @0x4c0  type IImprisonmentYearsReadonlyModel
+   MISS old <DebtPaidModel>k__BackingField     @0x4c8  type DebtPaidByClientModel
+   MAP old <BattleCharacterSlotsModel>k__BackingField @0x4d0  sfg                                    -> new n152 @0x4d0  <sjim>k__BackingField
+   MISS old <ReadFromSerializer>k__BackingField @0x4d8  type IReadBinarySerializer
+   MISS old <ReadUpdateSerializer>k__BackingField @0x4e0  type IReadBinarySerializer
+   MISS old <WriteSerializer>k__BackingField   @0x4e8  type IWriteBinarySerializer
+   MAP old <WriteStream>k__BackingField       @0x4f0  IPooledBinaryWriteStream               -> new n156 @0x4f0  <sjia>k__BackingField
+   MISS old <EntitiesParamsModel>k__BackingField @0x4f8  type EntitiesParamsModel
+   MISS old <LocationDescriptionEntitiesDataModel>k__BackingField @0x500  type LocationDescriptionEntitiesDataModel
+   MISS old <LocationDescriptionEntitiesModel>k__BackingField @0x508  type LocationDescriptionEntitiesModel
+   MISS old <PhysicsBodiesModel>k__BackingField @0x510  type PhysicsBodiesModel
+   MAP old <WorldEntitiesModel>k__BackingField @0x518  lgg                                    -> new n161 @0x518  <sjzz>k__BackingField
+   MISS old <WorldSettingsOverrideModel>k__BackingField @0x520  type WorldSettingsOverrideModel
+   MISS old <CharactersLoadedContents>k__BackingField @0x528  type HashSet<ILoadedContent>
+   MISS old <TaxesIconNotificationModel>k__BackingField @0x530  type IconNotificationModel
+   MISS old <PopUpPresentationDialogModel>k__BackingField @0x538  type PopUpPresentationDialogModel
+   MISS old <ConstraintSolverData>k__BackingField @0x540  type ConstraintSolverData
+   MISS old <BattleNotificationsChat>k__BackingField @0x548  type SystemChatMessageSource
+   MISS old <BattleRulesChat>k__BackingField   @0x550  type SystemChatMessageSource
+   MISS old <PrisonAccusationDialogModel>k__BackingField @0x558  type PrisonAccusationDialogModel
+   MISS old <DebugBattleReplicationModel>k__BackingField @0x560  type DebugBattleReplicationModel
+   MISS old <CarHornInputModel>k__BackingField @0x568  type InputModel
+   MISS old <CarBurnoutInputModel>k__BackingField @0x570  type InputModel
+   MISS old <LocationEventModel>k__BackingField @0x578  type LocationEventModel
+   MISS old <ResetBuildingsListModel>k__BackingField @0x580  type ResetBuildingsListModel
+   MISS old <ParticleEffectsModel>k__BackingField @0x588  type ParticleEffectsModel
+   MISS old <ClanProtectingInfoDialogModel>k__BackingField @0x590  type ClanProtectingInfoDialogModel
+   MISS old <RentPlotDialogModel>k__BackingField @0x598  type RentPlotDialogModel
+   MISS old <OpenBankAccountDialogModel>k__BackingField @0x5a0  type OpenBankAccountDialogModel
+   MISS old <KillLogsModel>k__BackingField     @0x5a8  type KillLogsModel
+   MISS old <VisibleRobbersModel>k__BackingField @0x5b0  type VisibleRobbersModel
+   MISS old <HighlightedBuildingsModel>k__BackingField @0x5b8  type HighlightedBuildingsModel
+   MISS old <SwitchRealmDialogModel>k__BackingField @0x5c0  type SwitchRealmDialogModel
+   MISS old <CommunitySelectionDialogModel>k__BackingField @0x5c8  type CommunitySelectionDialogModel
+   MISS old <SoundMarkersModel>k__BackingField @0x5d0  type SoundMarkersModel
+   MISS old <ContentCache>k__BackingField      @0x5d8  type ContentCacheModel
+   MISS old <BarterDialogModel>k__BackingField @0x5e0  type BarterDialogModel
+   MISS old <CopEquipDialogModel>k__BackingField @0x5e8  type CopEquipDialogModel
+   MISS old <LocationSoundsModel>k__BackingField @0x5f0  type LocationSoundsModel
+   MISS old <PlotsCollidersModel>k__BackingField @0x5f8  type ILocationBuilderPlotsCollidersModel
+   MISS old <PlotsDamageZonesModel>k__BackingField @0x600  type ILocationBuilderPlotsDamageZonesModel
+   MISS old <BattleAlarmMarkersModel>k__BackingField @0x608  type BattleAlarmMarkersModel
+   MISS old <DelayedUseActionModel>k__BackingField @0x610  type DelayedInputActionModel
+   MISS old <VendorTreeDialogModel>k__BackingField @0x618  type VendorTreeDialogModel
+   MISS old <TalkDialogModel>k__BackingField   @0x620  type TalkDialogModel
+   MISS old <RouletteDialogModel>k__BackingField @0x628  type RouletteDialogModel
+   MAP old <VoiceChatBattleRoomModel>k__BackingField @0x630  fwu                                    -> new n200 @0x650  <sjvd>k__BackingField
+   MISS old <VoiceChatInputModel>k__BackingField @0x638  type InputModel
+   MISS old <TargetSubsystemsResultModel>k__BackingField @0x640  type TargetSubsystemsResultModel
+   MISS old <ZoomLevelActions>k__BackingField  @0x648  type ZoomLevelActions
+   MISS old <CommonProlongedInteractionHandlers>k__BackingField @0x650  type CommonProlongedInteractionHandlersModel
+========== TimeModel -> pzt (28466 -> 32258) f16 -> f16
+   same order+offsets with aliased types: False
+   MAP old <ServerTickPeriod>k__BackingField  @0x10   int                                    -> new n0 @0x10   <szok>k__BackingField
+   MISS old <ShiftModel>k__BackingField        @0x18   type ClientServerShiftModel
+   MISS old <InitArgsModel>k__BackingField     @0x20   type ITimeInitArgsModel
+   MISS old <UpdateEventsModel>k__BackingField @0x28   type ITimeUpdateEventsModel
+   MISS old <InputEventsModel>k__BackingField  @0x30   type ITimeInputEventsModel
+   MISS old <InputTimeBufferModel>k__BackingField @0x38   type ITimeBufferModel
+   MISS old <UpdateTimeBufferModel>k__BackingField @0x40   type ITimeBufferModel
+   MISS old <RttSmoothValue>k__BackingField    @0x48   type ISmoothValue
+   MULTI old <ServerStartTs>k__BackingField     @0x50   type long -> [(8, '0x50'), (12, '0x70'), (13, '0x78'), (14, '0x80')]
+   MULTI old <ServerNow>k__BackingField         @0x58   type ISetNow -> [(9, '0x58'), (10, '0x60'), (11, '0x68')]
+   MULTI old <SimulatedNow>k__BackingField      @0x60   type ISetNow -> [(9, '0x58'), (10, '0x60'), (11, '0x68')]
+   MULTI old <PlayerNow>k__BackingField         @0x68   type ISetNow -> [(9, '0x58'), (10, '0x60'), (11, '0x68')]
+   MULTI old <LastServerUpdateTs>k__BackingField @0x70   type long -> [(8, '0x50'), (12, '0x70'), (13, '0x78'), (14, '0x80')]
+   MULTI old <LastGuaranteedDeliveredInputTick>k__BackingField @0x78   type long -> [(8, '0x50'), (12, '0x70'), (13, '0x78'), (14, '0x80')]
+   MULTI old <LastPlayerTickIndex>k__BackingField @0x80   type long -> [(8, '0x50'), (12, '0x70'), (13, '0x78'), (14, '0x80')]
+   MAP old <IsNewPlayerTick>k__BackingField   @0x88   bool                                   -> new n15 @0x88   <szdy>k__BackingField
+========== BattleCharacterSlotsModel -> sfg (4324 -> 4325) f2 -> f2
+   same order+offsets with aliased types: True
+   MAP old _slots                             @0x10   Dictionary<irf, sfh>                   -> new n0 @0x10   napr
+   MAP old <Slots>k__BackingField             @0x18   ReadOnly.Dictionary<irf, sfh>          -> new n1 @0x18   <napa>k__BackingField
+========== BattleCharacterSlotData -> xpe (4923 -> 4924) f5 -> f5
+   same order+offsets with aliased types: True
+   MAP old <EntityId>k__BackingField          @0x20   ard<int>                               -> new n0 @0x20   <ngom>k__BackingField
+   MAP old <PublicId>k__BackingField          @0x28   ard<long>                              -> new n1 @0x28   <ngok>k__BackingField
+   MULTI old <ClanTag>k__BackingField           @0x30   type ard<string> -> [(2, '0x30'), (3, '0x38')]
+   MULTI old <EOSProductUserId>k__BackingField  @0x38   type ard<string> -> [(2, '0x30'), (3, '0x38')]
+   MAP old <HasChatAccess>k__BackingField     @0x40   ard<bool>                              -> new n4 @0x40   <ngoa>k__BackingField
+========== BattleCharacterEntityView -> wyf (9163 -> 11468) f45 -> f45
+   same order+offsets with aliased types: False
+   MISS old <MovementView>k__BackingField      @0x20   type CharacterMovementView
+   MISS old <AnimationView>k__BackingField     @0x28   type CharacterAnimationView
+   MISS old <WithWeaponAnimationView>k__BackingField @0x30   type CharacterWithWeaponAnimationView
+   MISS old <DebugLookDirectionView>k__BackingField @0x38   type DebugLookDirectionView
+   MISS old <DebugShotPositionView>k__BackingField @0x40   type DebugShotPositionView
+   MULTI old <WeaponParent>k__BackingField      @0x48   type Transform -> [(5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (10, '0x70'), (11, '0x78'), (12, '0x80'), (13, '0x88'), (14, '0x90'), (15, '0x98'), (17, '0xa8'), (25, '0xe8'), (31, '0x118'), (32, '0x120')]
+   MULTI old <UsableItemParent>k__BackingField  @0x50   type Transform -> [(5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (10, '0x70'), (11, '0x78'), (12, '0x80'), (13, '0x88'), (14, '0x90'), (15, '0x98'), (17, '0xa8'), (25, '0xe8'), (31, '0x118'), (32, '0x120')]
+   MULTI old <FollowCamera>k__BackingField      @0x58   type Transform -> [(5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (10, '0x70'), (11, '0x78'), (12, '0x80'), (13, '0x88'), (14, '0x90'), (15, '0x98'), (17, '0xa8'), (25, '0xe8'), (31, '0x118'), (32, '0x120')]
+   MULTI old <FollowCameraCloseToGround>k__BackingField @0x60   type Transform -> [(5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (10, '0x70'), (11, '0x78'), (12, '0x80'), (13, '0x88'), (14, '0x90'), (15, '0x98'), (17, '0xa8'), (25, '0xe8'), (31, '0x118'), (32, '0x120')]
+   MULTI old <FollowCameraKnockout>k__BackingField @0x68   type Transform -> [(5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (10, '0x70'), (11, '0x78'), (12, '0x80'), (13, '0x88'), (14, '0x90'), (15, '0x98'), (17, '0xa8'), (25, '0xe8'), (31, '0x118'), (32, '0x120')]
+   MULTI old <FollowCameraVehicle>k__BackingField @0x70   type Transform -> [(5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (10, '0x70'), (11, '0x78'), (12, '0x80'), (13, '0x88'), (14, '0x90'), (15, '0x98'), (17, '0xa8'), (25, '0xe8'), (31, '0x118'), (32, '0x120')]
+   MULTI old <FollowCameraVehicleSpring>k__BackingField @0x78   type Transform -> [(5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (10, '0x70'), (11, '0x78'), (12, '0x80'), (13, '0x88'), (14, '0x90'), (15, '0x98'), (17, '0xa8'), (25, '0xe8'), (31, '0x118'), (32, '0x120')]
+   MULTI old <LookRotation>k__BackingField      @0x80   type Transform -> [(5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (10, '0x70'), (11, '0x78'), (12, '0x80'), (13, '0x88'), (14, '0x90'), (15, '0x98'), (17, '0xa8'), (25, '0xe8'), (31, '0x118'), (32, '0x120')]
+   MULTI old <PlayerWeaponParent>k__BackingField @0x88   type Transform -> [(5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (10, '0x70'), (11, '0x78'), (12, '0x80'), (13, '0x88'), (14, '0x90'), (15, '0x98'), (17, '0xa8'), (25, '0xe8'), (31, '0x118'), (32, '0x120')]
+   MULTI old <SetWeaponParent>k__BackingField   @0x90   type Transform -> [(5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (10, '0x70'), (11, '0x78'), (12, '0x80'), (13, '0x88'), (14, '0x90'), (15, '0x98'), (17, '0xa8'), (25, '0xe8'), (31, '0x118'), (32, '0x120')]
+   MULTI old <GlassBreakerParent>k__BackingField @0x98   type Transform -> [(5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (10, '0x70'), (11, '0x78'), (12, '0x80'), (13, '0x88'), (14, '0x90'), (15, '0x98'), (17, '0xa8'), (25, '0xe8'), (31, '0x118'), (32, '0x120')]
+   MISS old <PlayerWeaponAnimationView>k__BackingField @0xa0   type PlayerWeaponAnimationView
+   MULTI old <AfakSuppliesParent>k__BackingField @0xa8   type Transform -> [(5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (10, '0x70'), (11, '0x78'), (12, '0x80'), (13, '0x88'), (14, '0x90'), (15, '0x98'), (17, '0xa8'), (25, '0xe8'), (31, '0x118'), (32, '0x120')]
+   MISS old <RendersVisibleView>k__BackingField @0xb0   type RendersVisibleView
+   MISS old <CustomizationView>k__BackingField @0xb8   type CharacterCustomizationView
+   MISS old <BattleCustomizationView>k__BackingField @0xc0   type BattleCharacterCustomizationView
+   MISS old <LightProbeReceiver>k__BackingField @0xc8   type LightProbeReceiver
+   MISS old <HidingInteractionView>k__BackingField @0xd0   type HidingInteractionView
+   MISS old <TargetObjectView>k__BackingField  @0xd8   type TargetObjectView
+   MAP old <TargetCollider>k__BackingField    @0xe0   CapsuleCollider                        -> new n24 @0xe0   <xrjk>k__BackingField
+   MULTI old <HeadPosition>k__BackingField      @0xe8   type Transform -> [(5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (10, '0x70'), (11, '0x78'), (12, '0x80'), (13, '0x88'), (14, '0x90'), (15, '0x98'), (17, '0xa8'), (25, '0xe8'), (31, '0x118'), (32, '0x120')]
+   MISS old <HandcuffEventView>k__BackingField @0xf0   type HandcuffEventView
+   MISS old <SpineAdaptationManualBehavior>k__BackingField @0xf8   type SpineAdaptationManualBehavior
+   MISS old <NeckAdaptationManualBehavior>k__BackingField @0x100  type HeadAdaptationManualBehavior
+   MISS old <HeadAdaptationManualBehavior>k__BackingField @0x108  type HeadAdaptationManualBehavior
+   MISS old <DroppedItemAnimationHelperManualBehavior>k__BackingField @0x110  type DroppedItemAnimationHelperManualBehavior
+   MULTI old <CargoParentRight>k__BackingField  @0x118  type Transform -> [(5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (10, '0x70'), (11, '0x78'), (12, '0x80'), (13, '0x88'), (14, '0x90'), (15, '0x98'), (17, '0xa8'), (25, '0xe8'), (31, '0x118'), (32, '0x120')]
+   MULTI old <CargoParentLeft>k__BackingField   @0x120  type Transform -> [(5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (10, '0x70'), (11, '0x78'), (12, '0x80'), (13, '0x88'), (14, '0x90'), (15, '0x98'), (17, '0xa8'), (25, '0xe8'), (31, '0x118'), (32, '0x120')]
+   MISS old <BodyPoseStateGroup>k__BackingField @0x128  type EnumStateElement<BodyPose>
+   MISS old <WetnessBoundsView>k__BackingField @0x130  type SoakingBoundsView
+   MISS old <BattleAssistanceView>k__BackingField @0x138  type BattleAssistanceTargetView
+   MAP old <WaterEffectsParticleSystem>k__BackingField @0x140  ParticleSystem                         -> new n36 @0x140  <xrbs>k__BackingField
+   MAP old _disposables                       @0x148  MonoBehaviour[]                        -> new n37 @0x148  xrbx
+   MULTI old <SoundEmitter>k__BackingField      @0x150  type GameObject -> [(38, '0x150'), (39, '0x158')]
+   MULTI old <FootstepSoundEmitter>k__BackingField @0x158  type GameObject -> [(38, '0x150'), (39, '0x158')]
+   MAP old <SoundEmitterAkObject>k__BackingField @0x160  AkGameObj                              -> new n40 @0x160  <xrbf>k__BackingField
+   MAP old <RoomVisitor>k__BackingField       @0x168  AkRoomAwareObject                      -> new n41 @0x168  <xrbq>k__BackingField
+   MISS old <CashZoneSoundView>k__BackingField @0x170  type CashZoneSoundView
+   MISS old <FootstepsEventView>k__BackingField @0x178  type CharacterFootstepsEventView
+   MISS old <FootstepWhenTurningEventView>k__BackingField @0x180  type FootstepWhenTurningEventView
+========== CarEntityView -> dfc (8231 -> 10156) f35 -> f35
+   same order+offsets with aliased types: False
+   MISS old <VehicleEntity>k__BackingField     @0x20   type VehicleEntityView
+   MULTI old _transform                         @0x28   type Transform -> [(1, '0x28'), (2, '0x30'), (3, '0x38'), (4, '0x40'), (5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (14, '0x90'), (15, '0x98'), (16, '0xa0'), (17, '0xa8'), (18, '0xb0')]
+   MULTI old _flWheel                           @0x30   type Transform -> [(1, '0x28'), (2, '0x30'), (3, '0x38'), (4, '0x40'), (5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (14, '0x90'), (15, '0x98'), (16, '0xa0'), (17, '0xa8'), (18, '0xb0')]
+   MULTI old _frWheel                           @0x38   type Transform -> [(1, '0x28'), (2, '0x30'), (3, '0x38'), (4, '0x40'), (5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (14, '0x90'), (15, '0x98'), (16, '0xa0'), (17, '0xa8'), (18, '0xb0')]
+   MULTI old _blWheel                           @0x40   type Transform -> [(1, '0x28'), (2, '0x30'), (3, '0x38'), (4, '0x40'), (5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (14, '0x90'), (15, '0x98'), (16, '0xa0'), (17, '0xa8'), (18, '0xb0')]
+   MULTI old _brWheel                           @0x48   type Transform -> [(1, '0x28'), (2, '0x30'), (3, '0x38'), (4, '0x40'), (5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (14, '0x90'), (15, '0x98'), (16, '0xa0'), (17, '0xa8'), (18, '0xb0')]
+   MULTI old _flWheelBrakeSupport               @0x50   type Transform -> [(1, '0x28'), (2, '0x30'), (3, '0x38'), (4, '0x40'), (5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (14, '0x90'), (15, '0x98'), (16, '0xa0'), (17, '0xa8'), (18, '0xb0')]
+   MULTI old _frWheelBrakeSupport               @0x58   type Transform -> [(1, '0x28'), (2, '0x30'), (3, '0x38'), (4, '0x40'), (5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (14, '0x90'), (15, '0x98'), (16, '0xa0'), (17, '0xa8'), (18, '0xb0')]
+   MULTI old _blWheelBrakeSupport               @0x60   type Transform -> [(1, '0x28'), (2, '0x30'), (3, '0x38'), (4, '0x40'), (5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (14, '0x90'), (15, '0x98'), (16, '0xa0'), (17, '0xa8'), (18, '0xb0')]
+   MULTI old _brWheelBrakeSupport               @0x68   type Transform -> [(1, '0x28'), (2, '0x30'), (3, '0x38'), (4, '0x40'), (5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (14, '0x90'), (15, '0x98'), (16, '0xa0'), (17, '0xa8'), (18, '0xb0')]
+   MULTI old <BlSkidSoundEmitter>k__BackingField @0x70   type GameObject -> [(10, '0x70'), (11, '0x78')]
+   MULTI old <BrSkidSoundEmitter>k__BackingField @0x78   type GameObject -> [(10, '0x70'), (11, '0x78')]
+   MISS old <CarAnimationView>k__BackingField  @0x80   type VehicleAnimationView
+   MISS old <SpoilerAnimation>k__BackingField  @0x88   type TweenAnimation
+   MULTI old FlWheelVfxSpawnPoint               @0x90   type Transform -> [(1, '0x28'), (2, '0x30'), (3, '0x38'), (4, '0x40'), (5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (14, '0x90'), (15, '0x98'), (16, '0xa0'), (17, '0xa8'), (18, '0xb0')]
+   MULTI old FrWheelVfxSpawnPoint               @0x98   type Transform -> [(1, '0x28'), (2, '0x30'), (3, '0x38'), (4, '0x40'), (5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (14, '0x90'), (15, '0x98'), (16, '0xa0'), (17, '0xa8'), (18, '0xb0')]
+   MULTI old BlWheelVfxSpawnPoint               @0xa0   type Transform -> [(1, '0x28'), (2, '0x30'), (3, '0x38'), (4, '0x40'), (5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (14, '0x90'), (15, '0x98'), (16, '0xa0'), (17, '0xa8'), (18, '0xb0')]
+   MULTI old BrWheelVfxSpawnPoint               @0xa8   type Transform -> [(1, '0x28'), (2, '0x30'), (3, '0x38'), (4, '0x40'), (5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (14, '0x90'), (15, '0x98'), (16, '0xa0'), (17, '0xa8'), (18, '0xb0')]
+   MULTI old ExhaustSmokeVfxSpawnPoint          @0xb0   type Transform -> [(1, '0x28'), (2, '0x30'), (3, '0x38'), (4, '0x40'), (5, '0x48'), (6, '0x50'), (7, '0x58'), (8, '0x60'), (9, '0x68'), (14, '0x90'), (15, '0x98'), (16, '0xa0'), (17, '0xa8'), (18, '0xb0')]
+   MISS old <CarMaterialView>k__BackingField   @0xb8   type CarMaterialView
+   MISS old <CarHeadlightsView>k__BackingField @0xc0   type CarHeadlightsView
+   MISS old <CarSoakingView>k__BackingField    @0xc8   type CarSoakingView
+   MAP old <PresentationCamera>k__BackingField @0xd0   CinemachineCamera                      -> new n22 @0xd0   <xjux>k__BackingField
+   MISS old <SuspensionConstraints>k__BackingField @0xd8   type ConstraintIslandComponent
+   MISS old <LightProbeReceiver>k__BackingField @0xe0   type LightProbeReceiver
+   MISS old steeringWheelAdjustmentAnims       @0xe8   type TweenAnimation[]
+   MAP old _isMaleDriver                      @0xf0   bool                                   -> new n26 @0xf0   xjuf
+   MULTI old _flWheelStartLocalPosition         @0xf4   type Vector3 -> [(27, '0xf4'), (28, '0x100'), (29, '0x10c'), (30, '0x118')]
+   MULTI old _frWheelStartLocalPosition         @0x100  type Vector3 -> [(27, '0xf4'), (28, '0x100'), (29, '0x10c'), (30, '0x118')]
+   MULTI old _blWheelStartLocalPosition         @0x10c  type Vector3 -> [(27, '0xf4'), (28, '0x100'), (29, '0x10c'), (30, '0x118')]
+   MULTI old _brWheelStartLocalPosition         @0x118  type Vector3 -> [(27, '0xf4'), (28, '0x100'), (29, '0x10c'), (30, '0x118')]
+   MULTI old _flWheelStartLocalRotation         @0x124  type Quaternion -> [(31, '0x124'), (32, '0x134'), (33, '0x144'), (34, '0x154')]
+   MULTI old _frWheelStartLocalRotation         @0x134  type Quaternion -> [(31, '0x124'), (32, '0x134'), (33, '0x144'), (34, '0x154')]
+   MULTI old _blWheelStartLocalRotation         @0x144  type Quaternion -> [(31, '0x124'), (32, '0x134'), (33, '0x144'), (34, '0x154')]
+   MULTI old _brWheelStartLocalRotation         @0x154  type Quaternion -> [(31, '0x124'), (32, '0x134'), (33, '0x144'), (34, '0x154')]
+========== HelicopterEntityView -> trh (8934 -> 11145) f13 -> f13
+   same order+offsets with aliased types: False
+   MISS old <VehicleEntity>k__BackingField     @0x20   type VehicleEntityView
+   MISS old <AnimationView>k__BackingField     @0x28   type VehicleAnimationView
+   MULTI old <Transform>k__BackingField         @0x30   type Transform -> [(2, '0x30'), (11, '0x78')]
+   MISS old MainRotor                          @0x38   type HelicopterRotorView
+   MISS old SecondaryRotor                     @0x40   type HelicopterRotorView
+   MISS old HelicopterBladeBlurView            @0x48   type HelicopterBladeBlurView
+   MISS old LeftChassis                        @0x50   type HelicopterChassisView
+   MISS old RightChassis                       @0x58   type HelicopterChassisView
+   MISS old <HelicopterMaterialView>k__BackingField @0x60   type HelicopterMaterialView
+   MISS old <MaterialInstanceProvider>k__BackingField @0x68   type MaterialInstanceWrapper
+   MISS old <LightProbeReceiver>k__BackingField @0x70   type LightProbeReceiver
+   MULTI old LandingEffectPoint                 @0x78   type Transform -> [(2, '0x30'), (11, '0x78')]
+   MAP old <PresentationCamera>k__BackingField @0x80   CinemachineCamera                      -> new n12 @0x80   <xmgq>k__BackingField

@@ -1,0 +1,21 @@
+import pickle
+root=r'C:\Users\Abdelli\Projects\RobRunEnhancer'
+old,new=pickle.load(open(root+r'\tools\types2.pkl','rb'))
+def find(d,nm):
+    for i,t in d.items():
+        if t['name'].split('.')[-1]==nm: return t
+    return None
+def show_at(d,nm,offs):
+    t=find(d,nm); print('==',nm,'base=',t.get('base'))
+    for f in t['fields']:
+        if f['off'] in offs: print('  ',hex(f['off']),f['type'][:80],f['name'])
+show_at(old,'BattleEntitiesModel',[0x88,0x18,0x20,0x50,0x68,0xa8])
+show_at(new,'fzy',[0x88,0x18,0x20,0x50,0x68,0xa8])
+show_at(old,'BattleCharacterSlotsModel',[0x10,0x18])
+show_at(new,'sfg',[0x10,0x18])
+show_at(old,'BattleCharacterSlotModel',[0x10,0x18,0x20])
+show_at(new,'sfh',[0x10,0x18,0x20])
+show_at(old,'BattleCharacterSlotData',[0x20,0x30,0x38,0x40,0x48,0x50,0x58,0x60,0x68,0x70])
+show_at(new,'xpe',[0x20,0x30,0x38,0x40,0x48,0x50,0x58,0x60,0x68,0x70])
+show_at(old,'BattleModel',[0x4d0,0x358,0x4a0,0x180])
+show_at(new,'fzg',[0x4d0,0x358,0x4a0,0x180])

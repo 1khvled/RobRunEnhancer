@@ -1,0 +1,48 @@
+﻿OLD:
+  3645 IPrimitiveModel<T> interface base='' f0 m2
+    m {'ret': 'T', 'name': 'get_Value', 'params': [], 'static': False}
+    m {'ret': 'void', 'name': 'set_Value', 'params': ['T'], 'static': False}
+  3647 PrimitiveModel<T> class base='IPrimitiveModel<T>' f1 m3
+    f0 0x0    IPrimitiveData<T>                    _data
+    m {'ret': 'void', 'name': '.ctor', 'params': ['IPrimitiveData<T>'], 'static': False}
+    m {'ret': 'T', 'name': 'get_Value', 'params': [], 'static': False}
+    m {'ret': 'void', 'name': 'set_Value', 'params': ['T'], 'static': False}
+  12479 Enum class base='ValueType' f1 m67
+    f0 0x0    char[]                               enumSeperatorCharArray
+    m {'ret': 'Enum.ValuesAndNames', 'name': 'GetCachedValuesAndNames', 'params': ['RuntimeType', 'bool'], 'static': True}
+    m {'ret': 'string', 'name': 'InternalFormattedHexString', 'params': ['object'], 'static': True}
+    m {'ret': 'string', 'name': 'InternalFormat', 'params': ['RuntimeType', 'object'], 'static': True}
+    m {'ret': 'string', 'name': 'InternalFlagsFormat', 'params': ['RuntimeType', 'object'], 'static': True}
+    m {'ret': 'ulong', 'name': 'ToUInt64', 'params': ['object'], 'static': True}
+    m {'ret': 'int', 'name': 'InternalCompareTo', 'params': ['object', 'object'], 'static': True}
+    m {'ret': 'RuntimeType', 'name': 'InternalGetUnderlyingType', 'params': ['RuntimeType'], 'static': True}
+    m {'ret': 'bool', 'name': 'GetEnumValuesAndNames', 'params': ['RuntimeType', 'out ulong[]', 'out string[]'], 'static': True}
+    m {'ret': 'object', 'name': 'InternalBoxEnum', 'params': ['RuntimeType', 'long'], 'static': True}
+    m {'ret': 'bool', 'name': 'TryParse<TEnum>', 'params': ['string', 'out TEnum'], 'static': True}
+    m {'ret': 'bool', 'name': 'TryParse<TEnum>', 'params': ['string', 'bool', 'out TEnum'], 'static': True}
+    m {'ret': 'object', 'name': 'Parse', 'params': ['Type', 'string'], 'static': True}
+  32109 Enum<T> class base='ReadOnlyEnum<T>' f0 m2
+    m {'ret': 'void', 'name': 'Add', 'params': ['T'], 'static': False}
+    m {'ret': 'void', 'name': '.ctor', 'params': [], 'static': False}
+  32133 IPrimitiveData<T> interface base='IData' f0 m2
+    m {'ret': 'T', 'name': 'get_Value', 'params': [], 'static': False}
+    m {'ret': 'void', 'name': 'set_Value', 'params': ['T'], 'static': False}
+  32143 ReferenceData<T> class base='NullablePrimitiveData<T>' f0 m1
+    m {'ret': 'void', 'name': '.ctor', 'params': ['IEnum<T>'], 'static': False}
+NEW:
+  3646 nfc<e> interface base='' f0 m2
+    m {'ret': 'e', 'name': 'zztn', 'params': [], 'static': False}
+    m {'ret': 'void', 'name': 'zzts', 'params': ['e'], 'static': False}
+  3648 nfa<e> class base='nfc<e>' f1 m3
+    f0 0x0    ard<e>                               nmrr
+    m {'ret': 'void', 'name': '.ctor', 'params': ['ard<e>'], 'static': False}
+    m {'ret': 'e', 'name': 'zztn', 'params': [], 'static': False}
+    m {'ret': 'void', 'name': 'zzts', 'params': ['e'], 'static': False}
+  35267 acw<e> class base='ack<e>' f0 m2
+    m {'ret': 'void', 'name': 'lkdk', 'params': ['e'], 'static': False}
+    m {'ret': 'void', 'name': '.ctor', 'params': [], 'static': False}
+  35291 ard<e> interface base='arp' f0 m2
+    m {'ret': 'e', 'name': 'zyil', 'params': [], 'static': False}
+    m {'ret': 'void', 'name': 'zyin', 'params': ['e'], 'static': False}
+  35301 aae<e> class base='art<e>' f0 m1
+    m {'ret': 'void', 'name': '.ctor', 'params': ['acm<e>'], 'static': False}

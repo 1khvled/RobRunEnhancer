@@ -1,0 +1,160 @@
+﻿=== oro$$zoyw RVA 0x12E7B30 sig void oro__zoyw (oro_o* __this, const MethodInfo* method);
+0x12E7B30: mov       qword ptr [rsp + 0x18], rbx
+0x12E7B35: push      rbp
+0x12E7B36: lea       rbp, [rsp - 0x57]
+0x12E7B3B: sub       rsp, 0xd0
+0x12E7B42: cmp       byte ptr [rip + 0x7fc27fa], 0
+0x12E7B49: mov       rbx, rcx
+0x12E7B4C: jne       0x12e7b61
+0x12E7B4E: lea       rcx, [rip + 0x7b5743b]
+0x12E7B55: call      0x67b540
+0x12E7B5A: mov       byte ptr [rip + 0x7fc27e2], 1
+0x12E7B61: mov       rdx, qword ptr [rbx + 0x18]
+0x12E7B65: lea       rcx, [rbp + 0x17]
+0x12E7B69: xorps     xmm0, xmm0
+0x12E7B6C: mov       qword ptr [rsp + 0xe0], rsi
+0x12E7B74: mov       qword ptr [rsp + 0xe8], rdi
+0x12E7B7C: movaps    xmmword ptr [rsp + 0xc0], xmm6
+0x12E7B84: movdqu    xmmword ptr [rbp - 1], xmm0
+0x12E7B89: mov       qword ptr [rbp + 0x17], rdx
+0x12E7B8D: movups    xmmword ptr [rbp - 0x19], xmm0
+0x12E7B91: mov       qword ptr [rbp - 9], 0
+0x12E7B99: mov       qword ptr [rbp + 0xf], 0
+0x12E7BA1: call      0x67a870
+0x12E7BA6: mov       rcx, qword ptr [rbx + 0x30]
+0x12E7BAA: test      rcx, rcx
+0x12E7BAD: je        0x12e7e01
+0x12E7BB3: xor       r9d, r9d
+0x12E7BB6: lea       r8, [rbp - 0x19]
+0x12E7BBA: lea       rdx, [rbp + 7]
+0x12E7BBE: call      0x7115f40
+0x12E7BC3: mov       rdx, qword ptr [rbx + 0x30]
+0x12E7BC7: test      rdx, rdx
+0x12E7BCA: je        0x12e7e01
+0x12E7BD0: xor       r8d, r8d
+0x12E7BD3: lea       rcx, [rbp - 0x59]
+0x12E7BD7: call      0x711b220
+0x12E7BDC: mov       rcx, qword ptr [rbp + 0x17]
+0x12E7BE0: movsd     xmm6, qword ptr [rax]
+0x12E7BE4: mov       esi, dword ptr [rax + 8]
+0x12E7BE7: movsd     qword ptr [rbp - 0x49], xmm6
+0x12E7BEC: test      rcx, rcx
+0x12E7BEF: je        0x12e7e01
+0x12E7BF5: movups    xmm0, xmmword ptr [rbp - 0x19]
+0x12E7BF9: lea       r8, [rbp - 0x29]
+0x12E7BFD: mov       eax, dword ptr [rbp + 0xf]
+0x12E7C00: movsd     xmm1, qword ptr [rbp + 7]
+0x12E7C05: lea       rdx, [rbp - 0x59]
+0x12E7C09: xor       r9d, r9d
+0x12E7C0C: movdqa    xmmword ptr [rbp - 0x29], xmm0
+0x12E7C11: movsd     qword ptr [rbp - 0x59], xmm1
+0x12E7C16: mov       dword ptr [rbp - 0x51], eax
+0x12E7C19: call      0x12e8090
+0x12E7C1E: mov       rax, qword ptr [rbp + 0x17]
+0x12E7C22: test      rax, rax
+0x12E7C25: je        0x12e7e01
+0x12E7C2B: movsd     qword ptr [rax + 0x24], xmm6
+0x12E7C30: mov       dword ptr [rax + 0x2c], esi
+0x12E7C33: mov       rdx, qword ptr [rbx + 0x30]
+0x12E7C37: mov       rdi, qword ptr [rbp + 0x17]
+0x12E7C3B: test      rdx, rdx
+0x12E7C3E: je        0x12e7e01
+0x12E7C44: xor       r8d, r8d
+0x12E7C47: lea       rcx, [rbp - 0x59]
+0x12E7C4B: call      0x711bba0
+0x12E7C50: mov       rcx, rax
+0x12E7C53: test      rdi, rdi
+0x12E7C56: je        0x12e7e01
+0x12E7C5C: movsd     xmm0, qword ptr [rcx]
+0x12E7C60: mov       eax, dword ptr [rax + 8]
+0x12E7C63: movsd     qword ptr [rdi + 0x54], xmm0
+0x12E7C68: mov       dword ptr [rdi + 0x5c], eax
+0x12E7C6B: mov       rdx, qword ptr [rbx + 0x30]
+0x12E7C6F: mov       rdi, qword ptr [rbp + 0x17]
+0x12E7C73: test      rdx, rdx
+0x12E7C76: je        0x12e7e01
+0x12E7C7C: xor       r8d, r8d
+0x12E7C7F: lea       rcx, [rbp - 0x59]
+0x12E7C83: call      0x711bd90
+0x12E7C88: mov       rcx, rax
+0x12E7C8B: test      rdi, rdi
+0x12E7C8E: je        0x12e7e01
+0x12E7C94: movsd     xmm0, qword ptr [rcx]
+0x12E7C98: mov       eax, dword ptr [rax + 8]
+0x12E7C9B: movsd     qword ptr [rdi + 0x30], xmm0
+0x12E7CA0: mov       dword ptr [rdi + 0x38], eax
+0x12E7CA3: mov       rcx, qword ptr [rbx + 0x38]
+0x12E7CA7: test      rcx, rcx
+0x12E7CAA: je        0x12e7e01
+0x12E7CB0: xor       edx, edx
+0x12E7CB2: call      0x68d3980
+0x12E7CB7: mov       rcx, qword ptr [rip + 0x7b572d2]
+0x12E7CBE: mov       rdi, rax
+0x12E7CC1: cmp       dword ptr [rcx + 0xe4], 0
+0x12E7CC8: jne       0x12e7ccf
+0x12E7CCA: call      0x67b880
+0x12E7CCF: xor       edx, edx
+0x12E7CD1: mov       rcx, rdi
+0x12E7CD4: call      0x710b8e0
+0x12E7CD9: test      al, al
+0x12E7CDB: je        0x12e7dd8
+0x12E7CE1: mov       rcx, qword ptr [rbx + 0x38]
+0x12E7CE5: test      rcx, rcx
+0x12E7CE8: je        0x12e7e01
+0x12E7CEE: xor       edx, edx
+0x12E7CF0: call      0x68d3980
+0x12E7CF5: test      rax, rax
+0x12E7CF8: je        0x12e7e01
+0x12E7CFE: movaps    xmmword ptr [rsp + 0xb0], xmm7
+0x12E7D06: lea       rcx, [rbp - 0x39]
+0x12E7D0A: xor       r8d, r8d
+0x12E7D0D: movaps    xmmword ptr [rsp + 0xa0], xmm8
+0x12E7D16: mov       rdx, rax
+0x12E7D19: mov       dword ptr [rbp - 0x1d], 0
+0x12E7D20: call      0x711bb00
+0x12E7D25: movss     xmm6, dword ptr [rbp - 0x49]
+0x12E7D2A: lea       rcx, [rbp - 0x29]
+0x12E7D2E: movss     xmm7, dword ptr [rbp - 0x45]
+0x12E7D33: xor       edx, edx
+0x12E7D35: movd      xmm8, esi
+0x12E7D3A: movsd     xmm0, qword ptr [rax]
+0x12E7D3E: mov       ebx, dword ptr [rax + 8]
+0x12E7D41: movsd     qword ptr [rbp - 0x59], xmm0
+0x12E7D46: movss     dword ptr [rbp - 0x29], xmm6
+0x12E7D4B: movss     dword ptr [rbp - 0x25], xmm7
+0x12E7D50: movss     dword ptr [rbp - 0x21], xmm8
+0x12E7D56: call      0x7dbf00
+0x12E7D5B: comiss    xmm0, dword ptr [rip + 0x62be286]
+0x12E7D62: ja        0x12e7d70
+0x12E7D64: xorps     xmm6, xmm6
+0x12E7D67: xorps     xmm7, xmm7
+0x12E7D6A: xorps     xmm8, xmm8
+0x12E7D6E: jmp       0x12e7d7d
+0x12E7D70: divss     xmm6, xmm0
+0x12E7D74: divss     xmm7, xmm0
+0x12E7D78: divss     xmm8, xmm0
+0x12E7D7D: movss     xmm2, dword ptr [rbp - 0x55]
+0x12E7D82: lea       rcx, [rbp - 9]
+0x12E7D86: movss     xmm0, dword ptr [rbp - 0x59]
+0x12E7D8B: xor       edx, edx
+0x12E7D8D: mulss     xmm2, xmm7
+0x12E7D91: mulss     xmm0, xmm6
+0x12E7D95: movd      xmm1, ebx
+0x12E7D99: mulss     xmm1, xmm8
+0x12E7D9E: addss     xmm2, xmm0
+0x12E7DA2: movss     dword ptr [rbp - 9], xmm6
+0x12E7DA7: movss     dword ptr [rbp - 5], xmm7
+0x12E7DAC: movss     dword ptr [rbp - 1], xmm8
+0x12E7DB2: addss     xmm2, xmm1
+0x12E7DB6: xorps     xmm2, xmmword ptr [rip + 0x62be4c3]
+0x12E7DBD: movss     dword ptr [rbp + 3], xmm2
+0x12E7DC2: call      0x12e7a70
+0x12E7DC7: movaps    xmm8, xmmword ptr [rsp + 0xa0]
+0x12E7DD0: movaps    xmm7, xmmword ptr [rsp + 0xb0]
+0x12E7DD8: movaps    xmm6, xmmword ptr [rsp + 0xc0]
+0x12E7DE0: mov       rdi, qword ptr [rsp + 0xe8]
+0x12E7DE8: mov       rsi, qword ptr [rsp + 0xe0]
+0x12E7DF0: mov       rbx, qword ptr [rsp + 0xf0]
+0x12E7DF8: add       rsp, 0xd0
+0x12E7DFF: pop       rbp
+0x12E7E00: ret       
