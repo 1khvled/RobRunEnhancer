@@ -54,6 +54,7 @@ static void rr_diag(const char* fmt, ...) {
 #include "rr_los.h"
 #include "robrun_offsets.h"
 #include "version.h"
+#include "app_resources.h"
 
 #pragma comment(lib, "winmm.lib")
 
@@ -214,6 +215,23 @@ static void aa_move_mouse(int dx, int dy) {
     SendInput(1, &input, sizeof(input));
 }
 
+/* Triggerbot state: one synthetic left-button edge at a time, always released
+ * on target loss, focus loss, menu open or exit so the button cannot stick. */
+static volatile LONG g_trigger_down = 0;
+
+static void aa_mouse_left(int down) {
+    INPUT input;
+    memset(&input, 0, sizeof(input));
+    input.type = INPUT_MOUSE;
+    input.mi.dwFlags = down ? MOUSEEVENTF_LEFTDOWN : MOUSEEVENTF_LEFTUP;
+    SendInput(1, &input, sizeof(input));
+}
+
+static void aa_release_trigger(void) {
+    if (InterlockedExchange(&g_trigger_down, 0))
+        aa_mouse_left(0);
+}
+
 static int aa_clear_path(RR_V3 start, RR_V3 end) {
     /* Only reject targets with a confirmed blocker. While the LOS snapshot is
      * unavailable (UNKNOWN) the aim filter must not disable itself. */
@@ -228,6 +246,7 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
     static int last_group;
     static RR_V3 last_position;
     static DWORD last_position_at;
+    static DWORD trigger_at;
     static RR_AIM_STEER steer;
 
     BR_Config* config = br_get();
@@ -236,10 +255,11 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
                (GetAsyncKeyState(config->aa_key) & 0x8000));
     if (!held) locked_addr = 0;
 
-    if (!held || config->menu_open || !game_focused() ||
+    if (!config->enabled || !held || config->menu_open || !game_focused() ||
         !g_rcam.valid || !g_nrender || now - snapshot_at > 50) {
         steer = (RR_AIM_STEER){ 0 };
         last_position_at = 0;
+        aa_release_trigger();
         return;
     }
 
@@ -280,6 +300,7 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
     if (!pick.player) {
         steer = (RR_AIM_STEER){ 0 };
         last_position_at = 0;
+        aa_release_trigger();
         static DWORD last_fail_diag;
         if (now - last_fail_diag >= 500) {
             last_fail_diag = now;
@@ -324,15 +345,36 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
                 (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0, &mx, &my);
     aa_move_mouse(mx, my);
     {
+        /* Triggerbot: click only when the crosshair has settled on the target.
+         * A physical left-button hold is left alone. */
+        int lmb_phys = (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0;
+        int on_target = fabsf(pick.dx) <= 3.0f && fabsf(pick.dy) <= 3.0f &&
+            (!config->aa_los_on ||
+             rr_los_check(g_rcam.pos, pick.point) != RR_LOS_BLOCKED);
+        if (!config->aa_trigger || !on_target) {
+            aa_release_trigger();
+        } else if (!g_trigger_down) {
+            if (!lmb_phys && now - trigger_at >= 45) {
+                aa_mouse_left(1);
+                InterlockedExchange(&g_trigger_down, 1);
+                trigger_at = now;
+            }
+        } else if (now - trigger_at >= 18) {
+            aa_release_trigger();
+            trigger_at = now;
+        }
+    }
+    {
         static DWORD last_aim_diag;
         if (now - last_aim_diag >= 200) {
             last_aim_diag = now;
             int los_state = rr_los_check(g_rcam.pos, pick.point);
-            rr_diag("AIM t=%lu pick id=%d addr=%llx dist=%.0f dx=%.1f dy=%.1f fov=%.1f dt=%lu step=%d,%d grp=%d smooth=%d cal=%d los=%d locked=%d",
+            rr_diag("AIM t=%lu pick id=%d addr=%llx dist=%.0f dx=%.1f dy=%.1f fov=%.1f dt=%lu step=%d,%d grp=%d smooth=%d cal=%d los=%d locked=%d trig=%d",
                     (unsigned long)now, player->id, (unsigned long long)player->addr,
                     player->dist, pick.dx, pick.dy, g_rcam.fov,
                     (unsigned long)elapsed, mx, my, group, config->aa_smooth,
-                    config->aa_aim_cal, los_state, locked_addr != 0);
+                    config->aa_aim_cal, los_state, locked_addr != 0,
+                    (int)g_trigger_down);
         }
     }
 }
@@ -340,6 +382,7 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
 /* Exit the overlay without requesting driver unload. rr_drv_close() closes
  * this client handle only; the mapped image stays resident until reboot. */
 static void overlay_exit(int code) {
+    aa_release_trigger();
     br_config_save();
     ExitProcess((UINT)code);
 }
@@ -590,8 +633,8 @@ static DWORD WINAPI RenderThread(LPVOID unused) {
                 if (fgw) GetWindowThreadProcessId(fgw, &fgpid);
                 BR_Config* dc = br_get();
                 int key_down = (GetAsyncKeyState(dc->aa_key) & 0x8000) != 0;
-                rr_diag("RENDER t=%lu nrender=%d camvalid=%d aa_on=%d aa_auto=%d aa_key=0x%x held=%d armed=%d async=0x%04x fgpid=%lu gamepid=%lu focused=%d menu=%d snapage=%lu aa_los=%d aa_bone=%d fovpx=%d",
-                        (unsigned long)dn, g_nrender, g_rcam.valid, dc->aa_on, dc->aa_auto, dc->aa_key,
+                rr_diag("RENDER t=%lu nrender=%d camvalid=%d aa_on=%d aa_auto=%d aa_trig=%d aa_key=0x%x held=%d armed=%d async=0x%04x fgpid=%lu gamepid=%lu focused=%d menu=%d snapage=%lu aa_los=%d aa_bone=%d fovpx=%d",
+                        (unsigned long)dn, g_nrender, g_rcam.valid, dc->aa_on, dc->aa_auto, dc->aa_trigger, dc->aa_key,
                         key_down, dc->aa_on && (dc->aa_auto || key_down),
                         (unsigned)(GetAsyncKeyState(dc->aa_key) & 0xFFFF),
                         (unsigned long)fgpid, (unsigned long)g_rr_pid, game_focused(),
@@ -729,10 +772,9 @@ static LRESULT CALLBACK OverlayProc(HWND hwnd, UINT message, WPARAM wparam, LPAR
     return DefWindowProc(hwnd, message, wparam, lparam);
 }
 
-static int print_version(void) {
+static void cli_write(const char* text) {
     BOOL attached = AttachConsole(ATTACH_PARENT_PROCESS);
-    if (!attached && GetLastError() != ERROR_ACCESS_DENIED)
-        return 0;
+    if (!attached && GetLastError() != ERROR_ACCESS_DENIED) return;
 
     HANDLE output = GetStdHandle(STD_OUTPUT_HANDLE);
     int close_output = 0;
@@ -742,13 +784,25 @@ static int print_version(void) {
         close_output = 1;
     }
     if (output && output != INVALID_HANDLE_VALUE) {
-        const char text[] = RR_PRODUCT_NAME " " RR_VERSION_STRING "\r\n";
         DWORD written = 0;
-        WriteFile(output, text, (DWORD)(sizeof(text) - 1), &written, NULL);
+        WriteFile(output, text, (DWORD)strlen(text), &written, NULL);
         if (close_output) CloseHandle(output);
     }
     if (attached) FreeConsole();
+}
+
+static int print_version(void) {
+    cli_write(RR_PRODUCT_NAME " " RR_VERSION_STRING "\r\n");
     return 0;
+}
+
+/* Used by the launcher to decide whether RobRun.sys still has to be mapped.
+ * Exit code 0 means the device and session key are ready for a session. */
+static int check_driver(void) {
+    int ready = rr_drv_open() != 0;
+    if (ready) rr_drv_close();
+    cli_write(ready ? "RobRun driver: ready\r\n" : "RobRun driver: not mapped\r\n");
+    return ready ? 0 : 2;
 }
 
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, int show) {
@@ -758,6 +812,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
 
     if (wcsstr(GetCommandLineW(), L"--version"))
         return print_version();
+    if (wcsstr(GetCommandLineW(), L"--driver-check"))
+        return check_driver();
 
     HANDLE single_instance = CreateMutexW(NULL, TRUE, L"Local\\RobRunOverlay");
     if (!single_instance) return 0;
@@ -792,6 +848,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
     window_class.hInstance = instance;
     window_class.lpszClassName = "RobRunOverlay";
     window_class.hCursor = LoadCursor(NULL, IDC_ARROW);
+    window_class.hIcon = LoadIconW(instance, MAKEINTRESOURCEW(IDI_APP_ICON));
     RegisterClassA(&window_class);
 
     g_hwnd = CreateWindowExA(

@@ -162,6 +162,15 @@ function Build-Overlay {
     }
 
     Write-Host '  resources'
+    # Pack the menu page XOR-obfuscated so the HTML is never stored as plaintext
+    # in RobRun.exe. Keep this key in sync with menu_webview.cpp.
+    $menuKey = 'RobRunMenu!2026#v19'
+    $menuBytes = [System.IO.File]::ReadAllBytes((Join-Path $resourcesDir 'menu.html'))
+    $keyBytes = [System.Text.Encoding]::UTF8.GetBytes($menuKey)
+    for ($i = 0; $i -lt $menuBytes.Length; $i++) {
+        $menuBytes[$i] = [byte]($menuBytes[$i] -bxor $keyBytes[$i % $keyBytes.Length])
+    }
+    [System.IO.File]::WriteAllBytes((Join-Path $resourcesDir 'menu.dat'), $menuBytes)
     Push-Location $resourcesDir
     try {
         Invoke-Native 'rc.exe' @('/nologo', '/fo', (Join-Path $objDir 'app.res'), 'app.rc')
@@ -257,6 +266,10 @@ function Deploy-Release {
         @{ Source = (Join-Path $webviewDir 'lib\x64\WebView2Loader.dll'); Name = 'WebView2Loader.dll' },
         @{ Source = (Join-Path $buildRoot 'mapper\RobRunMapper.exe'); Name = 'RobRunMapper.exe' },
         @{ Source = (Join-Path $buildRoot 'driver\RobRun.sys'); Name = 'RobRun.sys' },
+        @{ Source = (Join-Path $resourcesDir 'RobRun.ico'); Name = 'RobRun.ico' },
+        @{ Source = (Join-Path $root 'scripts\RobRunEnhancer.cmd'); Name = 'RobRunEnhancer.cmd' },
+        @{ Source = (Join-Path $root 'scripts\Install.cmd'); Name = 'Install.cmd' },
+        @{ Source = (Join-Path $root 'scripts\Uninstall.cmd'); Name = 'Uninstall.cmd' },
         @{ Source = (Join-Path $root 'scripts\run.cmd'); Name = 'run.cmd' },
         @{ Source = (Join-Path $root 'scripts\map-driver.cmd'); Name = 'map-driver.cmd' }
     )

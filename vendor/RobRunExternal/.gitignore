@@ -15,6 +15,7 @@ dist/
 *.log
 *.dmp
 resources/RC*
+resources/menu.dat
 
 # Keep the vendored WebView2 SDK (headers and import/static libraries).
 !third_party/webview2/**

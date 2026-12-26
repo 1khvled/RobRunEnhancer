@@ -41,7 +41,7 @@ static void config_defaults(BR_Config* config) {
     config->menu_open = 0;
 
     static const unsigned char palette[BR_COLOR_COUNT][3] = {
-        { 86,168,255 }, { 255, 86, 86 }, { 120,255,140 }, { 86,255,246 },
+        { 86,168,255 }, { 86,168,255 }, { 86,168,255 }, { 86,255,246 },
         { 158,158,158 }, { 255,255,255 }, { 255,255,255 }, { 255,255,255 },
         { 255,255,255 }, { 255,255,255 }, { 255,255,255 }, { 120,255,140 },
         { 255,176, 66 }, { 139, 92,246 }, { 220,220,220 },
@@ -210,4 +210,29 @@ int br_config_save(void) {
 int br_config_load(void) {
     wchar_t path[MAX_PATH];
     return config_path(path, _countof(path)) && config_load_at(path, br_get());
+}
+
+int br_config_has_file(void) {
+    wchar_t path[MAX_PATH];
+    return config_path(path, _countof(path)) &&
+           GetFileAttributesW(path) != INVALID_FILE_ATTRIBUTES;
+}
+
+int br_config_file_path(char* out, size_t capacity) {
+    wchar_t path[MAX_PATH];
+    if (!out || !capacity || !config_path(path, _countof(path))) return 0;
+    int written = WideCharToMultiByte(CP_UTF8, 0, path, -1, out, (int)capacity, NULL, NULL);
+    return written > 0;
+}
+
+/* Restore every setting and colour to its declared default while keeping the
+ * menu open flag and the rest of the live struct intact. */
+void br_config_reset(void) {
+    BR_Config* config = br_get();
+    BR_Config fresh;
+    config_defaults(&fresh);
+#define BR_COPY(field, initial, minimum, maximum) config->field = fresh.field;
+    BR_SETTINGS(BR_COPY)
+#undef BR_COPY
+    memcpy(config->color, fresh.color, sizeof(config->color));
 }

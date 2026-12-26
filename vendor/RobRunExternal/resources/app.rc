@@ -1,7 +1,10 @@
 #include "app_resources.h"
 #include "version.h"
 
-IDR_MENU_HTML RCDATA "menu.html"
+/* menu.dat is generated from resources/menu.html by build.ps1 (XOR-packed,
+ * decoded in menu_webview.cpp) so the menu markup is not stored as plaintext. */
+IDR_MENU_HTML RCDATA "menu.dat"
+IDI_APP_ICON ICON "RobRun.ico"
 1 24 "app.manifest"
 
 1 VERSIONINFO

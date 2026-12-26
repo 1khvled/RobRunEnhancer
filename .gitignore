@@ -1,6 +1,7 @@
 # Build outputs
 /build/
 /dist/
+/release/
 /vendor/RobRunExternal/build/
 /vendor/RobRunExternal/dist/
 *.obj

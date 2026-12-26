@@ -4,6 +4,8 @@
 
 A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, and the complete reverse-engineering trail used to bring it back to life on the current game build.
 
+> **Latest release:** **v1.2.0** — one-click installer/launcher (`Install.cmd` / `RobRunEnhancer.cmd`), polished WebView2 menu (theme presets, UI scale, Save/Reload/Reset profile, corrected colour slots), embedded app icon and hardened release binary. The sales website source lives in [`site/`](site/README.md).
+
 > **Status:** **working live on build `27672270`** — updated aliases, offsets and camera reads are built, running, and verified with a live ESP snapshot and aim-assist target picks. The overlay is currently configured as a clean players-only profile (boxes, names, distance). See [Live validation (verified)](#live-validation-verified).
 
 ---
@@ -34,7 +36,10 @@ A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, a
 - **Aim assist** - ten selectable joint groups, pixel FOV, fully automatic mode (`aa_auto`, no key hold) or hold-key activation, lock persistence, smoothing / calibration, range limit, clan / police filters, and a tri-state line-of-sight filter with automatic geometry-only fallback.
 - **Roulette analysis** - static pass shows the roulette mini-game is server-authoritative: bets are network commands, table/wheel state is replicated data, and no roulette class uses RNG ([docs/roulette-analysis.md](docs/roulette-analysis.md)).
 - **Resilient world discovery** - three-pass memory sweep (recent character regions -> private writable heap -> all committed readable regions), persisted validated world hint, adaptive retry cadence and a hard CPU idle guard when the game is not running.
-- **WebView2 menu** - Liquid-style acrylic panel, live search, emoji navigation, configurable accent / background / opacity, persisted settings in `%APPDATA%\RobRun\RobRun.ini`.
+- **WebView2 menu** - Liquid-style acrylic panel, live search, five themed pages (Visuals / Aim / World / Colours / Settings), accent / background / opacity / UI scale controls, named theme presets, 15 colour slots, profile Save INI / Reload / Reset defaults, persisted settings in `%APPDATA%\RobRun\RobRun.ini`.
+- **One-click install & launch** - `Install.cmd` installs per-user with Desktop and Start Menu shortcuts plus an HKCU uninstall entry; `RobRunEnhancer.cmd` elevates once, maps the driver automatically, opens ROB RUN through Steam if needed and starts the overlay. `Uninstall.cmd` removes everything (optionally saved settings). Manual `map-driver.cmd` / `run.cmd` remain as fallbacks.
+- **Release hardening (best effort)** - embedded menu markup is XOR-obfuscated into a generated `menu.dat` resource, release binaries ship no PDB paths, source names or plaintext UI markup, and the app icon/version resource are embedded. Not a guarantee against a determined reverse engineer.
+- **Sales website** - dependency-free static site in `site/` selling a single one-time $21 Full Access licence (no subscriptions), with config-driven prices and store link.
 - **Opt-in diagnostics** - zero I/O in normal operation; set `ROBRUN_DIAG=1` to stream structured READ / RENDER / AIM / scan / battle-log lines to `%APPDATA%\RobRun\overlay-diag.log`.
 
 ---
@@ -51,7 +56,8 @@ A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, a
 | Aim assist | Verified live on `27672270`; auto mode built and armed | `AIM pick id=70384 dx 91.9 -> 66.8 -> 46.0`, bounded steps `64,-16` / `64,-18` / `45,-29`, `locked=1` (automatic mode: `RENDER ... aa_auto=1 held=0 armed=1`) |
 | Roulette mini-game | Analysed (static) | Server-authoritative: `icf`/`ifg : mew : met` commands via `pfg`/`pfy`, replicated `brq : jja` -> `ybd`, deterministic `nbf.xkzw` -> `nbc.domz`; no client RNG |
 | CPU usage without game | Fixed | Scanner idles when no process is attached; attach checks throttled to 1 Hz |
-| Latest overlay binary | Built and running | `vendor/RobRunExternal/build/overlay/RobRun.exe`, built 2026-12-26 04:25:05 (automatic aim + diagnostics `aa_auto`/`armed`) |
+| Latest overlay binary | Built | `vendor/RobRunExternal/build/overlay/RobRun.exe` v1.2.0 (2026-12-26, launcher CLI + menu polish + hardening) |
+| Latest release package | Built + verified | `dist/` (11 files) and `release/RobRunEnhancer-v1.2.0.zip`; elevated `--version` / `--driver-check` exit 0 |
 | Live match validation of latest fixes | **Done (2026-12-26)** | `READ ... cam=1`, `RENDER ... camvalid=1`, `CAM`, `WD` and `AIM pick` lines in `%APPDATA%\RobRun\overlay-diag.log` |
 
 ---
@@ -104,11 +110,13 @@ RobRunEnhancer/
 |   |-- src/mapper/               kdmapper-based user-mode loader
 |   |-- src/shared/rr_abi.h       shared driver <-> overlay IOCTL ABI
 |   |-- src/overlay/              overlay sources (rr_game.c, rr_esp.c, rr_aim.c, rr_los*.c, ...)
-|   |-- resources/                manifest, icons, menu.html, version.h
+|   |-- resources/                manifest, icon, menu.html (menu.dat generated at build), version.h
 |   |-- offsets/                  generated JSON offset maps (historical builds 26615022 + 27650318); current offsets live in the C headers
-|   |-- scripts/                  map-driver.cmd / run.cmd
+|   |-- scripts/                  Install.cmd, RobRunEnhancer.cmd, Uninstall.cmd, map-driver.cmd, run.cmd
 |   |-- third_party/webview2/     WebView2 SDK headers + libs
 |   `-- build.ps1 / build.cmd     MSVC build entry points (All, Overlay, Driver, Mapper)
+|-- site/                         <- static sales website (edit assets/js/config.js; see site/README.md)
+|-- release/                      <- packaged release zips (gitignored)
 |-- tools/                        <- reconnaissance scripts, live probes, elevated helpers
 |   |-- memsniff.c, memtool.c, rdprobe.c, regionprobe.c, wprobe.c, wscan.c, wscan2.c
 |   |-- rebuild-restart.ps1       stop overlay -> use prebuilt exe -> relaunch with diagnostics
@@ -136,7 +144,16 @@ Large generated artifacts are intentionally ignored: `dump_new/`, `dump_27672270
 - Windows Driver Kit (only if rebuilding `RobRun.sys`).
 - For mapping on this machine: HVCI off and the Microsoft vulnerable-driver blocklist disabled (see [Risks and scope](#risks-and-scope)).
 
-### 1. Build
+### 1. Using a release build (players)
+
+1. Extract `release/RobRunEnhancer-v1.2.0.zip` (or copy `dist/`) into its own folder.
+2. Double-click `Install.cmd` for the per-user install (copies to `%LOCALAPPDATA%\Programs\RobRunEnhancer`, creates Desktop + Start Menu shortcuts and a Windows uninstall entry) — or run `RobRunEnhancer.cmd` straight from the folder for portable use.
+3. Approve the administrator prompt once. The launcher checks/maps the driver (`--driver-check`), starts ROB RUN through Steam if it is not already running, waits for `ROB RUN.exe` and then opens the overlay.
+4. Press `F1` in a lobby to open the menu.
+
+Diagnostics flags: `RobRun.exe --version` prints the version and `RobRun.exe --driver-check` verifies the mapped driver (both exit 0 on success). `Uninstall.cmd` removes the install, shortcuts, uninstall entry and optionally `%APPDATA%\RobRun`.
+
+### 2. Developer build
 
 ```powershell
 cd vendor\RobRunExternal
@@ -148,15 +165,21 @@ cd vendor\RobRunExternal
 Outputs land in `vendor/RobRunExternal/build/{overlay,driver,mapper,memtool}`.
 Quick single-file syntax checks used during development: `tools/_chk_game.bat`, `tools/_chk_esp.bat`, `tools/_chk_aim.bat`, `tools/_link_test.bat`.
 
-### 2. Map the driver (once per boot, elevated)
+### 3. Map the driver (once per boot, elevated)
 
 ```powershell
 Start-Process powershell.exe -Verb RunAs -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\Users\Abdelli\Projects\RobRunEnhancer\tools\map-driver-elevated.ps1'
 ```
 
-Expected result: mapper exit `0`, `\\.\RobRun` device present, `HKLM\SYSTEM\RobRun\RingToken` written. The script writes `tools/map-driver.log`.
+Expected result: mapper exit `0`, `\\.\RobRun` device present, `HKLM\SYSTEM\RobRun\RingToken` written. The script writes `tools/map-driver.log`. `RobRun.exe --driver-check` reports `RobRun driver: ready` when the device opens and the ring token loads.
 
-### 3. Run
+Package a release zip from `dist/` (files, README, VERSION.txt with SHA-256 hashes):
+
+```powershell
+.\tools\package-release.ps1
+```
+
+### 4. Run
 
 1. Start ROB RUN through Steam.
 2. Start `vendor/RobRunExternal/build/overlay/RobRun.exe` elevated (the kernel device is opened by the overlay).
@@ -210,7 +233,7 @@ Settings live in `%APPDATA%\RobRun\RobRun.ini`; a `RobRun.ini` next to the execu
 | `aa_los_on` | 1 | Prefer targets with a clear line of sight (falls back safely) |
 | `aa_dist` | 0 | Max aim distance (0 = unlimited) |
 | `aa_target_clan`, `aa_target_police` | 1 | Include clan / police relationships |
-| `ui_accent`, `ui_bg`, `ui_opacity` | theme | WebView2 menu theme |
+| `ui_accent`, `ui_bg`, `ui_opacity`, `ui_scale` | theme | WebView2 menu theme and scale (accent 0x4C8DFF, background 0x0A0E16, opacity 82, scale 100; scale range 80–120) |
 
 Current live test profile: `aa_on=1`, `aa_auto=1`, `aa_smooth=1`, `aa_aim_cal=100`, `aa_fov_px=300`, `aa_key=18`, `aa_bone=0`, `aa_los_on=1`, `aa_closest_first=0`, `aa_target_clan=1`, `aa_target_police=1`.
 
@@ -254,6 +277,7 @@ The validated world hint is cached at `%APPDATA%\RobRun\world.hint` (pid + world
 | Stale Unity GOM entry roots | `RR_UNITY_GOM_RVA 0x2230768` no longer resolves in long-lived processes | Fallback resolution through cached class slots, scene search and full-memory roster validation |
 | Steam update `27672270` | Runtime classes renamed and 7 mapped classes changed layout (`Game`, `GameModel`, `BattleModel`, `BattleEntitiesModel`, `BattleEntitiesUpdater`, `BattleAimTargetUpdater`, `BattleCameraModel`) | Re-derived all aliases (`vtt`, `ago`, `agk`, `zdd`, `zxl`, `zxq`, `kuc`, `kjt`, `eqj`, ...), closure aliases (`ga`1`, `xcl`, `gvw`) and offsets; live-verified |
 | Camera followed local player | Old camera read local chain; offsets moved in `27672270` | `BattleCameraModel`: `Orientation +0x20`, `Position +0x4C`, `Distance +0x70`; CinemachineBrain FOV `+0x90`, raw pos `+0x100` |
+| Menu markup readable in release binary | `menu.html` compiled as plain RCDATA | XOR-obfuscated into generated `menu.dat` (key split between `build.ps1` and `menu_webview.cpp`), decoded only when navigating the embedded page; release scan confirmed no plaintext HTML or source paths |
 
 Full detail and evidence: [docs/ENGINEERING_LOG.md](docs/ENGINEERING_LOG.md) and [docs/OFFSETS.md](docs/OFFSETS.md).
 
@@ -268,6 +292,9 @@ Full detail and evidence: [docs/ENGINEERING_LOG.md](docs/ENGINEERING_LOG.md) and
 - Raw runtime names (including generic arity backticks) were confirmed from `dump_27672270/global-metadata-dec.dat`; parsed types are in `tools/types_new.pkl`.
 - Roulette static analysis (2026-12-26): disassembled `nvr.nva/nvz/nvl.MoveNext`, `pfy.djop`, `zxl.xwye`, `ybd..ctor`, `nbf.xkzw`, `nbc.domz`; RNG call-site scan found no roulette caller. Details in [docs/roulette-analysis.md](docs/roulette-analysis.md).
 - Auto-aim rebuild: `RobRun.exe` 2026-12-26 04:25:05 built clean; live `RENDER ... aa_on=1 aa_auto=1 aa_key=0x12 held=0 armed=1` with no key held.
+- v1.2.0 full build (`build.ps1 -Target All -Deploy`, exit 0) assembled 11 files in `dist/`; `menu.dat` XOR roundtrip equals `menu.html` (92,758 bytes); elevated CLI `--version` -> `RobRun 1.2.0.0` (exit 0), `--driver-check` -> `RobRun driver: ready` (exit 0).
+- Release binary scan: `RobRun.exe` contains no source paths, plaintext HTML, source file names or PDB references (only the XOR key string and window class names); `RobRun.sys` clean; `RobRunMapper.exe` only the upstream `iqvw64e.pdb` reference.
+- Website (`site/`) verified in headless Edge at 1366 px and 390 px: single `$21` one-time Full Access plan, no old plan links, no JS errors, no horizontal overflow, no text under 12 px.
 
 ### Live on build `27672270` (2026-12-26, pid 10792)
 

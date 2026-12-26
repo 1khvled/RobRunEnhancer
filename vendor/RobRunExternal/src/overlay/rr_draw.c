@@ -543,10 +543,16 @@ void draw_esp(const RR_PLAYER* arr, int n, const RR_CAMERA* cam, int vw, int vh)
         if (bx < -200 || bx > vw + 200 || by < -200 || by > vh + 200) continue;
 
         RGBA col = player_color(p);
+        /* Skeleton and head marker have their own colour slots so both menu
+         * swatches stay independent from the role/default marker colour. */
+        RGBA skel_col = slot_color(1);
+        RGBA head_col = slot_color(2);
         if (p->dead) {
             /* downed: dim, but still visible */
             int a = 255 * 60 / 100;
             col = (col & 0x00FFFFFFu) | ((uint32_t)a << 24);
+            skel_col = (skel_col & 0x00FFFFFFu) | ((uint32_t)a << 24);
+            head_col = (head_col & 0x00FFFFFFu) | ((uint32_t)a << 24);
         }
 
 
@@ -560,11 +566,11 @@ void draw_esp(const RR_PLAYER* arr, int n, const RR_CAMERA* cam, int vw, int vh)
             float r = bw * 0.11f;
             if (r < 2.0f) r = 2.0f;
             if (r > 9.0f) r = 9.0f;
-            r_fill_ellipse(hx, hy, r, r, col);
+            r_fill_ellipse(hx, hy, r, r, head_col);
         }
         if (b->show_skeleton && (!p->inveh || p->full_rig) && !p->hidden_in_object &&
             (b->skel_distance <= 0 || p->dist <= (float)b->skel_distance / 100.0f)) {
-            gpu_pen(col, line_w);
+            gpu_pen(skel_col, line_w);
             if (p->full_rig && p->nbones == RR_CHAM_BONES) {
                 draw_full_skeleton(p,cam,vw,vh);
             } else if (p->nbones > 1) {
@@ -580,7 +586,7 @@ void draw_esp(const RR_PLAYER* arr, int n, const RR_CAMERA* cam, int vw, int vh)
                     float r = fabsf(fy - hyy) * 0.075f;
                     if (r < 2.5f) r = 2.5f;
                     if (r > 11.0f) r = 11.0f;
-                    r_fill_ellipse(hxx, hyy - r * 0.5f, r, r, col);
+                    r_fill_ellipse(hxx, hyy - r * 0.5f, r, r, skel_col);
                 }
             } else {
                 /* no rig data yet: two-segment torso fallback */

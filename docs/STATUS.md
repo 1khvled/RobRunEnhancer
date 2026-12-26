@@ -24,6 +24,11 @@ Updated 2026-12-26 for ROB RUN build `27672270`.
 | Diagnostics | Done | `ROBRUN_DIAG=1` -> `%APPDATA%\RobRun\overlay-diag.log`; no I/O otherwise |
 | Elevated helpers | Done | `tools\rebuild-restart.ps1` (build + relaunch with diagnostics), `tools\launch-overlay.ps1` (relaunch only) |
 | Private GitHub repository | Pushed | `https://github.com/1khvled/RobRunEnhancer` |
+| v1.2.0 installer / launcher | Done (offline verified) | `Install.cmd` (per-user install + shortcuts + uninstall entry), `RobRunEnhancer.cmd` (self-elevate, auto-map, Steam launch, overlay), `Uninstall.cmd`; manual `map-driver.cmd` / `run.cmd` kept as fallbacks |
+| v1.2.0 menu polish | Built | `ui_scale` 80–120, Save INI / Reload / Reset defaults, profile path display, theme sync fixes, colour slots 1/2 default `0x56A8FF`; live in-game render check pending (game closed) |
+| v1.2.0 hardening (best effort) | Done | `menu.dat` XOR-packed from `menu.html` (key split between `build.ps1` and `menu_webview.cpp`); icon embedded; binary scan shows no plaintext HTML, source paths or PDB refs |
+| v1.2.0 release package | Built | `dist/` (11 files) and `release/RobRunEnhancer-v1.2.0.zip`; elevated `--version` -> `RobRun 1.2.0.0` exit 0, `--driver-check` -> `RobRun driver: ready` exit 0 |
+| Sales site | Written + verified in headless Edge | `site/` static site, single `$21` one-time Full Access plan, config-driven store link (`checkout.full` empty -> "opening soon"), no JS errors, no overflow at 1366/390 px, no text below 12 px |
 
 ## Live state (last verified 2026-12-26 12:46; game and overlay stopped)
 
@@ -44,5 +49,5 @@ Updated 2026-12-26 for ROB RUN build `27672270`.
 
 ## Next
 
-- Next live session: confirm the stale-lock fix — locked target dies/disappears, then `AIM ... pick id=<new target>` follows instead of staying on `nopick`.
+- Next live session: open the v1.2.0 menu in-game to confirm the rewritten `menu.html` renders, scales and saves/resets correctly in WebView2; confirm the stale-lock fix — locked target dies/disappears, then `AIM ... pick id=<new target>` follows instead of staying on `nopick`.
 - Roulette: no further client-side work is possible; see the roulette section in [ENGINEERING_LOG.md](ENGINEERING_LOG.md) and `docs/roulette-analysis.md` for the evidence trail.

@@ -11,15 +11,15 @@
  * ------------------------------------------------------------------ */
 :root {
   color-scheme: dark;
-  --accent: #00f0ff;
-  --accent-2: #3b82f6;
-  --accent-soft: rgba(0, 240, 255, 0.14);
-  --accent-faint: rgba(0, 240, 255, 0.05);
-  --accent-line: rgba(0, 240, 255, 0.35);
-  --accent-glow: rgba(0, 240, 255, 0.42);
+  --accent: #4c8dff;
+  --accent-2: #6ea8ff;
+  --accent-soft: rgba(76, 141, 255, 0.14);
+  --accent-faint: rgba(76, 141, 255, 0.05);
+  --accent-line: rgba(76, 141, 255, 0.35);
+  --accent-glow: rgba(76, 141, 255, 0.42);
   --accent-ink: #04090e;
-  --bg-rgb: 8, 10, 15;
-  --ui-alpha: 0.92;
+  --bg-rgb: 10, 14, 22;
+  --ui-alpha: 0.82;
   --rail: 136px;
   --head-h: 36px;
   --foot-h: 22px;
@@ -219,6 +219,25 @@ header#head.dragging { cursor: grabbing; }
   background: var(--accent);
   color: var(--accent-ink);
   box-shadow: 0 0 10px var(--accent-glow);
+}
+.head-btn.danger {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+.head-btn.danger:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #fff;
+}
+.cfg-path {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 11px;
+  color: var(--accent);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .head-btn.close {
   padding: 0 6px;
@@ -1157,8 +1176,8 @@ footer#foot {
 
       <div class="rail-footer">
         <div class="sys-card">
-          <div class="sys-row"><span>STATUS</span><b>ONLINE</b></div>
-          <div class="sys-row"><span>DRIVER</span><b>PASSIVE</b></div>
+          <div class="sys-row"><span>STATUS</span><b id="sysStatus">ACTIVE</b></div>
+          <div class="sys-row"><span>DRIVER</span><b>MAPPED</b></div>
           <div class="sys-row"><span>MENU</span><b>[F1]</b></div>
         </div>
       </div>
@@ -1235,21 +1254,21 @@ footer#foot {
                 <label class="item-row">
                   <span class="item-label">2D Bounding boxes</span>
                   <div class="row-tools">
-                    <input type="color" data-color="0" class="mini-swatch" value="#56a8ff" title="Marker Color">
+                    <input type="color" data-color="0" class="mini-swatch" value="#56a8ff" title="Default marker color">
                     <span class="sw-wrap"><input type="checkbox" data-key="show_box" checked><span class="sw-track"></span></span>
                   </div>
                 </label>
                 <label class="item-row">
                   <span class="item-label">Bone skeleton</span>
                   <div class="row-tools">
-                    <input type="color" data-color="0" class="mini-swatch" value="#56a8ff" title="Skeleton Color">
+                    <input type="color" data-color="1" class="mini-swatch" value="#56a8ff" title="Skeleton Color">
                     <span class="sw-wrap"><input type="checkbox" data-key="show_skeleton" checked><span class="sw-track"></span></span>
                   </div>
                 </label>
                 <label class="item-row">
                   <span class="item-label">Head marker</span>
                   <div class="row-tools">
-                    <input type="color" data-color="0" class="mini-swatch" value="#56a8ff" title="Head Color">
+                    <input type="color" data-color="2" class="mini-swatch" value="#56a8ff" title="Head Color">
                     <span class="sw-wrap"><input type="checkbox" data-key="show_head" checked><span class="sw-track"></span></span>
                   </div>
                 </label>
@@ -1338,13 +1357,17 @@ footer#foot {
                   <span class="sw-wrap"><input type="checkbox" data-key="aa_auto" checked><span class="sw-track"></span></span>
                 </label>
                 <label class="item-row">
+                  <span class="item-label">Triggerbot (auto fire)</span>
+                  <span class="sw-wrap"><input type="checkbox" data-key="aa_trigger"><span class="sw-track"></span></span>
+                </label>
+                <label class="item-row">
                   <span class="item-label">Draw FOV circle</span>
                   <div class="row-tools">
                     <input type="color" data-color="14" class="mini-swatch" value="#dcdcdc" title="Aim Circle Color">
                     <span class="sw-wrap"><input type="checkbox" data-key="aa_show_fov" checked><span class="sw-track"></span></span>
                   </div>
                 </label>
-                <label class="item-row"><span class="item-label">Visible only (LOS check)</span><span class="sw-wrap"><input type="checkbox" data-key="aa_los_on"><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Visible only (LOS check)</span><span class="sw-wrap"><input type="checkbox" data-key="aa_los_on" checked><span class="sw-track"></span></span></label>
                 <label class="item-row"><span class="item-label">Prioritize closest target</span><span class="sw-wrap"><input type="checkbox" data-key="aa_closest_first"><span class="sw-track"></span></span></label>
               </div>
             </div>
@@ -1355,8 +1378,8 @@ footer#foot {
                 <span class="gb-tag">Filter</span>
               </div>
               <div class="gb-body">
-                <label class="item-row"><span class="item-label">Target clan members</span><span class="sw-wrap"><input type="checkbox" data-key="aa_target_clan"><span class="sw-track"></span></span></label>
-                <label class="item-row"><span class="item-label">Target police coworkers</span><span class="sw-wrap"><input type="checkbox" data-key="aa_target_police"><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Target clan members</span><span class="sw-wrap"><input type="checkbox" data-key="aa_target_clan" checked><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Target police coworkers</span><span class="sw-wrap"><input type="checkbox" data-key="aa_target_police" checked><span class="sw-track"></span></span></label>
               </div>
             </div>
 
@@ -1367,7 +1390,7 @@ footer#foot {
               </div>
               <div class="info-list">
                 <div class="info-row"><span class="info-key">Interpolation</span><span class="info-val accent">Linear Vector</span></div>
-                <div class="info-row"><span class="info-key">Visibility Engine</span><span class="info-val ok">Driver Raycast</span></div>
+                <div class="info-row"><span class="info-key">Visibility Filter</span><span class="info-val ok">LOS Geometry Trace</span></div>
                 <div class="info-row"><span class="info-key">Safety Cutoff</span><span class="info-val">On-Dead Release</span></div>
               </div>
             </div>
@@ -1414,11 +1437,11 @@ footer#foot {
               <div class="gb-body">
                 <label class="slider-row">
                   <span class="slider-top"><span class="item-label">FOV circle radius</span><output class="slider-val"></output></span>
-                  <input type="range" min="30" max="600" step="5" value="150" data-key="aa_fov_px" data-unit=" px">
+                  <input type="range" min="30" max="600" step="5" value="300" data-key="aa_fov_px" data-unit=" px">
                 </label>
                 <label class="slider-row">
                   <span class="slider-top"><span class="item-label">Aim smoothing</span><output class="slider-val"></output></span>
-                  <input type="range" min="1" max="10" step="1" value="5" data-key="aa_smooth">
+                  <input type="range" min="1" max="10" step="1" value="2" data-key="aa_smooth">
                 </label>
                 <label class="slider-row">
                   <span class="slider-top"><span class="item-label">Mouse calibration</span><output class="slider-val"></output></span>
@@ -1483,9 +1506,9 @@ footer#foot {
                 <span class="gb-tag">Culling</span>
               </div>
               <div class="info-list">
-                <div class="info-row"><span class="info-key">Loot ESP Distance</span><span class="info-val accent">Sync Max ESP (300m)</span></div>
-                <div class="info-row"><span class="info-key">Empty Containers</span><span class="info-val ok">Auto-Culled</span></div>
-                <div class="info-row"><span class="info-key">Keycard Doors</span><span class="info-val">Distance &amp; Lock Status</span></div>
+                <div class="info-row"><span class="info-key">Loot ESP Distance</span><span class="info-val accent" id="lootDistVal">300 m</span></div>
+                <div class="info-row"><span class="info-key">Container markers</span><span class="info-val ok">Nearest-first list</span></div>
+                <div class="info-row"><span class="info-key">Door markers</span><span class="info-val">State name &amp; distance</span></div>
               </div>
             </div>
           </div>
@@ -1552,9 +1575,9 @@ footer#foot {
                 <span class="gb-tag">Anchor</span>
               </div>
               <div class="info-list">
-                <div class="info-row"><span class="info-key">Screen Position</span><span class="info-val">Top Right (180px)</span></div>
-                <div class="info-row"><span class="info-key">Direction Tracking</span><span class="info-val ok">North Aligned</span></div>
-                <div class="info-row"><span class="info-key">Entity Sweep Rate</span><span class="info-val accent">60 Hz Sync</span></div>
+                <div class="info-row"><span class="info-key">Screen Position</span><span class="info-val">Top Left (over minimap)</span></div>
+                <div class="info-row"><span class="info-key">Direction Tracking</span><span class="info-val ok">Camera Relative</span></div>
+                <div class="info-row"><span class="info-key">Marker Source</span><span class="info-val accent">Per Snapshot</span></div>
               </div>
             </div>
           </div>
@@ -1580,8 +1603,16 @@ footer#foot {
               </div>
               <div class="gb-body">
                 <div class="swatch-row">
-                  <div class="swatch-info"><span class="item-label">Default marker</span><span class="swatch-hex">#56A8FF</span></div>
+                  <div class="swatch-info"><span class="item-label">Default marker (fallback)</span><span class="swatch-hex">#56A8FF</span></div>
                   <input type="color" value="#56a8ff" data-color="0" class="mini-swatch">
+                </div>
+                <div class="swatch-row">
+                  <div class="swatch-info"><span class="item-label">Bone skeleton</span><span class="swatch-hex">#56A8FF</span></div>
+                  <input type="color" value="#56a8ff" data-color="1" class="mini-swatch">
+                </div>
+                <div class="swatch-row">
+                  <div class="swatch-info"><span class="item-label">Head marker</span><span class="swatch-hex">#56A8FF</span></div>
+                  <input type="color" value="#56a8ff" data-color="2" class="mini-swatch">
                 </div>
                 <div class="swatch-row">
                   <div class="swatch-info"><span class="item-label">Downed player</span><span class="swatch-hex">#FFFFFF</span></div>
@@ -1701,6 +1732,10 @@ footer#foot {
                 <span class="gb-tag">Themes</span>
               </div>
               <div class="theme-grid">
+                <button type="button" class="theme-tile" data-accent="#4c8dff" data-bg="#0a0e16" data-active="true">
+                  <span class="theme-dot" style="background:#4c8dff;color:#4c8dff"></span>
+                  <span class="theme-name">RobRun Classic</span>
+                </button>
                 <button type="button" class="theme-tile" data-accent="#00f0ff" data-bg="#080a0f">
                   <span class="theme-dot" style="background:#00f0ff;color:#00f0ff"></span>
                   <span class="theme-name">Neon Cyan</span>
@@ -1743,16 +1778,16 @@ footer#foot {
               </div>
               <div class="gb-body">
                 <div class="swatch-row">
-                  <div class="swatch-info"><span class="item-label">Accent glow color</span><span class="swatch-hex" id="accentHex">#00F0FF</span></div>
-                  <input type="color" id="accentPicker" value="#00f0ff" class="mini-swatch">
+                  <div class="swatch-info"><span class="item-label">Accent glow color</span><span class="swatch-hex" id="accentHex">#4C8DFF</span></div>
+                  <input type="color" id="accentPicker" value="#4c8dff" class="mini-swatch">
                 </div>
                 <div class="swatch-row">
-                  <div class="swatch-info"><span class="item-label">Window background tint</span><span class="swatch-hex" id="bgHex">#080A0F</span></div>
-                  <input type="color" id="bgPicker" value="#080a0f" class="mini-swatch">
+                  <div class="swatch-info"><span class="item-label">Window background tint</span><span class="swatch-hex" id="bgHex">#0A0E16</span></div>
+                  <input type="color" id="bgPicker" value="#0a0e16" class="mini-swatch">
                 </div>
                 <label class="slider-row">
                   <span class="slider-top"><span class="item-label">Menu opacity</span><output class="slider-val"></output></span>
-                  <input type="range" min="20" max="100" step="1" value="90" data-key="ui_opacity" data-unit="%">
+                  <input type="range" min="20" max="100" step="1" value="82" data-key="ui_opacity" data-unit="%">
                 </label>
               </div>
             </div>
@@ -1766,10 +1801,10 @@ footer#foot {
                 <div class="item-row static" style="gap:5px;">
                   <span class="item-label">Zoom Scale</span>
                   <div class="scale-chips" id="scaleChips">
-                    <button type="button" class="scale-chip active" data-zoom="1">100%</button>
-                    <button type="button" class="scale-chip" data-zoom="0.9">90%</button>
-                    <button type="button" class="scale-chip" data-zoom="0.8">80%</button>
-                    <button type="button" class="scale-chip" data-zoom="1.1">110%</button>
+                    <button type="button" class="scale-chip" data-scale="100">100%</button>
+                    <button type="button" class="scale-chip" data-scale="90">90%</button>
+                    <button type="button" class="scale-chip" data-scale="80">80%</button>
+                    <button type="button" class="scale-chip" data-scale="110">110%</button>
                   </div>
                 </div>
                 <div class="info-row"><span class="info-key">DPI Awareness</span><span class="info-val ok">Per-Monitor V2</span></div>
@@ -1788,15 +1823,16 @@ footer#foot {
               <div class="gb-body">
                 <div class="item-row static">
                   <span class="item-label">Active Config File</span>
-                  <span style="font-family:monospace;font-size:10px;color:var(--accent);">RobRun.ini</span>
+                  <span class="cfg-path" id="cfgPath" title="RobRun.ini">RobRun.ini</span>
                 </div>
                 <div class="item-row static">
                   <span class="item-label">Auto-save on exit</span>
-                  <span class="info-val ok" style="font-size:8.5px;">ENABLED</span>
+                  <span class="info-val ok" style="font-size:11px;">ENABLED</span>
                 </div>
                 <div class="item-row static" style="gap:6px;padding:4px 9px;">
-                  <button type="button" class="head-btn primary" id="saveAlt" style="flex:1;height:24px;justify-content:center;">Save RobRun.ini</button>
-                  <button type="button" class="head-btn" id="loadAlt" style="flex:1;height:24px;justify-content:center;">Reload INI</button>
+                  <button type="button" class="head-btn primary" id="saveAlt" style="flex:1;height:24px;justify-content:center;">Save INI</button>
+                  <button type="button" class="head-btn" id="loadAlt" style="flex:1;height:24px;justify-content:center;">Reload</button>
+                  <button type="button" class="head-btn" id="resetAlt" style="flex:1.2;height:24px;justify-content:center;">Reset defaults</button>
                 </div>
               </div>
             </div>
@@ -1820,9 +1856,9 @@ footer#foot {
                 <span class="gb-tag">Diagnostics</span>
               </div>
               <div class="info-list">
-                <div class="info-row"><span class="info-key">DirectX 11 Hook</span><span class="info-val ok">Present Hook (144 FPS)</span></div>
-                <div class="info-row"><span class="info-key">WebView2 Engine</span><span class="info-val ok">Direct Composition</span></div>
-                <div class="info-row"><span class="info-key">Shared Memory Bridge</span><span class="info-val accent">Protocol v16 Active</span></div>
+                <div class="info-row"><span class="info-key">Graphics Backend</span><span class="info-val ok">Direct3D 11 + DirectComposition</span></div>
+                <div class="info-row"><span class="info-key">Settings UI</span><span class="info-val ok">Embedded WebView2</span></div>
+                <div class="info-row"><span class="info-key">Kernel Link</span><span class="info-val accent">RobRun Device Active</span></div>
               </div>
             </div>
           </div>
@@ -1841,7 +1877,7 @@ footer#foot {
     </div>
     <div class="foot-status">
       <span class="foot-dot"></span>
-      <span>DRIVER HOOK LOADED</span>
+      <span id="footStatus">KERNEL LINK ACTIVE</span>
     </div>
   </footer>
 
@@ -1921,6 +1957,29 @@ if ($("saveTop")) $("saveTop").addEventListener("click", () => send("act:save"))
 if ($("loadTop")) $("loadTop").addEventListener("click", () => send("act:load"));
 if ($("saveAlt")) $("saveAlt").addEventListener("click", () => send("act:save"));
 if ($("loadAlt")) $("loadAlt").addEventListener("click", () => send("act:load"));
+(function setupResetButton() {
+  const btn = $("resetAlt");
+  if (!btn) return;
+  let armed = false;
+  let timer = null;
+  const disarm = () => {
+    armed = false;
+    btn.textContent = "Reset defaults";
+    btn.classList.remove("danger");
+    if (timer) { clearTimeout(timer); timer = null; }
+  };
+  btn.addEventListener("click", () => {
+    if (!armed) {
+      armed = true;
+      btn.textContent = "Click again to confirm";
+      btn.classList.add("danger");
+      timer = setTimeout(disarm, 3500);
+      return;
+    }
+    disarm();
+    send("act:reset");
+  });
+})();
 
 /* Window Drag Handling */
 (function setupDragging() {
@@ -1966,10 +2025,27 @@ function paintRange(input) {
   const val = Number(input.value);
   const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
   input.style.setProperty("--pct", pct.toFixed(2) + "%");
+  if (input.dataset.key === "max_distance") updateDynamicInfo();
   const output = input.closest(".slider-row") && input.closest(".slider-row").querySelector("output");
   if (!output) return;
   const unit = input.dataset.unit || "";
   output.textContent = unit === " m" && val === 0 ? "Unlimited" : val + unit;
+}
+
+/* Live readouts that follow the current settings. */
+function updateDynamicInfo() {
+  const dist = document.querySelector('[data-key="max_distance"]');
+  const distOut = $("lootDistVal");
+  if (dist && distOut) {
+    const meters = Math.round(Number(dist.value));
+    distOut.textContent = meters <= 0 ? "Unlimited" : meters + " m";
+  }
+  const enabled = document.querySelector('[data-key="enabled"]');
+  const on = !enabled || enabled.checked;
+  const sys = $("sysStatus");
+  if (sys) sys.textContent = on ? "ACTIVE" : "PAUSED";
+  const foot = $("footStatus");
+  if (foot) foot.textContent = on ? "KERNEL LINK ACTIVE" : "OVERLAY PAUSED";
 }
 
 for (const input of controls) {
@@ -1977,11 +2053,13 @@ for (const input of controls) {
   const evt = input.type === "range" ? "input" : "change";
   input.addEventListener(evt, () => {
     if (input.type === "range") paintRange(input);
+    const key = input.dataset.key;
     const raw = input.type === "checkbox"
       ? (input.checked ? 1 : 0)
       : Math.round(Number(input.value) * Number(input.dataset.scale || 1));
-    send("set:" + input.dataset.key + ":" + raw);
-    if (input.dataset.key.startsWith("ui_")) syncThemeFromDom();
+    send("set:" + key + ":" + raw);
+    if (key === "ui_opacity") paintThemeDom();
+    if (key === "enabled") updateDynamicInfo();
   });
 }
 
@@ -2013,12 +2091,12 @@ function applyColorSlot(slot, hex) {
 }
 
 const colorSchemes = {
-  csCyber: { 0: "#00f0ff", 5: "#ff0055", 6: "#ffffff", 7: "#ffe600", 8: "#00ff66", 9: "#00f0ff", 14: "#00f0ff" },
-  csIce: { 0: "#38bdf8", 5: "#94a3b8", 6: "#f8fafc", 7: "#bae6fd", 8: "#e2e8f0", 9: "#0284c7", 14: "#38bdf8" },
-  csViper: { 0: "#ef4444", 5: "#f97316", 6: "#ffffff", 7: "#fca5a5", 8: "#fecdd3", 9: "#dc2626", 14: "#ef4444" },
-  csViolet: { 0: "#a855f7", 5: "#ec4899", 6: "#ffffff", 7: "#c084fc", 8: "#e9d5ff", 9: "#9333ea", 14: "#a855f7" },
-  csEmerald: { 0: "#10b981", 5: "#f59e0b", 6: "#ffffff", 7: "#34d399", 8: "#a7f3d0", 9: "#059669", 14: "#10b981" },
-  csClassic: { 0: "#56a8ff", 5: "#ffffff", 6: "#ffffff", 7: "#ffffff", 8: "#ffffff", 9: "#ffffff", 14: "#dcdcdc" }
+  csCyber: { 0: "#00f0ff", 1: "#00f0ff", 2: "#00f0ff", 5: "#ff0055", 6: "#ffffff", 7: "#ffe600", 8: "#00ff66", 9: "#00f0ff", 14: "#00f0ff" },
+  csIce: { 0: "#38bdf8", 1: "#38bdf8", 2: "#38bdf8", 5: "#94a3b8", 6: "#f8fafc", 7: "#bae6fd", 8: "#e2e8f0", 9: "#0284c7", 14: "#38bdf8" },
+  csViper: { 0: "#ef4444", 1: "#ef4444", 2: "#ef4444", 5: "#f97316", 6: "#ffffff", 7: "#fca5a5", 8: "#fecdd3", 9: "#dc2626", 14: "#ef4444" },
+  csViolet: { 0: "#a855f7", 1: "#a855f7", 2: "#a855f7", 5: "#ec4899", 6: "#ffffff", 7: "#c084fc", 8: "#e9d5ff", 9: "#9333ea", 14: "#a855f7" },
+  csEmerald: { 0: "#10b981", 1: "#10b981", 2: "#10b981", 5: "#f59e0b", 6: "#ffffff", 7: "#34d399", 8: "#a7f3d0", 9: "#059669", 14: "#10b981" },
+  csClassic: { 0: "#56a8ff", 1: "#56a8ff", 2: "#56a8ff", 5: "#ffffff", 6: "#ffffff", 7: "#ffffff", 8: "#ffffff", 9: "#ffffff", 14: "#dcdcdc" }
 };
 for (const id in colorSchemes) {
   const btn = $(id);
@@ -2071,7 +2149,7 @@ $("bind").addEventListener("click", () => {
 window.addEventListener("keydown", e => {
   if (!binding) return;
   e.preventDefault();
-  e.stopPropagation();
+  e.stopImmediatePropagation();
   let code = e.keyCode;
   if (code === 27) { binding = false; paintKey(); return; }
   aimKey = code;
@@ -2084,7 +2162,8 @@ window.addEventListener("mousedown", e => {
   if (!binding) return;
   if (e.target.closest("#bind")) return;
   e.preventDefault();
-  let code = e.button === 0 ? 1 : (e.button === 1 ? 4 : (e.button === 2 ? 2 : 0));
+  const buttonCodes = { 0: 1, 1: 4, 2: 2, 3: 5, 4: 6 };
+  let code = buttonCodes[e.button] || 0;
   if (code) {
     aimKey = code;
     binding = false;
@@ -2097,13 +2176,13 @@ window.addEventListener("mousedown", e => {
 /* Acrylic & Theme Sync */
 function hexToRgb(hex) {
   const m = (hex || "").replace("#", "").match(/../g);
-  if (!m || m.length < 3) return [0, 240, 255];
+  if (!m || m.length < 3) return [76, 141, 255];
   return [parseInt(m[0], 16), parseInt(m[1], 16), parseInt(m[2], 16)];
 }
 function rgbToInt(r, g, b) {
   return ((r & 0xff) << 16) | ((g & 0xff) << 8) | (b & 0xff);
 }
-function syncThemeFromDom() {
+function paintThemeDom() {
   const accent = $("accentPicker").value;
   const bg = $("bgPicker").value;
   const op = document.querySelector('[data-key="ui_opacity"]').value;
@@ -2117,34 +2196,57 @@ function syncThemeFromDom() {
   document.documentElement.style.setProperty("--ui-alpha", (op / 100).toFixed(2));
   $("accentHex").textContent = accent.toUpperCase();
   $("bgHex").textContent = bg.toUpperCase();
-
-  const [ar, ag, ab] = hexToRgb(accent);
+}
+function syncThemeFromDom() {
+  paintThemeDom();
+  const [ar, ag, ab] = hexToRgb($("accentPicker").value);
+  const [br, bgG, bb] = hexToRgb($("bgPicker").value);
   send("set:ui_accent:" + rgbToInt(ar, ag, ab));
   send("set:ui_bg:" + rgbToInt(br, bgG, bb));
 }
-$("accentPicker").addEventListener("input", syncThemeFromDom);
-$("bgPicker").addEventListener("input", syncThemeFromDom);
+function markActiveTheme(accent, bg) {
+  const match = String(accent || "").toLowerCase() + "|" + String(bg || "").toLowerCase();
+  all(".theme-tile").forEach(tile => {
+    if ((tile.dataset.accent + "|" + tile.dataset.bg).toLowerCase() === match)
+      tile.setAttribute("data-active", "true");
+    else
+      tile.removeAttribute("data-active");
+  });
+}
+$("accentPicker").addEventListener("input", () => {
+  syncThemeFromDom();
+  markActiveTheme($("accentPicker").value, $("bgPicker").value);
+});
+$("bgPicker").addEventListener("input", () => {
+  syncThemeFromDom();
+  markActiveTheme($("accentPicker").value, $("bgPicker").value);
+});
 
 /* Theme Preset Tiles */
 all(".theme-tile").forEach(tile => {
   tile.addEventListener("click", () => {
-    all(".theme-tile").forEach(t => t.removeAttribute("data-active"));
-    tile.setAttribute("data-active", "true");
     $("accentPicker").value = tile.dataset.accent;
     $("bgPicker").value = tile.dataset.bg;
     syncThemeFromDom();
+    markActiveTheme(tile.dataset.accent, tile.dataset.bg);
     toast("Theme preset applied");
   });
 });
 
-/* UI Scaling Chips */
+/* UI Scaling Chips (persisted as ui_scale) */
+function applyScale(scale) {
+  const value = Math.max(80, Math.min(120, Math.round(Number(scale) || 100)));
+  document.body.style.zoom = String(value / 100);
+  all("#scaleChips .scale-chip").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.scale) === value);
+  });
+}
 all("#scaleChips .scale-chip").forEach(btn => {
   btn.addEventListener("click", () => {
-    all("#scaleChips .scale-chip").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    const zoom = btn.dataset.zoom;
-    document.body.style.zoom = zoom;
-    toast("UI zoom set to " + Math.round(Number(zoom) * 100) + "%");
+    const scale = Number(btn.dataset.scale);
+    applyScale(scale);
+    send("set:ui_scale:" + scale);
+    toast("UI zoom set to " + scale + "%");
   });
 });
 
@@ -2200,6 +2302,7 @@ function closeSearch() {
 if (searchBtn) searchBtn.addEventListener("click", openSearch);
 
 window.addEventListener("keydown", e => {
+  if (binding) return;
   if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
     e.preventDefault();
     if (palette.classList.contains("open")) closeSearch();
@@ -2264,7 +2367,15 @@ function applyState(config) {
     const hex = "#" + ("000000" + (config.ui_bg & 0xffffff).toString(16)).slice(-6);
     $("bgPicker").value = hex;
   }
-  syncThemeFromDom();
+  if (typeof config.ui_scale === "number") applyScale(config.ui_scale);
+  if (typeof config.config_path === "string" && $("cfgPath")) {
+    const full = config.config_path;
+    $("cfgPath").textContent = full.replace(/^.*\\AppData\\Roaming\\/i, "%APPDATA%\\");
+    $("cfgPath").title = full;
+  }
+  paintThemeDom();
+  markActiveTheme($("accentPicker").value, $("bgPicker").value);
+  updateDynamicInfo();
 }
 
 window.addEventListener("message", e => {

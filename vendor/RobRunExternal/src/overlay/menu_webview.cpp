@@ -136,11 +136,21 @@ static HRESULT navigate_menu(ICoreWebView2* webview) {
     int size = (int)SizeofResource(module, resource);
     if (!bytes || size <= 0) return E_FAIL;
 
-    int count = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, bytes, size, NULL, 0);
+    /* The embedded page is stored XOR-obfuscated in the resource section so
+     * the menu markup is not readable with a plain strings dump. Keep the key
+     * in sync with $menuKey in build.ps1. */
+    static const char menu_key[] = "RobRunMenu!2026#v19";
+    const size_t key_length = sizeof(menu_key) - 1;
+    std::string decoded((const char*)bytes, (size_t)size);
+    for (int i = 0; i < size; ++i)
+        decoded[(size_t)i] = (char)((unsigned char)decoded[(size_t)i] ^
+                                    (unsigned char)menu_key[(size_t)i % key_length]);
+
+    int count = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, decoded.data(), size, NULL, 0);
     if (!count) return E_FAIL;
 
     std::wstring html((size_t)count, L'\0');
-    if (!MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, bytes, size,
+    if (!MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, decoded.data(), size,
                              &html[0], count))
         return E_FAIL;
     return webview->NavigateToString(html.c_str());
@@ -150,6 +160,28 @@ static void json_int(std::string& json, const char* key, int value, bool first =
     char buffer[96];
     snprintf(buffer, sizeof(buffer), "%s\"%s\":%d", first ? "" : ",", key, value);
     json += buffer;
+}
+
+static void json_string(std::string& json, const char* key, const std::string& value) {
+    json += ",";
+    json += '"';
+    json += key;
+    json += "\":\"";
+    for (unsigned char c : value) {
+        if (c == '"' || c == '\\') {
+            json += '\\';
+            json += (char)c;
+        } else if (c == '\n') {
+            json += "\\n";
+        } else if (c < 0x20) {
+            char escape[8];
+            snprintf(escape, sizeof(escape), "\\u%04x", (unsigned)c);
+            json += escape;
+        } else {
+            json += (char)c;
+        }
+    }
+    json += '"';
 }
 
 static std::string build_state_json(BR_Config* config) {
@@ -168,7 +200,12 @@ static std::string build_state_json(BR_Config* config) {
                  (unsigned)config->color[i].rgb[2]);
         json += rgb;
     }
-    json += "}}";
+    json += "}";
+    char config_path[MAX_PATH * 4];
+    config_path[0] = 0;
+    if (br_config_file_path(config_path, sizeof(config_path)))
+        json_string(json, "config_path", config_path);
+    json += "}";
     return json;
 }
 
@@ -235,13 +272,22 @@ static HRESULT STDMETHODCALLTYPE message_received(
             wv_send(br_config_save() ? "toast:Settings saved"
                                      : "toast:Could not save RobRun.ini");
         } else if (body == "load") {
-            if (br_config_load()) {
+            if (!br_config_has_file()) {
+                wv_send("toast:No RobRun.ini yet - press Save to create one");
+            } else if (br_config_load()) {
                 update_acrylic();
                 wv_send("state:" + build_state_json(config));
                 wv_send("toast:Settings loaded");
             } else {
                 wv_send("toast:Could not load RobRun.ini");
             }
+        } else if (body == "reset") {
+            br_config_reset();
+            int saved = br_config_save();
+            update_acrylic();
+            wv_send("state:" + build_state_json(config));
+            wv_send(saved ? "toast:Settings reset to defaults"
+                          : "toast:Defaults restored (could not write RobRun.ini)");
         }
     } else if (command == "drag") {
         int sx = 0, sy = 0, dx = 0, dy = 0;
@@ -447,6 +493,8 @@ static DWORD WINAPI menu_thread(LPVOID unused) {
     window_class.hInstance = GetModuleHandleW(NULL);
     window_class.lpszClassName = L"RobRunMenuWindow";
     window_class.hCursor = LoadCursorW(NULL, (LPCWSTR)IDC_ARROW);
+    window_class.hIcon = LoadIconW(window_class.hInstance, MAKEINTRESOURCEW(IDI_APP_ICON));
+    window_class.hIconSm = window_class.hIcon;
     RegisterClassExW(&window_class);
 
     HMODULE user32 = GetModuleHandleW(L"user32.dll");

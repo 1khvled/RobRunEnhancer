@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog — RobRun Enhancer</title>
+  <meta name="description" content="RobRun Enhancer release notes: automatic aim assist, triggerbot, stale-lock recovery and build 27672270 support.">
+  <meta name="theme-color" content="#07070f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RobRun Enhancer">
+  <meta property="og:title" content="Changelog — RobRun Enhancer">
+  <meta property="og:description" content="RobRun Enhancer release notes: automatic aim assist, triggerbot, stale-lock recovery and build 27672270 support.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="changelog.html" aria-current="page">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="setup.html">Setup guide</a>
+      <a class="btn btn-primary btn-sm" href="pricing.html">Get access</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav" data-nav-toggle>
+        <svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav" id="mobileNav" data-mobile-nav hidden>
+  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="changelog.html" aria-current="page">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+  <a class="btn btn-primary btn-block" href="pricing.html">Get access</a>
+</div>
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Changelog</span>
+    <h1>Always <span class="grad-text">improving.</span></h1>
+    <p>Release notes for RobRun Enhancer. Every build is matched to a ROB RUN game build — always make sure yours matches before playing.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="timeline">
+      <article class="release current" data-reveal>
+        <div class="release-head">
+          <h3>v1.2.0</h3>
+          <span class="release-tag ok">Current stable</span>
+          <span class="release-date">26 December 2026 · build 27672270</span>
+        </div>
+        <ul>
+          <li><strong>New: Triggerbot (auto fire).</strong> Optional companion to aim assist that only clicks once the crosshair settles on the target joint with clear line of sight, releases on target loss or focus loss, and never interferes while you hold the left mouse button.</li>
+          <li><strong>Improved: stale-lock recovery.</strong> If the locked target disappears from the snapshot mid-fight, aim assist now drops the lock immediately and picks the next valid target instead of pulling toward the old position.</li>
+          <li><strong>New: one-click release bundle.</strong> The download archive now ships everything needed to play — overlay, kernel driver, mapper, WebView2 loader and launch scripts — with no developer tools required.</li>
+          <li><strong>Menu:</strong> added the Triggerbot switch to Targeting; every preference still saves automatically.</li>
+          <li><strong>Docs:</strong> refreshed setup, troubleshooting and recommended settings.</li>
+        </ul>
+      </article>
+
+      <article class="release" data-reveal>
+        <div class="release-head">
+          <h3>v1.1.0</h3>
+          <span class="release-tag">Previous</span>
+          <span class="release-date">26 December 2026 · build 27672270</span>
+        </div>
+        <ul>
+          <li><strong>New: fully automatic aim mode.</strong> Aim assist can now stay armed with no key held whenever ROB RUN is focused.</li>
+          <li><strong>Improved: aim feel.</strong> Reworked response ramp, 0.25 px dead-zone and a per-step speed cap that scales with your calibration setting.</li>
+          <li><strong>New: visibility filter.</strong> Tri-state line-of-sight check prefers targets you can see, with a safe geometry-only fallback while LOS data warms up.</li>
+          <li><strong>Improved: world discovery.</strong> Three-pass sweep with a persisted hint re-attaches automatically after scene and lobby changes.</li>
+          <li><strong>Cleaner default profile:</strong> players-only boxes, names and distance out of the box, with aim assist ready to switch on.</li>
+          <li><strong>Research:</strong> documented that the roulette mini-game is server-authoritative and cannot be predicted client-side.</li>
+        </ul>
+      </article>
+
+      <article class="release" data-reveal>
+        <div class="release-head">
+          <h3>v1.0.0</h3>
+          <span class="release-tag">Initial release</span>
+          <span class="release-date">25 December 2026 · build 27650318</span>
+        </div>
+        <ul>
+          <li>First working external stack for ROB RUN: kernel memory reader, D3D11 overlay, WebView2 glass menu and full ESP suite with radar and aim assist.</li>
+          <li>Loot, containers, doors, dropped loot and vehicle intel with rarity filters.</li>
+          <li>Persistent settings stored in <code>%APPDATA%\RobRun\RobRun.ini</code>.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="callout warn" style="max-width:860px;margin:30px auto 0">
+      <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9.5v4.5M12 17.2v.3"/></svg>
+      <div><strong>Game updates</strong>ROB RUN patches can move memory offsets at any time. Only the game build listed on each release is supported — if your game has updated beyond it, wait for a matching release rather than forcing the overlay.</div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <span class="eyebrow" style="justify-content:center">Ready when you are</span>
+      <h2>Stop guessing. Start seeing.</h2>
+      <p>Get full access, run the one-click launcher and drop into your next ROB RUN match with a full view of the lobby.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
+        <a class="btn btn-ghost btn-lg" href="setup.html">Read the setup guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
+        <p>External ESP and aim-assist overlay for ROB RUN. Built by players, for players who want every fight on their terms.</p>
+        <div class="btn-row">
+          <a class="btn btn-ghost btn-sm" href="#" data-link="discord" hidden>Join Discord</a>
+          <a class="btn btn-ghost btn-sm" href="#" data-link="email" hidden>Email support</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="setup.html">Setup guide</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="faq.html#requirements">Requirements</a></li>
+          <li><a href="setup.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="checkout.html?plan=full">Checkout</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="terms.html">Terms of service</a></li>
+          <li><a href="refunds.html">Refund policy</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> RobRun Enhancer. All rights reserved.</p>
+      <p>Current supported game build: <strong>27672270</strong></p>
+    </div>
+    <p class="footer-disclaimer">RobRun Enhancer is an independent third-party project and is not affiliated with, endorsed by or associated with ROB RUN, its developers or Valve Corporation / Steam. Use of third-party software in multiplayer games carries risk; see the <a href="terms.html">Terms of service</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

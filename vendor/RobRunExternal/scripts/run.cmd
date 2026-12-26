@@ -1,8 +1,4 @@
 @echo off
-setlocal
-cd /d "%~dp0"
-if not exist "RobRun.exe" (
-    echo RobRun.exe is missing.
-    exit /b 1
-)
-start "" "RobRun.exe"
+rem Kept for shortcuts and scripts from older versions: starts the one-click launcher.
+call "%~dp0RobRunEnhancer.cmd" %*
+exit /b %errorlevel%

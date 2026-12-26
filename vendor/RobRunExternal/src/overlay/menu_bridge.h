@@ -7,12 +7,14 @@
 #ifndef MENU_BRIDGE_H
 #define MENU_BRIDGE_H
 
+#include <stddef.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 #define BR_MAGIC 0x57444D31u
-#define BR_VERSION 17u
+#define BR_VERSION 19u
 #define BR_COLOR_COUNT 15
 
 /* Shared schema for the WebView, defaults and on-disk settings.
@@ -37,6 +39,7 @@ extern "C" {
     X(radar_range, 150, 25, 500) \
     X(aa_on, 0, 0, 1) \
     X(aa_auto, 1, 0, 1) \
+    X(aa_trigger, 0, 0, 1) \
     X(aa_show_fov, 1, 0, 1) \
     X(aa_fov_px, 300, 30, 600) \
     X(aa_key, 0x12, 1, 254) \
@@ -69,7 +72,8 @@ extern "C" {
     X(show_vehicle_occupants, 0, 0, 1) \
     X(ui_accent, 5017087, 0, 16777215) \
     X(ui_bg, 658966, 0, 16777215) \
-    X(ui_opacity, 82, 20, 100)
+    X(ui_opacity, 82, 20, 100) \
+    X(ui_scale, 100, 80, 120)
 
 typedef struct BR_Config {
     unsigned int magic, version;
@@ -98,6 +102,9 @@ BR_Config* br_get(void);
 int br_config_set(BR_Config* config, const char* key, int value);
 int br_config_save(void);
 int br_config_load(void);
+void br_config_reset(void);
+int br_config_has_file(void);
+int br_config_file_path(char* out, size_t capacity);
 
 int br_start_menu(void);
 void br_stop_menu(void);

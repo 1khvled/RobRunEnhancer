@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup guide — RobRun Enhancer</title>
+  <meta name="description" content="How to install RobRun Enhancer for ROB RUN build 27672270: one-click installer and launcher, requirements, controls, recommended settings and troubleshooting.">
+  <meta name="theme-color" content="#07070f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RobRun Enhancer">
+  <meta property="og:title" content="Setup guide — RobRun Enhancer">
+  <meta property="og:description" content="How to install RobRun Enhancer for ROB RUN build 27672270: one-click installer and launcher, requirements, controls, recommended settings and troubleshooting.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html" aria-current="page">Setup</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="setup.html">Setup guide</a>
+      <a class="btn btn-primary btn-sm" href="pricing.html">Get access</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav" data-nav-toggle>
+        <svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav" id="mobileNav" data-mobile-nav hidden>
+  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html" aria-current="page">Setup</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+  <a class="btn btn-primary btn-block" href="pricing.html">Get access</a>
+</div>
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Setup guide</span>
+    <h1>From download to <span class="grad-text">first lock.</span></h1>
+    <p>Everything you need to get RobRun Enhancer running on ROB RUN. One double-click, one Windows admin prompt, no reboot and no game files touched.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
+      <a class="btn btn-ghost btn-lg" href="#troubleshooting">Troubleshooting <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container docs-grid">
+    <div class="docs-body">
+      <h2 id="requirements">Requirements</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Windows 10 or 11, 64-bit.</strong> Both current Windows 10 and Windows 11 releases are supported.</li>
+          <li><strong>Administrator approval once</strong> for the launcher, which maps the driver for you. Game and overlay run in the same user session.</li>
+          <li><strong>WebView2 Runtime.</strong> Preinstalled on Windows 11 and current Windows 10; the installer is a free download from Microsoft if it is missing.</li>
+          <li><strong>ROB RUN on Steam</strong> (appid 4262460), game build <strong>27672270</strong>.</li>
+          <li><strong>No developer tools required.</strong> The release zip already contains the overlay, kernel driver, mapper and WebView2 loader.</li>
+        </ul>
+      </div>
+
+      <h2 id="steps">Setup in three steps</h2>
+      <ol class="steps-list">
+        <li><strong>Download and extract</strong>Unzip the release archive into its own folder anywhere on your PC. Keep all the files together — avoid running from inside the zip.</li>
+        <li><strong>Install or run portable</strong>Double-click <code>Install.cmd</code> for the full setup: it copies RobRun Enhancer to <code>%LOCALAPPDATA%\Programs\RobRunEnhancer</code>, adds Desktop and Start Menu shortcuts, registers an uninstaller in Windows Settings and launches the game. Prefer a portable folder? Skip this and run <code>RobRunEnhancer.cmd</code> directly.</li>
+        <li><strong>Let the launcher do the rest</strong><code>RobRunEnhancer.cmd</code> asks for administrator approval once, maps <code>RobRun.sys</code> automatically, starts ROB RUN through Steam if it is not already open and starts the overlay. Press <span class="kbd">F1</span> for the glass menu, <span class="kbd">Insert</span> to pause/resume and <span class="kbd">End</span> to save and exit.</li>
+      </ol>
+      <div class="callout">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9.5v4.5M12 17.2v.3"/></svg>
+        <div><strong>Windows may warn about the driver</strong>The driver and mapper are unsigned, so SmartScreen or your antivirus may flag them. Only run files from the official release archive you downloaded from this store. If mapping fails, see <a href="#troubleshooting">Troubleshooting</a> below.</div>
+      </div>
+      <div class="callout">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <div><strong>Manual fallback</strong>Prefer the individual steps? Run <code>map-driver.cmd</code> as administrator once, start ROB RUN through Steam, then run <code>run.cmd</code>. Both scripts are still included in the release folder and do the same driver check and overlay start.</div>
+      </div>
+
+      <h2 id="controls">Controls</h2>
+      <div class="table-wrap">
+        <table class="compare" style="min-width:480px">
+          <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="kbd">F1</span></th><td>Open or close the settings menu</td></tr>
+            <tr><th scope="row"><span class="kbd">Insert</span></th><td>Toggle the entire overlay on or off</td></tr>
+            <tr><th scope="row"><span class="kbd">End</span></th><td>Save settings and exit the overlay</td></tr>
+            <tr><th scope="row"><span class="kbd">Ctrl</span> + <span class="kbd">F1</span> / <span class="kbd">Insert</span> / <span class="kbd">End</span></th><td>Backup hotkeys when another application captures the plain key</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>All settings save automatically to <code>%APPDATA%\RobRun\RobRun.ini</code>. If a <code>RobRun.ini</code> sits beside <code>RobRun.exe</code>, that portable file takes priority.</p>
+
+      <h2 id="config">Recommended settings</h2>
+      <div class="table-wrap">
+        <table class="compare" style="min-width:560px">
+          <thead><tr><th scope="col">Setting</th><th scope="col">Recommended</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Aim assist active</th><td><strong>On</strong></td><td>Master switch for all targeting and triggerbot behaviour</td></tr>
+            <tr><th scope="row">Always active (no key hold)</th><td><strong>On</strong></td><td>Arms aim whenever ROB RUN is focused — no key to hold</td></tr>
+            <tr><th scope="row">Visible only (LOS check)</th><td><strong>On</strong></td><td>Prefers targets with a clear line of sight and ignores shots through walls</td></tr>
+            <tr><th scope="row">Target joint group</th><td><strong>Head</strong></td><td>Start here, then try Neck &amp; shoulders or Chest &amp; spine</td></tr>
+            <tr><th scope="row">FOV radius</th><td><strong>250–300 px</strong></td><td>Wide enough to acquire quickly without snapping across the screen</td></tr>
+            <tr><th scope="row">Smoothing</th><td><strong>2</strong></td><td>Low smoothing gives a fast pull; raise it if you want a softer feel</td></tr>
+            <tr><th scope="row">Calibration</th><td><strong>100</strong></td><td>Scales mouse step to your in-game sensitivity — adjust up or down until it settles without drifting past the target</td></tr>
+            <tr><th scope="row">Triggerbot (auto fire)</th><td><strong>Off at first</strong></td><td>Enable once you are happy with the aim feel; it fires real shots</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>To use a hold key instead of automatic mode, turn <em>Always active</em> off and click the key pill next to <em>Aim assist active</em> to bind your own key (Alt by default).</p>
+
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <div class="faq">
+        <details open>
+          <summary>Driver mapping failed</summary>
+          <div class="faq-body"><p>Approve the administrator prompt from <code>RobRunEnhancer.cmd</code> and make sure <code>RobRun.sys</code>, <code>RobRunMapper.exe</code> and <code>RobRun.exe</code> are all in the same folder. If automatic mapping still fails, run <code>map-driver.cmd</code> as administrator to see the mapper output. Temporarily allow the folder in your antivirus if it quarantines the mapper, close other overlays that use kernel drivers, then reboot and try again.</p></div>
+        </details>
+        <details>
+          <summary>The menu is blank, white or does not open</summary>
+          <div class="faq-body"><p>Install or repair the Microsoft Edge WebView2 Runtime, then restart the overlay. If the window does not appear at all, press <span class="kbd">F1</span> and check that another background app is not already using that key.</p></div>
+        </details>
+        <details>
+          <summary>No ESP boxes are drawn</summary>
+          <div class="faq-body"><p>Press <span class="kbd">Insert</span> to make sure the overlay is enabled. Confirm ROB RUN is running the supported build (27672270) and that you are fully loaded into a match or lobby. Try opening and closing the menu (<span class="kbd">F1</span>) once to refresh the view, or restart the overlay after the game is already in the lobby.</p></div>
+        </details>
+        <details>
+          <summary>Aim assist is enabled but the mouse does not move</summary>
+          <div class="faq-body"><p>Aim assist only acts while ROB RUN is the focused foreground window and the menu is closed. Bind a target in range inside your FOV circle, make sure a target joint group is selected, and verify <em>Aim assist active</em> is switched on. If you disabled <em>Always active</em>, hold your bound key. Also check that <em>Target clan members</em> / <em>Target police coworkers</em> are not filtering out the only players nearby.</p></div>
+        </details>
+        <details>
+          <summary>The game updated and the overlay stopped tracking</summary>
+          <div class="faq-body"><p>Game updates move memory offsets. Do not use the overlay on an unsupported build — check the <a href="changelog.html">changelog</a> for the current supported build number and download the matching release once it is available.</p></div>
+        </details>
+        <details>
+          <summary>My settings were reset</summary>
+          <div class="faq-body"><p>Close the overlay with <span class="kbd">End</span> or the Save button so settings are written to <code>%APPDATA%\RobRun\RobRun.ini</code>. If you run from a read-only folder or a synced drive, move the release to a normal local directory.</p></div>
+        </details>
+        <details>
+          <summary>How do I remove everything?</summary>
+          <div class="faq-body"><p>Run <code>Uninstall.cmd</code> from the Start Menu folder or Windows Settings → Installed apps → RobRun Enhancer. It stops the overlay and removes the shortcuts, install folder and uninstall entry; answer <code>y</code> at the prompt to delete <code>%APPDATA%\RobRun</code> as well. If you ran the launcher from a portable folder, simply delete that folder. The driver is only mapped for the current Windows session and disappears after a reboot.</p></div>
+        </details>
+      </div>
+
+      <h2 id="faq-link">Still stuck?</h2>
+      <p>Read the full <a href="faq.html">FAQ</a> for buying and technical questions, or reach out through the support links in the footer once they are live.</p>
+    </div>
+
+    <aside class="docs-aside">
+      <div class="panel-mock">
+        <div class="panel-mock-head" style="margin-bottom:10px;padding-bottom:12px">
+          <span class="panel-mock-title">On this page</span>
+        </div>
+        <ul class="toc">
+          <li><a href="#requirements">Requirements</a></li>
+          <li><a href="#steps">Setup in three steps</a></li>
+          <li><a href="#controls">Controls</a></li>
+          <li><a href="#config">Recommended settings</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+        </ul>
+      </div>
+      <div class="panel-mock">
+        <div class="panel-mock-head" style="margin-bottom:10px;padding-bottom:12px">
+          <span class="panel-mock-title">At a glance</span>
+        </div>
+        <div class="mock-row"><span>Game build</span><span><b>27672270</b></span></div>
+        <div class="mock-row"><span>OS</span><span><b>Windows 10/11 x64</b></span></div>
+        <div class="mock-row"><span>Driver mapping</span><span><b>Once</b></span></div>
+        <div class="mock-row"><span>Game files touched</span><span><b>None</b></span></div>
+        <div class="btn-row" style="margin-top:14px">
+          <a class="btn btn-primary btn-sm btn-block" href="pricing.html">Get access</a>
+        </div>
+      </div>
+      <div class="panel-mock">
+        <div class="panel-mock-head" style="margin-bottom:10px;padding-bottom:12px">
+          <span class="panel-mock-title">Need help?</span>
+        </div>
+        <p style="color:var(--muted);font-size:0.94rem;margin:0 0 12px">Support links appear here once configured.</p>
+        <div class="btn-row" style="flex-direction:column;align-items:stretch;gap:8px">
+          <a class="btn btn-ghost btn-sm btn-block" href="#" data-link="discord" hidden>Join Discord</a>
+          <a class="btn btn-ghost btn-sm btn-block" href="#" data-link="email" hidden>Email support</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <span class="eyebrow" style="justify-content:center">Ready when you are</span>
+      <h2>Stop guessing. Start seeing.</h2>
+      <p>Get full access, run the one-click launcher and drop into your next ROB RUN match with a full view of the lobby.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
+        <a class="btn btn-ghost btn-lg" href="setup.html">Read the setup guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
+        <p>External ESP and aim-assist overlay for ROB RUN. Built by players, for players who want every fight on their terms.</p>
+        <div class="btn-row">
+          <a class="btn btn-ghost btn-sm" href="#" data-link="discord" hidden>Join Discord</a>
+          <a class="btn btn-ghost btn-sm" href="#" data-link="email" hidden>Email support</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="setup.html">Setup guide</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="faq.html#requirements">Requirements</a></li>
+          <li><a href="setup.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="checkout.html?plan=full">Checkout</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="terms.html">Terms of service</a></li>
+          <li><a href="refunds.html">Refund policy</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> RobRun Enhancer. All rights reserved.</p>
+      <p>Current supported game build: <strong>27672270</strong></p>
+    </div>
+    <p class="footer-disclaimer">RobRun Enhancer is an independent third-party project and is not affiliated with, endorsed by or associated with ROB RUN, its developers or Valve Corporation / Steam. Use of third-party software in multiplayer games carries risk; see the <a href="terms.html">Terms of service</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
