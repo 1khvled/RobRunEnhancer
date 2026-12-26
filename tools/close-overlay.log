@@ -1,12 +1,12 @@
 ﻿**********************
 Début de la transcription Windows PowerShell
-Heure de début : 20261225011819
+Heure de début : 20261226042435
 Nom d'utilisateur : DESKTOP-077M7MR\Abdelli
 Utilisateur runAs :  DESKTOP-077M7MR\Abdelli
 Nom de la configuration : 
 Ordinateur : DESKTOP-077M7MR (Microsoft Windows NT 10.0.26200.0)
 Application hôte : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\Abdelli\Projects\RobRunEnhancer\tools\close-overlay.ps1
-ID de processus : 2740
+ID de processus : 8620
 PSVersion: 5.1.26100.10248
 PSEdition: Desktop
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
@@ -16,43 +16,44 @@ WSManStackVersion: 3.0
 PSRemotingProtocolVersion: 2.3
 SerializationVersion: 1.1.0.1
 **********************
-overlay pid=12780 start=01:08:32
-posted WM_CLOSE to 2 windows
-overlay 12780 exited gracefully
+overlay pid=4940 start=04:23:18
+posted WM_CLOSE to 5 windows
+overlay 4940 exited gracefully
 remaining RobRun procs:
-=== INI saved [1170 bytes] ===
+=== INI saved [1184 bytes] ===
 # RobRun settings
 enabled=1
 show_box=1
-show_skeleton=1
+show_skeleton=0
 show_name=1
-show_armor=1
+show_armor=0
 show_distance=1
-show_weapon=1
-show_head=1
+show_weapon=0
+show_head=0
 show_self=0
-show_clan=1
-show_police=1
+show_clan=0
+show_police=0
 cham_on=0
 max_distance=30000
 skel_distance=15000
 line_w=1
-radar_on=1
+radar_on=0
 radar_range=455
 aa_on=1
-aa_show_fov=1
-aa_fov_px=150
+aa_auto=1
+aa_show_fov=0
+aa_fov_px=300
 aa_key=18
-aa_smooth=5
+aa_smooth=1
 aa_aim_cal=100
 aa_dist=0
 aa_target_clan=1
 aa_target_police=1
 aa_bone=0
 aa_los_on=1
-aa_closest_first=1
-show_loot=1
-show_loot_nodes=1
+aa_closest_first=0
+show_loot=0
+show_loot_nodes=0
 loot_tier_none=1
 loot_tier_common=1
 loot_tier_uncommon=1
@@ -61,18 +62,18 @@ loot_tier_epic=1
 loot_tier_legendary=1
 loot_tier_exotic=1
 vehicle_chams=0
-show_containers=1
-show_doors=1
-show_dropped_loot=1
-show_vehicle_loot=1
-radar_world=1
+show_containers=0
+show_doors=0
+show_dropped_loot=0
+show_vehicle_loot=0
+radar_world=0
 show_crouch=0
 show_health=0
 show_vehicle_markers=0
 show_vehicle_occupants=0
-ui_accent=5017087
-ui_bg=658966
-ui_opacity=82
+ui_accent=16096779
+ui_bg=1314566
+ui_opacity=100
 color0=86,168,255,0
 color1=255,86,86,0
 color2=120,255,140,0
@@ -90,5 +91,5 @@ color13=139,92,246,0
 color14=220,220,220,0
 **********************
 Fin de la transcription Windows PowerShell
-Heure de fin : 20261225011830
+Heure de fin : 20261226042436
 **********************

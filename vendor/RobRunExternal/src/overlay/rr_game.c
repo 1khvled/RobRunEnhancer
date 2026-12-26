@@ -345,9 +345,9 @@ static int camera_basis_from_rot(const RR_Q4* q, RR_V3* fwd, RR_V3* right, RR_V3
     return 1;
 }
 
-/* Read the live camera pose. Orientation (+0x60) is the source of truth for
- * the view basis; the vector fields at 0x24..0x54 changed meaning in this
- * build. They remain a fallback only if the quaternion is unreadable. */
+/* Read the live camera pose. Orientation (+0x20) is the source of truth for
+ * the view basis; the stored vector fields at 0x40/0x58/0x64 remain a
+ * fallback only if the quaternion is unreadable. */
 static int camera_read_model(uint64_t c, RR_CAMERA* rc) {
     memset(rc, 0, sizeof(*rc));
     if (!rr_read(c + RR_OFF_CAM_POS, &rc->pos, sizeof(RR_V3))) return 0;
@@ -852,14 +852,14 @@ static uint64_t find_camera_scan(void);
 
 /* IL2CPP class structs live in a single large metadata registration region.
  * For a given GameAssembly build the offset of each class inside that region
- * is deterministic, so locate the region once by probing the known "sqq"
+ * is deterministic, so locate the region once by probing the known "ilb"
  * (BattleCharacterModel) slot and validate every class name before use. This
  * avoids the multi-gigabyte heap string scans that take minutes once a match
  * has filled the Unity heap. Falls back to the heap scans if the build layout
  * does not match. */
-#define RR_CLS_OFF_CHAR   0x02cba5d0ULL
-#define RR_CLS_OFF_CAMERA 0x0288fc20ULL
-#define RR_CLS_OFF_WORLD  0x02c58fb0ULL
+#define RR_CLS_OFF_CHAR   0x02cca7a0ULL
+#define RR_CLS_OFF_CAMERA 0x028a0910ULL
+#define RR_CLS_OFF_WORLD  0x02c69190ULL
 
 static uint64_t fast_class_base(void) {
     static uint64_t cached_base;
@@ -3289,25 +3289,15 @@ static int read_camera(RR_CAMERA* cam) {
                 static uint64_t last_diag_cam;
                 if (last_diag_cam != g_cam_obj) {
                     last_diag_cam = g_cam_obj;
-                    RR_V3 v24, v30, v3c, v48, v54; RR_Q4 q14; float dist = 0;
-                    memset(&v24, 0, sizeof(v24)); memset(&v30, 0, sizeof(v30));
-                    memset(&v3c, 0, sizeof(v3c)); memset(&v48, 0, sizeof(v48));
-                    memset(&v54, 0, sizeof(v54)); memset(&q14, 0, sizeof(q14));
-                    rr_read(g_cam_obj + 0x10, &dist, 4);
-                    rr_read(g_cam_obj + 0x14, &q14, sizeof(q14));
-                    rr_read(g_cam_obj + 0x24, &v24, sizeof(v24));
-                    rr_read(g_cam_obj + 0x30, &v30, sizeof(v30));
-                    rr_read(g_cam_obj + 0x3c, &v3c, sizeof(v3c));
-                    rr_read(g_cam_obj + 0x48, &v48, sizeof(v48));
-                    rr_read(g_cam_obj + 0x54, &v54, sizeof(v54));
-                    gdiag("CAM t=%lu m=%llx pos=%.3f,%.3f,%.3f rot=%.4f,%.4f,%.4f,%.4f q14=%.4f,%.4f,%.4f,%.4f dist=%.2f v24=%.3f,%.3f,%.3f v30=%.3f,%.3f,%.3f v3c=%.3f,%.3f,%.3f v48=%.3f,%.3f,%.3f v54=%.3f,%.3f,%.3f fwd=%.3f,%.3f,%.3f right=%.3f,%.3f,%.3f up=%.3f,%.3f,%.3f",
+                    RR_Q4 look; float dist = 0;
+                    memset(&look, 0, sizeof(look));
+                    rr_read(g_cam_obj + RR_OFF_CAM_LOOK_ROT, &look, sizeof(look));
+                    rr_read(g_cam_obj + RR_OFF_CAM_DIST, &dist, 4);
+                    gdiag("CAM t=%lu m=%llx pos=%.3f,%.3f,%.3f rot=%.4f,%.4f,%.4f,%.4f look=%.4f,%.4f,%.4f,%.4f dist=%.2f fwd=%.3f,%.3f,%.3f right=%.3f,%.3f,%.3f up=%.3f,%.3f,%.3f",
                           (unsigned long)GetTickCount(), (unsigned long long)g_cam_obj,
                           rc.pos.x, rc.pos.y, rc.pos.z,
                           rc.rot.x, rc.rot.y, rc.rot.z, rc.rot.w,
-                          q14.x, q14.y, q14.z, q14.w, dist,
-                          v24.x, v24.y, v24.z, v30.x, v30.y, v30.z,
-                          v3c.x, v3c.y, v3c.z, v48.x, v48.y, v48.z,
-                          v54.x, v54.y, v54.z,
+                          look.x, look.y, look.z, look.w, dist,
                           rc.fwd.x, rc.fwd.y, rc.fwd.z,
                           rc.right.x, rc.right.y, rc.right.z,
                           rc.up.x, rc.up.y, rc.up.z);
@@ -3321,7 +3311,7 @@ static int read_camera(RR_CAMERA* cam) {
                 uint64_t brain = rr_u64(aim+RR_OFF_AIM_BRAIN);
                 float fov = 0; RR_V3 raw;
                 if (PL(brain) && class_named(rr_u64(brain),"CinemachineBrain") &&
-                    rr_read(brain+0xB0,&fov,sizeof(fov)) && rr_read(brain+0xFC,&raw,sizeof(raw)) &&
+                    rr_read(brain+RR_OFF_BRAIN_FOV,&fov,sizeof(fov)) && rr_read(brain+RR_OFF_BRAIN_RAW_POS,&raw,sizeof(raw)) &&
                     isfinite(fov) && fov>10.0f && fov<170.0f &&
                     isfinite(raw.x) && isfinite(raw.y) && isfinite(raw.z)) {
                     float dx=raw.x-cam->pos.x, dy=raw.y-cam->pos.y, dz=raw.z-cam->pos.z;

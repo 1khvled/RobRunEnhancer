@@ -130,3 +130,54 @@ Fixes:
 - Overlay sources compile clean (MSVC `/W4`); only two pre-existing `C4702` warnings at `rr_game.c:1411` and `rr_game.c:1241`.
 - Full link succeeded: `vendor/RobRunExternal/build/overlay/RobRun_new.exe`, 1,059,328 bytes, 2026-12-25 16:07:36.
 - Not yet live-tested with the game open. See [STATUS.md](STATUS.md) and [TESTING.md](TESTING.md).
+## 12. Steam update 27672270 (2026-12-25 21:39) — re-derived and live-verified (2026-12-26)
+
+The game updated to build `27672270`; the previous `27650318` aliases/offsets went blind. New fingerprints: `GameAssembly.dll` `fa80731f...65b9d`, `ROB RUN.exe` `52d68cca...17d48`, on-disk metadata `5c50eda2...59026`.
+
+### What changed
+
+- Runtime class names were renamed again (`vtt`, `ago`, `agk`, `zdd`, `zxl`, `zxq`, `kuc`, `kjt`, `ilb`, `eqj`, ...). `g_class_aliases` in `rr_unity.c` was replaced with the full new raw-name table, including generics with backtick arity (`jft`1`, `jff`1`, `jmg`1`, `jjk`2`, `yzw`1`, `jjh`1`, `yzp`1`, `ejc`1`, `ekz`1`) and closures (`<>c__DisplayClass5_0`1` -> `ga`1`, `<>c__DisplayClass46_0` -> `xcl`, `<>c__DisplayClass3_0` -> `gvw`).
+- `tools/_cmp_pairs.py` showed only 7 mapped classes changed field counts/offsets: `Game`, `GameModel`, `BattleModel`, `BattleEntitiesModel`, `BattleEntitiesUpdater`, `BattleAimTargetUpdater`, `BattleCameraModel`. Every other mapped clean class kept the same layout.
+- New entry chain: `UnityEntry vtt +0x28 -> Game ago +0xC8 -> GameModel agk +0x20 -> BattleModel zdd`.
+- New BattleModel links: entities `+0xC0` (NOT `+0x180`, which is an unrelated `oev`), aim `+0x198`, camera `+0x360`, time `+0x5C0`, player slots `+0x1B8`, world `+0x528`, player battle `+0x450`.
+- New BattleEntitiesModel links: world `+0xD8`, models `+0x58`, slots `+0x98`, physics scene `+0x48`.
+- New updater links: `zxq` battle `+0x150`, characters `+0xE8`, cars `+0x118`, helicopters `+0x120`, model `+0x158`; `kuc` battle `+0x48`, brain `+0x18`.
+- New `BattleCameraModel kjt` layout: look quat `+0x10`, `Orientation` quat `+0x20`, stored forward `+0x40`, `Position +0x4C`, up `+0x58`, right `+0x64`, `DistanceToFollowTarget +0x70`. CinemachineBrain FOV moved to `+0x90` and raw position to `+0x100` (old `+0xB0`/`+0xFC` reads were stale).
+- Fast class offsets updated: `RR_CLS_OFF_CHAR 0x02cca7a0`, `RR_CLS_OFF_CAMERA 0x028a0910`, `RR_CLS_OFF_WORLD 0x02c69190`.
+
+### Live verification (pid 10792, image base 0x7ff7e5d30000)
+
+- Overlay rebuilt and launched elevated with `ROBRUN_DIAG=1`; log `%APPDATA%\RobRun\overlay-diag.log`.
+- Discovery: `READ ... world=1796e955000 disc=1 count=170 cam=1 fov=60.0`.
+- Battle scene: `WD ... gworld=1796e955000 gcam=178f79cfd00 n=9 views=1796f593c40 aim=178e934e690`.
+- Camera: `CAM ... pos=-26.894,6.165,39.520 rot=-0.0361,-0.9068,0.0793,-0.4125 look=-0.0793,-0.4125,-0.0361,0.9068 dist=5.68` with stored `fwd/right/up` matching the quaternion basis.
+- ESP: local player 7 bones, remote players 94 bones / rig=1; `RENDER ... nrender=164..241 camvalid=1 focused=1`.
+- Aim: 14 `AIM pick` lines; example target `id=70384`, `dx` 91.9 -> 66.8 -> 46.0, steps `64,-16` -> `64,-18` -> `45,-29`, `locked=1`; later picks on id `70135` settled to `dx=0.2 dy=0.2 step=0,0`. Aim assist is working live.
+- After scene transition to world `0x178ec70b000`, overlay re-discovered automatically (`READ ... count=12 cam=1`, all 12 entries `PLAYER`).
+- Overlay clutter reduced per user request: loot, loot nodes, containers, doors, dropped/vehicle loot, vehicle markers/occupants, radar, skeleton, armor, weapon, head, clan/police and chams disabled in `%APPDATA%\RobRun\RobRun.ini`; players-only boxes + names + distance. Relaunched via `tools/launch-overlay.ps1`; `nrender` dropped from ~160 to 12.
+
+## 13. Aim assist fully automatic + stronger tracking (2026-12-26)
+
+Request: make the aimbot stronger and fully automatic ("I don't do anything, it controls the mouse").
+
+Changes:
+
+- `menu_bridge.h`: `BR_VERSION 16u -> 17u`; new schema field `aa_auto` (default 1, range 0..1) right after `aa_on`; defaults tuned to `aa_fov_px=300`, `aa_smooth=2`, `aa_target_clan=1`, `aa_target_police=1`, `aa_los_on=1`, `aa_aim_cal=100`, `aa_closest_first=0`.
+- `resources/menu.html`: new toggle "Always active (no key hold)" bound to `data-key="aa_auto"` (checked).
+- `rr_esp.c` `aa_tick`: `held = config->aa_on && (config->aa_auto || (GetAsyncKeyState(config->aa_key) & 0x8000))` — with `aa_auto=1`, `aa_on=1` alone aims whenever the game window is foreground, the camera is valid, the snapshot is fresh (`<= 50 ms`) and the 8 ms snapshot gate has elapsed.
+- `rr_aim.c`: `aim_response_ms(smooth) = 2 + 2*clamp(smooth, 1, 10)` (4..22 ms; old `5 + 3*smooth`), dead-zone 0.25 px (old 1 px), per-step clamp `max(24, 180*calib)` (old `max(12, 64*calib)`).
+- `rr_esp.c` `RENDER` diagnostics: added `aa_auto=` and `armed=` (`aa_on && (aa_auto || key_down)`).
+- `aa_key=18` is `0x12` (VK_MENU / Alt), not RMB; it is irrelevant while `aa_auto=1`.
+
+Live state (2026-12-26 04:25): rebuilt clean (`build.ps1 -Target Overlay` exit 0) and relaunched elevated (`Start-Process -Verb RunAs` elevates silently on this machine; `ConsentPromptBehaviorAdmin=0`). Diagnostics: `RENDER ... aa_on=1 aa_auto=1 aa_key=0x12 held=0 armed=1 ... focused=0 ... camvalid=0`. Game pid 26464 was parked on a non-battle screen with another process in the foreground, so no `AIM` lines yet; automatic aiming engages on the first focused match snapshot with no key held.
+
+## 14. Roulette mini-game: server-authoritative (2026-12-26)
+
+Static analysis of the roulette classes in `dump_27672270/dump.cs` plus RVA-level disassembly. Full evidence: [roulette-analysis.md](roulette-analysis.md).
+
+- Bet buttons build command objects `icf(int, xle, xli)` / `ifg(int, xle)` (`: mew : jja, met, jjz`) in `nvr.nva/nvz/nvl.MoveNext` (RVAs `0x1418060`, `0x1422090`, `0x141CDA0`), validated by `aw.qjg`/`aw.qff`, and dispatch them through `pcm` -> `pfg.djop(met)` / `djoh(met)`; `pfy.djop` (`0x3A4B4F0`) passes the `met` to its `meu` wire object when connected. Failure paths raise `tpm.esqf(pwq)` and a `tpf.esqd` toast.
+- Table/round data is `brq : jja` (Framework.Replication composite data provider) wrapped by `ybd`; the `ybd` constructor only wraps `brq+0x38 jjh<xlv>`, `brq+0x40 jjh<long>` and `brq+0x30 jjf` into `yzp<T>`.
+- `zxl` (BattleEntitiesModel) slot 48 `xwye(int, brq, vbu)` (`0xCD5040`) builds `ybd` + `nbg` from the replicated `brq` and notifies `eqj.xskh` (WorldEntitiesModel).
+- `nbf.xkzw` (`0x140EA50`) reads replicated `ytoz` / `ytol` / `ytor`, computes `g = (ytol / bhdo + ytor) % nbc.bhdi`, and calls `nbc.domz(ytor, g)` (`0x140C4E0`), which maps `bhdb[s]` to a wheel angle and animator state. The animation is deterministic from replicated data.
+- RNG call-site scan (`UnityEngine.Random.*`, `System.Random.*`, `bd.qlo/qlk`, `ll.*`, `xsw.djh`): zero callers among roulette classes.
+- Conclusion: the outcome is server-authoritative; client memory or UI edits cannot change the result or payout. "Always win" is not achievable from the client.

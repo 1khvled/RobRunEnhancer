@@ -232,7 +232,8 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
 
     BR_Config* config = br_get();
     DWORD now = timeGetTime();
-    int held = config->aa_on && (GetAsyncKeyState(config->aa_key) & 0x8000);
+    int held = config->aa_on && (config->aa_auto ||
+               (GetAsyncKeyState(config->aa_key) & 0x8000));
     if (!held) locked_addr = 0;
 
     if (!held || config->menu_open || !game_focused() ||
@@ -579,9 +580,10 @@ static DWORD WINAPI RenderThread(LPVOID unused) {
                 DWORD fgpid = 0;
                 if (fgw) GetWindowThreadProcessId(fgw, &fgpid);
                 BR_Config* dc = br_get();
-                rr_diag("RENDER t=%lu nrender=%d camvalid=%d aa_on=%d aa_key=0x%x held=%d async=0x%04x fgpid=%lu gamepid=%lu focused=%d menu=%d snapage=%lu aa_los=%d aa_bone=%d fovpx=%d",
-                        (unsigned long)dn, g_nrender, g_rcam.valid, dc->aa_on, dc->aa_key,
-                        (GetAsyncKeyState(dc->aa_key) & 0x8000) != 0,
+                int key_down = (GetAsyncKeyState(dc->aa_key) & 0x8000) != 0;
+                rr_diag("RENDER t=%lu nrender=%d camvalid=%d aa_on=%d aa_auto=%d aa_key=0x%x held=%d armed=%d async=0x%04x fgpid=%lu gamepid=%lu focused=%d menu=%d snapage=%lu aa_los=%d aa_bone=%d fovpx=%d",
+                        (unsigned long)dn, g_nrender, g_rcam.valid, dc->aa_on, dc->aa_auto, dc->aa_key,
+                        key_down, dc->aa_on && (dc->aa_auto || key_down),
                         (unsigned)(GetAsyncKeyState(dc->aa_key) & 0xFFFF),
                         (unsigned long)fgpid, (unsigned long)g_rr_pid, game_focused(),
                         dc->menu_open, (unsigned long)(dn - g_snapshot_at),

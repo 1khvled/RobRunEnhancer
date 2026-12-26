@@ -1,12 +1,12 @@
 ﻿**********************
 Début de la transcription Windows PowerShell
-Heure de début : 20261225151807
+Heure de début : 20261226024404
 Nom d'utilisateur : DESKTOP-077M7MR\Abdelli
 Utilisateur runAs :  DESKTOP-077M7MR\Abdelli
 Nom de la configuration : 
 Ordinateur : DESKTOP-077M7MR (Microsoft Windows NT 10.0.26200.0)
 Application hôte : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\Abdelli\Projects\RobRunEnhancer\tools\rebuild-restart.ps1
-ID de processus : 17056
+ID de processus : 13044
 PSVersion: 5.1.26100.10248
 PSEdition: Desktop
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
@@ -17,16 +17,15 @@ PSRemotingProtocolVersion: 2.3
 SerializationVersion: 1.1.0.1
 **********************
 ELEVATED ok
-stopped overlay 16640
-overlay left: 1
+overlay left: 0
 ==> Visual Studio: C:\Program Files\Microsoft Visual Studio\2022\BuildTools
 ==> Building overlay (Release)
   rr_esp.c
 rr_esp.c
   rr_game.c
 rr_game.c
-C:\Users\Abdelli\Projects\RobRunEnhancer\vendor\RobRunExternal\src\overlay\rr_game.c(1354) : warning C4702: unreachable code
-C:\Users\Abdelli\Projects\RobRunEnhancer\vendor\RobRunExternal\src\overlay\rr_game.c(1184) : warning C4702: unreachable code
+C:\Users\Abdelli\Projects\RobRunEnhancer\vendor\RobRunExternal\src\overlay\rr_game.c(1414) : warning C4702: unreachable code
+C:\Users\Abdelli\Projects\RobRunEnhancer\vendor\RobRunExternal\src\overlay\rr_game.c(1244) : warning C4702: unreachable code
   rr_mem.c
 rr_mem.c
   rr_unity.c
@@ -61,18 +60,17 @@ menu_webview.cpp
 build exit=0
 
 
-Length        : 1055744
-LastWriteTime : 25/12/2026 15:19:00
+Length        : 1058816
+LastWriteTime : 26/12/2026 02:44:17
 
 
 
-started overlay pid 13920
+started overlay pid 12916
 
    Id ProcessName Responding MainWindowTitle
    -- ----------- ---------- ---------------
-14172 ROB RUN           True ROB RUN        
-13920 RobRun            True RobRun
+12916 RobRun            True RobRun
 **********************
 Fin de la transcription Windows PowerShell
-Heure de fin : 20261225151904
+Heure de fin : 20261226024421
 **********************

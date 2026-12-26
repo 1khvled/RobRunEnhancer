@@ -1,21 +1,11 @@
 import pickle
-root=r'C:\Users\Abdelli\Projects\RobRunEnhancer'
-old,new=pickle.load(open(root+r'\tools\types2.pkl','rb'))
-def find(d,nm):
-    for i,t in d.items():
-        if t['name'].split('.')[-1]==nm: return t
-    return None
-def show(d,nm,lim=12):
-    t=find(d,nm)
-    if not t: print('MISS',nm); return
-    print('==',nm,'base=',t['base'],'nf=',len(t['fields'])); [print('  ',k,hex(f['off']),f['type'][:44],f['name']) for k,f in enumerate(t['fields'][:lim])]
-show(old,'CommonData',12); show(new,'xxc',12)
-show(old,'PrivateData',8); show(new,'xxh',8)
-show(old,'PublicData',12); show(new,'xxg',12)
-show(old,'WeaponModel',6); show(new,'nef',6)
-# BattleCharacterData old/new
-show(old,'BattleCharacterData',8); show(new,'xxr',8)
-# old IInventoryItemModel / what implements
-for i,t in old.items():
-    if t['name'].split('.')[-1] in ('IInventoryItemModel',): print('OLD IFACE',t['name'],t['kind'],t['fields'])
-for nm in ['xlq','xlt','xlz']: pass
+root = r'C:\Users\Abdelli\Projects\RobRunEnhancer'
+old, mid = pickle.load(open(root + r'\tools\types2.pkl','rb'))
+new = pickle.load(open(root + r'\tools\types_new.pkl','rb'))
+def find(T,name): return [(i,t) for i,t in T.items() if t['name']==name]
+for nm,alias in [('IntData','arc'),('BoolData','arw'),('PrimitiveModel\x601','nfa\x601'),('ReferenceData\x601','aae\x601'),('ReadOnlyEnum\x601','ack\x601')]:
+    for i,t in find(old,nm):
+        print('OLD',nm,i,'kind',t.get('kind'),'base',t.get('base'),'fields',[(hex(f['off']),f['type']) for f in t['fields']],'props',[p.get('name') if isinstance(p,dict) else p for p in t.get('props',[])][:6])
+    for i,t in mid.items():
+        if t['name']==alias:
+            print('MID',alias,i,'kind',t.get('kind'),'base',t.get('base'),'fields',[(hex(f['off']),f['type']) for f in t['fields']],'props',[p.get('name') if isinstance(p,dict) else p for p in t.get('props',[])][:6])

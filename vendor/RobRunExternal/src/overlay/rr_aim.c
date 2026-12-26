@@ -50,10 +50,10 @@ RR_AIM_PICK rr_aim_pick(const RR_PLAYER* players, int count, const RR_CAMERA* ca
 }
 
 static float aim_response_ms(int smooth) {
-    /* Snappier tracking: 8 ms at smooth=1 up to 35 ms at smooth=10
-     * (was 20..92 ms), so the crosshair settles in roughly a third of the
-     * previous time while still scaling with the user's smoothness setting. */
-    return 5.0f + 3.0f * fmaxf(1.0f, fminf(10.0f, (float)smooth));
+    /* Aggressive tracking: 4 ms at smooth=1 up to 22 ms at smooth=10.
+     * The crosshair snaps to the joint almost immediately at low smoothness
+     * while higher values still add human-like easing. */
+    return 2.0f + 2.0f * fmaxf(1.0f, fminf(10.0f, (float)smooth));
 }
 
 int rr_aim_motion_point(RR_V3 point, RR_V3 position, RR_V3 previous,
@@ -73,7 +73,7 @@ int rr_aim_motion_point(RR_V3 point, RR_V3 position, RR_V3 previous,
 }
 
 static int aim_axis(float error, float gain, float limit, float* carry) {
-    if (fabsf(error) < 0.75f) {
+    if (fabsf(error) < 0.25f) {
         *carry = 0.0f;
         return 0;
     }
@@ -104,7 +104,7 @@ void rr_aim_step(RR_AIM_STEER* state, float dx, float dy, float fov, int height,
     /* Scale the per-step limit with calibration so it represents a similar
      * angular correction at different sensitivities.
      */
-    float limit = fmaxf(12.0f, 64.0f * calib);
+    float limit = fmaxf(24.0f, 180.0f * calib);
     float dt = (float)(elapsed_ms > 24 ? 24 : elapsed_ms);
     float response = aim_response_ms(smooth);
     float gain = 1.0f - expf(-dt / response);

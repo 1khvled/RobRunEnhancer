@@ -22,7 +22,7 @@ Steam / ROB RUN.exe (x64, IL2CPP, EAC_EOS)
 |  +-- los_worker -------- static + runtime geometry snapshot      |
 |  +-- ReadThread -------- snapshot builder (double buffered)      |
 |  +-- RenderThread ------ D3D11/D2D overlay + ESP + radar + FOV   |
-|  +-- input path -------- RMB hold -> aim step -> SendInput       |
+|  +-- input path -------- always-on / hold -> aim step -> SendInput|
 |  +-- WebView2 menu ----- resources/menu.html <-> rr_config.c     |
 +------------------------------------------------------------------+
 ```
@@ -93,7 +93,7 @@ The scan uses 4 MB chunks and `WCHUNK_MAX = 8192` chunks per pass:
 
 - `ReadThread` calls `game_snapshot()` into a private buffer and publishes it under `g_cs` into a double buffer (`g_buf[2]`, `g_cam[2]`, `g_nbuf[2]`), bumping `g_snapshot_seq` and stamping `g_snapshot_at`.
 - `RenderThread` copies the front buffer into `g_render` / `g_rcam` and draws only from that copy.
-- Camera pose is read from `BattleCameraModel`: orientation quaternion at `+0x60` (converted to a basis by `camera_basis_from_rot`) and world position at `+0x70`. Stored vectors (`+0x3c`, `+0x48`, `+0x54`) are only a fallback. The camera is independent of the local player.
+- Camera pose is read from `BattleCameraModel` (`kjt`): orientation quaternion at `+0x20` (converted to a basis by `camera_basis_from_rot`) and world position at `+0x4C`. Stored vectors (`+0x40`, `+0x58`, `+0x64`) are only a fallback; `DistanceToFollowTarget` is at `+0x70`. CinemachineBrain FOV is at `+0x90` and raw camera position at `+0x100`. The camera is independent of the local player.
 - `RR_PLAYER` carries reconstructed skeleton joints, bone groups (head / neck / chest / pelvis), cham skin matrices, relationship flags, role / weapon / name, loot and vehicle metadata. `RR_MAX_PLAYERS` = 320.
 
 ## 6. Rendering (ESP / wallhack)
@@ -113,11 +113,11 @@ The overlay window is created with `WS_EX_NOREDIRECTIONBITMAP | WS_EX_LAYERED | 
   - `rr_aim_step` converts projected pixel error to bounded mouse counts with sensitivity, FOV, resolution scaling, smoothing window and calibration (`cal = 100` means 1 count per reference pixel at 1080p / 60 deg vertical FOV);
   - `rr_aim_motion_point` compensates target motion between samples.
 - `rr_esp.c` `aa_tick`:
-  - runs only when `aa_on` and the hold key (`aa_key`, default RMB) is down and the game owns the foreground;
+  - runs when `aa_on` is set and either `aa_auto` is on (default 1: always active, no key hold) or the hold key (`aa_key`) is down, while the game owns the foreground, the camera is valid and the snapshot is fresh (`<= 50 ms`);
   - snapshot gate 8 ms; per-target lock keyed by address + entity id;
   - first pick uses the LOS predicate when `aa_los_on`; if nothing is picked, it retries the same pick with `clear = NULL` so a missing / over-conservative LOS snapshot cannot blind the aim assist;
   - mouse motion is injected with `SendInput` via `aa_move_mouse`.
-- Response time: `aim_response_ms(smooth) = 5 + 3 * clamp(smooth, 1, 10)` (20 ms at smooth = 5). Per-step clamp: `max(12, 64 * calib)`.
+- Response time: `aim_response_ms(smooth) = 2 + 2 * clamp(smooth, 1, 10)` (4..22 ms; 6 ms at the default `smooth=2`). Dead-zone 0.25 px. Per-step clamp: `max(24, 180 * calib)`.
 
 ## 8. Line of sight
 
@@ -153,3 +153,14 @@ The LOS filter in `aa_clear_path()` is therefore `rr_los_check(start, end) != RR
 | Missing LOS data | Tri-state LOS accepts `UNKNOWN`; aim retries with geometry-only pick if LOS-filtered pick is empty |
 | Overlay focus stealing | `WS_EX_NOACTIVATE | WS_EX_TRANSPARENT` layered window; hotkeys via hook + raw input + polling |
 | Stale process addresses after game relaunch | `game_reattach_reset()` clears anchors; PID validation of hint |
+
+## 11. Roulette mini-game (analysis note)
+
+The roulette UI is a presenter layer over the network replication framework; the client does not roll outcomes.
+
+- Bet/cancel buttons create `met` command objects (`icf` / `ifg`, built in `nvr.nva / nvz / nvl.MoveNext`) and send them through the `pcm` -> `pfg` connection (`pfy.djop` / `djoh` -> `meu`).
+- Table/round state arrives as a replicated composite data provider `brq : jja` (`jjf<int>`, `jjh<xlv>`, `jjh<long>`); `zxl.xwye` (BattleEntitiesModel) wraps it in `ybd` + `nbg`.
+- `nbf.xkzw` derives the wheel spin deterministically from replicated `ytor` / `ytol` / `ytoz` and calls `nbc.domz` to set the pocket angle and animator state.
+- No roulette class calls any random-number API (RNG cross-reference scan). Client-side edits only affect local display.
+
+Full evidence: [roulette-analysis.md](roulette-analysis.md).

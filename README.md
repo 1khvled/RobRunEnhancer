@@ -1,10 +1,10 @@
 # RobRunEnhancer
 
-**External ESP / wallhack + aim assist stack for ROB RUN** (Steam appid `4262460`, build `27650318`, EAC_EOS).
+**External ESP / wallhack + aim assist stack for ROB RUN** (Steam appid `4262460`, build `27672270`, EAC_EOS).
 
 A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, and the complete reverse-engineering trail used to bring it back to life on the current game build.
 
-> **Status:** the consolidated overlay fixes are compiled, linked and staged for instant launch. **One live match is still required** to validate the latest world-discovery / aim changes (see [Pending live validation](#pending-live-validation)). Earlier builds already rendered live ESP in a real match.
+> **Status:** **working live on build `27672270`** — updated aliases, offsets and camera reads are built, running, and verified with a live ESP snapshot and aim-assist target picks. The overlay is currently configured as a clean players-only profile (boxes, names, distance). See [Live validation (verified)](#live-validation-verified).
 
 ---
 
@@ -19,7 +19,7 @@ A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, a
 - [Diagnostics](#diagnostics)
 - [Reverse-engineering highlights](#reverse-engineering-highlights)
 - [Verification and evidence](#verification-and-evidence)
-- [Pending live validation](#pending-live-validation)
+- [Live validation (verified)](#live-validation-verified)
 - [Risks and scope](#risks-and-scope)
 - [Documentation](#documentation)
 - [Credits](#credits)
@@ -29,9 +29,10 @@ A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, a
 ## Highlights
 
 - **Kernel memory transport** - `RobRun.sys` mapped with a kdmapper-based loader, request/response ABI with batched reads, region queries and process base discovery.
-- **Runtime-resolved IL2CPP classes** - obfuscated runtime class names (`pkl`, `yiu`, `orq`, `fzg`, `lgg`, ...) are mapped to clean semantic names in one alias table; fast class resolution uses cached class-object slots instead of rescanning the heap.
+- **Runtime-resolved IL2CPP classes** - obfuscated runtime class names (`vtt`, `ago`, `agk`, `zdd`, `zxl`, `kjt`, `eqj`, `ilb`, ...) are mapped to clean semantic names in one alias table; fast class resolution uses cached class-object slots instead of rescanning the heap.
 - **Full ESP suite** - player boxes, skeletons, head markers, names, weapons, distance, armour, health, crouch and hidden-in-object state; loot, containers, doors, dropped / vehicle loot with rarity filters; vehicle markers, chams and occupants; skinned chams; local radar.
-- **Aim assist** - ten selectable joint groups, pixel FOV, hold-key activation, lock persistence, smoothing / calibration, range limit, clan / police filters, and a tri-state line-of-sight filter with automatic geometry-only fallback.
+- **Aim assist** - ten selectable joint groups, pixel FOV, fully automatic mode (`aa_auto`, no key hold) or hold-key activation, lock persistence, smoothing / calibration, range limit, clan / police filters, and a tri-state line-of-sight filter with automatic geometry-only fallback.
+- **Roulette analysis** - static pass shows the roulette mini-game is server-authoritative: bets are network commands, table/wheel state is replicated data, and no roulette class uses RNG ([docs/roulette-analysis.md](docs/roulette-analysis.md)).
 - **Resilient world discovery** - three-pass memory sweep (recent character regions -> private writable heap -> all committed readable regions), persisted validated world hint, adaptive retry cadence and a hard CPU idle guard when the game is not running.
 - **WebView2 menu** - Liquid-style acrylic panel, live search, emoji navigation, configurable accent / background / opacity, persisted settings in `%APPDATA%\RobRun\RobRun.ini`.
 - **Opt-in diagnostics** - zero I/O in normal operation; set `ROBRUN_DIAG=1` to stream structured READ / RENDER / AIM / scan / battle-log lines to `%APPDATA%\RobRun\overlay-diag.log`.
@@ -43,14 +44,15 @@ A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, a
 | Area | State | Notes |
 | --- | --- | --- |
 | Driver + mapper | Working on target machine | Mapped via kdmapper; `\\.\RobRun` created, `RingToken` stored, `rr_read` verified live |
-| Offsets / aliases (build 27650318) | Working | Re-derived field-by-field against the IL2CPP dump; runtime class aliases centralised in `rr_unity.c` |
-| Camera | Working | Pose from `BattleCameraModel` quaternion at `+0x60`, position at `+0x70`; decoupled from local player |
-| World discovery | Hardened, compiled offline | 3-pass scan + validated `world.hint` + adaptive retries |
-| ESP rendering | Verified live on earlier build | `recon/live_esp1..4.png`, `nrender=111..206`, `count=170+`, `cam=1` in live logs |
-| Aim assist | Root causes fixed, compiled, pending live test | LOS tri-state + fallback; response time lowered; per-step limit raised |
+| Offsets / aliases (build 27672270) | Working, live-verified | Re-derived against the `27672270` IL2CPP dump; `g_class_aliases` + `robrun_offsets.h` + `robrun_sdk_offsets.h` |
+| Camera | Working, live-verified | Pose from `BattleCameraModel kjt`: `Orientation +0x20`, `Position +0x4C`; FOV from CinemachineBrain `+0x90`; decoupled from local player |
+| World discovery | Working, live-verified | 3-pass scan; world found immediately after scene change; `world.hint` + adaptive retries |
+| ESP rendering | Verified live on `27672270` | `nrender=164..241`, `count=170+`, `cam=1`, `camvalid=1`; cleaned players-only profile `nrender=12` |
+| Aim assist | Verified live on `27672270`; auto mode built and armed | `AIM pick id=70384 dx 91.9 -> 66.8 -> 46.0`, bounded steps `64,-16` / `64,-18` / `45,-29`, `locked=1` (automatic mode: `RENDER ... aa_auto=1 held=0 armed=1`) |
+| Roulette mini-game | Analysed (static) | Server-authoritative: `icf`/`ifg : mew : met` commands via `pfg`/`pfy`, replicated `brq : jja` -> `ybd`, deterministic `nbf.xkzw` -> `nbc.domz`; no client RNG |
 | CPU usage without game | Fixed | Scanner idles when no process is attached; attach checks throttled to 1 Hz |
-| Latest overlay binary | Built and staged | `vendor/RobRunExternal/build/overlay/RobRun_new.exe` (1,059,328 bytes) |
-| Live match validation of latest fixes | **Pending** | Needs one elevated run of `tools/rebuild-restart.ps1` with the game open |
+| Latest overlay binary | Built and running | `vendor/RobRunExternal/build/overlay/RobRun.exe`, built 2026-12-26 04:25:05 (automatic aim + diagnostics `aa_auto`/`armed`) |
+| Live match validation of latest fixes | **Done (2026-12-26)** | `READ ... cam=1`, `RENDER ... camvalid=1`, `CAM`, `WD` and `AIM pick` lines in `%APPDATA%\RobRun\overlay-diag.log` |
 
 ---
 
@@ -77,7 +79,7 @@ A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, a
 |  los_worker ---------> static + runtime LOS geometry snapshot (tri-state)       |
 |  ReadThread ---------> snapshot: poses, rigs, markers -> double buffer          |
 |  RenderThread -------> D3D11/D2D transparent overlay: ESP + radar + FOV circle  |
-|  input path ---------> RMB steer -> SendInput (bounded, calibrated)             |
+|  input path ---------> always-on / hold steer -> SendInput (bounded, cal.)       |
 |  WebView2 menu ------> resources/menu.html  <->  rr_config.c (BR_Config)        |
 +---------------------------------------------------------------------------------+
 ```
@@ -103,7 +105,7 @@ RobRunEnhancer/
 |   |-- src/shared/rr_abi.h       shared driver <-> overlay IOCTL ABI
 |   |-- src/overlay/              overlay sources (rr_game.c, rr_esp.c, rr_aim.c, rr_los*.c, ...)
 |   |-- resources/                manifest, icons, menu.html, version.h
-|   |-- offsets/                  generated JSON offset maps (build 26615022 + 27650318)
+|   |-- offsets/                  generated JSON offset maps (historical builds 26615022 + 27650318); current offsets live in the C headers
 |   |-- scripts/                  map-driver.cmd / run.cmd
 |   |-- third_party/webview2/     WebView2 SDK headers + libs
 |   `-- build.ps1 / build.cmd     MSVC build entry points (All, Overlay, Driver, Mapper)
@@ -120,7 +122,7 @@ RobRunEnhancer/
 |-- dump/exports.json             app/build metadata used for offset generation
 ```
 
-Large generated artifacts are intentionally ignored: `dump_new/` (283 MB IL2CPP dump), `tools/*.pkl` (140 MB pickles), `recon/*.bin` (95 MB metadata), build outputs and object files. The untrusted third-party reference repo `vendor/robrun-external-reader/` is also ignored.
+Large generated artifacts are intentionally ignored: `dump_new/`, `dump_27672270/` (current IL2CPP dump + decrypted metadata), `tools/*.pkl`, `recon/*.bin` (95 MB metadata), build outputs and object files. The untrusted third-party reference repo `vendor/robrun-external-reader/` is also ignored.
 
 ---
 
@@ -128,7 +130,7 @@ Large generated artifacts are intentionally ignored: `dump_new/` (283 MB IL2CPP 
 
 ### Requirements
 
-- Windows 10/11 x64, Steam copy of ROB RUN (appid `4262460`, build `27650318`).
+- Windows 10/11 x64, Steam copy of ROB RUN (appid `4262460`, build `27672270`).
 - Visual Studio 2022 Build Tools with the Desktop C++ workload.
 - WebView2 Runtime.
 - Windows Driver Kit (only if rebuilding `RobRun.sys`).
@@ -164,7 +166,7 @@ Expected result: mapper exit `0`, `\\.\RobRun` device present, `HKLM\SYSTEM\RobR
 Start-Process powershell.exe -Verb RunAs -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\Users\Abdelli\Projects\RobRunEnhancer\tools\rebuild-restart.ps1'
 ```
 
-The helper stops any running overlay, swaps in a fresh `RobRun_new.exe` when it is newer than every source file (otherwise rebuilds), sets `ROBRUN_DIAG=1`, launches the overlay and logs to `tools/rebuild-restart.log`.
+The helper stops any running overlay, builds the overlay, sets `ROBRUN_DIAG=1`, launches it and logs to `tools/rebuild-restart.log`. `tools/launch-overlay.ps1` relaunches the already-built overlay without rebuilding (useful after editing `%APPDATA%\RobRun\RobRun.ini`).
 
 > The helper scripts contain the project path `C:\Users\Abdelli\Projects\RobRunEnhancer`; edit the `$root` line if you clone elsewhere.
 
@@ -175,7 +177,7 @@ The helper stops any running overlay, swaps in a fresh `RobRun_new.exe` when it 
 | `Ctrl+F1` / `F1` | Toggle WebView2 menu |
 | `Ctrl+Insert` / `Insert` | Toggle rendering (ESP / radar / overlay) |
 | `Ctrl+End` / `End` | Exit overlay |
-| Hold `RMB` (configurable) | Aim assist while the game window is focused |
+| Hold `aa_key` (optional) | Hold-to-aim when `aa_auto=0`; with `aa_auto=1` (default) aim assist runs whenever the game window is focused, no key needed |
 
 Hotkeys are delivered through `WM_HOTKEY`, Raw Input, a low-level keyboard hook and a polled fallback with debouncing, so they work with the game focused.
 
@@ -199,17 +201,18 @@ Settings live in `%APPDATA%\RobRun\RobRun.ini`; a `RobRun.ini` next to the execu
 | `show_containers`, `show_doors`, `show_dropped_loot`, `show_vehicle_loot` | 0 | World marker groups |
 | `vehicle_chams`, `show_vehicle_markers`, `show_vehicle_occupants` | 0 | Vehicle ESP |
 | `aa_on` | 0 | Aim assist master switch |
-| `aa_key` | `0x12` (RMB) | Hold-to-aim virtual key |
-| `aa_fov_px` | 150 | Acquisition radius in pixels at 1080p reference |
-| `aa_smooth` | 5 | 1 = fastest, 10 = smoothest |
+| `aa_auto` | 1 | Always active while the game is focused (no key hold) |
+| `aa_key` | `0x12` (Alt) | Hold-to-aim virtual key used only when `aa_auto=0` |
+| `aa_fov_px` | 300 | Acquisition radius in pixels at 1080p reference |
+| `aa_smooth` | 2 | 1 = fastest, 10 = smoothest (response 4..22 ms) |
 | `aa_aim_cal` | 100 | Mouse counts per reference pixel (100 = 1 count/px) |
 | `aa_bone` | 0 | 0 head, 1 neck, 2 chest, 3 pelvis, 4 closest, 5 arms, 6 legs, 7 face, 8 hands, 9 feet |
-| `aa_los_on` | 0 | Prefer targets with a clear line of sight (falls back safely) |
+| `aa_los_on` | 1 | Prefer targets with a clear line of sight (falls back safely) |
 | `aa_dist` | 0 | Max aim distance (0 = unlimited) |
-| `aa_target_clan`, `aa_target_police` | 0 | Include clan / police relationships |
+| `aa_target_clan`, `aa_target_police` | 1 | Include clan / police relationships |
 | `ui_accent`, `ui_bg`, `ui_opacity` | theme | WebView2 menu theme |
 
-Current live test profile: `aa_on=1`, `aa_smooth=5`, `aa_aim_cal=100`, `aa_fov_px=150`, `aa_key=18`, `aa_bone=0`, `aa_los_on=1`, `aa_closest_first=1`, `aa_target_clan=1`, `aa_target_police=1`.
+Current live test profile: `aa_on=1`, `aa_auto=1`, `aa_smooth=1`, `aa_aim_cal=100`, `aa_fov_px=300`, `aa_key=18`, `aa_bone=0`, `aa_los_on=1`, `aa_closest_first=0`, `aa_target_clan=1`, `aa_target_police=1`.
 
 ---
 
@@ -229,7 +232,7 @@ Diagnostics are **opt-in**: `rr_diag` / `gdiag` return immediately unless `ROBRU
 | `HINT loaded` / `HINT saved` | persisted world hint validated against live roster, or saved on discovery |
 | `WS done` | world sweep finished (regions scanned, chunks, hits, found) |
 | `READ` | reader tick: pid, image base, world, discovery state, count, camera validity, FOV |
-| `RENDER` | renderer tick: `nrender`, `camvalid`, aim key state, foreground / game pid, focus, menu |
+| `RENDER` | renderer tick: `nrender`, `camvalid`, `aa_on`/`aa_auto`/`aa_key`/`held`/`armed`, foreground / game pid, focus, menu |
 | `AIM pick` / `AIM nopick` | target candidate chosen or rejected, projected error, mouse step |
 | `losprobe` | LOS tri-state samples |
 
@@ -244,11 +247,13 @@ The validated world hint is cached at `%APPDATA%\RobRun\world.hint` (pid + world
 | World discovery stalled after a few moments | `list_regions()` included mapped read-only images; chunk cap truncated coverage; region list captured once and went stale | Accept private committed writable heap, refresh region list every sweep, 4 MB chunks, 3 passes including all committed readable regions |
 | Overlay could not find world after restart | No memory of previous valid world | Persist `world.hint` after validating class word + roster dictionary + at least one live character |
 | Aim never engaged | LOS always `UNKNOWN` while battle was unresolved, old filter required `CLEAR` -> every candidate dropped | LOS filter rejects only `BLOCKED`; if LOS-filtered pick fails, retry pick with geometry only |
-| Aim felt slow / stepped | 8 ms gate with slow response ramp and low per-step cap | `aim_response_ms = 5 + 3 * smooth` (20 ms at smooth 5), per-step limit `max(12, 64 * cal)` |
+| Aim felt slow / stepped | 8 ms gate with slow response ramp and low per-step cap | `aim_response_ms = 2 + 2 * smooth` (4..22 ms; 6 ms at smooth 2), dead-zone 0.25 px, per-step limit `max(24, 180 * cal)` |
+| Aim required holding a key | Hold-to-aim only (`aa_key`) | `aa_auto` (default 1): `aa_on=1` aims whenever the game window is focused; `aa_key` only used when `aa_auto=0` |
+| Roulette outcome controllable? | Client only sends commands and renders replicated data; no client RNG | Not controllable client-side; server-authoritative ([roulette-analysis.md](docs/roulette-analysis.md)) |
 | World scan CPU hog when game closed | Scanner kept sweeping without an attached process | Idle loop when `g_rr_pid == 0`, attach checks throttled to 1 Hz |
 | Stale Unity GOM entry roots | `RR_UNITY_GOM_RVA 0x2230768` no longer resolves in long-lived processes | Fallback resolution through cached class slots, scene search and full-memory roster validation |
-| Obfuscated class names | Build 27650318 renamed classes (`pkl`, `yiu`, `yim`, `fzg`, `fzy`, `orq`, `sqh`, `sqq`, `lgg`, `svj`) | Central alias table in `rr_unity.c` + alias-aware `u_is()` |
-| Camera followed local player | Old camera read local chain | Pose read directly from `BattleCameraModel`: quaternion at `+0x60`, position at `+0x70` |
+| Steam update `27672270` | Runtime classes renamed and 7 mapped classes changed layout (`Game`, `GameModel`, `BattleModel`, `BattleEntitiesModel`, `BattleEntitiesUpdater`, `BattleAimTargetUpdater`, `BattleCameraModel`) | Re-derived all aliases (`vtt`, `ago`, `agk`, `zdd`, `zxl`, `zxq`, `kuc`, `kjt`, `eqj`, ...), closure aliases (`ga`1`, `xcl`, `gvw`) and offsets; live-verified |
+| Camera followed local player | Old camera read local chain; offsets moved in `27672270` | `BattleCameraModel`: `Orientation +0x20`, `Position +0x4C`, `Distance +0x70`; CinemachineBrain FOV `+0x90`, raw pos `+0x100` |
 
 Full detail and evidence: [docs/ENGINEERING_LOG.md](docs/ENGINEERING_LOG.md) and [docs/OFFSETS.md](docs/OFFSETS.md).
 
@@ -258,39 +263,24 @@ Full detail and evidence: [docs/ENGINEERING_LOG.md](docs/ENGINEERING_LOG.md) and
 
 ### Offline (verified)
 
-- Every overlay source compiles clean with MSVC `/W4` - only two pre-existing `C4702` unreachable-code warnings remain in `rr_game.c`.
-- Full link succeeds: `vendor/RobRunExternal/build/overlay/RobRun_new.exe` - **1,059,328 bytes**.
-- Earlier live sweep probe confirmed the world is findable with the general region scan:
-  `regions=4391 hits=1207 good=1 ms=7953`, `GOOD w=1f9f1b0c000 n=14 live=5`.
-- Single-file checks: `tools/_chk_game.bat`, `_chk_esp.bat`, `_chk_aim.bat` exit 0.
+- Overlay compiles and links with MSVC; only two pre-existing `C4702` unreachable-code warnings remain in `rr_game.c`.
+- `tools/_cmp_pairs.py` confirmed only the 7 mapped classes listed above changed on `27672270`; every other mapped clean class kept identical field counts and offsets.
+- Raw runtime names (including generic arity backticks) were confirmed from `dump_27672270/global-metadata-dec.dat`; parsed types are in `tools/types_new.pkl`.
+- Roulette static analysis (2026-12-26): disassembled `nvr.nva/nvz/nvl.MoveNext`, `pfy.djop`, `zxl.xwye`, `ybd..ctor`, `nbf.xkzw`, `nbc.domz`; RNG call-site scan found no roulette caller. Details in [docs/roulette-analysis.md](docs/roulette-analysis.md).
+- Auto-aim rebuild: `RobRun.exe` 2026-12-26 04:25:05 built clean; live `RENDER ... aa_on=1 aa_auto=1 aa_key=0x12 held=0 armed=1` with no key held.
 
-### Live (earlier build, evidence in `recon/`)
+### Live on build `27672270` (2026-12-26, pid 10792)
 
-- Wallhack / ESP rendered in a real match: `recon/live_esp1.png` ... `recon/live_esp4.png`, `recon/game_with_overlay.png`.
-- Diagnostic log lines: `RENDER ... nrender=111 camvalid=0 ... focused=1`; `INIT ... gworld=24ce9603000 gcam=24cea2ae990 n=8`; `READ ... world=24ce9603000 disc=1 count=8 cam=1 fov=60.0`.
-- Remote players resolved full rigs (`nbones=94 rig=1`); local player short rig (`nbones=7 rig=0`).
-- Driver transport verified: `rr_read` / batch reads answer through `\\.\RobRun`.
+- Overlay pid `27584` launched with `ROBRUN_DIAG=1` after rebuilding at `02:44:17`.
+- Discovery and camera:
+  - `READ t=86600296 ... pid=10792 img=7ff7e5d30000 world=1796e955000 disc=1 count=170 cam=1 fov=60.0`
+  - `WD ... gworld=1796e955000 gcam=178f79cfd00 n=9 views=1796f593c40 aim=178e934e690`
+  - `CAM ... pos=-26.894,6.165,39.520 rot=-0.0361,-0.9068,0.0793,-0.4125 look=-0.0793,-0.4125,-0.0361,0.9068 dist=5.68 fwd=0.742,-0.174,-0.647 right=-0.657,-0.000,-0.754 up=0.131,0.985,-0.114`
+- ESP: local player `[0] kind=PLAYER valid=1 local=1 ... nbones=7`; remote players `nbones=94 rig=1`; `RENDER ... nrender=164..241 camvalid=1 focused=1`.
+- Aim assist: `AIM t=86725740 pick id=70384 addr=178ea997a80 dist=60 dx=91.9 dy=-16.3 fov=60.0 dt=64 step=64,-16 ... locked=1`, followed by `dx=66.8 step=64,-18` and `dx=46.0 step=45,-29` — target picking, lock and bounded mouse correction verified live.
+- Clean overlay profile: loot/containers/doors/vehicles/radar/skeleton/armor/weapon/head/clan/police/chams disabled; players-only boxes + names + distance. After relaunch the new world `0x178ec70b000` was re-discovered (`READ ... count=12`, all `PLAYER`; `RENDER ... nrender=12 camvalid=1`).
 
----
-
-## Pending live validation
-
-The latest fixes were made while ROB RUN was closed; honest completion requires one live match:
-
-1. Run elevated `tools/rebuild-restart.ps1` (stops old overlay, installs `RobRun_new.exe`, launches with `ROBRUN_DIAG=1`).
-2. Open `%APPDATA%\RobRun\overlay-diag.log` and confirm:
-   - `HINT loaded` or `WS done ... found!=0`
-   - `READ ... count>0 cam=1`
-   - `RENDER ... nrender>0 camvalid=1`
-   - `WD ... battle/views/aim` becomes non-zero once the battle scene resolves.
-3. In a match, hold RMB with the game focused:
-   - `AIM pick ... dx dy step mx,my` lines show non-zero mouse steps;
-   - crosshair tracks the target; tune `aa_aim_cal` / `aa_smooth` if needed.
-4. Check `losprobe` values once battle resolves:
-   - `CLEAR` / `UNKNOWN` -> LOS filter works as intended;
-   - always `BLOCKED` despite visible target -> set `aa_los_on=0` (fallback already protects picking, but geometry can be debugged from `rr_los.c`).
-
-Checklist and commands: [docs/TESTING.md](docs/TESTING.md). Current state: [docs/STATUS.md](docs/STATUS.md).
+Earlier-build evidence remains in `recon/` (`live_esp1..4.png`, `game_with_overlay.png`). Checklist and commands: [docs/TESTING.md](docs/TESTING.md). Current state: [docs/STATUS.md](docs/STATUS.md).
 
 ---
 
@@ -300,7 +290,7 @@ Checklist and commands: [docs/TESTING.md](docs/TESTING.md). Current state: [docs
 - **Game account:** ROB RUN uses EAC_EOS. Any cheat / kernel driver carries ban and hardware-ban risk; use only on an account and machine you are willing to lose.
 - **No warranty:** this is a research / debugging project. Kernel drivers can bugcheck the machine; mapper and driver were validated on the target machine only.
 - **Untrusted third-party code:** all other public RobRun repositories / binaries are treated as untrusted and were never executed. `vendor/robrun-external-reader/` remains on disk but is git-ignored and excluded from the project.
-- **Build-specific:** managed offsets target ROB RUN build `27650318`. Game updates will require re-deriving offsets and runtime aliases; see [docs/OFFSETS.md](docs/OFFSETS.md).
+- **Build-specific:** managed offsets target ROB RUN build `27672270`. Game updates will require re-deriving offsets and runtime aliases; see [docs/OFFSETS.md](docs/OFFSETS.md).
 
 ---
 

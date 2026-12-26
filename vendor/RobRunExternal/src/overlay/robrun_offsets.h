@@ -1,6 +1,6 @@
 /* robrun_offsets.h - Managed field offsets for the obfuscated release build.
  *
- * Build: ROB RUN appid 4262460, build 27650318 (EAC_EOS).
+ * Build: ROB RUN appid 4262460, build 27672270 (EAC_EOS).
  * Class names are obfuscated; the clean->runtime class alias table lives in
  * rr_unity.c (rr_runtime_class_name / u_is).
  *
@@ -50,17 +50,15 @@
 #define RR_OFF_CROUCH_BOOL          0x10u   /* CrouchModel._isCrouching (BoolData wrapper) */
 #define RR_OFF_STANCE_REF           0x18u   /* BattleStanceModel._battleStance (wrapper) */
 #define RR_OFF_PBM_DATA             0x10u   /* PlayerBattleModel.Data */
-#define RR_OFF_CAM_DIST             0x10u   /* BattleCameraModel.DistanceToFollowTarget (float) */
-#define RR_OFF_CAM_LOOK_ROT         0x14u   /* derived quaternion (_flip * Orientation) */
-#define RR_OFF_CAM_V24              0x24u   /* Vector3 updated by camera controller */
-#define RR_OFF_CAM_V30              0x30u   /* Vector3 updated by camera controller */
-/* The stored vector fields at 0x3c/0x48/0x54 are only a fallback: the live
- * view basis is derived from the Orientation quaternion at +0x60. */
-#define RR_OFF_CAM_FWD              0x3Cu   /* stored Vector3 field */
-#define RR_OFF_CAM_RIGHT            0x48u   /* stored Vector3 field */
-#define RR_OFF_CAM_UP               0x54u   /* stored Vector3 field */
-#define RR_OFF_CAM_ROT              0x60u   /* BattleCameraModel.Orientation (Quaternion) */
-#define RR_OFF_CAM_POS              0x70u   /* BattleCameraModel.Position (Vector3) */
+#define RR_OFF_CAM_LOOK_ROT         0x10u   /* stored look quaternion (reference) */
+#define RR_OFF_CAM_ROT              0x20u   /* BattleCameraModel.Orientation (Quaternion) */
+/* The stored vector fields at 0x40/0x58/0x64 are only a fallback: the live
+ * view basis is derived from the Orientation quaternion at +0x20. */
+#define RR_OFF_CAM_FWD              0x40u   /* stored Vector3 forward */
+#define RR_OFF_CAM_POS              0x4Cu   /* BattleCameraModel.Position (Vector3) */
+#define RR_OFF_CAM_UP               0x58u   /* stored Vector3 up */
+#define RR_OFF_CAM_RIGHT            0x64u   /* stored Vector3 right */
+#define RR_OFF_CAM_DIST             0x70u   /* BattleCameraModel.DistanceToFollowTarget (float) */
 #define RR_OFF_HEALTH_VALUE         0x10u   /* HealthModel._health (IPrimitiveData<int>) */
 #define RR_OFF_HEALTH_DEAD          0x18u   /* HealthModel._isDead */
 #define RR_OFF_HEALTH_MAX           0x20u   /* HealthModel._maxAmount */

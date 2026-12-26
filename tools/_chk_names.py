@@ -1,23 +1,28 @@
-import re,glob,os,pickle
-root=r'C:\\Users\\Abdelli\\Projects\\RobRunEnhancer'
-ov=os.path.join(root,'vendor','RobRunExternal','src','overlay')
-src=open(os.path.join(ov,'rr_unity.c'),encoding='utf-8',errors='replace').read()
-aliases=dict(re.findall(r'\{\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\}',src))
-old,new=pickle.load(open(os.path.join(root,'tools','types2.pkl'),'rb'))
-newnames=set(t['name'].split('.')[-1] for t in new.values())
-used=set()
-for p in glob.glob(os.path.join(ov,'*.c')):
-    txt=open(p,encoding='utf-8',errors='replace').read()
-    for m in re.finditer(r'(?:u_is|class_named)\s*\(\s*[^,]+,\s*"([^"]+)"',txt): used.add(m.group(1))
-    for m in re.finditer(r'\?\s*"([^"]+)"\s*:\s*"([^"]+)"',txt):
-        pass
-print('ALIASES',len(aliases))
-for n in sorted(used):
-    rn=aliases.get(n,n)
-    ok = rn in newnames or any(rn.split('`')[0] in x for x in newnames if rn.endswith('`1'))
-    # framework types check exact
-    print(('OK ' if (rn in newnames) else '?? '), n, '->', rn)
-# alias targets not found in new pkl names
-print('--- alias targets not exact in new pkl:')
-for k,v in aliases.items():
-    if v not in newnames: print(' ',k,'->',v)
+import re,os,collections
+root=r'C:\Users\Abdelli\Projects\RobRunEnhancer'
+ov=root+r'\vendor\RobRunExternal\src\overlay'
+src=''
+for fn in os.listdir(ov):
+    if fn.endswith(('.c','.h')):
+        src+=open(os.path.join(ov,fn),encoding='utf-8',errors='replace').read()+'\n'
+# names used in class checks
+used=collections.Counter()
+for m in re.finditer(r'(?:u_is|class_named|resolve_class|resolve_camera_class|resolve_world_class|find_names|collect_hits)\(\s*[^,()]+,\s*"([A-Za-z0-9_\x60.]+)"', src):
+    used[m.group(1)]+=1
+for m in re.finditer(r'(?:resolve_class|resolve_camera_class|resolve_world_class|collect_hits|find_names)\(\s*"([A-Za-z0-9_\x60.]+)"', src):
+    used[m.group(1)]+=1
+# alias table
+al=dict(re.findall(r'\{\s*"([^"]+)",\s*"([^"]+)"\s*\}', open(ov+r'\rr_unity.c',encoding='utf-8',errors='replace').read()))
+M={'pkl':'vtt','yiu':'ago','yim':'agk','fzg':'zdd','fzy':'zxl','fzc':'zxq','ood':'kuc','orq':'kjt','sqq':'ilb','nbc':'yop','lgg':'eqj','lgf':'eqv','ssf':'iii','nrv':'ycq','nhc':'ymh','sip':'igd','sef':'isy','sya':'ilk','ncc':'ywm','nwy':'yhy','nim':'ygh','nkd':'ywl','nqz':'yzq','nvf':'ydv','nvp':'ydi','svx':'idd','ncx':'ycd','nrq':'yjx','nef':'ysv','xxr':'bbp','xxc':'bbh','xxh':'bbw','xxg':'bbc','xpe':'bbf','sfh':'izw','sfg':'izc','sfk':'izn','svj':'idv','vzd':'dxl','xof':'bki','nct':'ycr','fir':'zgf','nhb':'yma','wyf':'hzm','irf':'gfi','nio':'ygr','dfc':'urb','trh':'nma','lpd':'evl','vee':'xqf','vno':'dyz','zcm':'xcu','zct':'xcr','nwv':'ynq','nwx':'yhd','zcv':'xwq','zcn':'xcg','pzt':'vxo','nbg':'yof','lup':'epy','luc':'epp','lot':'ekr','ljj':'erv','lhd':'emo','xpz':'bbm','ppi':'vbm','mas':'tqq','lah':'ejf'}
+print('--- names used in class checks:')
+for n,c in sorted(used.items()):
+    rt=al.get(n,n)
+    print('  %-38s x%-3d runtime=%-8s new=%s'%(n,c,rt,M.get(rt,'???')))
+print('--- aliases not mapped:')
+for clean,rt in al.items():
+    if rt not in M: print('  %-36s old=%s'%(clean,rt))
+# check for old runtime names hardcoded in source strings
+print('--- old runtime names appearing as string literals in source:')
+for oldrt in al.values():
+    if re.search(r'"'+re.escape(oldrt)+r'"', src):
+        print('  literal',oldrt)

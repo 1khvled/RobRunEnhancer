@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-25 (latest offline changes).
+Updated 2026-12-26 for ROB RUN build `27672270`.
 
 ## Done
 
@@ -8,45 +8,40 @@ Updated 2026-12-25 (latest offline changes).
 | --- | --- | --- |
 | Driver mapping | Done on target machine | `\\.\RobRun`, `HKLM\SYSTEM\RobRun\RingToken`, live probes |
 | Memory transport | Working | `rr_read`, batch reads, region queries via `rr_mem.c` |
-| Build 27650318 offsets / class aliases | Done | `src/overlay/robrun_offsets.h`, `rr_unity.c`, `offsets/*.json` |
-| Camera decoupled from local player | Done | `BattleCameraModel +0x60/+0x70` |
-| Fast class resolution | Done | `RR_CLS_OFF_CHAR/CAMERA/WORLD` |
-| World roster discovery | Working / hardened | `world + 0x18` dictionary, 3-pass scan, persisted validated hint |
-| ESP rendering | Verified live on earlier build | `recon/live_esp1..4.png`, `nrender=111..206`, `count=170+`, `cam=1` |
-| LOS tri-state + fallback | Done in source, compiled | `aa_clear_path()`, retry with `clear=NULL` |
-| Aim speed tuning | Done in source, compiled | 8 ms gate, `5 + 3*smooth` response, per-step clamp `max(12, 64*cal)` |
-| CPU idle guard when game closed | Done in source, compiled | `scan_worker` idle + 1 Hz attach throttle; old PID 13920 killed |
-| Opt-in diagnostics | Done | `ROBRUN_DIAG=1` -> `%APPDATA%\RobRun\overlay-diag.log` |
-| Elevated rebuild / restart helper | Done | `tools\rebuild-restart.ps1`, uses prebuilt `RobRun_new.exe` |
-| Full link | Verified | `vendor\RobRunExternal\build\overlay\RobRun_new.exe` - 1,059,328 bytes, 2026-12-25 16:07:36 |
-| Private GitHub repository | Uploaded | see repo root |
+| Build `27672270` offsets / class aliases | Done and live-verified | `src/overlay/robrun_offsets.h`, `robrun_sdk_offsets.h`, `rr_unity.c` `g_class_aliases`, [OFFSETS.md](OFFSETS.md) |
+| Entry chain + BattleModel links | Done | `UnityEntry vtt -> Game ago +0xC8 -> GameModel agk +0x20 -> BattleModel zdd`, then entities `+0xC0`, camera `+0x360`, world `+0x528`, slots `+0x1B8` |
+| Camera decoupled from local player | Done | `BattleCameraModel kjt`: `Orientation +0x20`, `Position +0x4C`, `DistanceToFollowTarget +0x70`; CinemachineBrain FOV `+0x90`, raw position `+0x100` |
+| Fast class resolution | Done | `RR_CLS_OFF_CHAR 0x02cca7a0`, `RR_CLS_OFF_CAMERA 0x028a0910`, `RR_CLS_OFF_WORLD 0x02c69190` (validated in live region `0x176e0000000`) |
+| World roster discovery | Working | `WorldEntitiesModel +0x18` dictionary; 3-pass scan; found new world after restart |
+| ESP rendering | Verified live on `27672270` | `READ ... pid=10792 world=1796e955000 count=170 cam=1 fov=60.0`; `RENDER ... nrender=164..241 camvalid=1 focused=1` |
+| Battle scene resolution | Verified live | `WD ... gworld=1796e955000 gcam=178f79cfd00 views=1796f593c40 aim=178e934e690` |
+| Aim assist | Verified live on `27672270` | `AIM pick id=70384 ... dx=91.9 -> 66.8 -> 46.0`, steps `64,-16` / `64,-18` / `45,-29`, `locked=1` |
+| Overlay profile cleaned | Done | Players-only profile (boxes/names/distance); `READ ... count=12` all `PLAYER`, `RENDER ... nrender=12 camvalid=1` |
+| LOS tri-state + fallback | Done in source, compiled | `aa_clear_path()` rejects only `RR_LOS_BLOCKED`; geometry-only pick retry |
+| Aim assist fully automatic + stronger tracking | Built, overlay running; live match check pending | New `aa_auto` (default 1): `aa_on=1` alone aims whenever the game window is focused, no key hold. Snapshot gate 8 ms, response `2 + 2*smooth` ms (4..22 ms; 6 ms at `smooth=2`), deadzone 0.25 px, per-step clamp `max(24, 180*cal)`. `RENDER ... aa_on=1 aa_auto=1 held=0 armed=1` confirmed in diagnostics |
+| Roulette mini-game analysis | Done (static) | Outcome is server-authoritative: bet buttons build network commands (`icf`/`ifg : mew : met`) sent via `pfg.djop/djoh` (`pfy`) to `meu`; table/wheel state is the replicated composite provider `brq : jja` wrapped by `ybd`, and `nbf.xkzw` -> `nbc.domz` animates the wheel deterministically from replicated `ytor`/`ytol`/`ytoz`. Zero RNG call sites in any roulette class |
+| CPU idle guard when game closed | Done in source, compiled | `scan_worker` idles when `g_rr_pid == 0`; attach attempts throttled |
+| Diagnostics | Done | `ROBRUN_DIAG=1` -> `%APPDATA%\RobRun\overlay-diag.log`; no I/O otherwise |
+| Elevated helpers | Done | `tools\rebuild-restart.ps1` (build + relaunch with diagnostics), `tools\launch-overlay.ps1` (relaunch only) |
+| Private GitHub repository | Pushed | `https://github.com/1khvled/RobRunEnhancer` |
 
-## Pending (requires game open + one UAC confirmation)
+## Live state (last verified 2026-12-26 04:25)
 
-1. Run elevated `tools\rebuild-restart.ps1` to stop any old overlay, install `RobRun_new.exe` as `RobRun.exe`, and relaunch with `ROBRUN_DIAG=1`.
-2. Confirm in `%APPDATA%\RobRun\overlay-diag.log`:
-   - `HINT loaded` or `WS done ... found!=0`
-   - `READ ... count>0 cam=1`
-   - `RENDER ... nrender>0 camvalid=1 focused=1`
-   - `WD ... battle/views/aim` non-zero once battle resolves.
-3. Hold RMB in a focused match: confirm `AIM pick ... mx,my` non-zero and crosshair tracks; tune `aa_aim_cal` / `aa_smooth` if needed.
-4. Inspect `losprobe`: if LOS resolves to `BLOCKED` for visible targets, set `aa_los_on=0` and debug `rr_los*.c` separately.
+- Game: `ROB RUN.exe` pid `26464` (started 03:13:57); overlay `RobRun.exe` pid `22236` running elevated with `ROBRUN_DIAG=1` (built 04:25:05).
+- Diagnostics at 04:25: `RENDER t=92426484 nrender=1 camvalid=0 aa_on=1 aa_auto=1 aa_key=0x12 held=0 armed=1 fgpid=24628 gamepid=26464 focused=0 menu=0 snapage=6 aa_los=1 aa_bone=0 fovpx=300`. The game is idle at a non-battle screen (no local player, `camvalid=0`, window not foreground), so `aa_tick` has nothing to steer yet; auto-aim is armed and needs no key.
+- Overlay config in `%APPDATA%\RobRun\RobRun.ini`: players-only display (boxes/names/distance; `show_skeleton=0`, `cham_on=0`, loot/containers/doors/vehicles/radar/armor/weapon/head off); aim assist `aa_on=1`, `aa_auto=1`, `aa_key=18`, `aa_smooth=1`, `aa_fov_px=300`, `aa_aim_cal=100`, `aa_bone=0`, `aa_los_on=1`, `aa_target_clan=1`, `aa_target_police=1`.
 
 ## Known caveats
 
-- `entry_roots()` legacy path via `RR_UNITY_GOM_RVA 0x2230768` fails on long-lived processes (`stage=gom`); discovery relies on fast class slots, scene search and the validated full sweep. This is by design now.
-- `RobRun_new.exe` must be installed by the elevated helper (or by copying over `RobRun.exe` while overlay is stopped); `build.ps1 -Target Overlay` writes `RobRun.exe` directly.
-- The helper scripts (`tools\rebuild-restart.ps1`, `map-driver-elevated.ps1`, `after-reboot.ps1`, `prep-reboot.ps1`) contain the absolute project path `C:\Users\Abdelli\Projects\RobRunEnhancer`; edit `$root` after cloning elsewhere.
-- Security trade-offs made for mapping (HVCI off, vulnerable-driver blocklist off, Defender exclusions) persist on the test machine until re-enabled manually.
-- RobRunExternal source modifications are uncommitted relative to upstream commit `f05eb21`, but are included in this repository as a full snapshot.
+- `entry_roots()` legacy path via `RR_UNITY_GOM_RVA 0x2230768` still fails on long-lived processes (`stage=gom`); discovery relies on fast class slots, scene search and the validated full sweep. This is by design.
+- The `27672270` update changed 7 mapped classes and all runtime class names; do not reuse `27650318` aliases or offsets (see [OFFSETS.md](OFFSETS.md)).
+- `BattleModel+0x180` is NOT `BattleEntitiesModel` on this build (unrelated `oev`); use `+0xC0`.
+- Generic aliases must include backtick arity (`ga`1`, `jmg`1`, `jjk`2`, ...); `mem`/`myy`/`mye<T>` are serializers, not `BoolData`/`IntData`.
+- `tools/rebuild-restart.ps1` and `tools/launch-overlay.ps1` contain the absolute project path `C:\Users\Abdelli\Projects\RobRunEnhancer`; edit `$root` after cloning elsewhere.
+- Mapping the driver required HVCI off, vulnerable-driver blocklist off and Defender exclusions on the test machine; restore them when not testing.
+- `dump_27672270/` (hundreds of MB), `dump_new/`, `tools/*.pkl`, `tools/*.exe`, `recon/*.bin`, build outputs and `vendor/robrun-external-reader/` are git-ignored on purpose.
 
-## Excluded from git on purpose
+## Next
 
-- `dump_new/` (283 MB IL2CPP dump + `script.json` 212 MB)
-- `tools/types.pkl`, `tools/types2.pkl` (140 MB Python pickles)
-- `recon/metadata_dec.bin`, `recon/metadata_region.bin` (95 MB)
-- `vendor/robrun-external-reader/` (untrusted third-party reference repo, 293 MB)
-- Build outputs (`vendor/RobRunExternal/build/`) and root `*.obj`
-- `tools/*.exe`, `tools/*.zip`
-
-Regenerate with Il2CppDumper / the scripts in `tools/` if needed.
+- When the game is in an active match with its window focused, confirm automatic aim live: `RENDER ... armed=1` while no key is held, followed by `AIM pick ... step=...` lines. No key press is required.
+- Roulette: no further client-side work is possible; see the roulette section in [ENGINEERING_LOG.md](ENGINEERING_LOG.md) and `docs/roulette-analysis.md` for the evidence trail.
