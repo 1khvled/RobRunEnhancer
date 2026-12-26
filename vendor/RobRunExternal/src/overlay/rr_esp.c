@@ -261,12 +261,21 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
     RR_AIM_PICK pick = rr_aim_pick(g_render, g_nrender, &g_rcam, vw, vh, config,
                                    locked_addr, locked_id,
                                    config->aa_los_on ? aa_clear_path : NULL);
+    if (!pick.player && locked_addr) {
+        /* The locked target left the snapshot, died or became invalid. In
+         * automatic mode `held` never goes false, so without this the stale
+         * address would exclude every other player forever. */
+        locked_addr = 0;
+        locked_id = 0;
+        pick = rr_aim_pick(g_render, g_nrender, &g_rcam, vw, vh, config,
+                           0, 0, config->aa_los_on ? aa_clear_path : NULL);
+    }
     if (!pick.player && config->aa_los_on) {
         /* Never let a missing or over-conservative LOS snapshot (for example
          * one whose geometry is still warming up) leave the aim assist blind:
          * fall back to the same pick based purely on screen geometry. */
         pick = rr_aim_pick(g_render, g_nrender, &g_rcam, vw, vh, config,
-                           locked_addr, locked_id, NULL);
+                           0, 0, NULL);
     }
     if (!pick.player) {
         steer = (RR_AIM_STEER){ 0 };

@@ -168,6 +168,7 @@ Changes:
 - `rr_aim.c`: `aim_response_ms(smooth) = 2 + 2*clamp(smooth, 1, 10)` (4..22 ms; old `5 + 3*smooth`), dead-zone 0.25 px (old 1 px), per-step clamp `max(24, 180*calib)` (old `max(12, 64*calib)`).
 - `rr_esp.c` `RENDER` diagnostics: added `aa_auto=` and `armed=` (`aa_on && (aa_auto || key_down)`).
 - `aa_key=18` is `0x12` (VK_MENU / Alt), not RMB; it is irrelevant while `aa_auto=1`.
+- Stale target lock fix (`rr_esp.c` `aa_tick`): in automatic mode `held` never goes false, so a locked target that died or left the snapshot used to exclude every other player forever (`AIM ... nopick ... locked=<old addr>`). When the locked pick fails, the lock is now dropped and the pick is retried immediately (LOS filter, then geometry-only). Rebuilt clean 2026-12-26 14:49; live match test still pending (game closed).
 
 Live state (2026-12-26 04:25): rebuilt clean (`build.ps1 -Target Overlay` exit 0) and relaunched elevated (`Start-Process -Verb RunAs` elevates silently on this machine; `ConsentPromptBehaviorAdmin=0`). Diagnostics: `RENDER ... aa_on=1 aa_auto=1 aa_key=0x12 held=0 armed=1 ... focused=0 ... camvalid=0`. Game pid 26464 was parked on a non-battle screen with another process in the foreground, so no `AIM` lines yet; automatic aiming engages on the first focused match snapshot with no key held.
 

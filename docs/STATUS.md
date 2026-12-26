@@ -18,18 +18,19 @@ Updated 2026-12-26 for ROB RUN build `27672270`.
 | Aim assist | Verified live on `27672270` | `AIM pick id=70384 ... dx=91.9 -> 66.8 -> 46.0`, steps `64,-16` / `64,-18` / `45,-29`, `locked=1` |
 | Overlay profile cleaned | Done | Players-only profile (boxes/names/distance); `READ ... count=12` all `PLAYER`, `RENDER ... nrender=12 camvalid=1` |
 | LOS tri-state + fallback | Done in source, compiled | `aa_clear_path()` rejects only `RR_LOS_BLOCKED`; geometry-only pick retry |
-| Aim assist fully automatic + stronger tracking | Built, overlay running; live match check pending | New `aa_auto` (default 1): `aa_on=1` alone aims whenever the game window is focused, no key hold. Snapshot gate 8 ms, response `2 + 2*smooth` ms (4..22 ms; 6 ms at `smooth=2`), deadzone 0.25 px, per-step clamp `max(24, 180*cal)`. `RENDER ... aa_on=1 aa_auto=1 held=0 armed=1` confirmed in diagnostics |
+| Aim assist fully automatic + stronger tracking | Built (2026-12-26 14:49); live match check pending | New `aa_auto` (default 1): `aa_on=1` alone aims whenever the game window is focused, no key hold. Snapshot gate 8 ms, response `2 + 2*smooth` ms (4..22 ms; 6 ms at `smooth=2`), deadzone 0.25 px, per-step clamp `max(24, 180*cal)`. `RENDER ... aa_on=1 aa_auto=1 held=0 armed=1` confirmed live; `AIM t=... pick id=105901 ... dx=-0.0 dy=-0.0` confirmed auto-aim steering without any key held. Stale-lock fix: when the locked target disappears in auto mode the lock is dropped and the pick retried (previously stuck at `nopick ... locked=<old>`) |
 | Roulette mini-game analysis | Done (static) | Outcome is server-authoritative: bet buttons build network commands (`icf`/`ifg : mew : met`) sent via `pfg.djop/djoh` (`pfy`) to `meu`; table/wheel state is the replicated composite provider `brq : jja` wrapped by `ybd`, and `nbf.xkzw` -> `nbc.domz` animates the wheel deterministically from replicated `ytor`/`ytol`/`ytoz`. Zero RNG call sites in any roulette class |
 | CPU idle guard when game closed | Done in source, compiled | `scan_worker` idles when `g_rr_pid == 0`; attach attempts throttled |
 | Diagnostics | Done | `ROBRUN_DIAG=1` -> `%APPDATA%\RobRun\overlay-diag.log`; no I/O otherwise |
 | Elevated helpers | Done | `tools\rebuild-restart.ps1` (build + relaunch with diagnostics), `tools\launch-overlay.ps1` (relaunch only) |
 | Private GitHub repository | Pushed | `https://github.com/1khvled/RobRunEnhancer` |
 
-## Live state (last verified 2026-12-26 04:25)
+## Live state (last verified 2026-12-26 12:46; game and overlay stopped)
 
-- Game: `ROB RUN.exe` pid `26464` (started 03:13:57); overlay `RobRun.exe` pid `22236` running elevated with `ROBRUN_DIAG=1` (built 04:25:05).
-- Diagnostics at 04:25: `RENDER t=92426484 nrender=1 camvalid=0 aa_on=1 aa_auto=1 aa_key=0x12 held=0 armed=1 fgpid=24628 gamepid=26464 focused=0 menu=0 snapage=6 aa_los=1 aa_bone=0 fovpx=300`. The game is idle at a non-battle screen (no local player, `camvalid=0`, window not foreground), so `aa_tick` has nothing to steer yet; auto-aim is armed and needs no key.
+- Auto-aim verified live without any key held: `RENDER ... aa_on=1 aa_auto=1 aa_key=0x12 held=0 armed=1 ... focused=1 menu=0`, followed by `AIM t=122459514 pick id=105901 addr=209420d1540 dist=256 dx=-4.1 dy=-1.8 ... step=-5,-2` and `AIM ... dx=-0.0 dy=-0.0 ... step=0,0`.
+- Found and fixed a stale-lock hang: after the locked target disappeared, auto mode stayed at `AIM ... nopick ... locked=<old addr>` because `held` never dropped. Rebuilt clean (14:49) with lock-drop + retry; not yet re-tested in a match.
 - Overlay config in `%APPDATA%\RobRun\RobRun.ini`: players-only display (boxes/names/distance; `show_skeleton=0`, `cham_on=0`, loot/containers/doors/vehicles/radar/armor/weapon/head off); aim assist `aa_on=1`, `aa_auto=1`, `aa_key=18`, `aa_smooth=1`, `aa_fov_px=300`, `aa_aim_cal=100`, `aa_bone=0`, `aa_los_on=1`, `aa_target_clan=1`, `aa_target_police=1`.
+- Game and overlay are currently stopped; no background helper processes remain.
 
 ## Known caveats
 
@@ -43,5 +44,5 @@ Updated 2026-12-26 for ROB RUN build `27672270`.
 
 ## Next
 
-- When the game is in an active match with its window focused, confirm automatic aim live: `RENDER ... armed=1` while no key is held, followed by `AIM pick ... step=...` lines. No key press is required.
+- Next live session: confirm the stale-lock fix — locked target dies/disappears, then `AIM ... pick id=<new target>` follows instead of staying on `nopick`.
 - Roulette: no further client-side work is possible; see the roulette section in [ENGINEERING_LOG.md](ENGINEERING_LOG.md) and `docs/roulette-analysis.md` for the evidence trail.
