@@ -2,8 +2,8 @@
  *
  * A dedicated window thread hosts the page compiled into app.rc. BR_Config
  * holds the settings shared with the overlay. Messages are strings:
- *   HTML -> host: set:<key>:<int>, col:<index>:r,g,b, act:save|load,
- *                 drag:<x>,<y>,<dx>,<dy>, dragend:, close:, hello:
+ *   HTML -> host: set:<key>:<int>, col:<index>:r,g,b, act:save|load|reset,
+ *                 lic:<token>, drag:<x>,<y>,<dx>,<dy>, dragend:, close:, hello:
  *   host -> HTML: state:<json>, toast:<text>
  */
 #define WIN32_LEAN_AND_MEAN
@@ -14,6 +14,7 @@
 #include <cstdlib>
 
 #include "menu_bridge.h"
+#include "rr_license.h"
 #include "app_resources.h"
 #include "wv2_cb.h"
 
@@ -201,6 +202,13 @@ static std::string build_state_json(BR_Config* config) {
         json += rgb;
     }
     json += "}";
+    RR_LICENSE_INFO license;
+    rr_license_info(&license);
+    json_int(json, "licensed", license.valid ? 1 : 0);
+    json_string(json, "machine_code", license.machine);
+    json_string(json, "license_status", rr_license_status_key(license.status));
+    json_string(json, "license_plan", license.plan);
+    json_string(json, "license_holder", license.holder);
     char config_path[MAX_PATH * 4];
     config_path[0] = 0;
     if (br_config_file_path(config_path, sizeof(config_path)))
@@ -308,7 +316,11 @@ static HRESULT STDMETHODCALLTYPE message_received(
         g_dragging = false;
         g_drag_origin.x = g_drag_origin.y = 0;
     } else if (command == "close") {
-        br_set_menu_visible(0);
+        br_set_menu_visible(rr_license_valid() ? 0 : 1);
+    } else if (command == "lic") {
+        int status = rr_license_activate(body.c_str());
+        wv_send("state:" + build_state_json(config));
+        wv_send(std::string("toast:") + rr_license_status_message(status));
     } else if (command == "hello") {
         g_page_ready = true;
         g_start_error = S_OK;
@@ -574,6 +586,28 @@ static DWORD WINAPI menu_thread(LPVOID unused) {
             TranslateMessage(&message);
             DispatchMessageW(&message);
             continue;
+        }
+
+        /* Keep the page's license view live: activation, a removed/stale
+         * license file or a detected debugger all re-render the gate. */
+        {
+            static DWORD last_license_poll = 0;
+            static RR_LICENSE_INFO last_license = { -1, 0, "", "", "" };
+            DWORD license_now = GetTickCount();
+            if (license_now - last_license_poll >= 750) {
+                last_license_poll = license_now;
+                RR_LICENSE_INFO license;
+                rr_license_info(&license);
+                if (!license.valid) InterlockedExchange(&g_visible, 1);
+                if (g_page_ready &&
+                    (license.valid != last_license.valid ||
+                     license.status != last_license.status ||
+                     strcmp(license.plan, last_license.plan) != 0 ||
+                     strcmp(license.holder, last_license.holder) != 0)) {
+                    wv_send("state:" + build_state_json(br_get()));
+                }
+                last_license = license;
+            }
         }
 
         if (!InterlockedCompareExchange(&g_visible, 0, 0)) {

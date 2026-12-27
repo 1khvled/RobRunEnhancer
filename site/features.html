@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Features — RobRun Enhancer</title>
-  <meta name="description" content="Player ESP, automatic aim assist, triggerbot, loot and vehicle intel, radar and a glass WebView2 menu — everything inside RobRun Enhancer for ROB RUN.">
+  <meta name="description" content="Player ESP, hard-lock aim assist with velocity prediction, triggerbot, loot and vehicle intel, radar, offline licensing and a glass WebView2 menu — everything inside RobRun Enhancer for ROB RUN.">
   <meta name="theme-color" content="#07070f">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RobRun Enhancer">
   <meta property="og:title" content="Features — RobRun Enhancer">
-  <meta property="og:description" content="Player ESP, automatic aim assist, triggerbot, loot and vehicle intel, radar and a glass WebView2 menu — everything inside RobRun Enhancer for ROB RUN.">
+  <meta property="og:description" content="Player ESP, hard-lock aim assist with velocity prediction, triggerbot, loot and vehicle intel, radar, offline licensing and a glass WebView2 menu — everything inside RobRun Enhancer for ROB RUN.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
   <div class="container nav">
     <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
     <nav aria-label="Primary">
-      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html" aria-current="page">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html" aria-current="page">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
     </nav>
     <div class="nav-actions">
       <a class="btn btn-ghost btn-sm" href="setup.html">Setup guide</a>
@@ -36,7 +36,7 @@
   </div>
 </header>
 <div class="mobile-nav" id="mobileNav" data-mobile-nav hidden>
-  <ul><li><a href="index.html">Home</a></li><li><a href="features.html" aria-current="page">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+  <ul><li><a href="index.html">Home</a></li><li><a href="features.html" aria-current="page">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
   <a class="btn btn-primary btn-block" href="pricing.html">Get access</a>
 </div>
 <main id="main">
@@ -48,6 +48,7 @@
     <p>RobRun Enhancer is a complete external toolkit for ROB RUN: visibility, targeting, loot intelligence and a polished menu — all driven by one lightweight process.</p>
     <div class="btn-row">
       <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
+      <a class="btn btn-ghost btn-lg" href="#" data-link="downloadUrl" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.0 zip</a>
       <a class="btn btn-ghost btn-lg" href="setup.html">Setup guide <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
@@ -110,11 +111,13 @@
       <div class="split-copy" data-reveal>
         <span class="eyebrow">Aim assist</span>
         <h2>Automatic tracking that <span class="grad-text">settles instead of overshooting.</span></h2>
-        <p>The targeting loop was rebuilt for smooth, controllable acquisition. Turn it on, leave it on, and let the overlay pick the best target inside your FOV circle.</p>
+        <p>Aim assist acquires the best target in your FOV circle. Hard lock is on by default: one clean snap to the joint, then it stays pinned until the target dies or leaves validity. Turn hard lock off for the smoothed soft-assist mode with a 0.25 px settle.</p>
         <ul class="check-list">
           <li><strong>Always active — no key hold.</strong> Flip the switch and aim assistance is armed whenever ROB RUN is focused. Prefer manual control? Turn off always-active and hold a key you bind yourself.</li>
           <li><strong>Ten joint groups.</strong> Head, neck &amp; shoulders, chest &amp; spine, pelvis &amp; hips, closest joint, arms, legs, face, hands &amp; fingers, feet &amp; toes.</li>
-          <li><strong>Predictive tracking &amp; dead-zone.</strong> Uses recent target motion to lead the shot, then settles inside a 0.25 px dead-zone so the crosshair stops cleanly on the joint.</li>
+          <li><strong>Hard lock — default on.</strong> Applies full speed in a single step and stays locked on the acquired target, even outside the FOV circle, until it dies or becomes invalid. It will not switch to a different target mid-pull.</li>
+          <li><strong>Velocity prediction.</strong> A rate-normalised 3D velocity filter leads strafing, zigzagging and jumping targets using the current snapshot rate and a small lead allowance, so the lock stays ahead of the movement.</li>
+          <li><strong>Soft-assist mode.</strong> Turn hard lock off for smoothed tracking: response ramp, per-step speed cap, 0.25 px dead-zone and a 1–10 smoothing slider.</li>
           <li><strong>Response ramp &amp; calibration.</strong> Pixel-per-step scales with your sensitivity calibration and caps each mouse step so the pull never jumps past the target.</li>
           <li><strong>Visibility aware.</strong> A line-of-sight filter prefers targets you can actually see, with a safe geometry-only fallback while LOS data is loading.</li>
           <li><strong>Filters.</strong> FOV radius, max range, closest-first priority, and switches for clan members and police coworkers as targets.</li>
@@ -129,14 +132,16 @@
           </div>
           <div class="mock-row"><span><b>Aim assist active</b></span><span class="sw on"></span></div>
           <div class="mock-row"><span><b>Always active</b> (no key hold)</span><span class="sw on"></span></div>
+          <div class="mock-row"><span><b>Hard lock</b> (instant snap)</span><span class="sw on"></span></div>
+          <div class="mock-row"><span><b>Velocity prediction</b> (3D)</span><span class="sw on"></span></div>
           <div class="mock-row"><span><b>Visible only</b> (LOS check)</span><span class="sw on"></span></div>
           <div class="mock-row"><span><b>Target joint group</b></span><span><b>Head</b></span></div>
           <div class="mock-row"><span>FOV radius</span><span class="mock-slider" style="--v:50%"></span><span><b>300 px</b></span></div>
           <div class="mock-row"><span>Smoothing</span><span class="mock-slider" style="--v:20%"></span><span><b>2 / 10</b></span></div>
           <div class="mock-row"><span>Calibration</span><span class="mock-slider" style="--v:50%"></span><span><b>100</b></span></div>
           <div class="mock-grid" style="margin-top:16px">
-            <div class="mock-tile"><span>Response</span><b>6 ms</b></div>
-            <div class="mock-tile"><span>Dead-zone</span><b>0.25 px</b></div>
+            <div class="mock-tile"><span>Hard lock</span><b class="ok">Instant</b></div>
+            <div class="mock-tile"><span>Dead-zone (soft)</span><b>0.25 px</b></div>
             <div class="mock-tile"><span>Hold key</span><b>Alt (optional)</b></div>
             <div class="mock-tile"><span>LOS state</span><b class="ok">Clear</b></div>
           </div>
@@ -363,7 +368,45 @@
   </div>
 </section>
 
-<section class="section section-alt">
+<section class="section section-alt" id="license">
+  <div class="container">
+    <div class="split reverse">
+      <div class="split-copy" data-reveal>
+        <span class="eyebrow">Licensing &amp; security</span>
+        <h2>One PC. Offline. <span class="grad-text">No account.</span></h2>
+        <p>Your purchase unlocks one Windows PC with a signed license key. Nothing to log into, nothing phoning home, and no activation server that can go dark.</p>
+        <ul class="check-list">
+          <li><strong>Machine ID, generated locally.</strong> A SHA-256 hash of Windows identifiers shown as <code>XXXX-XXXX-XXXX-XXXX</code> — on the activation screen or with <code>RobRun.exe --machine-code</code>.</li>
+          <li><strong>Signed key, verified offline.</strong> The seller signs <code>license.key</code> with ECDSA P-256; the overlay verifies the signature against its embedded public key and checks the key matches this PC.</li>
+          <li><strong>Stored locally.</strong> Saved to <code>%APPDATA%\RobRun\license.key</code>, or read from beside <code>RobRun.exe</code>. A Windows reinstall or hardware change alters your Machine ID and needs a reissue.</li>
+          <li><strong>Honest about warnings.</strong> Unsigned binaries can be flagged by SmartScreen or antivirus — Microsoft Defender itself flagged our new mapper as an ML heuristic. Published SHA-256 hashes and false-positive steps live on the <a href="security.html">Security page</a>.</li>
+        </ul>
+        <p><a class="btn btn-ghost" href="security.html">Security &amp; activation details <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+      <div class="split-visual" data-reveal data-delay="1">
+        <div class="panel-mock">
+          <div class="panel-mock-head">
+            <span class="panel-mock-title"><img src="assets/img/logo.svg" alt="" width="26" height="26">License &amp; Device</span>
+            <span class="panel-mock-tag">Offline</span>
+          </div>
+          <div class="mock-row"><span>Machine ID</span><span><b>XXXX-XXXX-XXXX-XXXX</b></span></div>
+          <div class="mock-row"><span>Status</span><span><b class="ok">Active</b></span></div>
+          <div class="mock-row"><span>Plan</span><span><b>Full Access</b></span></div>
+          <div class="mock-row"><span>Activation</span><span><b>Offline · ECDSA P-256</b></span></div>
+          <div class="mock-row"><span>Phone-home check</span><span><b>None</b></span></div>
+          <div class="mock-grid" style="margin-top:16px">
+            <div class="mock-tile"><span>CLI machine ID</span><b>--machine-code</b></div>
+            <div class="mock-tile"><span>CLI status</span><b>--license-status</b></div>
+            <div class="mock-tile"><span>Stored in</span><b>%APPDATA%\RobRun</b></div>
+            <div class="mock-tile"><span>PCs covered</span><b>1</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
   <div class="container narrow">
     <div class="section-head" data-reveal>
       <span class="eyebrow">Honest limits</span>
@@ -378,6 +421,14 @@
         <h3>No undetectable guarantee</h3>
         <p>No third-party software can honestly promise zero risk. RobRun Enhancer uses a kernel-assisted external reader and synthetic input, which anti-cheat systems can detect. Play on an account you can afford to lose.</p>
       </div>
+      <div class="card" data-reveal>
+        <h3>No clean-scan promises</h3>
+        <p>The driver and mapper are unsigned and commonly flagged as HackTool or Riskware; Defender itself hit our new mapper with a heuristic detection. We publish SHA-256 hashes and a verification checklist instead of pretending warnings will not happen — see <a href="security.html">Security &amp; antivirus</a>.</p>
+      </div>
+      <div class="card" data-reveal data-delay="1">
+        <h3>No stream-proof mode</h3>
+        <p>ESP boxes and the overlay window can be captured by normal screen capture software. If you stream or record, assume your viewers can see it — there is no capture-exclusion mode to hide it.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -391,6 +442,7 @@
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
         <a class="btn btn-ghost btn-lg" href="setup.html">Read the setup guide</a>
+        <a class="btn btn-ghost btn-lg" href="#" data-link="downloadUrl" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.0 zip</a>
       </div>
     </div>
   </div>
@@ -415,6 +467,7 @@
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="#" data-link="downloadUrl" hidden>Download v1.3.0</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -423,6 +476,7 @@
           <li><a href="faq.html">FAQ</a></li>
           <li><a href="faq.html#requirements">Requirements</a></li>
           <li><a href="setup.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="security.html">Security &amp; antivirus</a></li>
           <li><a href="checkout.html?plan=full">Checkout</a></li>
         </ul>
       </div>

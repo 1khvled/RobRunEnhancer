@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-26 for ROB RUN build `27672270`.
+Updated 2026-12-26 for ROB RUN build `27672270` (v1.3.0).
 
 ## Done
 
@@ -51,3 +51,17 @@ Updated 2026-12-26 for ROB RUN build `27672270`.
 
 - Next live session: open the v1.2.0 menu in-game to confirm the rewritten `menu.html` renders, scales and saves/resets correctly in WebView2; confirm the stale-lock fix — locked target dies/disappears, then `AIM ... pick id=<new target>` follows instead of staying on `nopick`.
 - Roulette: no further client-side work is possible; see the roulette section in [ENGINEERING_LOG.md](ENGINEERING_LOG.md) and `docs/roulette-analysis.md` for the evidence trail.
+
+## v1.3.0 additions (2026-12-26, offline verified)
+
+| Item | State | Evidence |
+| --- | --- | --- |
+| Hard lock (instant snap) | Built + offline verified | `aa_hard_lock=1` (default) in `menu_bridge.h` `BR_VERSION 21u`; `rr_aim_pick` pins the locked player even outside the FOV circle, single-step snap via `rr_aim_step(..., hard_lock=1, gain=1, limit=1000*calib)`; 7/7 PICK tests pass |
+| Rate-normalised 3D velocity prediction | Built + offline verified | `rr_aim_predict` tracks vx/vy/vz with reversal-aware dt-normalised alpha (0.85 / 0.50 at 60 Hz), `frame_ms` EMA, lead `age_ms + frame*(1-g)/g`; closed-loop sim `sm=2 pred=1` rms 0.43–0.85 px vs 0.82–1.52 px baseline across 30/60/120 Hz, zigzag/jump/jitter/const; sim `REF_RAD` fixed to `0.57735027/540` |
+| Offline one-device license | Built + offline verified | `rr_license.c/.h`: Crockford Base32 Machine ID, `RR1.<payload>.<sig>` ECDSA P-256/SHA-256 via Windows CNG, obfuscated embedded public key, `%APPDATA%\RobRun\license.key` storage, anti-debug check; activate/tamper/wrong-PC/bad-format/badge persist tests pass |
+| Per-friend signed unlock | Built + offline verified | `lic_is_friend_code` compares salted SHA-256, stores only machine-bound `RRF1.<machine>.<b64url HMAC>` (68 chars); lowercase/uppercase/spaces, persistence, tamper and wrong-code-while-active tests pass; no plaintext code in source or exe |
+| Activation UI + CLI | Built | `menu.html` license gate + Settings → License & Device; `--version`, `--driver-check`, `--machine-code`, `--license-status` print and exit immediately |
+| Security & antivirus honesty page | Written | `site/security.html` with SHA-256 placeholders filled from the v1.3.0 package, VirusTotal lookups, SmartScreen/Defender steps and explicit "what we never claim" |
+| v1.3.0 release package | Built | `tools/package-release.ps1 -Version 1.3.0`: one top-level folder, stripped `license.key`, `VERSION.txt` with per-file SHA-256 and licensing quick-start, `.zip.sha256` sidecar |
+
+**Verification note:** no live in-game match test was run for the v1.3.0 aim changes; all aim tuning was done with the offline closed-loop snapshot/tick harness in scratch (removed after verification). The Desktop `RobRun.exe` was refreshed to the v1.3.0 build.

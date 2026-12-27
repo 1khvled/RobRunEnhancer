@@ -16,7 +16,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Version = '1.2.0',
+    [string]$Version = '1.3.0',
     [string]$GameBuild = '27672270',
     [switch]$SkipBuild
 )
@@ -57,6 +57,8 @@ New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
 
 Write-Host "==> Staging $folderName" -ForegroundColor Cyan
 Copy-Item (Join-Path $dist '*') $stageDir -Recurse -Force
+# Never ship a test/activation license.key that happened to sit beside the exe.
+Remove-Item (Join-Path $stageDir 'license.key') -Force -ErrorAction SilentlyContinue
 
 $packaged = (Get-Date).ToString('yyyy-MM-dd')
 $lines = New-Object System.Collections.Generic.List[string]
@@ -77,6 +79,10 @@ $lines.Add('Quick start: extract the folder and double-click Install.cmd, or run
 $lines.Add('RobRunEnhancer.cmd directly. The launcher asks for administrator rights,')
 $lines.Add('maps the driver, starts ROB RUN if needed and opens the overlay.')
 $lines.Add('Press F1 for the menu, Insert to pause/resume, End to save and exit.')
+$lines.Add('')
+$lines.Add('License: each purchase covers one PC. On first launch the overlay shows a')
+$lines.Add('Machine ID; send it to the seller, then paste the license.key you receive')
+$lines.Add('into the activation screen and press Activate. See README.md for details.')
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 [System.IO.File]::WriteAllLines((Join-Path $stageDir 'VERSION.txt'), $lines, $utf8)
 

@@ -23,7 +23,14 @@ __pycache__/
 /tools/_*
 /tools/*.log
 
+# License signing key material (seller only; never commit)
+/secrets/
+
 # Local editor / OS files
 Thumbs.db
 desktop.ini
 *.swp
+
+# Site staging / deploy-only artifacts (zip is copied in by tools/deploy-site.ps1)
+/site/downloads/
+.vercel/

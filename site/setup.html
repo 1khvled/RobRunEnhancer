@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Setup guide — RobRun Enhancer</title>
-  <meta name="description" content="How to install RobRun Enhancer for ROB RUN build 27672270: one-click installer and launcher, requirements, controls, recommended settings and troubleshooting.">
+  <meta name="description" content="How to install RobRun Enhancer for ROB RUN build 27672270: one-click installer and launcher, offline license activation, requirements, controls, recommended settings and troubleshooting.">
   <meta name="theme-color" content="#07070f">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RobRun Enhancer">
   <meta property="og:title" content="Setup guide — RobRun Enhancer">
-  <meta property="og:description" content="How to install RobRun Enhancer for ROB RUN build 27672270: one-click installer and launcher, requirements, controls, recommended settings and troubleshooting.">
+  <meta property="og:description" content="How to install RobRun Enhancer for ROB RUN build 27672270: one-click installer and launcher, offline license activation, requirements, controls, recommended settings and troubleshooting.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
   <div class="container nav">
     <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
     <nav aria-label="Primary">
-      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html" aria-current="page">Setup</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html" aria-current="page">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
     </nav>
     <div class="nav-actions">
       <a class="btn btn-ghost btn-sm" href="setup.html">Setup guide</a>
@@ -36,7 +36,7 @@
   </div>
 </header>
 <div class="mobile-nav" id="mobileNav" data-mobile-nav hidden>
-  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html" aria-current="page">Setup</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html" aria-current="page">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
   <a class="btn btn-primary btn-block" href="pricing.html">Get access</a>
 </div>
 <main id="main">
@@ -45,9 +45,10 @@
   <div class="container">
     <span class="eyebrow">Setup guide</span>
     <h1>From download to <span class="grad-text">first lock.</span></h1>
-    <p>Everything you need to get RobRun Enhancer running on ROB RUN. One double-click, one Windows admin prompt, no reboot and no game files touched.</p>
+    <p>Everything you need to get RobRun Enhancer running on ROB RUN. One double-click, one Windows admin prompt, one offline license paste, no reboot and no game files touched.</p>
     <div class="btn-row">
       <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
+      <a class="btn btn-ghost btn-lg" href="#" data-link="downloadUrl" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.0 zip</a>
       <a class="btn btn-ghost btn-lg" href="#troubleshooting">Troubleshooting <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
@@ -63,19 +64,21 @@
           <li><strong>Administrator approval once</strong> for the launcher, which maps the driver for you. Game and overlay run in the same user session.</li>
           <li><strong>WebView2 Runtime.</strong> Preinstalled on Windows 11 and current Windows 10; the installer is a free download from Microsoft if it is missing.</li>
           <li><strong>ROB RUN on Steam</strong> (appid 4262460), game build <strong>27672270</strong>.</li>
+          <li><strong>A license key for this PC.</strong> One purchase covers one Windows PC and activates fully offline — no account and no internet connection needed at activation.</li>
           <li><strong>No developer tools required.</strong> The release zip already contains the overlay, kernel driver, mapper and WebView2 loader.</li>
         </ul>
       </div>
 
       <h2 id="steps">Setup in three steps</h2>
       <ol class="steps-list">
-        <li><strong>Download and extract</strong>Unzip the release archive into its own folder anywhere on your PC. Keep all the files together — avoid running from inside the zip.</li>
-        <li><strong>Install or run portable</strong>Double-click <code>Install.cmd</code> for the full setup: it copies RobRun Enhancer to <code>%LOCALAPPDATA%\Programs\RobRunEnhancer</code>, adds Desktop and Start Menu shortcuts, registers an uninstaller in Windows Settings and launches the game. Prefer a portable folder? Skip this and run <code>RobRunEnhancer.cmd</code> directly.</li>
+        <li><strong>Download, verify and extract</strong>Get the v1.3.0 archive and check its SHA-256 against the <a href="security.html#verify">Security page</a> before running anything. Unzip it into its own folder anywhere on your PC and keep all the files together — avoid running from inside the zip.</li>
+        <li><strong>Install or run portable</strong>Double-click <code>Install.cmd</code> for the full setup: it copies RobRun Enhancer to <code>%LOCALAPPDATA%\Programs\RobRunEnhancer</code>, adds Desktop and Start Menu shortcuts, registers an uninstaller in Windows Settings and launches the overlay. Prefer a portable folder? Skip this and run <code>RobRunEnhancer.cmd</code> directly.</li>
+        <li><strong>Activate offline</strong>On first launch the activation screen shows your Machine ID (<code>XXXX-XXXX-XXXX-XXXX</code>). Send it with your order ID to receive your signed <code>license.key</code>, paste it in and press <strong>Activate</strong>. You can also drop the file at <code>%APPDATA%\RobRun\license.key</code> or beside <code>RobRun.exe</code>. No account, no login, no internet check. <code>RobRun.exe --machine-code</code> and <code>--license-status</code> print the ID and status without starting the overlay.</li>
         <li><strong>Let the launcher do the rest</strong><code>RobRunEnhancer.cmd</code> asks for administrator approval once, maps <code>RobRun.sys</code> automatically, starts ROB RUN through Steam if it is not already open and starts the overlay. Press <span class="kbd">F1</span> for the glass menu, <span class="kbd">Insert</span> to pause/resume and <span class="kbd">End</span> to save and exit.</li>
       </ol>
       <div class="callout">
         <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9.5v4.5M12 17.2v.3"/></svg>
-        <div><strong>Windows may warn about the driver</strong>The driver and mapper are unsigned, so SmartScreen or your antivirus may flag them. Only run files from the official release archive you downloaded from this store. If mapping fails, see <a href="#troubleshooting">Troubleshooting</a> below.</div>
+        <div><strong>Windows may warn about the driver</strong>The driver and mapper are unsigned, so SmartScreen or your antivirus may flag them — Microsoft Defender has flagged our own mapper as a heuristic hit. Check the <a href="security.html#verify">SHA-256 hashes</a> before running anything, only use files from the official release archive, and read the <a href="security.html#smartscreen">SAFE handling steps</a>. If mapping fails, see <a href="#troubleshooting">Troubleshooting</a> below.</div>
       </div>
       <div class="callout">
         <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -104,9 +107,11 @@
             <tr><th scope="row">Aim assist active</th><td><strong>On</strong></td><td>Master switch for all targeting and triggerbot behaviour</td></tr>
             <tr><th scope="row">Always active (no key hold)</th><td><strong>On</strong></td><td>Arms aim whenever ROB RUN is focused — no key to hold</td></tr>
             <tr><th scope="row">Visible only (LOS check)</th><td><strong>On</strong></td><td>Prefers targets with a clear line of sight and ignores shots through walls</td></tr>
+            <tr><th scope="row">Hard lock (instant snap)</th><td><strong>On</strong></td><td>One clean snap onto the locked joint; stays pinned until the target dies or leaves validity</td></tr>
+            <tr><th scope="row">Velocity prediction</th><td><strong>On</strong></td><td>Leads strafing, zigzagging and jumping targets using the current snapshot rate</td></tr>
             <tr><th scope="row">Target joint group</th><td><strong>Head</strong></td><td>Start here, then try Neck &amp; shoulders or Chest &amp; spine</td></tr>
             <tr><th scope="row">FOV radius</th><td><strong>250–300 px</strong></td><td>Wide enough to acquire quickly without snapping across the screen</td></tr>
-            <tr><th scope="row">Smoothing</th><td><strong>2</strong></td><td>Low smoothing gives a fast pull; raise it if you want a softer feel</td></tr>
+            <tr><th scope="row">Smoothing</th><td><strong>2</strong></td><td>Used when hard lock is off; 1 is fastest, 10 is softest</td></tr>
             <tr><th scope="row">Calibration</th><td><strong>100</strong></td><td>Scales mouse step to your in-game sensitivity — adjust up or down until it settles without drifting past the target</td></tr>
             <tr><th scope="row">Triggerbot (auto fire)</th><td><strong>Off at first</strong></td><td>Enable once you are happy with the aim feel; it fires real shots</td></tr>
           </tbody>
@@ -118,7 +123,15 @@
       <div class="faq">
         <details open>
           <summary>Driver mapping failed</summary>
-          <div class="faq-body"><p>Approve the administrator prompt from <code>RobRunEnhancer.cmd</code> and make sure <code>RobRun.sys</code>, <code>RobRunMapper.exe</code> and <code>RobRun.exe</code> are all in the same folder. If automatic mapping still fails, run <code>map-driver.cmd</code> as administrator to see the mapper output. Temporarily allow the folder in your antivirus if it quarantines the mapper, close other overlays that use kernel drivers, then reboot and try again.</p></div>
+          <div class="faq-body"><p>Approve the administrator prompt from <code>RobRunEnhancer.cmd</code> and make sure <code>RobRun.sys</code>, <code>RobRunMapper.exe</code> and <code>RobRun.exe</code> are all in the same folder. If Defender quarantined the mapper, verify your zip hash and follow the <a href="security.html#smartscreen">recovery steps</a> before restoring it. If automatic mapping still fails, run <code>map-driver.cmd</code> as administrator to see the mapper output. Close other overlays that use kernel drivers, then reboot and try again.</p></div>
+        </details>
+        <details>
+          <summary>Activation says missing, invalid, wrong_pc or debugger</summary>
+          <div class="faq-body"><p><code>missing</code> means no key was found — paste the full <code>license.key</code> or place it at <code>%APPDATA%\RobRun\license.key</code> or beside <code>RobRun.exe</code>. <code>invalid</code> means the token is truncated or altered; copy the whole key again. <code>wrong_pc</code> means the key is genuine but signed for another Machine ID — send the Machine ID shown on screen to support for a reissue. <code>debugger</code> means a debugger or tampering tool was detected during activation; close it and try again. Run <code>RobRun.exe --license-status</code> to check the current state.</p></div>
+        </details>
+        <details>
+          <summary>My Machine ID changed after a Windows reinstall or hardware upgrade</summary>
+          <div class="faq-body"><p>The Machine ID is derived from Windows identifiers (MachineGuid, SMBIOS UUID and system-volume serial), so reinstalling Windows, changing the motherboard or replacing the system disk can change it. Contact support with your order ID and the new ID from <code>RobRun.exe --machine-code</code> and we will reissue your key. Keep a backup copy of your <code>license.key</code>.</p></div>
         </details>
         <details>
           <summary>The menu is blank, white or does not open</summary>
@@ -171,8 +184,11 @@
         <div class="mock-row"><span>OS</span><span><b>Windows 10/11 x64</b></span></div>
         <div class="mock-row"><span>Driver mapping</span><span><b>Once</b></span></div>
         <div class="mock-row"><span>Game files touched</span><span><b>None</b></span></div>
-        <div class="btn-row" style="margin-top:14px">
+        <div class="mock-row"><span>License</span><span><b>One PC, offline</b></span></div>
+        <div class="mock-row"><span>Activation server</span><span><b>None</b></span></div>
+        <div class="btn-row" style="margin-top:14px;flex-direction:column;align-items:stretch;gap:8px">
           <a class="btn btn-primary btn-sm btn-block" href="pricing.html">Get access</a>
+          <a class="btn btn-ghost btn-sm btn-block" href="#" data-link="downloadUrl" hidden>Download v1.3.0 zip</a>
         </div>
       </div>
       <div class="panel-mock">
@@ -196,7 +212,8 @@
       <p>Get full access, run the one-click launcher and drop into your next ROB RUN match with a full view of the lobby.</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
-        <a class="btn btn-ghost btn-lg" href="setup.html">Read the setup guide</a>
+        <a class="btn btn-ghost btn-lg" href="#" data-link="downloadUrl" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.0 zip</a>
+        <a class="btn btn-ghost btn-lg" href="security.html">Security &amp; hashes</a>
       </div>
     </div>
   </div>
@@ -221,6 +238,7 @@
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="#" data-link="downloadUrl" hidden>Download v1.3.0</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -229,6 +247,7 @@
           <li><a href="faq.html">FAQ</a></li>
           <li><a href="faq.html#requirements">Requirements</a></li>
           <li><a href="setup.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="security.html">Security &amp; antivirus</a></li>
           <li><a href="checkout.html?plan=full">Checkout</a></li>
         </ul>
       </div>

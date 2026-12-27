@@ -4,9 +4,9 @@
 
 A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, and the complete reverse-engineering trail used to bring it back to life on the current game build.
 
-> **Latest release:** **v1.2.0** — one-click installer/launcher (`Install.cmd` / `RobRunEnhancer.cmd`), polished WebView2 menu (theme presets, UI scale, Save/Reload/Reset profile, corrected colour slots), embedded app icon and hardened release binary. The sales website source lives in [`site/`](site/README.md).
+> **Latest release:** **v1.3.0** — hard-lock / instant-snap aim assist with rate-normalised 3D velocity prediction, one-device offline ECDSA P-256 licensing (plus per-friend signed keys), Security & antivirus honesty page with published SHA-256 hashes, and a packaged release zip. The sales website source lives in [`site/`](site/README.md).
 
-> **Status:** **working live on build `27672270`** — updated aliases, offsets and camera reads are built, running, and verified with a live ESP snapshot and aim-assist target picks. The overlay is currently configured as a clean players-only profile (boxes, names, distance). See [Live validation (verified)](#live-validation-verified).
+> **Status:** **built for build `27672270`** — ESP, camera reads and aim-assist target picks were verified live on build `27672270`. The v1.3.0 aim predictor and hard-lock behaviour were tuned and verified with an offline closed-loop simulation (all 7 target-pick tests pass; tracking RMS improved 30–60% against the v1.2.0 predictor across 60/30/120 Hz and zigzag/jump/jitter scenarios); no new live match test has been run since that change.
 
 ---
 
@@ -33,13 +33,14 @@ A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, a
 - **Kernel memory transport** - `RobRun.sys` mapped with a kdmapper-based loader, request/response ABI with batched reads, region queries and process base discovery.
 - **Runtime-resolved IL2CPP classes** - obfuscated runtime class names (`vtt`, `ago`, `agk`, `zdd`, `zxl`, `kjt`, `eqj`, `ilb`, ...) are mapped to clean semantic names in one alias table; fast class resolution uses cached class-object slots instead of rescanning the heap.
 - **Full ESP suite** - player boxes, skeletons, head markers, names, weapons, distance, armour, health, crouch and hidden-in-object state; loot, containers, doors, dropped / vehicle loot with rarity filters; vehicle markers, chams and occupants; skinned chams; local radar.
-- **Aim assist** - ten selectable joint groups, pixel FOV, fully automatic mode (`aa_auto`, no key hold) or hold-key activation, lock persistence, smoothing / calibration, range limit, clan / police filters, and a tri-state line-of-sight filter with automatic geometry-only fallback.
+- **Aim assist** - ten selectable joint groups, pixel FOV, fully automatic mode (`aa_auto`, no key hold) or hold-key activation, **hard lock (instant snap, `aa_hard_lock=1` by default)** that holds the locked target outside the FOV circle until it dies or becomes invalid, rate-normalised 3D velocity prediction (`aa_predict`) with reversal-aware alpha and snapshot-age + easing-lag lead, smoothing / calibration for soft-assist mode, range limit, clan / police filters, and a tri-state line-of-sight filter with automatic geometry-only fallback.
 - **Roulette analysis** - static pass shows the roulette mini-game is server-authoritative: bets are network commands, table/wheel state is replicated data, and no roulette class uses RNG ([docs/roulette-analysis.md](docs/roulette-analysis.md)).
 - **Resilient world discovery** - three-pass memory sweep (recent character regions -> private writable heap -> all committed readable regions), persisted validated world hint, adaptive retry cadence and a hard CPU idle guard when the game is not running.
 - **WebView2 menu** - Liquid-style acrylic panel, live search, five themed pages (Visuals / Aim / World / Colours / Settings), accent / background / opacity / UI scale controls, named theme presets, 15 colour slots, profile Save INI / Reload / Reset defaults, persisted settings in `%APPDATA%\RobRun\RobRun.ini`.
 - **One-click install & launch** - `Install.cmd` installs per-user with Desktop and Start Menu shortcuts plus an HKCU uninstall entry; `RobRunEnhancer.cmd` elevates once, maps the driver automatically, opens ROB RUN through Steam if needed and starts the overlay. `Uninstall.cmd` removes everything (optionally saved settings). Manual `map-driver.cmd` / `run.cmd` remain as fallbacks.
 - **Release hardening (best effort)** - embedded menu markup is XOR-obfuscated into a generated `menu.dat` resource, release binaries ship no PDB paths, source names or plaintext UI markup, and the app icon/version resource are embedded. Not a guarantee against a determined reverse engineer.
-- **Sales website** - dependency-free static site in `site/` selling a single one-time $21 Full Access licence (no subscriptions), with config-driven prices and store link.
+- **Offline one-device licensing** - `rr_license.c` derives a stable 16-character Machine ID from MachineGuid + SMBIOS UUID + volume serial, verifies `RR1.<payload>.<sig>` ECDSA P-256 tokens with Windows CNG against an obfuscated embedded public key, persists to `%APPDATA%\RobRun\license.key`, and gates ESP / aim / triggerbot until active. Per-friend signed, machine-bound keys use the same offline verifier; no activation server, no plaintext friend code in the binary.
+- **Sales website** - dependency-free static site in `site/` selling a single one-time $21 Full Access licence (no subscriptions), with config-driven prices/store link, a Security & antivirus honesty page with published SHA-256 hashes, and Vercel CLI deployment for the site and release download.
 - **Opt-in diagnostics** - zero I/O in normal operation; set `ROBRUN_DIAG=1` to stream structured READ / RENDER / AIM / scan / battle-log lines to `%APPDATA%\RobRun\overlay-diag.log`.
 
 ---
@@ -53,11 +54,11 @@ A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, a
 | Camera | Working, live-verified | Pose from `BattleCameraModel kjt`: `Orientation +0x20`, `Position +0x4C`; FOV from CinemachineBrain `+0x90`; decoupled from local player |
 | World discovery | Working, live-verified | 3-pass scan; world found immediately after scene change; `world.hint` + adaptive retries |
 | ESP rendering | Verified live on `27672270` | `nrender=164..241`, `count=170+`, `cam=1`, `camvalid=1`; cleaned players-only profile `nrender=12` |
-| Aim assist | Verified live on `27672270`; auto mode built and armed | `AIM pick id=70384 dx 91.9 -> 66.8 -> 46.0`, bounded steps `64,-16` / `64,-18` / `45,-29`, `locked=1` (automatic mode: `RENDER ... aa_auto=1 held=0 armed=1`) |
+| Aim assist | Verified live on `27672270`; v1.3.0 hard lock + predictor verified offline | Live: `AIM pick id=70384 dx 91.9 -> 66.8 -> 46.0`, bounded steps, `locked=1`. v1.3.0: 7/7 pick tests pass; closed-loop sim `sm=2 pred=1` RMS 0.43–0.85 px across 30/60/120 Hz zigzag/jump/jitter/const scenarios vs 0.82–1.52 px baseline |
 | Roulette mini-game | Analysed (static) | Server-authoritative: `icf`/`ifg : mew : met` commands via `pfg`/`pfy`, replicated `brq : jja` -> `ybd`, deterministic `nbf.xkzw` -> `nbc.domz`; no client RNG |
 | CPU usage without game | Fixed | Scanner idles when no process is attached; attach checks throttled to 1 Hz |
-| Latest overlay binary | Built | `vendor/RobRunExternal/build/overlay/RobRun.exe` v1.2.0 (2026-12-26, launcher CLI + menu polish + hardening) |
-| Latest release package | Built + verified | `dist/` (11 files) and `release/RobRunEnhancer-v1.2.0.zip`; elevated `--version` / `--driver-check` exit 0 |
+| Latest overlay binary | Built | `vendor/RobRunExternal/dist/RobRun.exe` v1.3.0.0 (2026-12-26; hard lock + 3D predictor + offline license gate + friend token); copied to Desktop |
+| Latest release package | Built + verified | `dist/` (11 files) and `release/RobRunEnhancer-27672270-v1.3.0.zip` with `.sha256` and `VERSION.txt`; CLI `--version`, `--machine-code`, `--license-status`, `--driver-check` verified |
 | Live match validation of latest fixes | **Done (2026-12-26)** | `READ ... cam=1`, `RENDER ... camvalid=1`, `CAM`, `WD` and `AIM pick` lines in `%APPDATA%\RobRun\overlay-diag.log` |
 
 ---

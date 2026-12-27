@@ -45,7 +45,7 @@ if errorlevel 1 echo [WARNING] Desktop / Start Menu shortcuts could not be creat
 
 set "UNKEY=HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\RobRunEnhancer"
 reg add "%UNKEY%" /v DisplayName /d "RobRun Enhancer" /f >nul
-reg add "%UNKEY%" /v DisplayVersion /d "1.2.0" /f >nul
+reg add "%UNKEY%" /v DisplayVersion /d "1.3.0" /f >nul
 reg add "%UNKEY%" /v Publisher /d "RobRun Enhancer" /f >nul
 reg add "%UNKEY%" /v InstallLocation /d "%TARGET%" /f >nul
 reg add "%UNKEY%" /v DisplayIcon /d "%TARGET%\RobRun.ico" /f >nul

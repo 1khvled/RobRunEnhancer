@@ -2,7 +2,7 @@
 
 **External ESP, aim assist and triggerbot overlay for ROB RUN.**
 
-Current release: **v1.2.0** · Supported ROB RUN build: **27672270** (Steam appid 4262460)
+Current release: **v1.3.0** · Supported ROB RUN build: **27672270** (Steam appid 4262460)
 
 > RobRun Enhancer is an independent third-party project and is not affiliated with, endorsed by or associated with ROB RUN, its developers or Valve Corporation / Steam. Use of third-party software carries risk — play on an account you can afford to lose.
 
@@ -11,7 +11,7 @@ Current release: **v1.2.0** · Supported ROB RUN build: **27672270** (Steam appi
 ## What's included
 
 - **Player ESP** — boxes, skeletons, head markers, names, held weapon, distance, armor, chams, crouch state and health text. Each marker is its own toggle, with options for your own character, clan members and police coworkers.
-- **Aim assist** — ten selectable joint groups, an FOV circle, automatic *always active* mode (no key hold) or a bindable hold key, predictive tracking, a 0.25 px dead-zone, per-step speed scaling with calibration, range limit, visibility filter and target filters.
+- **Aim assist** — ten selectable joint groups, an FOV circle, automatic *always active* mode (no key hold) or a bindable hold key, **hard lock (instant snap, default on)** that stays locked on the acquired target until it dies or leaves validity, rate-normalised 3D velocity prediction for strafing / zigzagging / jumping targets, a 0.25 px dead-zone, smoothing and calibration for soft-assist mode, range limit, visibility filter and target filters.
 - **Triggerbot (auto fire)** — optional companion to aim assist. It only clicks once the crosshair has settled within 3 px of the target joint with clear line of sight, uses short controlled pulses, never fires while you hold the left mouse button, and always releases on target loss, focus loss, menu open or exit.
 - **Loot & world intel** — loose ground items, resource loot nodes, storage containers and safes, doors & keycard access, dropped loot and vehicle loot, with seven rarity filter tiers.
 - **Vehicles & radar** — vehicle markers, occupant labels, vehicle chams and a local radar (25–500 m) with optional world markers.
@@ -53,7 +53,15 @@ After a Windows reboot, run the **RobRun Enhancer** shortcut (or `RobRunEnhancer
 
 > **Display mode:** borderless windowed (or fullscreen windowed) is recommended. Exclusive fullscreen can hide the overlay on some setups.
 
-Command-line helpers: `RobRun.exe --version` prints the version and exits; `RobRun.exe --driver-check` verifies the mapped driver and exits with code 0 when it is ready (the launcher uses this check).
+Command-line helpers (all print and exit immediately without starting the overlay): `RobRun.exe --version` prints the version; `RobRun.exe --driver-check` verifies the mapped driver (exit 0 when ready, used by the launcher); `RobRun.exe --machine-code` prints your 16-character Machine ID; `RobRun.exe --license-status` prints the current license status (exit 0 when active).
+
+### Licensing & activation (offline, one PC)
+
+On first launch the menu shows a **Machine ID** (`XXXX-XXXX-XXXX-XXXX`) derived locally from your Windows Machine GUID, SMBIOS UUID and system-volume serial. Send that Machine ID with your order ID to the seller, receive a signed `license.key`, paste it into the activation screen and press **Activate** — or place the file at `%APPDATA%\RobRun\license.key` or beside `RobRun.exe`. The overlay verifies an ECDSA P-256 signature against its embedded public key and checks that the Machine ID matches this PC.
+
+Activation never needs an internet connection and sends nothing anywhere. If you buy through a reseller, ask them for a per-friend signed key bound to your own Machine ID; sharing one key across PCs does not work. Deleting `license.key` locks the overlay until you paste it again. A Windows reinstall, motherboard/SMBIOS change or new system disk can change the Machine ID — contact the seller with your order ID and the new ID for a reissue.
+
+> **Security honesty:** RobRun Enhancer is unsigned and includes a kernel memory-read driver. Windows SmartScreen and antivirus engines may warn about the download or the mapper/driver. Always check the SHA-256 hashes in `VERSION.txt` and on the Security page before running anything; see the site's Security & antivirus page for the exact checks and false-positive reporting steps. Client-side license hardening is best effort, not uncrackable DRM.
 
 ---
 
@@ -62,11 +70,13 @@ Command-line helpers: `RobRun.exe --version` prints the version and exits; `RobR
 | Setting | Recommended | Notes |
 | --- | --- | --- |
 | Aim assist active | **On** | Master switch for aim assist and triggerbot |
+| Hard lock (instant snap) | **On** | Holds the acquired target with a single-step snap; turn off for smoothed soft assist |
+| Velocity prediction | **On** | Leads strafing, zigzagging and jumping targets using the current snapshot rate |
 | Always active (no key hold) | **On** | Armed whenever ROB RUN is focused; turn off to use a hold key (Alt by default) |
 | Visible only (LOS check) | **On** | Prefers targets you can see; falls back safely while LOS data loads |
 | Target joint group | **Head** | Try Neck & shoulders or Chest & spine for a softer feel |
 | FOV radius | **300 px** | 250–300 px works well for most players |
-| Smoothing | **2** | 1 is fastest, 10 is softest |
+| Smoothing | **2** | Used only with hard lock off; 1 is fastest, 10 is softest |
 | Calibration | **100** | Raise or lower until the crosshair settles without drifting past the joint |
 | Triggerbot (auto fire) | **Off at first** | Fires real shots once enabled — try it when you are happy with the aim feel |
 
@@ -124,6 +134,7 @@ Best-effort protection against casual reverse engineering — not a guarantee ag
 
 - The embedded menu markup (`menu.html`) is XOR-obfuscated and packed into a generated resource (`menu.dat`) at build time, never shipped as plain HTML in the binary.
 - Release builds contain no PDB paths, source file names or plaintext menu markup.
+- The offline license public key is embedded obfuscated, tokens are verified with Windows CNG (ECDSA P-256 / SHA-256), and an anti-debug check runs during activation. These measures raise the cost of casual copying; they are best effort and not a guarantee against a determined reverse engineer.
 - The application icon and version resource are embedded; the overlay runs elevated through its manifest as before.
 
 ---
@@ -152,4 +163,4 @@ Offsets for the supported game build are generated into `src/overlay/robrun_offs
 
 ## Support
 
-Support contact details are provided on the store page or website where you purchased your licence. Please include your order ID and a clear description (plus `overlay-diag.log` if you enabled diagnostics with `ROBRUN_DIAG=1`) so we can help quickly.
+Support contact details are provided on the store page or website where you purchased your licence. Please include your order ID, your Machine ID if it is a licensing question, and a clear description (plus `overlay-diag.log` if you enabled diagnostics with `ROBRUN_DIAG=1`) so we can help quickly. For hash checks, SmartScreen and antivirus guidance, see the **Security & antivirus** page on the website.

@@ -16,6 +16,8 @@
 #include "menu_bridge.h"
 #include "rr_game.h"
 #include "rr_draw.h"
+#include "rr_aim.h"
+#include "rr_license.h"
 #include "rr_cham_model.h"
 #include "rr_body_joints.h"
 #include "rr_vehicle_cham_model.h"
@@ -436,6 +438,7 @@ static void draw_loot(const RR_PLAYER* p, const RR_CAMERA* cam, int vw, int vh) 
 }
 
 void draw_esp(const RR_PLAYER* arr, int n, const RR_CAMERA* cam, int vw, int vh) {
+    if (!rr_license_valid()) return;
     BR_Config* b = br_get();
     if (!b->enabled) return;
     /* The screen-space FOV circle does not depend on a player or camera. */
@@ -444,6 +447,7 @@ void draw_esp(const RR_PLAYER* arr, int n, const RR_CAMERA* cam, int vw, int vh)
     float line_w = (float)(b->line_w < 1 ? 1 : (b->line_w > 4 ? 4 : b->line_w));
     if (vw < 16 || vh < 16) return;
     if (n>RR_MAX_PLAYERS) n=RR_MAX_PLAYERS;
+    uint64_t aim_lock = (b->aa_on && b->show_aim_lock) ? rr_aim_locked_target() : 0;
 
     if ((b->cham_on || b->vehicle_chams) && n>0) {
         /* Always put vehicles behind player chams, regardless of roster order. */
@@ -556,6 +560,10 @@ void draw_esp(const RR_PLAYER* arr, int n, const RR_CAMERA* cam, int vw, int vh)
         }
 
 
+        if (b->show_snaplines && !p->local) {
+            gpu_pen(col, line_w);
+            r_line((float)vw * 0.5f, (float)vh, fx, fy);
+        }
         if (b->show_box) {
             corner_box(bx, by, bw, bh, col, line_w);
         }
@@ -567,6 +575,17 @@ void draw_esp(const RR_PLAYER* arr, int n, const RR_CAMERA* cam, int vw, int vh)
             if (r < 2.0f) r = 2.0f;
             if (r > 9.0f) r = 9.0f;
             r_fill_ellipse(hx, hy, r, r, head_col);
+        }
+        if (aim_lock && p->addr == aim_lock) {
+            /* Highlight the player currently held by aim assist. */
+            RGBA aim_col = slot_color(14);
+            corner_box(bx - 4.0f, by - 4.0f, bw + 8.0f, bh + 8.0f, aim_col, line_w + 1.0f);
+            float ar = 8.0f;
+            gpu_pen(aim_col, line_w + 0.5f);
+            r_line(hx - ar, hy, hx, hy - ar);
+            r_line(hx, hy - ar, hx + ar, hy);
+            r_line(hx + ar, hy, hx, hy + ar);
+            r_line(hx, hy + ar, hx - ar, hy);
         }
         if (b->show_skeleton && (!p->inveh || p->full_rig) && !p->hidden_in_object &&
             (b->skel_distance <= 0 || p->dist <= (float)b->skel_distance / 100.0f)) {

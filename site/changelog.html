@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Changelog — RobRun Enhancer</title>
-  <meta name="description" content="RobRun Enhancer release notes: automatic aim assist, triggerbot, stale-lock recovery and build 27672270 support.">
+  <meta name="description" content="RobRun Enhancer release notes: v1.3.0 hard-lock aim assist, velocity prediction, offline one-device license, Security page, triggerbot and build 27672270 support.">
   <meta name="theme-color" content="#07070f">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RobRun Enhancer">
   <meta property="og:title" content="Changelog — RobRun Enhancer">
-  <meta property="og:description" content="RobRun Enhancer release notes: automatic aim assist, triggerbot, stale-lock recovery and build 27672270 support.">
+  <meta property="og:description" content="RobRun Enhancer release notes: v1.3.0 hard-lock aim assist, velocity prediction, offline one-device license, Security page, triggerbot and build 27672270 support.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
   <div class="container nav">
     <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
     <nav aria-label="Primary">
-      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="changelog.html" aria-current="page">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html" aria-current="page">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
     </nav>
     <div class="nav-actions">
       <a class="btn btn-ghost btn-sm" href="setup.html">Setup guide</a>
@@ -36,7 +36,7 @@
   </div>
 </header>
 <div class="mobile-nav" id="mobileNav" data-mobile-nav hidden>
-  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="changelog.html" aria-current="page">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html" aria-current="page">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
   <a class="btn btn-primary btn-block" href="pricing.html">Get access</a>
 </div>
 <main id="main">
@@ -54,8 +54,24 @@
     <div class="timeline">
       <article class="release current" data-reveal>
         <div class="release-head">
-          <h3>v1.2.0</h3>
+          <h3>v1.3.0</h3>
           <span class="release-tag ok">Current stable</span>
+          <span class="release-date">27 December 2026 · build 27672270</span>
+        </div>
+        <ul>
+          <li><strong>New: Hard lock aim assist (default on).</strong> A single-step instant snap onto the locked joint that stays pinned to the acquired target — even outside the FOV circle — until it dies or becomes invalid. Turn hard lock off to return to smoothed soft-assist with the 0.25 px settle.</li>
+          <li><strong>Improved: 3D velocity prediction.</strong> Rate-normalised, reversal-aware velocity tracking with a snapshot-age lead for strafing, zigzagging and jumping targets. In an offline closed-loop simulation, tracking RMS dropped to 0.43–0.85 px from a 0.82–1.52 px baseline across 30/60/120 Hz zigzag, jump, jitter and constant-speed scenarios. No new live match test has been run since this change.</li>
+          <li><strong>New: one-device offline license.</strong> A locally derived Machine ID (<code>XXXX-XXXX-XXXX-XXXX</code>), ECDSA P-256 signed <code>license.key</code> verified offline against an embedded public key, stored in <code>%APPDATA%\RobRun\license.key</code>. One purchase covers one Windows PC; no account, login or activation server. CLI helpers: <code>--version</code>, <code>--machine-code</code>, <code>--license-status</code> and <code>--driver-check</code>.</li>
+          <li><strong>New: Security &amp; antivirus page.</strong> Published SHA-256 hashes for the zip and every shipped binary, VirusTotal lookup links, SmartScreen/Defender handling steps and a plain explanation of the license and its limits. Microsoft Defender flagged our newly built <code>RobRunMapper.exe</code> as <code>Trojan:Win32/Wacatac.B!ml</code> — an ML heuristic hit on the unsigned mapper, not a specific signature. Verify the hash before running anything.</li>
+          <li><strong>Menu:</strong> new <em>Hard lock</em> and <em>Velocity prediction</em> switches in Targeting, plus the license activation screen and License &amp; Device status. Every preference still saves automatically.</li>
+          <li><strong>Packaging &amp; docs:</strong> release zip now ships <code>VERSION.txt</code> with per-file SHA-256 hashes; README, setup guide and FAQ cover the offline activation flow and recommended settings.</li>
+        </ul>
+      </article>
+
+      <article class="release" data-reveal>
+        <div class="release-head">
+          <h3>v1.2.0</h3>
+          <span class="release-tag">Previous</span>
           <span class="release-date">26 December 2026 · build 27672270</span>
         </div>
         <ul>
@@ -70,7 +86,7 @@
       <article class="release" data-reveal>
         <div class="release-head">
           <h3>v1.1.0</h3>
-          <span class="release-tag">Previous</span>
+          <span class="release-tag">Earlier</span>
           <span class="release-date">26 December 2026 · build 27672270</span>
         </div>
         <ul>
@@ -111,6 +127,7 @@
       <p>Get full access, run the one-click launcher and drop into your next ROB RUN match with a full view of the lobby.</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
+        <a class="btn btn-ghost btn-lg" href="#" data-link="downloadUrl" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.0 zip</a>
         <a class="btn btn-ghost btn-lg" href="setup.html">Read the setup guide</a>
       </div>
     </div>
@@ -136,6 +153,7 @@
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="#" data-link="downloadUrl" hidden>Download v1.3.0</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -144,6 +162,7 @@
           <li><a href="faq.html">FAQ</a></li>
           <li><a href="faq.html#requirements">Requirements</a></li>
           <li><a href="setup.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="security.html">Security &amp; antivirus</a></li>
           <li><a href="checkout.html?plan=full">Checkout</a></li>
         </ul>
       </div>

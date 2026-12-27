@@ -78,6 +78,13 @@ pause
 exit /b 1
 
 :game_ready
+rem --- One-device license note ---------------------------------------------
+if not exist "%APPDATA%\RobRun\license.key" if not exist "%~dp0license.key" (
+    echo.
+    echo License: this PC is not activated yet.
+    echo   The overlay opens on its activation screen: copy your Machine ID,
+    echo   send it to the seller, paste the license key you receive and press Activate.
+)
 if not defined GAME_RUNNING timeout /t 2 /nobreak >nul 2>&1
 tasklist /FI "IMAGENAME eq RobRun.exe" /NH 2>nul | find /I "RobRun.exe" >nul && goto overlay_ready
 echo Starting the RobRun overlay...

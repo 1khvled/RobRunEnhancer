@@ -22,20 +22,54 @@ typedef struct {
     float dx, dy;
 } RR_AIM_PICK;
 
-/* A held lock restricts selection to the original player, even outside the acquisition ring. */
+/* A held lock keeps priority on the original player. With aa_hard_lock only
+ * the locked player is considered until the lock drops (dead, lost or no
+ * visible joint). Otherwise with aa_smart_lock the lock sticks while the
+ * target stays inside the FOV circle and only switches to a candidate more
+ * than 3x closer to the crosshair; with it off only the locked player is
+ * considered. */
 RR_AIM_PICK rr_aim_pick(const RR_PLAYER* players, int count, const RR_CAMERA* camera,
                        int width, int height, const struct BR_Config* config,
                        uint64_t locked_addr, int32_t locked_id, int (*clear)(RR_V3, RR_V3));
 
 typedef struct { float carry_x, carry_y; } RR_AIM_STEER;
+/* Smooth state for velocity-based target leading. Keep one per aim worker. */
+typedef struct {
+    uint64_t addr;
+    int32_t id;
+    int group;
+    RR_V3 position;
+    float vx, vy, vz;      /* filtered 3D target velocity, m/s */
+    float frame_ms;        /* smoothed snapshot interval */
+    unsigned sample_at;
+    int samples;
+} RR_AIM_PREDICT;
+
+/* Effective easing response for a projected error, in milliseconds. The
+ * steering step eases faster close to the crosshair, and the prediction lead
+ * uses the same value so the lead matches the gain actually applied. */
+float rr_aim_response_ms(int smooth, float dx, float dy, float fov, int height);
+
 /* Convert a fresh projected error into bounded mouse counts.
  * cal is 100 times the mouse counts per reference pixel at 1080p and 60-degree
- * vertical FOV. Measure it with --aimtest after changing game sensitivity.
+ * vertical FOV. Measure it after changing game sensitivity.
  * A value of 100 assumes one mouse count per reference pixel.
- */
+ * hard_lock applies the full correction in one snapshot (no easing, no
+ * near-target slow-down) so the crosshair snaps onto the locked joint. */
 void rr_aim_step(RR_AIM_STEER* state, float dx, float dy, float fov, int height,
-                 int smooth, int cal, unsigned elapsed_ms, int firing, int* mx, int* my);
+                 int smooth, int cal, unsigned elapsed_ms, int firing, int hard_lock,
+                 int* mx, int* my);
 
-int rr_aim_motion_point(RR_V3 point, RR_V3 position, RR_V3 previous,
-                        unsigned sample_ms, unsigned age_ms, int smooth, RR_V3* out);
+void rr_aim_predict_reset(RR_AIM_PREDICT* predictor);
+/* Feed the newest snapshot. Returns 1 and writes the led joint point when a
+ * stable moving target is available. response_ms is the effective response
+ * from rr_aim_response_ms (0 for hard lock); the lead covers the snapshot age
+ * plus the residual easing lag at that gain, so tracking settles without the
+ * per-frame lag sawtooth. */
+int rr_aim_predict(RR_AIM_PREDICT* predictor, uint64_t addr, int32_t id, int group,
+                   RR_V3 point, RR_V3 position, unsigned sample_at, unsigned age_ms,
+                   float response_ms, int enabled, RR_V3* out);
+
+/* Target currently locked by aim assist (0 when none) for the ESP highlight. */
+uint64_t rr_aim_locked_target(void);
 #endif

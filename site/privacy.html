@@ -23,7 +23,7 @@
   <div class="container nav">
     <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
     <nav aria-label="Primary">
-      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
     </nav>
     <div class="nav-actions">
       <a class="btn btn-ghost btn-sm" href="setup.html">Setup guide</a>
@@ -36,7 +36,7 @@
   </div>
 </header>
 <div class="mobile-nav" id="mobileNav" data-mobile-nav hidden>
-  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
   <a class="btn btn-primary btn-block" href="pricing.html">Get access</a>
 </div>
 <main id="main">
@@ -51,7 +51,7 @@
 
 <section class="section" style="padding-top:20px">
   <div class="narrow prose">
-    <p class="prose-meta">Effective date: 26 December 2026</p>
+    <p class="prose-meta">Effective date: 27 December 2026</p>
 
     <h2>1. Who we are</h2>
     <p>RobRun Enhancer is an independent project that sells a game overlay and operates this website. In this policy "we", "us" and "our" mean the operator of RobRun Enhancer. For privacy requests you can contact us at <a href="#" data-link="email">our support email</a>, or the contact address on your store receipt.</p>
@@ -65,16 +65,17 @@
     </ul>
 
     <h2>3. What we receive when you buy</h2>
-    <p>The store partner shares the information needed to fulfil and support your order — typically your email address, order ID, product purchased, purchase time and country. We use it to deliver the download link, provide support, handle refunds and meet accounting obligations. We do not receive or store your full card number or bank credentials.</p>
+    <p>The store partner shares the information needed to fulfil and support your order — typically your email address, order ID, product purchased, purchase time and country. If you request a licence key, we also receive the Machine ID you send us and associate it with your order ID. We use it to deliver the download link and licence key, provide support, handle refunds and meet accounting obligations. We do not receive or store your full card number or bank credentials.</p>
 
     <h2>4. The overlay itself</h2>
-    <p>RobRun Enhancer does not collect telemetry, analytics or usage statistics and does not upload gameplay data. It saves your preferences locally to <code>%APPDATA%\RobRun\RobRun.ini</code> (or a portable <code>RobRun.ini</code> beside the executable). If you explicitly opt in with <code>ROBRUN_DIAG=1</code>, it writes a local diagnostic log to <code>%APPDATA%\RobRun\overlay-diag.log</code> which stays on your PC unless you send it to support.</p>
+    <p>RobRun Enhancer does not collect telemetry, analytics or usage statistics and does not upload gameplay data. It saves your preferences locally to <code>%APPDATA%\RobRun\RobRun.ini</code> (or a portable <code>RobRun.ini</code> beside the executable) and your licence to <code>%APPDATA%\RobRun\license.key</code>. If you explicitly opt in with <code>ROBRUN_DIAG=1</code>, it writes a local diagnostic log to <code>%APPDATA%\RobRun\overlay-diag.log</code> which stays on your PC unless you send it to support.</p>
+    <p>Your Machine ID is generated locally by hashing Windows identifiers (MachineGuid, the SMBIOS system UUID and the system-volume serial number) with SHA-256; it is shown to you on the activation screen and by <code>RobRun.exe --machine-code</code>. Licence activation is fully offline and sends nothing anywhere. The Machine ID reaches us only if you choose to send it to request or reissue a key.</p>
 
     <h2>5. Why we use your information</h2>
     <ul>
       <li>To fulfil your order and deliver the download link (performance of a contract).</li>
       <li>To answer support messages and handle refunds (performance of a contract or our legitimate interests).</li>
-      <li>To detect fraud, abuse, chargebacks and licence sharing (legitimate interests and legal obligations).</li>
+      <li>To issue and reissue licence keys bound to the Machine ID you send us, and to detect licence sharing, fraud, abuse and chargebacks (legitimate interests and legal obligations).</li>
       <li>To keep accounting and tax records (legal obligation).</li>
     </ul>
 
@@ -82,7 +83,7 @@
     <p>We share data only as needed: with our store and payment partner to process your order, with hosting and email providers who run our infrastructure, with professional advisers or authorities where required by law, and in a sale or reorganisation of the project. We do not sell your personal information.</p>
 
     <h2>7. Retention and security</h2>
-    <p>We keep order records for as long as needed for support, disputes and accounting requirements, then delete or anonymise them. Support emails are kept only as long as needed to resolve your request. We use reasonable technical and organisational measures to protect data, but no method of transmission or storage is completely secure.</p>
+    <p>We keep order records and licence records (the Machine ID linked to your order ID, used for reissues and abuse prevention) for as long as needed for support, disputes and accounting requirements, then delete or anonymise them. Support emails are kept only as long as needed to resolve your request. We use reasonable technical and organisational measures to protect data, but no method of transmission or storage is completely secure.</p>
 
     <h2>8. Your rights</h2>
     <p>Depending on where you live, you may have the right to access, correct, delete or restrict processing of your personal data, to object to processing, to data portability, or to withdraw consent. To exercise any right, contact us. You can also complain to your local data protection authority. We will respond within the time required by applicable law.</p>
@@ -113,6 +114,7 @@
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="#" data-link="downloadUrl" hidden>Download v1.3.0</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -121,6 +123,7 @@
           <li><a href="faq.html">FAQ</a></li>
           <li><a href="faq.html#requirements">Requirements</a></li>
           <li><a href="setup.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="security.html">Security &amp; antivirus</a></li>
           <li><a href="checkout.html?plan=full">Checkout</a></li>
         </ul>
       </div>

@@ -20,9 +20,9 @@
   --accent-ink: #04090e;
   --bg-rgb: 10, 14, 22;
   --ui-alpha: 0.82;
-  --rail: 136px;
-  --head-h: 36px;
-  --foot-h: 22px;
+  --rail: 150px;
+  --head-h: 40px;
+  --foot-h: 26px;
   --card-bg: rgba(12, 15, 22, 0.94);
   --card-border: rgba(255, 255, 255, 0.075);
   --card-border-hover: rgba(255, 255, 255, 0.16);
@@ -44,7 +44,7 @@ html, body {
   overflow: hidden;
   background: transparent;
   color: var(--text);
-  font: 11px/1.3 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+  font: 14px/1.35 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
   -webkit-font-smoothing: antialiased;
   user-select: none;
 }
@@ -55,8 +55,8 @@ input, select { user-select: text; }
 .icon {
   display: block;
   flex: none;
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -67,8 +67,9 @@ input, select { user-select: text; }
 
 /* Main Shell Container (100% Window Fit) ---------------------------- */
 #app {
-  width: 100vw;
-  height: 100vh;
+  position: relative;
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   isolation: isolate;
@@ -126,26 +127,26 @@ header#head.dragging { cursor: grabbing; }
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
   background: var(--accent-soft);
   border: 1px solid var(--accent-line);
   color: var(--accent);
   box-shadow: 0 0 8px -2px var(--accent-glow);
 }
 .brand-name {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #fff;
 }
 .brand-tag {
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  padding: 1px 4.5px;
+  padding: 1px 6px;
   border-radius: 3px;
   background: var(--accent-faint);
   color: var(--accent);
@@ -154,12 +155,12 @@ header#head.dragging { cursor: grabbing; }
 .brand-pulse {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 8px;
+  gap: 5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ok);
   background: rgba(16, 185, 129, 0.1);
-  padding: 1px 5px;
+  padding: 1px 7px;
   border-radius: 3px;
   border: 1px solid rgba(16, 185, 129, 0.25);
   margin-left: 2px;
@@ -178,7 +179,7 @@ header#head.dragging { cursor: grabbing; }
   align-items: center;
   justify-content: center;
   font-family: 'Cascadia Mono', Consolas, monospace;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--text-faint);
   letter-spacing: 0.06em;
 }
@@ -192,19 +193,20 @@ header#head.dragging { cursor: grabbing; }
 .head-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 22px;
-  padding: 0 7px;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
   border-radius: 3px;
   border: 1px solid var(--card-border);
   background: rgba(255, 255, 255, 0.03);
-  font-size: 9.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--text-muted);
   cursor: pointer;
   transition: all 0.12s;
 }
+.head-btn .icon { width: 13px; height: 13px; }
 .head-btn:hover {
   background: rgba(255, 255, 255, 0.07);
   border-color: var(--card-border-hover);
@@ -232,7 +234,7 @@ header#head.dragging { cursor: grabbing; }
 }
 .cfg-path {
   font-family: 'Cascadia Mono', Consolas, monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--accent);
   max-width: 200px;
   overflow: hidden;
@@ -275,8 +277,8 @@ aside#rail {
   gap: 3px;
 }
 .nav-category {
-  padding: 4px 8px 2px;
-  font-size: 8px;
+  padding: 6px 9px 3px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -288,10 +290,10 @@ nav button.nav {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   width: 100%;
-  height: 28px;
-  padding: 0 8px;
+  height: 34px;
+  padding: 0 9px;
   border-radius: 4px;
   border: 1px solid transparent;
   background: transparent;
@@ -331,7 +333,7 @@ nav button.nav.active svg {
   filter: drop-shadow(0 0 4px var(--accent-glow));
 }
 .nav-text {
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -342,12 +344,12 @@ nav button.nav.active svg {
   border-top: 1px solid var(--line-subtle);
 }
 .sys-card {
-  padding: 5px 7px;
+  padding: 7px 9px;
   border-radius: 4px;
   background: rgba(0, 0, 0, 0.35);
   border: 1px solid var(--line-subtle);
   font-family: 'Cascadia Mono', Consolas, monospace;
-  font-size: 8px;
+  font-size: 12px;
 }
 .sys-row {
   display: flex;
@@ -362,16 +364,23 @@ nav button.nav.active svg {
 main#pages {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   padding: 6px 10px;
   display: flex;
   flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-line) transparent;
 }
+main#pages::-webkit-scrollbar { width: 8px; }
+main#pages::-webkit-scrollbar-thumb { background: var(--accent-line); border-radius: 4px; }
+main#pages::-webkit-scrollbar-track { background: transparent; }
 
 section[role="tabpanel"] {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 1 0 auto;
+  min-height: 100%;
   animation: view-enter 0.12s ease-out;
 }
 section[hidden] { display: none !important; }
@@ -381,9 +390,9 @@ section[hidden] { display: none !important; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex: 0 0 18px;
+  flex: 0 0 20px;
   margin-bottom: 6px;
-  font-size: 8.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -396,12 +405,12 @@ section[hidden] { display: none !important; }
 }
 .sub-active { color: #fff; font-weight: 800; }
 .sub-tag {
-  font-size: 7.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--accent);
   background: var(--accent-faint);
   border: 1px solid var(--accent-line);
-  padding: 0 4px;
+  padding: 1px 6px;
   border-radius: 2px;
 }
 
@@ -410,21 +419,20 @@ section[hidden] { display: none !important; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 auto;
 }
 .col-stack {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  height: 100%;
+  min-width: 0;
   min-height: 0;
 }
 
 /* GroupBox Card ---------------------------------------------------- */
 .groupbox {
   position: relative;
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
   border: 1px solid var(--card-border);
   border-radius: 5px;
@@ -451,36 +459,35 @@ section[hidden] { display: none !important; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 5px 9px;
+  padding: 5px 10px;
   border-bottom: 1px solid var(--line-subtle);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.015) 0%, transparent 100%);
-  flex: 0 0 24px;
+  flex: 0 0 32px;
 }
 .gb-title {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   margin: 0;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 750;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
-.gb-title svg { width: 11px; height: 11px; color: var(--accent); }
+.gb-title svg { width: 14px; height: 14px; color: var(--accent); }
 .gb-tag {
-  font-size: 7.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-faint);
   background: rgba(255, 255, 255, 0.035);
-  padding: 0.5px 4px;
+  padding: 1px 6px;
   border-radius: 2px;
 }
 
 .gb-body {
   padding: 2px 0;
-  flex: 1;
-  min-height: 0;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
@@ -492,9 +499,9 @@ section[hidden] { display: none !important; }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 2px 9px;
+  padding: 3px 10px;
   flex: 1;
-  max-height: 28px;
+  max-height: 30px;
   cursor: pointer;
   transition: background 0.08s;
 }
@@ -503,7 +510,7 @@ section[hidden] { display: none !important; }
 .item-row.static:hover { background: transparent; }
 
 .item-label {
-  font-size: 10.5px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--text);
   white-space: nowrap;
@@ -522,8 +529,8 @@ section[hidden] { display: none !important; }
 /* Micro Switch Toggle ---------------------------------------------- */
 .sw-wrap {
   position: relative;
-  width: 27px;
-  height: 14.5px;
+  width: 32px;
+  height: 18px;
   flex: none;
 }
 .sw-wrap input {
@@ -550,8 +557,8 @@ section[hidden] { display: none !important; }
   position: absolute;
   top: 1.5px;
   left: 2px;
-  width: 9.5px;
-  height: 9.5px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   background: #7a869a;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
@@ -563,15 +570,15 @@ input[type=checkbox]:checked + .sw-track {
   box-shadow: 0 0 10px var(--accent-glow);
 }
 input[type=checkbox]:checked + .sw-track::after {
-  transform: translateX(12.5px);
+  transform: translateX(13px);
   background: var(--accent-ink);
 }
 
 /* Inline Mini Color Swatch ----------------------------------------- */
 .mini-swatch {
   position: relative;
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
   border-radius: 3px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: none;
@@ -595,9 +602,9 @@ input[type=checkbox]:checked + .sw-track::after {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 2px 9px 3px;
+  padding: 3px 10px 5px;
   flex: 1;
-  max-height: 34px;
+  max-height: 40px;
   cursor: default;
 }
 .slider-top {
@@ -605,17 +612,17 @@ input[type=checkbox]:checked + .sw-track::after {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 .slider-val {
   flex: none;
   font-family: 'Cascadia Mono', Consolas, monospace;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
   background: rgba(0, 0, 0, 0.45);
-  padding: 0.5px 5px;
+  padding: 1px 6px;
   border-radius: 2.5px;
   border: 1px solid var(--line-subtle);
 }
@@ -623,7 +630,7 @@ input[type=range] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 3px;
+  height: 4px;
   border-radius: 2px;
   background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--pct, 50%), rgba(255, 255, 255, 0.08) var(--pct, 50%), rgba(255, 255, 255, 0.08) 100%);
   outline: none;
@@ -631,8 +638,8 @@ input[type=range] {
 }
 input[type=range]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 10px;
-  height: 10px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background: #fff;
   border: 1px solid rgba(0, 0, 0, 0.3);
@@ -644,14 +651,14 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
 
 /* Keybind & Select Controls ---------------------------------------- */
 .key-pill {
-  height: 19px;
-  padding: 0 6px;
+  height: 26px;
+  padding: 0 9px;
   border-radius: 3px;
   background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #fff;
   font-family: 'Cascadia Mono', Consolas, monospace;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.12s;
@@ -665,13 +672,13 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
 }
 .select-wrap {
   position: relative;
-  width: 125px;
+  width: 152px;
 }
 .select-wrap select {
   width: 100%;
-  height: 20px;
-  padding: 0 18px 0 6px;
-  font-size: 10px;
+  height: 28px;
+  padding: 0 24px 0 8px;
+  font-size: 14px;
   font-weight: 500;
   border-radius: 3px;
   background: rgba(0, 0, 0, 0.4);
@@ -684,11 +691,11 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
 .select-wrap select:focus { border-color: var(--accent); }
 .select-wrap svg {
   position: absolute;
-  right: 6px;
+  right: 7px;
   top: 50%;
   transform: translateY(-50%);
-  width: 9px;
-  height: 9px;
+  width: 11px;
+  height: 11px;
   color: var(--text-faint);
   pointer-events: none;
 }
@@ -698,17 +705,17 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
-  padding: 3px 9px;
-  flex: 1;
-  min-height: 0;
+  padding: 4px 10px;
+  flex: 1 1 auto;
 }
 .info-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 2px 0;
-  font-size: 10px;
+  min-width: 0;
+  padding: 3px 0;
+  font-size: 14px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.02);
 }
 .info-row:last-child { border-bottom: none; }
@@ -716,15 +723,26 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
   display: flex;
   align-items: center;
   gap: 5px;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--text-muted);
 }
 .info-val {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 72%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-family: 'Cascadia Mono', Consolas, monospace;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text);
   background: rgba(0, 0, 0, 0.35);
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: 2.5px;
   border: 1px solid var(--line-subtle);
 }
@@ -739,22 +757,23 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
   border-color: var(--accent-line);
 }
 .info-hint {
-  font-size: 9.5px;
-  line-height: 1.35;
+  font-size: 15px;
+  line-height: 1.4;
   color: var(--text-muted);
-  padding: 5px 9px;
-  flex: 1;
+  padding: 8px 12px;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: 5px;
 }
 .info-hint b { color: var(--accent); font-weight: 600; }
 
 kbd {
   font-family: 'Cascadia Mono', Consolas, monospace;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 1px 4px;
+  padding: 1px 5px;
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -765,8 +784,8 @@ kbd {
 
 /* Rarity Chips ----------------------------------------------------- */
 .chips-panel {
-  padding: 5px 9px;
-  flex: 1;
+  padding: 8px 10px;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
@@ -775,18 +794,18 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 8.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-faint);
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 .chips-tools { display: flex; gap: 4px; }
 .chip-btn {
-  height: 17px;
-  padding: 0 5px;
-  font-size: 8px;
+  height: 24px;
+  padding: 0 8px;
+  font-size: 13px;
   font-weight: 600;
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.03);
@@ -798,25 +817,25 @@ kbd {
 .chips-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 6px;
 }
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2.5px 6px;
+  gap: 5px;
+  padding: 4px 9px;
   border-radius: 3px;
   border: 1px solid var(--card-border);
   background: rgba(255, 255, 255, 0.02);
-  font-size: 9px;
+  font-size: 13px;
   color: var(--text-muted);
   cursor: pointer;
   transition: all 0.1s;
 }
 .chip input { display: none; }
 .chip-dot {
-  width: 5.5px;
-  height: 5.5px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--tier);
   box-shadow: 0 0 4px var(--tier);
@@ -837,9 +856,9 @@ kbd {
   gap: 3px;
 }
 .scale-chip {
-  height: 20px;
-  padding: 0 6px;
-  font-size: 8.5px;
+  height: 26px;
+  padding: 0 9px;
+  font-size: 13px;
   font-weight: 600;
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.04);
@@ -862,16 +881,16 @@ kbd {
 .theme-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 5px 9px;
-  flex: 1;
+  gap: 6px;
+  padding: 8px 10px;
+  flex: 1 1 auto;
   align-content: space-evenly;
 }
 .theme-tile {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 7px;
+  gap: 7px;
+  padding: 7px 8px;
   border-radius: 4px;
   border: 1px solid var(--card-border);
   background: rgba(255, 255, 255, 0.02);
@@ -888,14 +907,14 @@ kbd {
   box-shadow: 0 0 8px -2px var(--accent-glow);
 }
 .theme-dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   flex: none;
   box-shadow: 0 0 5px currentColor;
 }
 .theme-name {
-  font-size: 9.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text);
   white-space: nowrap;
@@ -904,16 +923,16 @@ kbd {
 .color-schemes {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 5px 9px;
-  flex: 1;
+  gap: 6px;
+  padding: 8px 10px;
+  flex: 1 1 auto;
   align-content: space-evenly;
 }
 .scheme-card {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 5px 7px;
+  gap: 4px;
+  padding: 7px 8px;
   border-radius: 4px;
   border: 1px solid var(--card-border);
   background: rgba(255, 255, 255, 0.02);
@@ -927,13 +946,13 @@ kbd {
 }
 .scheme-strip {
   display: flex;
-  height: 4px;
+  height: 5px;
   border-radius: 2px;
   overflow: hidden;
 }
 .scheme-strip span { flex: 1; height: 100%; }
 .scheme-name {
-  font-size: 9.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text);
 }
@@ -942,9 +961,9 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2px 9px;
+  padding: 3px 10px;
   flex: 1;
-  max-height: 28px;
+  max-height: 32px;
 }
 .swatch-info {
   display: flex;
@@ -953,7 +972,7 @@ kbd {
 }
 .swatch-hex {
   font-family: 'Cascadia Mono', Consolas, monospace;
-  font-size: 8.5px;
+  font-size: 12px;
   color: var(--text-faint);
 }
 
@@ -965,10 +984,10 @@ footer#foot {
   align-items: center;
   justify-content: space-between;
   flex: 0 0 var(--foot-h);
-  padding: 0 10px;
+  padding: 0 12px;
   border-top: 1px solid var(--line-subtle);
   background: rgba(6, 8, 12, 0.95);
-  font-size: 8.5px;
+  font-size: 12px;
   color: var(--text-faint);
 }
 .foot-keys {
@@ -999,15 +1018,15 @@ footer#foot {
 /* Toast Notifications ---------------------------------------------- */
 #toast {
   position: fixed;
-  bottom: 28px;
-  right: 14px;
+  bottom: 38px;
+  right: 16px;
   z-index: 100;
-  padding: 5px 10px;
+  padding: 8px 14px;
   border-radius: 4px;
   background: rgba(10, 14, 20, 0.96);
   border: 1px solid var(--accent);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8), 0 0 12px var(--accent-glow);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 600;
   color: #fff;
   opacity: 0;
@@ -1020,10 +1039,10 @@ footer#foot {
 /* Quick Search Overlay (Ctrl+K) ----------------------------------- */
 #palette {
   position: absolute;
-  top: 42px;
+  top: 48px;
   left: 50%;
-  width: 440px;
-  max-height: 320px;
+  width: 500px;
+  max-height: 380px;
   z-index: 90;
   border: 1px solid var(--card-border-hover);
   border-radius: 6px;
@@ -1046,7 +1065,7 @@ footer#foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 10px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--line-subtle);
   background: rgba(0, 0, 0, 0.2);
 }
@@ -1055,28 +1074,28 @@ footer#foot {
   background: transparent;
   border: none;
   outline: none;
-  font-size: 11px;
+  font-size: 14px;
   color: #fff;
 }
 .palette-head input::placeholder { color: var(--text-faint); }
 #paletteList {
   overflow-y: auto;
-  padding: 4px;
-  max-height: 260px;
+  padding: 6px;
+  max-height: 320px;
 }
 .result {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 5px 8px;
+  padding: 8px 10px;
   border-radius: 4px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text);
   cursor: pointer;
   text-align: left;
-  font-size: 10.5px;
+  font-size: 14px;
 }
 .result:hover, .result[data-active="true"] {
   background: var(--accent-soft);
@@ -1084,9 +1103,119 @@ footer#foot {
   color: #fff;
 }
 .result-meta {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--text-faint);
   text-transform: uppercase;
+}
+
+/* One-Device License Gate ----------------------------------------- */
+#licenseGate {
+  position: absolute;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  background:
+    radial-gradient(720px 420px at 50% 0%, var(--accent-soft), transparent 65%),
+    rgba(6, 9, 14, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+#licenseGate[hidden] { display: none !important; }
+.lic-card {
+  width: min(730px, 100%);
+  margin: auto;
+  padding: 18px 22px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border-hover);
+  background: linear-gradient(180deg, rgba(16, 21, 32, 0.97), rgba(9, 12, 19, 0.98));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.lic-top { display: flex; align-items: center; gap: 12px; }
+.lic-badge {
+  display: flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; flex: none;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+}
+.lic-badge .icon { width: 22px; height: 22px; }
+.lic-eyebrow {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--accent);
+}
+.lic-title { margin: 2px 0 0; font-size: 21px; line-height: 1.2; font-weight: 700; color: #fff; }
+.lic-lead { margin: 9px 0 10px; font-size: 15px; line-height: 1.45; color: var(--text-muted); }
+.lic-lead b { color: var(--text); font-weight: 600; }
+.lic-machine {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--accent-line);
+  background: rgba(0, 0, 0, 0.35);
+}
+.lic-machine-info { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.lic-machine-label {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-faint);
+}
+#licMachine {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 20px; font-weight: 700; letter-spacing: 0.06em; color: #fff; white-space: nowrap;
+}
+#licCopy, #licCopy2 {
+  flex: none; height: 32px; padding: 0 14px; border-radius: 6px;
+  border: 1px solid var(--accent-line); background: var(--accent-soft); color: #fff;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+}
+#licCopy:hover, #licCopy2:hover { background: var(--accent); color: var(--accent-ink); }
+.lic-steps {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  margin: 11px 0; padding: 0; list-style: none;
+}
+.lic-steps li {
+  display: flex; gap: 8px; align-items: flex-start;
+  padding: 8px 10px; border-radius: 7px;
+  border: 1px solid var(--line-subtle); background: rgba(255, 255, 255, 0.02);
+  font-size: 13px; line-height: 1.4; color: var(--text-muted);
+}
+.lic-steps b {
+  display: flex; align-items: center; justify-content: center; flex: none;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  color: var(--accent); font-size: 12px;
+}
+.lic-steps code { font-family: 'Cascadia Mono', Consolas, monospace; font-size: 12px; color: var(--text); }
+.lic-entry-label {
+  display: block; margin-bottom: 5px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-faint);
+}
+#licInput {
+  display: block; width: 100%; height: 70px; resize: none; padding: 8px 10px;
+  border-radius: 7px; border: 1px solid var(--card-border-hover); outline: none;
+  background: rgba(0, 0, 0, 0.4); color: #fff;
+  font: 13px/1.4 'Cascadia Mono', Consolas, monospace; user-select: text;
+  word-break: break-all;
+}
+#licInput:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+#licInput::placeholder { color: var(--text-faint); }
+.lic-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 9px; }
+#licMsg { flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; color: var(--warn); }
+#licMsg.ok { color: var(--ok); }
+#licActivate {
+  flex: none; height: 36px; padding: 0 22px; border-radius: 6px;
+  justify-content: center; font-size: 14px;
+}
+#licActivate[disabled] { opacity: 0.55; cursor: default; }
+.lic-foot { margin: 9px 0 0; font-size: 12px; line-height: 1.45; color: var(--text-faint); }
+#licMachineSettings {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap;
 }
 
 @keyframes view-enter {
@@ -1177,6 +1306,7 @@ footer#foot {
       <div class="rail-footer">
         <div class="sys-card">
           <div class="sys-row"><span>STATUS</span><b id="sysStatus">ACTIVE</b></div>
+          <div class="sys-row"><span>LICENSE</span><b id="sysLicense">LOCKED</b></div>
           <div class="sys-row"><span>DRIVER</span><b>MAPPED</b></div>
           <div class="sys-row"><span>MENU</span><b>[F1]</b></div>
         </div>
@@ -1239,6 +1369,17 @@ footer#foot {
                   <span class="slider-top"><span class="item-label">Line thickness</span><output class="slider-val"></output></span>
                   <input type="range" min="1" max="4" step="1" value="1" data-key="line_w" data-unit=" px">
                 </label>
+              </div>
+            </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-crosshair"/></svg>Aim Overlay</span>
+                <span class="gb-tag">Tracking</span>
+              </div>
+              <div class="gb-body">
+                <label class="item-row"><span class="item-label">Aim-lock highlight</span><span class="sw-wrap"><input type="checkbox" data-key="show_aim_lock" checked><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Snaplines to target</span><span class="sw-wrap"><input type="checkbox" data-key="show_snaplines"><span class="sw-track"></span></span></label>
               </div>
             </div>
           </div>
@@ -1363,12 +1504,15 @@ footer#foot {
                 <label class="item-row">
                   <span class="item-label">Draw FOV circle</span>
                   <div class="row-tools">
-                    <input type="color" data-color="14" class="mini-swatch" value="#dcdcdc" title="Aim Circle Color">
+                    <input type="color" data-color="14" class="mini-swatch" value="#dcdcdc" title="Aim FOV &amp; lock color">
                     <span class="sw-wrap"><input type="checkbox" data-key="aa_show_fov" checked><span class="sw-track"></span></span>
                   </div>
                 </label>
                 <label class="item-row"><span class="item-label">Visible only (LOS check)</span><span class="sw-wrap"><input type="checkbox" data-key="aa_los_on" checked><span class="sw-track"></span></span></label>
                 <label class="item-row"><span class="item-label">Prioritize closest target</span><span class="sw-wrap"><input type="checkbox" data-key="aa_closest_first"><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Smart sticky lock</span><span class="sw-wrap"><input type="checkbox" data-key="aa_smart_lock" checked><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Velocity prediction</span><span class="sw-wrap"><input type="checkbox" data-key="aa_predict" checked><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Hard lock (instant snap)</span><span class="sw-wrap"><input type="checkbox" data-key="aa_hard_lock" checked><span class="sw-track"></span></span></label>
               </div>
             </div>
 
@@ -1426,6 +1570,15 @@ footer#foot {
                   <span class="slider-top"><span class="item-label">Max engagement range</span><output class="slider-val"></output></span>
                   <input type="range" min="0" max="1000" step="10" value="0" data-key="aa_dist" data-unit=" m">
                 </label>
+                <label class="item-row"><span class="item-label">Hold fire while on target</span><span class="sw-wrap"><input type="checkbox" data-key="aa_trig_hold"><span class="sw-track"></span></span></label>
+                <label class="slider-row">
+                  <span class="slider-top"><span class="item-label">Triggerbot delay</span><output class="slider-val"></output></span>
+                  <input type="range" min="0" max="250" step="5" value="45" data-key="aa_trig_delay" data-unit=" ms">
+                </label>
+                <label class="slider-row">
+                  <span class="slider-top"><span class="item-label">Triggerbot radius</span><output class="slider-val"></output></span>
+                  <input type="range" min="1" max="15" step="1" value="3" data-key="aa_trig_px" data-unit=" px">
+                </label>
               </div>
             </div>
 
@@ -1456,8 +1609,11 @@ footer#foot {
                 <span class="gb-tag">Tips</span>
               </div>
               <div class="info-hint">
-                <b>Smoothing (1-10):</b> Lower values snap instantly; higher values humanize tracking.<br>
-                <b>Calibration:</b> Fine-tunes angular mouse delta scaling for your sensitivity.
+                <span><b>Hard lock:</b> snaps straight onto the target and stays on it; smoothing is ignored while it is on.</span>
+                <span><b>Smoothing (1-10):</b> low snaps fast, high glides (soft assist, hard lock off).</span>
+                <span><b>Velocity prediction:</b> leads strafing, zigzagging and jumping targets at the current snapshot rate.</span>
+                <span><b>Calibration:</b> match your in-game sensitivity.</span>
+                <span><b>Triggerbot:</b> fires after the delay inside the radius; hold mode stays down while locked.</span>
               </div>
             </div>
           </div>
@@ -1644,7 +1800,7 @@ footer#foot {
                   <input type="color" value="#ffffff" data-color="9" class="mini-swatch">
                 </div>
                 <div class="swatch-row">
-                  <div class="swatch-info"><span class="item-label">Aim FOV circle</span><span class="swatch-hex">#DCDCDC</span></div>
+                  <div class="swatch-info"><span class="item-label">Aim FOV / lock</span><span class="swatch-hex">#DCDCDC</span></div>
                   <input type="color" value="#dcdcdc" data-color="14" class="mini-swatch">
                 </div>
               </div>
@@ -1811,6 +1967,23 @@ footer#foot {
                 <div class="info-row"><span class="info-key">Viewport Auto-Fit</span><span class="info-val accent">Fluid 100%</span></div>
               </div>
             </div>
+
+            <div class="groupbox">
+              <div class="gb-header">
+                <span class="gb-title"><svg class="icon"><use href="#i-shield"/></svg>License &amp; Device</span>
+                <span class="gb-tag" id="licTag">Locked</span>
+              </div>
+              <div class="gb-body">
+                <div class="swatch-row" style="max-height:none;gap:8px;">
+                  <div class="swatch-info" style="flex-direction:column;align-items:flex-start;gap:0;min-width:0;">
+                    <span class="item-label">Machine ID</span>
+                    <code id="licMachineSettings">----</code>
+                  </div>
+                  <button type="button" class="head-btn" id="licCopy2" style="height:28px;flex:none;">Copy</button>
+                </div>
+                <div class="info-row"><span class="info-key">License</span><span class="info-val ok" id="licPlanSettings">Full Access</span></div>
+              </div>
+            </div>
           </div>
 
           <!-- Right Column -->
@@ -1827,12 +2000,12 @@ footer#foot {
                 </div>
                 <div class="item-row static">
                   <span class="item-label">Auto-save on exit</span>
-                  <span class="info-val ok" style="font-size:11px;">ENABLED</span>
+                  <span class="info-val ok">ENABLED</span>
                 </div>
                 <div class="item-row static" style="gap:6px;padding:4px 9px;">
-                  <button type="button" class="head-btn primary" id="saveAlt" style="flex:1;height:24px;justify-content:center;">Save INI</button>
-                  <button type="button" class="head-btn" id="loadAlt" style="flex:1;height:24px;justify-content:center;">Reload</button>
-                  <button type="button" class="head-btn" id="resetAlt" style="flex:1.2;height:24px;justify-content:center;">Reset defaults</button>
+                  <button type="button" class="head-btn primary" id="saveAlt" style="flex:1;height:28px;justify-content:center;">Save INI</button>
+                  <button type="button" class="head-btn" id="loadAlt" style="flex:1;height:28px;justify-content:center;">Reload</button>
+                  <button type="button" class="head-btn" id="resetAlt" style="flex:1.2;height:28px;justify-content:center;">Reset defaults</button>
                 </div>
               </div>
             </div>
@@ -1880,6 +2053,39 @@ footer#foot {
       <span id="footStatus">KERNEL LINK ACTIVE</span>
     </div>
   </footer>
+
+  <!-- One-Device License Gate -->
+  <div id="licenseGate" hidden>
+    <section class="lic-card" role="dialog" aria-modal="true" aria-labelledby="licTitle">
+      <div class="lic-top">
+        <div class="lic-badge"><svg class="icon"><use href="#i-shield"/></svg></div>
+        <div>
+          <div class="lic-eyebrow">RobRun // One-Device License</div>
+          <h1 class="lic-title" id="licTitle">Activate RobRun Enhancer</h1>
+        </div>
+      </div>
+      <p class="lic-lead">This copy is locked to one PC. Send your <b>Machine ID</b> to the seller, then paste the <b>license key</b> you receive below. Activation works offline and unlocks Full Access on this PC only.</p>
+      <div class="lic-machine">
+        <div class="lic-machine-info">
+          <span class="lic-machine-label">Your Machine ID</span>
+          <code id="licMachine">----</code>
+        </div>
+        <button type="button" id="licCopy" title="Copy Machine ID">Copy ID</button>
+      </div>
+      <ol class="lic-steps">
+        <li><b>1</b><span>Copy the Machine ID and send it to the seller.</span></li>
+        <li><b>2</b><span>Receive your personal <code>license.key</code> text.</span></li>
+        <li><b>3</b><span>Paste it here and press Activate. Done.</span></li>
+      </ol>
+      <label class="lic-entry-label" for="licInput">License key</label>
+      <textarea id="licInput" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="RR1...."></textarea>
+      <div class="lic-actions">
+        <span id="licMsg" role="status"></span>
+        <button type="button" class="head-btn primary" id="licActivate">Activate</button>
+      </div>
+      <p class="lic-foot">Keys are signed and bound to this Machine ID and cannot be shared with other PCs. A Windows reinstall or hardware change can change the Machine ID - contact the seller for a reissue.</p>
+    </section>
+  </div>
 
   <!-- Toast -->
   <div id="toast" role="status"></div>
@@ -2303,6 +2509,7 @@ if (searchBtn) searchBtn.addEventListener("click", openSearch);
 
 window.addEventListener("keydown", e => {
   if (binding) return;
+  if (licGate && !licGate.hidden) return;
   if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
     e.preventDefault();
     if (palette.classList.contains("open")) closeSearch();
@@ -2335,6 +2542,104 @@ function renderSearchResults(q) {
   });
 }
 searchInput.addEventListener("input", e => renderSearchResults(e.target.value));
+
+/* One-Device License Gate */
+const licGate = $("licenseGate");
+let licStatusShown = "";
+const licStatusMessages = {
+  missing: "",
+  invalid: "That license key is not valid. Copy the complete key and try again.",
+  wrong_pc: "That key is bound to a different PC. Send this Machine ID to the seller for a new key.",
+  debugger: "Activation blocked: a debugger or tampering tool was detected.",
+  io: "The key is valid but could not be saved to %APPDATA%\\RobRun."
+};
+
+function fallbackCopy(text) {
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+  document.body.removeChild(area);
+  return ok;
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(() => true, () => fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+
+function copyMachineId() {
+  const code = ($("licMachine") && $("licMachine").textContent) || "";
+  if (!code || code === "----") return;
+  copyText(code).then(ok => toast(ok ? "Machine ID copied" : "Copy failed - select the Machine ID manually"));
+}
+$("licCopy").addEventListener("click", copyMachineId);
+$("licCopy2").addEventListener("click", copyMachineId);
+
+function setLicMsg(text, ok) {
+  const el = $("licMsg");
+  if (!el) return;
+  el.textContent = text || "";
+  el.classList.toggle("ok", Boolean(ok));
+}
+
+function submitLicense() {
+  const input = $("licInput");
+  const token = input.value.replace(/\s+/g, "");
+  if (!token) {
+    setLicMsg("Paste your license key first.", false);
+    input.focus();
+    return;
+  }
+  setLicMsg("Checking license...", true);
+  send("lic:" + token);
+}
+$("licActivate").addEventListener("click", submitLicense);
+$("licInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault();
+    submitLicense();
+  }
+});
+$("licInput").addEventListener("input", () => {
+  if ($("licMsg").textContent === "Paste your license key first.") setLicMsg("", false);
+});
+
+function applyLicense(config) {
+  const licensed = Boolean(config.licensed);
+  const machine = typeof config.machine_code === "string" && config.machine_code ? config.machine_code : "----";
+  const status = typeof config.license_status === "string" ? config.license_status : "missing";
+  const holder = typeof config.license_holder === "string" ? config.license_holder : "";
+  if ($("licMachine")) $("licMachine").textContent = machine;
+  if ($("licMachineSettings")) $("licMachineSettings").textContent = machine;
+  if ($("sysLicense")) $("sysLicense").textContent = licensed ? "ACTIVE" : "LOCKED";
+  if ($("licTag")) $("licTag").textContent = licensed ? "Active" : "Locked";
+  if ($("licPlanSettings")) $("licPlanSettings").textContent = licensed ? ("Full Access" + (holder ? " - " + holder : "")) : "Locked";
+  if (!licGate) return;
+  const wasHidden = licGate.hidden;
+  licGate.hidden = licensed;
+  const input = $("licInput");
+  if (licensed) {
+    if (input && !wasHidden) input.value = "";
+    if (!wasHidden || licStatusShown) {
+      setLicMsg("", false);
+      licStatusShown = "";
+    }
+    return;
+  }
+  if (licStatusShown !== status || wasHidden) {
+    setLicMsg(licStatusMessages[status] || "", false);
+    licStatusShown = status;
+    if (wasHidden && input) setTimeout(() => { if (!input.value) input.focus(); }, 30);
+  }
+}
 
 /* Backend State Reception */
 function applyState(config) {
@@ -2376,6 +2681,7 @@ function applyState(config) {
   paintThemeDom();
   markActiveTheme($("accentPicker").value, $("bgPicker").value);
   updateDynamicInfo();
+  applyLicense(config);
 }
 
 window.addEventListener("message", e => {

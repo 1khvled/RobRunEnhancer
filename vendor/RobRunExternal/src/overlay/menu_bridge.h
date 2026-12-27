@@ -14,7 +14,7 @@ extern "C" {
 #endif
 
 #define BR_MAGIC 0x57444D31u
-#define BR_VERSION 19u
+#define BR_VERSION 21u
 #define BR_COLOR_COUNT 15
 
 /* Shared schema for the WebView, defaults and on-disk settings.
@@ -51,6 +51,14 @@ extern "C" {
     X(aa_bone, 0, 0, 9) \
     X(aa_los_on, 1, 0, 1) \
     X(aa_closest_first, 0, 0, 1) \
+    X(aa_smart_lock, 1, 0, 1) \
+    X(aa_predict, 1, 0, 1) \
+    X(aa_hard_lock, 1, 0, 1) \
+    X(aa_trig_delay, 45, 0, 250) \
+    X(aa_trig_px, 3, 1, 15) \
+    X(aa_trig_hold, 0, 0, 1) \
+    X(show_aim_lock, 1, 0, 1) \
+    X(show_snaplines, 0, 0, 1) \
     X(show_loot, 0, 0, 1) \
     X(show_loot_nodes, 0, 0, 1) \
     X(loot_tier_none, 1, 0, 1) \

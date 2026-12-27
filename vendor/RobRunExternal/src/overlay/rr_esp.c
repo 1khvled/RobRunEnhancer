@@ -52,6 +52,7 @@ static void rr_diag(const char* fmt, ...) {
 #include "rr_draw.h"
 #include "rr_aim.h"
 #include "rr_los.h"
+#include "rr_license.h"
 #include "robrun_offsets.h"
 #include "version.h"
 #include "app_resources.h"
@@ -95,10 +96,17 @@ static volatile LONG g_hk_down[4] = { 0, 0, 0, 0 };
 static void hk_action(int id) {
     BR_Config* config = br_get();
     if (id == 1) {
-        br_request_toggle();
+        /* F1 always reaches the menu; while unlicensed the activation gate
+         * stays up and cannot be toggled away. */
+        if (rr_license_valid()) br_request_toggle();
+        else br_set_menu_visible(1);
     } else if (id == 2) {
-        config->enabled = !config->enabled;
+        if (rr_license_valid()) config->enabled = !config->enabled;
     } else if (id == 3) {
+        if (!rr_license_valid()) {
+            br_set_menu_visible(1);
+            return;
+        }
         InterlockedExchange(&g_quit, 1);
         if (g_hwnd) PostMessageA(g_hwnd, WM_CLOSE, 0, 0);
     }
@@ -219,6 +227,17 @@ static void aa_move_mouse(int dx, int dy) {
  * on target loss, focus loss, menu open or exit so the button cannot stick. */
 static volatile LONG g_trigger_down = 0;
 
+/* Currently locked aim target, published for the ESP highlight. */
+static volatile LONG64 g_aa_locked_target = 0;
+
+uint64_t rr_aim_locked_target(void) {
+    return (uint64_t)InterlockedCompareExchange64(&g_aa_locked_target, 0, 0);
+}
+
+static void aa_publish_lock(uint64_t addr) {
+    InterlockedExchange64(&g_aa_locked_target, (LONG64)addr);
+}
+
 static void aa_mouse_left(int down) {
     INPUT input;
     memset(&input, 0, sizeof(input));
@@ -244,21 +263,40 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
     static uint64_t locked_addr;
     static int32_t locked_id;
     static int last_group;
-    static RR_V3 last_position;
-    static DWORD last_position_at;
     static DWORD trigger_at;
+    static DWORD trigger_since;
+    static int trigger_settled;
     static RR_AIM_STEER steer;
+    static RR_AIM_PREDICT predictor;
+
+    /* Distributed license gate: no aiming, trigger input or lock highlight
+     * while the one-device license is missing, invalid or blocked. */
+    if (!rr_license_valid()) {
+        locked_addr = 0;
+        locked_id = 0;
+        last_group = -1;
+        steer = (RR_AIM_STEER){ 0 };
+        rr_aim_predict_reset(&predictor);
+        aa_publish_lock(0);
+        aa_release_trigger();
+        return;
+    }
 
     BR_Config* config = br_get();
     DWORD now = timeGetTime();
     int held = config->aa_on && (config->aa_auto ||
                (GetAsyncKeyState(config->aa_key) & 0x8000));
-    if (!held) locked_addr = 0;
+    if (!held) {
+        locked_addr = 0;
+        locked_id = 0;
+    }
 
     if (!config->enabled || !held || config->menu_open || !game_focused() ||
         !g_rcam.valid || !g_nrender || now - snapshot_at > 50) {
         steer = (RR_AIM_STEER){ 0 };
-        last_position_at = 0;
+        trigger_settled = 0;
+        rr_aim_predict_reset(&predictor);
+        aa_publish_lock(0);
         aa_release_trigger();
         return;
     }
@@ -282,24 +320,25 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
                                    locked_addr, locked_id,
                                    config->aa_los_on ? aa_clear_path : NULL);
     if (!pick.player && locked_addr) {
-        /* The locked target left the snapshot, died or became invalid. In
-         * automatic mode `held` never goes false, so without this the stale
-         * address would exclude every other player forever. */
+        /* The locked target left the snapshot, died or became invalid. */
         locked_addr = 0;
         locked_id = 0;
+        aa_publish_lock(0);
         pick = rr_aim_pick(g_render, g_nrender, &g_rcam, vw, vh, config,
                            0, 0, config->aa_los_on ? aa_clear_path : NULL);
     }
     if (!pick.player && config->aa_los_on) {
         /* Never let a missing or over-conservative LOS snapshot (for example
-         * one whose geometry is still warming up) leave the aim assist blind:
+         * one whose geometry is still warming up) leave aim assist blind:
          * fall back to the same pick based purely on screen geometry. */
         pick = rr_aim_pick(g_render, g_nrender, &g_rcam, vw, vh, config,
                            0, 0, NULL);
     }
     if (!pick.player) {
         steer = (RR_AIM_STEER){ 0 };
-        last_position_at = 0;
+        trigger_settled = 0;
+        rr_aim_predict_reset(&predictor);
+        aa_publish_lock(0);
         aa_release_trigger();
         static DWORD last_fail_diag;
         if (now - last_fail_diag >= 500) {
@@ -314,54 +353,84 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
     }
 
     const RR_PLAYER* player = pick.player;
-    if (!locked_addr || last_group != group) {
+    int switched = locked_addr && (player->addr != locked_addr || player->id != locked_id);
+    if (!locked_addr || switched || last_group != group) {
         steer = (RR_AIM_STEER){ 0 };
-    } else {
-        RR_V3 predicted;
-        float sx, sy;
-        if (last_position_at && !player->inveh &&
-            rr_aim_motion_point(pick.point, player->pos, last_position,
-                                snapshot_at - last_position_at, now - snapshot_at,
-                                config->aa_smooth, &predicted) &&
-            game_w2s(&g_rcam, &predicted, vw, vh, &sx, &sy)) {
-            float dx = sx - center_x, dy = sy - center_y;
-            if (isfinite(dx) && isfinite(dy) &&
-                (!config->aa_los_on || aa_clear_path(g_rcam.pos, predicted))) {
-                pick.dx = dx;
-                pick.dy = dy;
-            }
+        trigger_settled = 0;
+    }
+
+    /* Match the prediction lead to the response the next step will apply at
+     * this error distance. */
+    float response_ms = config->aa_hard_lock
+        ? 0.0f
+        : rr_aim_response_ms(config->aa_smooth, pick.dx, pick.dy, g_rcam.fov, vh);
+    RR_V3 predicted;
+    float psx, psy;
+    if (rr_aim_predict(&predictor, player->addr, player->id, group, pick.point,
+                       player->pos, snapshot_at, (unsigned)(now - snapshot_at),
+                       response_ms, config->aa_predict && !player->inveh,
+                       &predicted) &&
+        game_w2s(&g_rcam, &predicted, vw, vh, &psx, &psy)) {
+        float pdx = psx - center_x, pdy = psy - center_y;
+        if (isfinite(pdx) && isfinite(pdy) &&
+            (!config->aa_los_on || aa_clear_path(g_rcam.pos, predicted))) {
+            pick.dx = pdx;
+            pick.dy = pdy;
         }
     }
 
     locked_addr = player->addr;
     locked_id = player->id;
     last_group = group;
-    last_position = player->pos;
-    last_position_at = snapshot_at;
+    aa_publish_lock(locked_addr);
 
     int mx, my;
     rr_aim_step(&steer, pick.dx, pick.dy, g_rcam.fov, vh, config->aa_smooth,
                 config->aa_aim_cal, elapsed,
-                (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0, &mx, &my);
+                (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0,
+                config->aa_hard_lock, &mx, &my);
     aa_move_mouse(mx, my);
     {
-        /* Triggerbot: click only when the crosshair has settled on the target.
-         * A physical left-button hold is left alone. */
+        /* Triggerbot: click or hold only after the crosshair has settled on
+         * the locked joint with clear line of sight. A physical left-button
+         * hold is never duplicated, and synthetic holds are always released
+         * on target loss, focus loss, menu open or exit. */
         int lmb_phys = (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0;
-        int on_target = fabsf(pick.dx) <= 3.0f && fabsf(pick.dy) <= 3.0f &&
+        float trig_px = (float)config->aa_trig_px;
+        if (trig_px < 1.0f) trig_px = 1.0f;
+        if (trig_px > 20.0f) trig_px = 20.0f;
+        float bound = trigger_settled ? trig_px + 1.5f : trig_px;
+        float err = fmaxf(fabsf(pick.dx), fabsf(pick.dy));
+        int on_target = err <= bound &&
             (!config->aa_los_on ||
              rr_los_check(g_rcam.pos, pick.point) != RR_LOS_BLOCKED);
-        if (!config->aa_trigger || !on_target) {
+        int want = config->aa_trigger && on_target && !lmb_phys;
+        if (!want) {
+            trigger_settled = 0;
             aa_release_trigger();
-        } else if (!g_trigger_down) {
-            if (!lmb_phys && now - trigger_at >= 45) {
-                aa_mouse_left(1);
-                InterlockedExchange(&g_trigger_down, 1);
+        } else {
+            if (!trigger_settled) {
+                trigger_settled = 1;
+                trigger_since = now;
+            }
+            DWORD delay = (DWORD)(config->aa_trig_delay < 0 ? 0 : config->aa_trig_delay);
+            DWORD settled_for = now - trigger_since;
+            if (config->aa_trig_hold) {
+                if (!g_trigger_down && settled_for >= delay) {
+                    aa_mouse_left(1);
+                    InterlockedExchange(&g_trigger_down, 1);
+                    trigger_at = now;
+                }
+            } else if (!g_trigger_down) {
+                if (settled_for >= delay && now - trigger_at >= 45) {
+                    aa_mouse_left(1);
+                    InterlockedExchange(&g_trigger_down, 1);
+                    trigger_at = now;
+                }
+            } else if (now - trigger_at >= 18) {
+                aa_release_trigger();
                 trigger_at = now;
             }
-        } else if (now - trigger_at >= 18) {
-            aa_release_trigger();
-            trigger_at = now;
         }
     }
     {
@@ -369,12 +438,13 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
         if (now - last_aim_diag >= 200) {
             last_aim_diag = now;
             int los_state = rr_los_check(g_rcam.pos, pick.point);
-            rr_diag("AIM t=%lu pick id=%d addr=%llx dist=%.0f dx=%.1f dy=%.1f fov=%.1f dt=%lu step=%d,%d grp=%d smooth=%d cal=%d los=%d locked=%d trig=%d",
+            rr_diag("AIM t=%lu pick id=%d addr=%llx dist=%.0f dx=%.1f dy=%.1f fov=%.1f dt=%lu step=%d,%d grp=%d smooth=%d cal=%d los=%d locked=%d lock=%llx trig=%d settled=%d pred=%d hard=%d",
                     (unsigned long)now, player->id, (unsigned long long)player->addr,
                     player->dist, pick.dx, pick.dy, g_rcam.fov,
                     (unsigned long)elapsed, mx, my, group, config->aa_smooth,
                     config->aa_aim_cal, los_state, locked_addr != 0,
-                    (int)g_trigger_down);
+                    (unsigned long long)locked_addr, (int)g_trigger_down,
+                    trigger_settled, config->aa_predict, config->aa_hard_lock);
         }
     }
 }
@@ -738,6 +808,11 @@ static LRESULT CALLBACK OverlayProc(HWND hwnd, UINT message, WPARAM wparam, LPAR
         int width = client.right - client.left;
         int height = client.bottom - client.top;
 
+        if (!rr_license_valid()) {
+            EndPaint(hwnd, &paint);
+            InterlockedExchange(&g_repaint_pending, 0);
+            return 0;
+        }
         if (width > 0 && height > 0) {
             if (!gpu_ready() && !gpu_init(hwnd, width, height)) {
                 MessageBoxA(NULL, "The graphics backend (D3D11/DComp) is unavailable.",
@@ -773,6 +848,19 @@ static LRESULT CALLBACK OverlayProc(HWND hwnd, UINT message, WPARAM wparam, LPAR
 }
 
 static void cli_write(const char* text) {
+    /* Launchers/scripts often redirect stdout to a file or pipe. In that case
+     * the inherited handle is already the right target and no console is
+     * attached; writing to it must not depend on AttachConsole succeeding. */
+    HANDLE redirected = GetStdHandle(STD_OUTPUT_HANDLE);
+    if (redirected && redirected != INVALID_HANDLE_VALUE) {
+        DWORD type = GetFileType(redirected);
+        if (type == FILE_TYPE_DISK || type == FILE_TYPE_PIPE) {
+            DWORD written = 0;
+            WriteFile(redirected, text, (DWORD)strlen(text), &written, NULL);
+            return;
+        }
+    }
+
     BOOL attached = AttachConsole(ATTACH_PARENT_PROCESS);
     if (!attached && GetLastError() != ERROR_ACCESS_DENIED) return;
 
@@ -796,6 +884,23 @@ static int print_version(void) {
     return 0;
 }
 
+static int print_machine_code(void) {
+    char line[96];
+    snprintf(line, sizeof(line), "%s\r\n", rr_license_machine_code());
+    cli_write(line);
+    return 0;
+}
+
+static int print_license_status(void) {
+    RR_LICENSE_INFO info;
+    rr_license_info(&info);
+    char line[320];
+    snprintf(line, sizeof(line), "RobRun license: %s\r\nMachine ID: %s\r\n",
+             rr_license_status_key(info.status), info.machine);
+    cli_write(line);
+    return info.valid ? 0 : 3;
+}
+
 /* Used by the launcher to decide whether RobRun.sys still has to be mapped.
  * Exit code 0 means the device and session key are ready for a session. */
 static int check_driver(void) {
@@ -814,6 +919,10 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
         return print_version();
     if (wcsstr(GetCommandLineW(), L"--driver-check"))
         return check_driver();
+    if (wcsstr(GetCommandLineW(), L"--machine-code"))
+        return print_machine_code();
+    if (wcsstr(GetCommandLineW(), L"--license-status"))
+        return print_license_status();
 
     HANDLE single_instance = CreateMutexW(NULL, TRUE, L"Local\\RobRunOverlay");
     if (!single_instance) return 0;
@@ -839,7 +948,10 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
         return 2;
     }
 
-    br_set_menu_visible(0);
+    rr_license_init();
+    /* Unlicensed copies start with the activation gate open and the overlay
+     * paused; activating from the menu unlocks everything immediately. */
+    br_set_menu_visible(rr_license_valid() ? 0 : 1);
     br_start_menu();
 
     WNDCLASSA window_class;

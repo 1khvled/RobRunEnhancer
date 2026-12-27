@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RobRun Enhancer — ESP & aim assist for ROB RUN — RobRun Enhancer</title>
-  <meta name="description" content="External ESP, automatic aim assist and triggerbot for ROB RUN. Kernel-grade memory reader, WebView2 glass menu and full loot/vehicle intel.">
+  <meta name="description" content="External ESP, hard-lock aim assist with velocity prediction and triggerbot for ROB RUN. Kernel memory reader, offline one-PC license and a glass WebView2 menu.">
   <meta name="theme-color" content="#07070f">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RobRun Enhancer">
   <meta property="og:title" content="RobRun Enhancer — ESP & aim assist for ROB RUN — RobRun Enhancer">
-  <meta property="og:description" content="External ESP, automatic aim assist and triggerbot for ROB RUN. Kernel-grade memory reader, WebView2 glass menu and full loot/vehicle intel.">
+  <meta property="og:description" content="External ESP, hard-lock aim assist with velocity prediction and triggerbot for ROB RUN. Kernel memory reader, offline one-PC license and a glass WebView2 menu.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
   <div class="container nav">
     <a class="brand " href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
     <nav aria-label="Primary">
-      <ul class="nav-links"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+      <ul class="nav-links"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
     </nav>
     <div class="nav-actions">
       <a class="btn btn-ghost btn-sm" href="setup.html">Setup guide</a>
@@ -36,18 +36,19 @@
   </div>
 </header>
 <div class="mobile-nav" id="mobileNav" data-mobile-nav hidden>
-  <ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+  <ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
   <a class="btn btn-primary btn-block" href="pricing.html">Get access</a>
 </div>
 <main id="main">
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <span class="pill-status"><span class="dot"></span>Live for ROB RUN &nbsp;·&nbsp; build <b>27672270</b></span>
+      <span class="pill-status"><span class="dot"></span>Live for ROB RUN &nbsp;·&nbsp; build <b>27672270</b> &nbsp;·&nbsp; v1.3.0</span>
       <h1><span class="line">See everything.</span><span class="line grad-text">Hit everything.</span></h1>
-      <p class="lead">RobRun Enhancer is an external ESP and aim-assist overlay for ROB RUN. Kernel-grade memory reads, a glass WebView2 menu and fully automatic target tracking that keeps up with every fight.</p>
+      <p class="lead">RobRun Enhancer is an external ESP and aim-assist overlay for ROB RUN. Kernel memory reads, a glass WebView2 menu, hard-lock targeting with velocity prediction and an offline one-PC license.</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
+        <a class="btn btn-ghost btn-lg" href="#" data-link="downloadUrl" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.0 zip</a>
         <a class="btn btn-ghost btn-lg" href="features.html">See what is inside <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="hero-meta">
@@ -72,8 +73,8 @@
     <div class="hud-row"><span>Aim assist</span><span class="sw on"></span></div>
     <div class="hud-row"><span>Always active</span><span class="sw on"></span></div>
     <div class="hud-row"><span>Triggerbot</span><span class="sw on"></span></div>
-    <div class="hud-row"><span>Visible only</span><span class="sw on"></span></div>
-    <div class="hud-panel-foot"><span>FOV 300 px</span><span>Response <b>6 ms</b></span></div>
+    <div class="hud-row"><span>Hard lock</span><span class="sw on"></span></div>
+    <div class="hud-panel-foot"><span>FOV 300 px</span><span>Prediction <b>On</b></span></div>
   </div>
 </div>    </div>
   </div>
@@ -83,7 +84,7 @@
   <div class="container">
     <div class="chip-row" aria-label="Highlights">
       <span class="chip"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Kernel memory reader</span>
-      <span class="chip"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>Always-on aim assist</span>
+      <span class="chip"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>Hard-lock aim + prediction</span>
       <span class="chip"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Triggerbot</span>
       <span class="chip"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>Player ESP</span>
       <span class="chip"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5v-7Z"/><path d="M3 8.5 12 14l9-5.5M12 14v7"/></svg>Loot &amp; vehicle intel</span>
@@ -104,7 +105,7 @@
       <article class="card" data-reveal>
         <span class="feature-icon accent"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></span>
         <h3>Automatic aim assist</h3>
-        <p>Lock on without touching a key. Toggle always-on mode and the overlay tracks the best target in your FOV, smooths the pull and holds the lock until the fight is over.</p>
+        <p>Lock on without touching a key. Always-on mode picks the best target in your FOV, snaps onto the joint with hard lock and leads moving targets with 3D velocity prediction — or switch to smoothed soft-assist.</p>
       </article>
       <article class="card" data-reveal data-delay="1">
         <span class="feature-icon"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span>
@@ -144,10 +145,11 @@
       <div class="split-copy" data-reveal>
         <span class="eyebrow">Targeting engine</span>
         <h2>Engineered to stay <span class="grad-text">locked on.</span></h2>
-        <p>Every part of the targeting loop was rebuilt for speed: a fast snapshot gate, a short response ramp and a per-step limit that scales with your mouse calibration so the crosshair snaps to the joint instead of drifting past it.</p>
+        <p>Every part of the targeting loop was rebuilt for speed: an 8 ms snapshot gate, rate-normalised velocity prediction and a per-step limit that scales with your mouse calibration. Hard lock snaps straight to the joint; turn it off for smoothed soft-assist.</p>
         <ul class="check-list">
           <li><strong>Always active or hold-to-aim.</strong> Auto mode needs no key at all; bind a hold key instead if you prefer.</li>
-          <li><strong>Predictive tracking.</strong> Lead a moving target using the last two positions, then settle inside a 0.25 px dead-zone.</li>
+          <li><strong>Hard lock (default on).</strong> Instant single-step snap onto the locked joint that stays pinned to the acquired target — even outside the FOV circle — until it dies or becomes invalid.</li>
+          <li><strong>Velocity prediction.</strong> A rate-normalised 3D velocity filter leads strafing, zigzagging and jumping targets using the current snapshot rate, with a 0.25 px dead-zone in soft-assist mode.</li>
           <li><strong>Tri-state LOS filter.</strong> Prefer targets you can actually see, with a safe geometry-only fallback while LOS data warms up.</li>
           <li><strong>Relationship filters.</strong> Choose whether clan members and police coworkers are valid targets.</li>
         </ul>
@@ -161,13 +163,15 @@
           </div>
           <div class="mock-row"><span><b>Aim assist</b></span><span class="sw on"></span></div>
           <div class="mock-row"><span><b>Always active</b> (no key hold)</span><span class="sw on"></span></div>
+          <div class="mock-row"><span><b>Hard lock</b> (instant snap)</span><span class="sw on"></span></div>
+          <div class="mock-row"><span><b>Velocity prediction</b></span><span class="sw on"></span></div>
           <div class="mock-row"><span><b>Triggerbot</b> (auto fire)</span><span class="sw on"></span></div>
           <div class="mock-row"><span>FOV circle radius</span><span class="mock-slider" style="--v:50%"></span><span><b>300 px</b></span></div>
           <div class="mock-row"><span>Aim smoothing</span><span class="mock-slider" style="--v:20%"></span><span><b>2 / 10</b></span></div>
           <div class="mock-row"><span>Target joint</span><span><b>Head</b></span></div>
           <div class="mock-grid" style="margin-top:16px">
             <div class="mock-tile"><span>Snapshot gate</span><b>8 ms</b></div>
-            <div class="mock-tile"><span>Response</span><b>6 ms</b></div>
+            <div class="mock-tile"><span>Hard lock</span><b class="ok">Instant</b></div>
             <div class="mock-tile"><span>Line of sight</span><b class="ok">Enabled</b></div>
             <div class="mock-tile"><span>Triggerbot</span><b class="ok">Ready</b></div>
           </div>
@@ -188,6 +192,7 @@
           <li><strong>Three-pass world discovery.</strong> Recent character regions, private writable heap, then all committed readable memory — with a validated world hint for instant re-attach.</li>
           <li><strong>Runtime class resolution.</strong> Obfuscated runtime class names are mapped through one alias table and cached class slots instead of rescanning the heap.</li>
           <li><strong>Zero idle load.</strong> The scanner idles when ROB RUN is not running and throttles attach attempts to once per second.</li>
+          <li><strong>Offline one-PC license.</strong> Signed ECDSA P-256 license keys are checked locally against your Machine ID — no account, no login, no phone-home. <a href="security.html#license">How activation works</a>.</li>
           <li><strong>Opt-in diagnostics.</strong> Normal use does no logging; enable diagnostic mode when you want structured READ / RENDER / AIM telemetry.</li>
         </ul>
         <a class="btn btn-ghost" href="setup.html">See requirements &amp; setup <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -209,6 +214,7 @@
           <div class="mock-row" style="margin-top:14px"><span>World discovery mode</span><span><b>3-pass sweep + hint</b></span></div>
           <div class="mock-row"><span>Idle behaviour</span><span><b>Sleeps without game</b></span></div>
           <div class="mock-row"><span>Configuration</span><span><b>Portable INI</b></span></div>
+          <div class="mock-row"><span>License</span><span><b class="ok">Active · offline</b></span></div>
         </div>
       </div>
     </div>
@@ -225,13 +231,13 @@
     <div class="steps">
       <div class="step" data-reveal>
         <span class="step-num">1</span>
-        <h3>Download &amp; unzip</h3>
-        <p>Grab the release archive and extract it anywhere on your Windows 10 or 11 PC. Everything you need is inside — driver, mapper and overlay.</p>
+        <h3>Download &amp; verify</h3>
+        <p>Grab the v1.3.0 release archive (~835 KB), check its SHA-256 against the <a href="security.html#verify">Security page</a> and extract it anywhere on Windows 10 or 11. Driver, mapper and overlay are all inside.</p>
       </div>
       <div class="step" data-reveal data-delay="1">
         <span class="step-num">2</span>
-        <h3>Install &amp; launch</h3>
-        <p>Double-click <code>Install.cmd</code> (or <code>RobRunEnhancer.cmd</code> straight from the folder). The launcher asks for admin approval once, maps the driver, starts ROB RUN if needed and opens the overlay.</p>
+        <h3>Install &amp; activate</h3>
+        <p>Double-click <code>Install.cmd</code> (or <code>RobRunEnhancer.cmd</code>). The launcher asks for admin approval once, maps the driver and starts ROB RUN if needed. On first launch, paste the <code>license.key</code> bound to this PC's Machine ID — activation is offline.</p>
       </div>
       <div class="step" data-reveal data-delay="2">
         <span class="step-num">3</span>
@@ -239,8 +245,10 @@
         <p>Once you are in a lobby, press <span class="kbd">F1</span> to open the menu, tune your aim settings and drop in. Use <span class="kbd">Insert</span> to pause/resume and <span class="kbd">End</span> to save and exit.</p>
       </div>
     </div>
-    <div style="text-align:center;margin-top:34px" data-reveal>
+    <div class="btn-row" style="justify-content:center;margin-top:34px" data-reveal>
+      <a class="btn btn-primary" href="#" data-link="downloadUrl" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.0 zip</a>
       <a class="btn btn-ghost" href="setup.html">Full setup guide <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="security.html">Verify hashes &amp; AV notes <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -260,16 +268,18 @@
     <div class="plan-price"><b data-plan-price="full">$21</b><span>/ <span data-plan-period="full">one-time</span></span></div>
     <ul class="plan-features">
       <li>Full ESP suite</li>
-      <li>Auto aim + triggerbot</li>
+      <li>Hard-lock aim + velocity prediction</li>
+      <li>Triggerbot (auto fire)</li>
       <li>Loot, container &amp; vehicle intel</li>
       <li>WebView2 glass menu</li>
+      <li>Offline one-PC license</li>
       <li>All future updates included</li>
       <li>No subscription, no renewals</li>
     </ul>
     <a class="btn btn-primary btn-block" href="checkout.html?plan=full">Get Full Access — $21</a>
   </div>
 </div>
-    <p class="pricing-note">All prices in USD. One-time payment of $21. License key and download link are delivered by email after payment. See the <a href="refunds.html">refund policy</a>.</p>
+    <p class="pricing-note">All prices in USD. One-time payment of $21. After payment the store emails your receipt and download link; send your Machine ID with your order ID to receive your signed <code>license.key</code>. See the <a href="security.html#license">licensing details</a> and <a href="refunds.html">refund policy</a>.</p>
   </div>
 </section>
 
@@ -290,6 +300,10 @@
         <div class="faq-body"><p>No third-party software can promise zero risk. RobRun Enhancer uses a kernel-assisted external reader and synthetic mouse input, which anti-cheat systems can flag. Use it at your own risk and on an account you can afford to lose.</p></div>
       </details>
       <details data-reveal>
+        <summary>How does the offline license work?</summary>
+        <div class="faq-body"><p>One purchase covers one Windows PC. Your Machine ID is derived locally from Windows identifiers and shown on the activation screen or by <code>RobRun.exe --machine-code</code>. The signed key is verified offline against it — no account, no login and no periodic phone-home. See <a href="security.html#license">how activation works</a>.</p></div>
+      </details>
+      <details data-reveal>
         <summary>Does it work on the current ROB RUN update?</summary>
         <div class="faq-body"><p>Yes — the current release targets game build <strong>27672270</strong>. When ROB RUN patches, offsets may need an update; check the <a href="changelog.html">changelog</a> for the latest supported build.</p></div>
       </details>
@@ -303,7 +317,7 @@
       </details>
       <details data-reveal>
         <summary>How do I get my license and download?</summary>
-        <div class="faq-body"><p>After checkout the store emails your license key and download link. If nothing arrives, check spam or contact support with your order ID.</p></div>
+        <div class="faq-body"><p>After checkout the store emails your receipt and download link. On first launch <code>RobRun.exe</code> shows your Machine ID on the activation screen: send it with your order ID to support, paste the signed <code>license.key</code> you receive and press Activate. You can also download the current release zip directly from this site.</p></div>
       </details>
     </div>
     <div style="text-align:center;margin-top:30px" data-reveal>
@@ -320,6 +334,7 @@
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
         <a class="btn btn-ghost btn-lg" href="setup.html">Read the setup guide</a>
+        <a class="btn btn-ghost btn-lg" href="#" data-link="downloadUrl" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.0 zip</a>
       </div>
     </div>
   </div>
@@ -343,6 +358,7 @@
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="#" data-link="downloadUrl" hidden>Download v1.3.0</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -351,6 +367,7 @@
           <li><a href="faq.html">FAQ</a></li>
           <li><a href="faq.html#requirements">Requirements</a></li>
           <li><a href="setup.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="security.html">Security &amp; antivirus</a></li>
           <li><a href="checkout.html?plan=full">Checkout</a></li>
         </ul>
       </div>

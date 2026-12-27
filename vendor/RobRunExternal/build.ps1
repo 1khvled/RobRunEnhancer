@@ -137,7 +137,7 @@ function Build-Overlay {
     $includes = @("/I$overlayDir", "/I$sharedDir", "/I$resourcesDir")
     $cSources = @(
         'rr_esp.c', 'rr_game.c', 'rr_mem.c', 'rr_unity.c', 'rr_hiding.c',
-        'rr_config.c', 'rr_cham_model.c', 'rr_vehicle_cham_model.c',
+        'rr_config.c', 'rr_license.c', 'rr_cham_model.c', 'rr_vehicle_cham_model.c',
         'rr_draw.c', 'rr_aim.c', 'rr_los_geom.c', 'rr_los_capture.c',
         'rr_los_runtime.c', 'rr_los.c'
     )
@@ -184,7 +184,7 @@ function Build-Overlay {
         'kernel32.lib', 'user32.lib', 'gdi32.lib', 'comctl32.lib', 'advapi32.lib',
         'ole32.lib', 'oleaut32.lib', 'uuid.lib', 'shell32.lib', 'winmm.lib',
         'dwmapi.lib', 'd3d11.lib', 'dxgi.lib', 'd2d1.lib', 'dwrite.lib', 'dcomp.lib',
-        'd3dcompiler.lib', 'dbghelp.lib',
+        'd3dcompiler.lib', 'dbghelp.lib', 'bcrypt.lib',
         "/LIBPATH:$webviewDir\lib\x64", 'WebView2Loader.dll.lib')
     Invoke-Native 'link.exe' $linkArgs
 

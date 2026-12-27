@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security &amp; antivirus — RobRun Enhancer</title>
+  <meta name="description" content="RobRun Enhancer security: why Windows SmartScreen and antivirus may warn, how to verify release SHA-256 hashes, VirusTotal lookups and how the one-device offline license works.">
+  <meta name="theme-color" content="#07070f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RobRun Enhancer">
+  <meta property="og:title" content="Security &amp; antivirus — RobRun Enhancer">
+  <meta property="og:description" content="RobRun Enhancer security: why Windows SmartScreen and antivirus may warn, how to verify release SHA-256 hashes, VirusTotal lookups and how the one-device offline license works.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html" aria-current="page">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="setup.html">Setup guide</a>
+      <a class="btn btn-primary btn-sm" href="pricing.html">Get access</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav" data-nav-toggle>
+        <svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav" id="mobileNav" data-mobile-nav hidden>
+  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html" aria-current="page">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+  <a class="btn btn-primary btn-block" href="pricing.html">Get access</a>
+</div>
+<main id="main">
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">Security &amp; antivirus</span>
+    <h1>Warnings, hashes and your license, <span class="grad-text">explained honestly.</span></h1>
+    <p class="lead">RobRun Enhancer is an unsigned, external overlay distributed as a zip download outside the Microsoft Store. Windows and antivirus engines may warn about it. This page explains why, how to verify exactly what you downloaded, and what the one-device offline license does — and does not — protect.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
+      <a class="btn btn-ghost btn-lg" href="#" data-link="downloadUrl" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.0 zip</a>
+      <a class="btn btn-ghost btn-lg" href="#verify">Verify a download <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container docs-grid">
+    <div class="docs-body">
+      <h2 id="why">Why Windows and antivirus warn</h2>
+      <p>The release archive ships native Windows binaries that are <strong>not code-signed</strong> yet: <code>RobRun.exe</code> (the overlay), <code>RobRun.sys</code> (a kernel memory-read driver) and <code>RobRunMapper.exe</code> (the driver mapper). Without a trusted code-signing certificate and a long download history, Windows SmartScreen can show <em>“Windows protected your PC”</em>, and Microsoft Defender or other antivirus engines may label the files as HackTool, Riskware or a potentially unwanted application.</p>
+      <ul>
+        <li><strong>It is a game overlay category.</strong> A kernel driver mapped at boot plus synthetic mouse input matches the behaviour profile that security products treat as high risk.</li>
+        <li><strong>New, unsigned files have no reputation.</strong> SmartScreen reputation builds over time from signed publishers and download volume — an independent project starts with none.</li>
+        <li><strong>Heuristic engines will disagree.</strong> Some will flag the driver or mapper, others will not. That is normal for unsigned tooling and does not mean every detection is wrong — or that the file is safe.</li>
+        <li><strong>This is not hypothetical: Defender flagged our own mapper.</strong> On 27 December 2026 Microsoft Defender on our build machine quarantined the freshly built <code>RobRunMapper.exe</code> as <code>Trojan:Win32/Wacatac.B!ml</code> — an ML heuristic hit on the unsigned kdmapper-based driver loader, not a specific signature. Other engines and cloud scans may do the same. Verify the SHA-256 first, then decide; steps to restore or report it are below.</li>
+      </ul>
+      <div class="callout warn">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9.5v4.5M12 17.2v.3"/></svg>
+        <div><strong>We will not pretend these warnings are gone</strong>Without code signing and download reputation, SmartScreen or antivirus alerts can appear on any PC. We never ask you to disable real-time protection system-wide. Check the hash first, then decide for yourself whether to run the files.</div>
+      </div>
+
+      <h2 id="verify">Verify your download (SHA-256)</h2>
+      <p>Every release is published with SHA-256 hashes. Check the zip <em>before</em> you extract or run anything: the hash of the exact file you downloaded must match the one below. The current v1.3.0 archive is <strong>835,281 bytes</strong> (about 816 KB) and contains 12 files — 11 shipped files plus <code>VERSION.txt</code>, which lists the SHA-256 of every one of them.</p>
+      <div class="hash-list">
+        <div class="hash-item">
+          <div class="hash-head"><strong>RobRunEnhancer-27672270-v1.3.0.zip</strong><a href="https://www.virustotal.com/gui/file/db9866466636ff0e1170f8d16f9ea2deb9e95826177ecd2d559626f20a3be998" rel="noopener" target="_blank">VirusTotal lookup</a></div>
+          <code class="hash">db9866466636ff0e1170f8d16f9ea2deb9e95826177ecd2d559626f20a3be998</code>
+        </div>
+        <div class="hash-item">
+          <div class="hash-head"><strong>RobRun.exe</strong><a href="https://www.virustotal.com/gui/file/47c44937983fff53bfda9c1566a979e74531ece03c894510c43816c2503eecd1" rel="noopener" target="_blank">VirusTotal lookup</a></div>
+          <code class="hash">47c44937983fff53bfda9c1566a979e74531ece03c894510c43816c2503eecd1</code>
+        </div>
+        <div class="hash-item">
+          <div class="hash-head"><strong>RobRun.sys</strong><a href="https://www.virustotal.com/gui/file/a25e0b3ff5e552b4b090c3045da1756351e1f6766b59b909413c2bf1e5ead194" rel="noopener" target="_blank">VirusTotal lookup</a></div>
+          <code class="hash">a25e0b3ff5e552b4b090c3045da1756351e1f6766b59b909413c2bf1e5ead194</code>
+        </div>
+        <div class="hash-item">
+          <div class="hash-head"><strong>RobRunMapper.exe</strong><a href="https://www.virustotal.com/gui/file/64f129c5c1731db55371eae11d9ffd18270496d145b22914ab754462a144890f" rel="noopener" target="_blank">VirusTotal lookup</a></div>
+          <code class="hash">64f129c5c1731db55371eae11d9ffd18270496d145b22914ab754462a144890f</code>
+        </div>
+        <div class="hash-item">
+          <div class="hash-head"><strong>WebView2Loader.dll</strong><a href="https://www.virustotal.com/gui/file/9468470d6a4d11179ec179183d130465a380e0dedfdbe1fc2ab404c86c45a85e" rel="noopener" target="_blank">VirusTotal lookup</a></div>
+          <code class="hash">9468470d6a4d11179ec179183d130465a380e0dedfdbe1fc2ab404c86c45a85e</code>
+        </div>
+        <div class="hash-item">
+          <div class="hash-head"><strong>RobRun.ico</strong><a href="https://www.virustotal.com/gui/file/7fcb0ad1e9540d0d4c1b787bd660ea7bc473268d0a03acd0a08bc41b48c26b77" rel="noopener" target="_blank">VirusTotal lookup</a></div>
+          <code class="hash">7fcb0ad1e9540d0d4c1b787bd660ea7bc473268d0a03acd0a08bc41b48c26b77</code>
+        </div>
+      </div>
+      <p>Templates for the exact archive and files in the <strong>v1.3.0</strong> release (game build 27672270). One-line checks in PowerShell or Command Prompt:</p>
+      <div class="table-wrap">
+        <table class="compare" style="min-width:0">
+          <tbody>
+            <tr><th scope="row"><code>PowerShell</code></th><td><code>Get-FileHash .\RobRunEnhancer-27672270-v1.3.0.zip -Algorithm SHA256</code></td></tr>
+            <tr><th scope="row"><code>Command Prompt</code></th><td><code>certutil -hashfile RobRun.exe SHA256</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10v-6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+        <div><strong>No match? Stop there</strong>If the hash differs, do not run the file. Delete it and download again through the official store link only. Copies from mirrors, re-uploads or “cracked” bundles are not ours and cannot be trusted.</div>
+      </div>
+
+      <h2 id="virustotal">VirusTotal: what the links show — and what they don't</h2>
+      <p>Each hash above links to <a href="https://www.virustotal.com/gui/home/search" rel="noopener" target="_blank">VirusTotal</a>, a public service that scans files with dozens of antivirus engines. A hash lookup shows you the scan results for that exact file, if someone has already uploaded it.</p>
+      <ul>
+        <li><strong>A fresh release may have no report yet.</strong> Hash lookups only return results for files that have been uploaded. “Not found” does not mean clean — you can upload the file yourself on VirusTotal to generate a report and share it with us.</li>
+        <li><strong>We do not claim a zero-detection score.</strong> Expect some engines to flag the mapper or driver as HackTool/Riskware while others report nothing. Read which engines flagged it and why, and weigh that against the hash match and your own risk tolerance.</li>
+        <li><strong>VirusTotal is one opinion, not a guarantee.</strong> No single scan proves software is safe, and a clean scan does not make an overlay allowed by the game's anti-cheat.</li>
+        <li><strong>Think a detection is a false positive?</strong> Report it to Microsoft at <a href="https://www.microsoft.com/en-us/wdsi/filesubmission" rel="noopener" target="_blank">microsoft.com/en-us/wdsi/filesubmission</a> (choose the software developer / incorrect detection option) and use the vendor links on the VirusTotal report for other engines. Then tell us so we can follow up.</li>
+      </ul>
+
+      <h2 id="smartscreen">SmartScreen &amp; Defender: safe handling steps</h2>
+      <ol class="steps-list">
+        <li><strong>Check the hash first</strong>Compare the zip against the SHA-256 above before extracting anything. If it does not match, stop.</li>
+        <li><strong>Unblock the archive before extracting</strong>Right-click the downloaded zip → Properties → tick <em>Unblock</em> → Apply. In PowerShell: <code>Unblock-File .\RobRunEnhancer-27672270-v1.3.0.zip</code>. This removes the “downloaded from the internet” mark so extracted files do not inherit it.</li>
+        <li><strong>If SmartScreen shows “Windows protected your PC”</strong>Only after the hash matches: click <em>More info</em>, confirm the app name, then click <em>Run anyway</em>. SmartScreen shows this because the publisher is unsigned/unknown, not because it scanned the file and found malware.</li>
+        <li><strong>If Defender quarantines a file</strong>This is the most likely file to be flagged: <code>RobRunMapper.exe</code> (expected heuristic name on our build: <code>Trojan:Win32/Wacatac.B!ml</code>). Open Windows Security → Virus &amp; threat protection → Protection history, review the item, and restore or allow it only if your hash matches. If you prefer an exclusion, add just the extracted folder and remove the exclusion when you are done — never turn off real-time protection for everything.</li>
+        <li><strong>Report the false positive</strong>Send the file or its hash to Microsoft at <a href="https://www.microsoft.com/en-us/wdsi/filesubmission" rel="noopener" target="_blank">microsoft.com/en-us/wdsi/filesubmission</a> and to the antivirus vendor that flagged it. Reporting helps the detection get corrected for everyone.</li>
+      </ol>
+
+      <h2 id="license">Your one-device license, explained</h2>
+      <p>One purchase covers <strong>one Windows PC</strong>. Activation is fully offline — there is no account, no login and no periodic phone-home check.</p>
+      <ul>
+        <li><strong>Your Machine ID is created locally.</strong> The overlay hashes the Windows <code>MachineGuid</code>, the SMBIOS system UUID and the system-volume serial number with SHA-256 and shows the first 10 bytes as 16 Crockford Base32 characters, like <code>XXXX-XXXX-XXXX-XXXX</code>. You can see it on the activation screen or with <code>RobRun.exe --machine-code</code>.</li>
+        <li><strong>Send it to the seller with your order ID.</strong> The seller signs a license with their private ECDSA P-256 key: plan <code>full</code>, your Machine ID, issue time and optionally your buyer name and order reference.</li>
+        <li><strong>You receive a <code>license.key</code> text.</strong> Paste it into the activation screen — or place it at <code>%APPDATA%\RobRun\license.key</code>, or beside <code>RobRun.exe</code>. The overlay verifies the signature against its embedded public key and checks the Machine ID matches this PC, then saves it to <code>%APPDATA%\RobRun\license.key</code>.</li>
+        <li><strong>It stays offline.</strong> The key unlocks nothing on another PC, and no license data leaves your machine. Your Machine ID only reaches the seller if you choose to send it to get a key.</li>
+      </ul>
+      <p>Status values shown on the activation screen, in Settings → License &amp; Device, and by <code>RobRun.exe --license-status</code> (exit code 0 when active, 3 otherwise):</p>
+      <div class="table-wrap">
+        <table class="compare" style="min-width:0">
+          <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>active</code></th><td>Valid signed key for this PC — Full Access unlocked.</td></tr>
+            <tr><th scope="row"><code>missing</code></th><td>No license found yet; paste the key you received or place <code>license.key</code> in the locations above.</td></tr>
+            <tr><th scope="row"><code>invalid</code></th><td>The token is malformed or its signature does not verify — copy the complete key again.</td></tr>
+            <tr><th scope="row"><code>wrong_pc</code></th><td>The key is signed and valid, but bound to a different Machine ID.</td></tr>
+            <tr><th scope="row"><code>debugger</code></th><td>A debugger or tampering tool was detected during activation; activation is refused.</td></tr>
+            <tr><th scope="row"><code>io</code></th><td>The key is valid but could not be saved to <code>%APPDATA%\RobRun</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9.5v4.5M12 17.2v.3"/></svg>
+        <div><strong>Need a reissue?</strong>A Windows reinstall, a motherboard/SMBIOS change or a new system disk can change your Machine ID. Contact the seller with your order ID and the new Machine ID (from <code>RobRun.exe --machine-code</code>) and we will reissue the key. Keep a copy of your <code>license.key</code> — deleting it locks the overlay until you paste it again.</div>
+      </div>
+
+      <h2 id="tamper">Anti-tamper: best effort, not magic</h2>
+      <p>We harden the client where it is reasonable to do so: the menu markup is XOR-packed into a generated <code>menu.dat</code> resource, the license public key is embedded obfuscated, licenses are verified with Windows CNG (ECDSA P-256), a debugger check runs during activation, and release binaries contain no PDB paths or source names. While unlicensed, ESP, aim assist, triggerbot, hotkeys and the update loop are gated off.</p>
+      <div class="callout warn">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9.5v4.5M12 17.2v.3"/></svg>
+        <div><strong>Client-side checks can be bypassed</strong>Any protection that runs only on your PC can be reversed by a skilled, determined analyst. Our measures raise the cost for casual copying and key sharing — they are not DRM-grade and we do not advertise them as uncrackable. There is no kernel anti-cheat, no game files are touched and the license check never needs the internet.</div>
+      </div>
+
+      <h2 id="claims">What we will never claim</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>“Zero detections on VirusTotal”</h3>
+          <p>Heuristic engines flag unsigned overlays. We publish hashes and let the scans speak for themselves.</p>
+        </div>
+        <div class="card">
+          <h3>“No SmartScreen warnings”</h3>
+          <p>Without code signing and a download reputation, Windows will keep warning when the binaries are new.</p>
+        </div>
+        <div class="card">
+          <h3>“Undetectable in-game”</h3>
+          <p>A kernel-assisted reader and synthetic input can be detected. Read the <a href="faq.html#safety">safety FAQ</a> before buying.</p>
+        </div>
+        <div class="card">
+          <h3>“Uncrackable license”</h3>
+          <p>Offline client-side checks are best effort only. We rely on fair pricing and honest buyers, not impossible promises.</p>
+        </div>
+      </div>
+
+      <h2 id="report">Something looks wrong?</h2>
+      <p>If a hash does not match, an antivirus engine flags a file, or you find a site or store selling RobRun Enhancer that is not ours, do not run the copy — contact us through the store page where you purchased, or the support email on your receipt, and we will look into it.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="pricing.html">Get Full Access — $21</a>
+        <a class="btn btn-ghost" href="setup.html">Read the setup guide</a>
+      </div>
+    </div>
+
+    <aside class="docs-aside">
+      <div class="panel-mock">
+        <div class="panel-mock-head" style="margin-bottom:10px;padding-bottom:12px">
+          <span class="panel-mock-title">On this page</span>
+        </div>
+        <ul class="toc">
+          <li><a href="#why">Why Windows warns</a></li>
+          <li><a href="#verify">Verify your download</a></li>
+          <li><a href="#virustotal">VirusTotal lookups</a></li>
+          <li><a href="#smartscreen">SmartScreen &amp; Defender</a></li>
+          <li><a href="#license">Your license</a></li>
+          <li><a href="#tamper">Anti-tamper scope</a></li>
+          <li><a href="#claims">What we never claim</a></li>
+        </ul>
+      </div>
+      <div class="panel-mock">
+        <div class="panel-mock-head" style="margin-bottom:10px;padding-bottom:12px">
+          <span class="panel-mock-title">Release at a glance</span>
+        </div>
+        <div class="mock-row"><span>Version</span><span><b>v1.3.0</b></span></div>
+        <div class="mock-row"><span>Game build</span><span><b>27672270</b></span></div>
+        <div class="mock-row"><span>Code signed</span><span><b>No — verify hash</b></span></div>
+        <div class="mock-row"><span>License</span><span><b>One PC, offline</b></span></div>
+        <div class="mock-row"><span>Activation server</span><span><b>None</b></span></div>
+        <div class="btn-row" style="margin-top:14px">
+          <a class="btn btn-ghost btn-sm btn-block" href="#verify">Jump to hashes</a>
+        </div>
+      </div>
+      <div class="panel-mock">
+        <div class="panel-mock-head" style="margin-bottom:10px;padding-bottom:12px">
+          <span class="panel-mock-title">CLI quick checks</span>
+        </div>
+        <div class="info-row"><span class="info-key">Version</span><span class="info-val"><code>--version</code></span></div>
+        <div class="info-row"><span class="info-key">Machine ID</span><span class="info-val"><code>--machine-code</code></span></div>
+        <div class="info-row"><span class="info-key">License</span><span class="info-val"><code>--license-status</code></span></div>
+        <p style="color:var(--muted);font-size:0.9rem;margin:10px 0 0">These commands print and exit immediately; they do not start the overlay.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <span class="eyebrow" style="justify-content:center">Ready when you are</span>
+      <h2>Verified. Activated. Ready to play.</h2>
+      <p>Get Full Access, verify the archive hash, send your Machine ID and paste the license key you receive — then press F1.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
+        <a class="btn btn-ghost btn-lg" href="#" data-link="downloadUrl" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.0 zip</a>
+        <a class="btn btn-ghost btn-lg" href="setup.html">Read the setup guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
+        <p>External ESP and aim-assist overlay for ROB RUN. Built by players, for players who want every fight on their terms.</p>
+        <div class="btn-row">
+          <a class="btn btn-ghost btn-sm" href="#" data-link="discord" hidden>Join Discord</a>
+          <a class="btn btn-ghost btn-sm" href="#" data-link="email" hidden>Email support</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="setup.html">Setup guide</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="#" data-link="downloadUrl" hidden>Download v1.3.0</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="faq.html#requirements">Requirements</a></li>
+          <li><a href="setup.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="security.html">Security &amp; antivirus</a></li>
+          <li><a href="checkout.html?plan=full">Checkout</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="terms.html">Terms of service</a></li>
+          <li><a href="refunds.html">Refund policy</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> RobRun Enhancer. All rights reserved.</p>
+      <p>Current supported game build: <strong>27672270</strong></p>
+    </div>
+    <p class="footer-disclaimer">RobRun Enhancer is an independent third-party project and is not affiliated with, endorsed by or associated with ROB RUN, its developers or Valve Corporation / Steam. Use of third-party software in multiplayer games carries risk; see the <a href="terms.html">Terms of service</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
