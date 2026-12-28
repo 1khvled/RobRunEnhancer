@@ -31,6 +31,16 @@ typedef struct {
 RR_AIM_PICK rr_aim_pick(const RR_PLAYER* players, int count, const RR_CAMERA* camera,
                        int width, int height, const struct BR_Config* config,
                        uint64_t locked_addr, int32_t locked_id, int (*clear)(RR_V3, RR_V3));
+/* 1 while the locked player is still in the roster and eligible (alive,
+ * targetable, in range), regardless of line of sight or joint projection.
+ * Used to hold the lock through transient LOS blocks instead of jumping to
+ * another player near the crosshair. */
+int rr_aim_lock_present(const RR_PLAYER* players, int count, const struct BR_Config* config,
+                        uint64_t locked_addr, int32_t locked_id);
+/* 1 when the locked player is in the roster and flagged dead: the lock ends
+ * at once (no grace hold) so the next target can be acquired right away. */
+int rr_aim_lock_dead(const RR_PLAYER* players, int count, uint64_t locked_addr,
+                     int32_t locked_id);
 
 typedef struct { float carry_x, carry_y; } RR_AIM_STEER;
 /* Smooth state for velocity-based target leading. Keep one per aim worker. */
@@ -65,7 +75,9 @@ void rr_aim_predict_reset(RR_AIM_PREDICT* predictor);
  * stable moving target is available. response_ms is the effective response
  * from rr_aim_response_ms (0 for hard lock); the lead covers the snapshot age
  * plus the residual easing lag at that gain, so tracking settles without the
- * per-frame lag sawtooth. */
+ * per-frame lag sawtooth. Calling again with the same sample_at (dt == 0)
+ * keeps the velocity filter and only advances the lead with age_ms, which
+ * lets the steering loop re-project the same sample with a fresh camera. */
 int rr_aim_predict(RR_AIM_PREDICT* predictor, uint64_t addr, int32_t id, int group,
                    RR_V3 point, RR_V3 position, unsigned sample_at, unsigned age_ms,
                    float response_ms, int enabled, RR_V3* out);

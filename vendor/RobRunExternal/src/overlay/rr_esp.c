@@ -257,11 +257,24 @@ static int aa_clear_path(RR_V3 start, RR_V3 end) {
     return rr_los_check(start, end) != RR_LOS_BLOCKED;
 }
 
+/* Counters folded into the once-per-second RENDER diagnostic so a live log
+ * shows how many steering evaluations and actual mouse sends happened. */
+static LONG g_aim_diag_evals = 0;
+static LONG g_aim_diag_sends = 0;
+
 static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
-    static unsigned last_snapshot;
-    static DWORD last_update;
+    (void)snapshot_seq;
+    static DWORD last_eval_at;
+    static DWORD last_poll_at;
+    static uint64_t eval_frame_stamp;
+    static int have_eval;
+    static DWORD last_send_at;
+    static RR_Q4 last_send_rot;
+    static RR_V3 last_send_pos;
+    static int have_send;
     static uint64_t locked_addr;
     static int32_t locked_id;
+    static DWORD lock_seen_at;
     static int last_group;
     static DWORD trigger_at;
     static DWORD trigger_since;
@@ -279,6 +292,8 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
         rr_aim_predict_reset(&predictor);
         aa_publish_lock(0);
         aa_release_trigger();
+        have_eval = 0;
+        have_send = 0;
         return;
     }
 
@@ -292,20 +307,64 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
     }
 
     if (!config->enabled || !held || config->menu_open || !game_focused() ||
-        !g_rcam.valid || !g_nrender || now - snapshot_at > 50) {
+        !g_rcam.valid || !g_nrender) {
         steer = (RR_AIM_STEER){ 0 };
         trigger_settled = 0;
         rr_aim_predict_reset(&predictor);
         aa_publish_lock(0);
         aa_release_trigger();
+        have_eval = 0;
+        have_send = 0;
         return;
     }
 
-    /* Let the game apply the previous input before issuing a correction. */
-    DWORD elapsed = now - last_update;
-    if (snapshot_seq == last_snapshot || elapsed < 8) return;
-    last_snapshot = snapshot_seq;
-    last_update = now;
+    /* The heavy ESP reader can take tens of milliseconds per pass, so target
+     * poses are sometimes a few frames old. Do not drop steering for that:
+     * briefly stale targets are still actionable, and the camera is re-read
+     * directly below on every evaluation. Only a stalled reader (no publish
+     * for 250 ms) disables aim. */
+    if ((DWORD)(now - snapshot_at) > 250) {
+        steer = (RR_AIM_STEER){ 0 };
+        trigger_settled = 0;
+        rr_aim_predict_reset(&predictor);
+        aa_publish_lock(0);
+        aa_release_trigger();
+        have_eval = 0;
+        have_send = 0;
+        return;
+    }
+
+    /* RenderThread spins around 1 ms. A new frame is detected within that
+     * window; more than one poll per millisecond only burns CPU. */
+    if (have_eval && now == last_poll_at) return;
+    last_poll_at = now;
+
+    /* Evaluate at most once per presented game frame. game_frame_stamp()
+     * advances with the game's TimeModel clock, which is also the gate that
+     * stops a second full correction from being sent while the game has not
+     * yet applied the previous mouse input. If the clock is unavailable or
+     * stalls, fall back to a bounded wall-clock cadence. */
+    uint64_t stamp = game_frame_stamp();
+    int stamp_advanced = stamp && stamp != eval_frame_stamp;
+    DWORD previous_eval = last_eval_at;
+    int had_eval = have_eval;
+    if (have_eval) {
+        DWORD since = now - last_eval_at;
+        if (stamp) {
+            if (!stamp_advanced && since < 20) return;
+        } else if (since < 8) {
+            return;
+        }
+        if (stamp_advanced && since < 8) return;
+    }
+
+    RR_CAMERA cam = g_rcam;
+    if (!game_refresh_render_camera(&cam)) cam = g_rcam;
+    have_eval = 1;
+    DWORD elapsed = had_eval ? now - previous_eval : 16;
+    last_eval_at = now;
+    if (stamp) eval_frame_stamp = stamp;
+    ++g_aim_diag_evals;
 
     int group = config->aa_bone;
     RECT client;
@@ -316,23 +375,82 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
     }
     float center_x = vw * 0.5f, center_y = vh * 0.5f;
 
-    RR_AIM_PICK pick = rr_aim_pick(g_render, g_nrender, &g_rcam, vw, vh, config,
-                                   locked_addr, locked_id,
-                                   config->aa_los_on ? aa_clear_path : NULL);
-    if (!pick.player && locked_addr) {
-        /* The locked target left the snapshot, died or became invalid. */
+    /* A locked target never hands over to a different player just because one
+     * snapshot missed them or line of sight flickered behind cover. Hold the
+     * lock through a short absence (500 ms, e.g. a torn/culled read) and
+     * through a longer LOS block (2000 ms) without snapping onto whoever else
+     * happens to sit near the crosshair. lock_seen_at is the last time the
+     * locked player was actually picked and steered. */
+    DWORD lock_age = (DWORD)(now - lock_seen_at);
+    int locked_present = locked_addr &&
+        rr_aim_lock_present(g_render, g_nrender, config, locked_addr, locked_id);
+    int locked_dead = locked_addr && !locked_present &&
+        rr_aim_lock_dead(g_render, g_nrender, locked_addr, locked_id);
+    if (locked_addr && !locked_present && (locked_dead || lock_age > 500)) {
         locked_addr = 0;
         locked_id = 0;
         aa_publish_lock(0);
-        pick = rr_aim_pick(g_render, g_nrender, &g_rcam, vw, vh, config,
-                           0, 0, config->aa_los_on ? aa_clear_path : NULL);
+    } else if (locked_addr && locked_present && lock_age > 2000) {
+        /* Invisible behind cover for too long: let a visible player take over. */
+        locked_addr = 0;
+        locked_id = 0;
+        aa_publish_lock(0);
+    }
+    if (locked_addr && !locked_present) {
+        steer = (RR_AIM_STEER){ 0 };
+        rr_aim_predict_reset(&predictor);
+        aa_publish_lock(0);
+        aa_release_trigger();
+        have_send = 0;
+        static DWORD last_hold_diag;
+        if (now - last_hold_diag >= 500) {
+            last_hold_diag = now;
+            rr_diag("AIM t=%lu lockhold reason=missing lock=%llx age=%lu",
+                    (unsigned long)now, (unsigned long long)locked_addr,
+                    (unsigned long)lock_age);
+        }
+        return;
+    }
+
+    RR_AIM_PICK pick = rr_aim_pick(g_render, g_nrender, &cam, vw, vh, config,
+                                   locked_addr, locked_id,
+                                   config->aa_los_on ? aa_clear_path : NULL);
+    if (!pick.player && locked_addr) {
+        /* The locked player is still alive in the roster but no joint passes
+         * the LOS/projection test right now (walking behind cover, LOS data
+         * flickering). Hold the lock instead of snapping onto whoever else
+         * happens to be inside the FOV circle. */
+        steer = (RR_AIM_STEER){ 0 };
+        rr_aim_predict_reset(&predictor);
+        aa_publish_lock(0);
+        aa_release_trigger();
+        have_send = 0;
+        static DWORD last_block_diag;
+        if (now - last_block_diag >= 500) {
+            last_block_diag = now;
+            rr_diag("AIM t=%lu lockhold reason=blocked lock=%llx age=%lu",
+                    (unsigned long)now, (unsigned long long)locked_addr,
+                    (unsigned long)lock_age);
+        }
+        return;
     }
     if (!pick.player && config->aa_los_on) {
-        /* Never let a missing or over-conservative LOS snapshot (for example
-         * one whose geometry is still warming up) leave aim assist blind:
-         * fall back to the same pick based purely on screen geometry. */
-        pick = rr_aim_pick(g_render, g_nrender, &g_rcam, vw, vh, config,
+        /* No lock yet and LOS excluded every candidate (or LOS data is still
+         * warming up): fall back to pure screen geometry once, then lock the
+         * chosen player until it really leaves. */
+        pick = rr_aim_pick(g_render, g_nrender, &cam, vw, vh, config,
                            0, 0, NULL);
+    }
+    if (pick.player && (!locked_addr ||
+        pick.player->addr != locked_addr || pick.player->id != locked_id)) {
+        locked_addr = pick.player->addr;
+        locked_id = pick.player->id;
+        lock_seen_at = now;
+        steer = (RR_AIM_STEER){ 0 };
+        trigger_settled = 0;
+        have_send = 0;
+    } else if (pick.player) {
+        lock_seen_at = now;
     }
     if (!pick.player) {
         steer = (RR_AIM_STEER){ 0 };
@@ -340,12 +458,13 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
         rr_aim_predict_reset(&predictor);
         aa_publish_lock(0);
         aa_release_trigger();
+        have_send = 0;
         static DWORD last_fail_diag;
         if (now - last_fail_diag >= 500) {
             last_fail_diag = now;
-            int los_state = rr_los_check(g_rcam.pos, g_rcam.pos);
+            int los_state = rr_los_check(cam.pos, cam.pos);
             rr_diag("AIM t=%lu nopick n=%d camv=%d age=%lu grp=%d smooth=%d cal=%d losprobe=%d locked=%llx",
-                    (unsigned long)now, g_nrender, g_rcam.valid,
+                    (unsigned long)now, g_nrender, cam.valid,
                     (unsigned long)(now - snapshot_at), group, config->aa_smooth,
                     config->aa_aim_cal, los_state, (unsigned long long)locked_addr);
         }
@@ -357,23 +476,24 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
     if (!locked_addr || switched || last_group != group) {
         steer = (RR_AIM_STEER){ 0 };
         trigger_settled = 0;
+        have_send = 0;
     }
 
     /* Match the prediction lead to the response the next step will apply at
      * this error distance. */
     float response_ms = config->aa_hard_lock
         ? 0.0f
-        : rr_aim_response_ms(config->aa_smooth, pick.dx, pick.dy, g_rcam.fov, vh);
+        : rr_aim_response_ms(config->aa_smooth, pick.dx, pick.dy, cam.fov, vh);
     RR_V3 predicted;
     float psx, psy;
     if (rr_aim_predict(&predictor, player->addr, player->id, group, pick.point,
                        player->pos, snapshot_at, (unsigned)(now - snapshot_at),
                        response_ms, config->aa_predict && !player->inveh,
                        &predicted) &&
-        game_w2s(&g_rcam, &predicted, vw, vh, &psx, &psy)) {
+        game_w2s(&cam, &predicted, vw, vh, &psx, &psy)) {
         float pdx = psx - center_x, pdy = psy - center_y;
         if (isfinite(pdx) && isfinite(pdy) &&
-            (!config->aa_los_on || aa_clear_path(g_rcam.pos, predicted))) {
+            (!config->aa_los_on || aa_clear_path(cam.pos, predicted))) {
             pick.dx = pdx;
             pick.dy = pdy;
         }
@@ -384,12 +504,36 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
     last_group = group;
     aa_publish_lock(locked_addr);
 
-    int mx, my;
-    rr_aim_step(&steer, pick.dx, pick.dy, g_rcam.fov, vh, config->aa_smooth,
-                config->aa_aim_cal, elapsed,
-                (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0,
-                config->aa_hard_lock, &mx, &my);
-    aa_move_mouse(mx, my);
+    /* Never stack a second correction on the same game frame before the
+     * previous SendInput is visible in the camera. A changed camera proves
+     * the game consumed it (or the user moved the view); the 32 ms wall-clock
+     * fallback keeps dead-input states from stalling the loop forever. */
+    int in_flight = 0;
+    if (have_send) {
+        float dqx = cam.rot.x - last_send_rot.x, dqy = cam.rot.y - last_send_rot.y;
+        float dqz = cam.rot.z - last_send_rot.z, dqw = cam.rot.w - last_send_rot.w;
+        float dpx = cam.pos.x - last_send_pos.x, dpy = cam.pos.y - last_send_pos.y;
+        float dpz = cam.pos.z - last_send_pos.z;
+        int cam_changed = fabsf(dqx) > 1e-5f || fabsf(dqy) > 1e-5f ||
+                          fabsf(dqz) > 1e-5f || fabsf(dqw) > 1e-5f ||
+                          dpx * dpx + dpy * dpy + dpz * dpz > 1e-8f;
+        if (!cam_changed && (DWORD)(now - last_send_at) < 32) in_flight = 1;
+    }
+    int mx = 0, my = 0;
+    if (!in_flight) {
+        rr_aim_step(&steer, pick.dx, pick.dy, cam.fov, vh, config->aa_smooth,
+                    config->aa_aim_cal, elapsed,
+                    (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0,
+                    config->aa_hard_lock, &mx, &my);
+        if (mx || my) {
+            aa_move_mouse(mx, my);
+            ++g_aim_diag_sends;
+            last_send_at = now;
+            last_send_rot = cam.rot;
+            last_send_pos = cam.pos;
+            have_send = 1;
+        }
+    }
     {
         /* Triggerbot: click or hold only after the crosshair has settled on
          * the locked joint with clear line of sight. A physical left-button
@@ -403,7 +547,7 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
         float err = fmaxf(fabsf(pick.dx), fabsf(pick.dy));
         int on_target = err <= bound &&
             (!config->aa_los_on ||
-             rr_los_check(g_rcam.pos, pick.point) != RR_LOS_BLOCKED);
+             rr_los_check(cam.pos, pick.point) != RR_LOS_BLOCKED);
         int want = config->aa_trigger && on_target && !lmb_phys;
         if (!want) {
             trigger_settled = 0;
@@ -437,14 +581,15 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
         static DWORD last_aim_diag;
         if (now - last_aim_diag >= 200) {
             last_aim_diag = now;
-            int los_state = rr_los_check(g_rcam.pos, pick.point);
-            rr_diag("AIM t=%lu pick id=%d addr=%llx dist=%.0f dx=%.1f dy=%.1f fov=%.1f dt=%lu step=%d,%d grp=%d smooth=%d cal=%d los=%d locked=%d lock=%llx trig=%d settled=%d pred=%d hard=%d",
+            int los_state = rr_los_check(cam.pos, pick.point);
+            rr_diag("AIM t=%lu pick id=%d addr=%llx dist=%.0f dx=%.1f dy=%.1f fov=%.1f dt=%lu step=%d,%d grp=%d smooth=%d cal=%d los=%d locked=%d lock=%llx trig=%d settled=%d pred=%d hard=%d age=%lu stamp=%d flight=%d",
                     (unsigned long)now, player->id, (unsigned long long)player->addr,
-                    player->dist, pick.dx, pick.dy, g_rcam.fov,
+                    player->dist, pick.dx, pick.dy, cam.fov,
                     (unsigned long)elapsed, mx, my, group, config->aa_smooth,
                     config->aa_aim_cal, los_state, locked_addr != 0,
                     (unsigned long long)locked_addr, (int)g_trigger_down,
-                    trigger_settled, config->aa_predict, config->aa_hard_lock);
+                    trigger_settled, config->aa_predict, config->aa_hard_lock,
+                    (unsigned long)(now - snapshot_at), stamp != 0, in_flight);
         }
     }
 }
@@ -459,10 +604,18 @@ static void overlay_exit(int code) {
 
 static DWORD WINAPI ReadThread(LPVOID unused) {
     (void)unused;
+    /* Sampling feeds both ESP and aim; keep it ahead of normal-priority
+     * background work on a saturated CPU while staying below the game's own
+     * time-critical threads. */
+    SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST);
     timeBeginPeriod(1);
     int tick = 0;
     int dead_ticks = 0;
     int game_gone = 0;
+    LARGE_INTEGER qpf;
+    QueryPerformanceFrequency(&qpf);
+    LONGLONG snap_ticks_sum = 0, snap_ticks_max = 0;
+    int snap_samples = 0;
 
     /* Two full player arrays do not fit comfortably on this thread's stack
      * while rig traversal is running. */
@@ -483,10 +636,19 @@ static DWORD WINAPI ReadThread(LPVOID unused) {
         RR_CAMERA camera;
         memset(&camera, 0, sizeof(camera));
         int count = 0;
+        LARGE_INTEGER snap_t0, snap_t1;
+        QueryPerformanceCounter(&snap_t0);
         __try {
             count = game_snapshot(snapshot, RR_MAX_PLAYERS, &camera);
         } __except (EXCEPTION_EXECUTE_HANDLER) {
             count = 0;
+        }
+        QueryPerformanceCounter(&snap_t1);
+        if (qpf.QuadPart > 0) {
+            LONGLONG dt = snap_t1.QuadPart - snap_t0.QuadPart;
+            snap_ticks_sum += dt;
+            if (dt > snap_ticks_max) snap_ticks_max = dt;
+            snap_samples++;
         }
 
         /* Re-run discovery when focus returned or the world anchor vanished.
@@ -536,11 +698,18 @@ static DWORD WINAPI ReadThread(LPVOID unused) {
             DWORD dn = GetTickCount();
             if (dn - last_read_diag >= 1000) {
                 last_read_diag = dn;
-                rr_diag("READ t=%lu tick=%d pid=%lu img=%llx world=%llx disc=%d count=%d cam=%d fov=%.1f dead=%d gone=%d",
+                double snap_avg = 0.0, snap_max = 0.0;
+                if (snap_samples > 0 && qpf.QuadPart > 0) {
+                    snap_avg = (double)snap_ticks_sum * 1000.0 / (double)qpf.QuadPart / snap_samples;
+                    snap_max = (double)snap_ticks_max * 1000.0 / (double)qpf.QuadPart;
+                }
+                rr_diag("READ t=%lu tick=%d pid=%lu img=%llx world=%llx disc=%d count=%d cam=%d fov=%.1f dead=%d gone=%d snapavg=%.1f snapmax=%.1f samples=%d",
                         (unsigned long)dn, tick, (unsigned long)g_rr_pid,
                         (unsigned long long)rr_image_base(),
                         (unsigned long long)game_world_addr(), game_discovery_active(),
-                        count, camera.valid, camera.fov, dead_ticks, game_gone);
+                        count, camera.valid, camera.fov, dead_ticks, game_gone,
+                        snap_avg, snap_max, snap_samples);
+                snap_ticks_sum = 0; snap_ticks_max = 0; snap_samples = 0;
                 for (int di = 0; di < count && di < 12; ++di) {
                     const RR_PLAYER* dp = &snapshot[di];
                     rr_diag("  [%d] kind=%s valid=%d local=%d dead=%d addr=%llx id=%d dist=%.0f rel=%u hidden=%d nbones=%d rig=%d loot=%d veh=%d name=%s pos=%.1f,%.1f,%.1f",
@@ -666,10 +835,14 @@ static int key_pressed(int vk, int* was_down) {
 
 static DWORD WINAPI RenderThread(LPVOID unused) {
     (void)unused;
+    /* Keeps the per-frame aim evaluation prompt without outranking the
+     * game's own time-critical threads. */
+    SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
     timeBeginPeriod(1);
     int f1_down = 0, insert_down = 0, end_down = 0;
     uint64_t last_signature = 0;
     DWORD last_post = 0;
+    unsigned render_seq = 0;
 
     for (;;) {
         if (InterlockedCompareExchange(&g_quit, 0, 0)) break;
@@ -685,11 +858,21 @@ static DWORD WINAPI RenderThread(LPVOID unused) {
             hk_release(3);
         }
 
+        /* Copy the published snapshot only when the reader produced a new
+         * one. Copying the whole player array every millisecond mostly
+         * duplicated unchanged poses and stole CPU from aim/reader work. */
+        int new_snapshot = 0;
         EnterCriticalSection(&g_cs);
-        g_nrender = g_nbuf[g_front];
-        memcpy(g_render, g_buf[g_front], sizeof(RR_PLAYER) * (size_t)g_nrender);
-        g_rcam = g_cam[g_front];
         unsigned snapshot_seq = g_snapshot_seq;
+        if (snapshot_seq != render_seq || g_nrender == 0) {
+            g_nrender = g_nbuf[g_front];
+            if (g_nrender < 0) g_nrender = 0;
+            if (g_nrender > RR_MAX_PLAYERS) g_nrender = RR_MAX_PLAYERS;
+            memcpy(g_render, g_buf[g_front], sizeof(RR_PLAYER) * (size_t)g_nrender);
+            g_rcam = g_cam[g_front];
+            render_seq = snapshot_seq;
+            new_snapshot = 1;
+        }
         DWORD snapshot_at = g_snapshot_at;
         LeaveCriticalSection(&g_cs);
 
@@ -703,13 +886,16 @@ static DWORD WINAPI RenderThread(LPVOID unused) {
                 if (fgw) GetWindowThreadProcessId(fgw, &fgpid);
                 BR_Config* dc = br_get();
                 int key_down = (GetAsyncKeyState(dc->aa_key) & 0x8000) != 0;
-                rr_diag("RENDER t=%lu nrender=%d camvalid=%d aa_on=%d aa_auto=%d aa_trig=%d aa_key=0x%x held=%d armed=%d async=0x%04x fgpid=%lu gamepid=%lu focused=%d menu=%d snapage=%lu aa_los=%d aa_bone=%d fovpx=%d",
+                rr_diag("RENDER t=%lu nrender=%d camvalid=%d aa_on=%d aa_auto=%d aa_trig=%d aa_key=0x%x held=%d armed=%d async=0x%04x fgpid=%lu gamepid=%lu focused=%d menu=%d snapage=%lu aa_los=%d aa_bone=%d fovpx=%d aa_eval=%ld aa_send=%ld",
                         (unsigned long)dn, g_nrender, g_rcam.valid, dc->aa_on, dc->aa_auto, dc->aa_trigger, dc->aa_key,
                         key_down, dc->aa_on && (dc->aa_auto || key_down),
                         (unsigned)(GetAsyncKeyState(dc->aa_key) & 0xFFFF),
                         (unsigned long)fgpid, (unsigned long)g_rr_pid, game_focused(),
                         dc->menu_open, (unsigned long)(dn - g_snapshot_at),
-                        dc->aa_los_on, dc->aa_bone, dc->aa_fov_px);
+                        dc->aa_los_on, dc->aa_bone, dc->aa_fov_px,
+                        g_aim_diag_evals, g_aim_diag_sends);
+                g_aim_diag_evals = 0;
+                g_aim_diag_sends = 0;
             }
         }
 
@@ -723,7 +909,10 @@ static DWORD WINAPI RenderThread(LPVOID unused) {
         DWORD now = timeGetTime();
         int period = config->menu_open ? 16 : 1;
         if (g_nrender == 0) period = 200;
-        if (g_hwnd && now - last_post >= (DWORD)period &&
+        int sig_due = new_snapshot || config->menu_open || !last_post ||
+                      now - last_post > 500 ||
+                      InterlockedCompareExchange(&g_present_retry, 0, 0);
+        if (g_hwnd && sig_due && now - last_post >= (DWORD)period &&
             !InterlockedCompareExchange(&g_repaint_pending, 0, 0)) {
             uint64_t signature = frame_signature();
             if ((signature != last_signature || now - last_post > 500 ||

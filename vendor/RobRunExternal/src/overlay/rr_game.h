@@ -98,6 +98,8 @@ int  game_init(void);
 int  game_snapshot(RR_PLAYER* out, int max, RR_CAMERA* cam);
 int  game_refresh_render_camera(RR_CAMERA* cam);
 int  game_discovery_active(void);
+/* Hash of the live TimeModel frame clock, 0 when unavailable. */
+uint64_t game_frame_stamp(void);
 
 /* World-space -> screen. Uses the camera basis, Unity's left-handed +Z
  * forward convention, vertical FOV in degrees. 1 = on screen. */

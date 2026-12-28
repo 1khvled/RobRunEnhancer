@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-26 for ROB RUN build `27672270` (v1.3.0).
+Updated 2026-12-28 for ROB RUN build `27672270` (v1.3.1).
 
 ## Done
 
@@ -65,3 +65,16 @@ Updated 2026-12-26 for ROB RUN build `27672270` (v1.3.0).
 | v1.3.0 release package | Built | `tools/package-release.ps1 -Version 1.3.0`: one top-level folder, stripped `license.key`, `VERSION.txt` with per-file SHA-256 and licensing quick-start, `.zip.sha256` sidecar |
 
 **Verification note:** no live in-game match test was run for the v1.3.0 aim changes; all aim tuning was done with the offline closed-loop snapshot/tick harness in scratch (removed after verification). The Desktop `RobRun.exe` was refreshed to the v1.3.0 build.
+
+## v1.3.1 additions (2026-12-28)
+
+| Item | State | Evidence |
+| --- | --- | --- |
+| Aim steering rate + stale-frame fix | Built + live-observed | `aa_tick` steers at most once per presented game frame (`game_frame_stamp()` gate), refreshes the render camera before each evaluation, suppresses in-flight resends (32 ms), and lets stale snapshots survive 250 ms; live `AIM` lines show `stamp=1 flight=1` |
+| Lock retention | Built + live-observed | `rr_aim_lock_present()` / `rr_aim_lock_dead()` in `rr_aim.c`; a locked target is held up to 500 ms when missing from the snapshot (`lockhold reason=missing`), released immediately when dead, and released after 2000 ms blocked (LOS/projection); `AIM ... lockhold reason=blocked age=20` observed live |
+| Reader / snapshot speed | Built + live-measured | `ReadThread` ABOVE_NORMAL→HIGHEST, `RenderThread` ABOVE_NORMAL, copy snapshot only on new `g_snapshot_seq`; `read_frame_clock` caches validated pointers; mixed-frame retry only when `pass_ms < 12.0`; live focused match: READ median 657/s (min 405, max 871), `snapavg` median 0.5 ms, `snapmax` worst 74.2 ms |
+| Velocity predictor hardening | Built + offline verified | `dt==0` re-lead, `dt<4` keep velocity, `dt>120` reset, 250 ms age gate, 200 ms lead cap; offline `aimsim` (closed loop, steady ~2.6 px at 30 m / 5 m/s / 60 fps; juke 17.4 px recovering ~400 ms; lock_present/lock_dead/step/predict all pass) |
+| v1.3.1 release package | Built | `tools/package-release.ps1 -Version 1.3.1` → `release/RobRunEnhancer-27672270-v1.3.1.zip` (836,950 bytes, SHA-256 `aa9b234ce4e1c6e401446b3d31a84aa2d0f792f13768ca5758c8a7392db0e066`); `VERSION.txt` lists 11 shipped files + itself; `RobRun.exe` 1,176,576 bytes SHA-256 `2a1f5ed6...` version 1.3.1.0 |
+| Site + docs refreshed | Done | `site/` download URL, changelog v1.3.1 entry, FAQ item, security hashes/sizes updated; Vercel deploy staged with v1.3.1 zip |
+
+**Live state (2026-12-28 02:21):** game closed by user; overlay stopped for the v1.3.1 rebuild. All aim/snapshot fixes are in the packaged v1.3.1 binary. Roulette remains server-authoritative (no client-side outcome control; see `docs/roulette-analysis.md`).

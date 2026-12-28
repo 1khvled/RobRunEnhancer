@@ -85,6 +85,33 @@ RR_AIM_PICK rr_aim_pick(const RR_PLAYER* players, int count, const RR_CAMERA* ca
     return best;
 }
 
+int rr_aim_lock_present(const RR_PLAYER* players, int count, const BR_Config* config,
+                        uint64_t locked_addr, int32_t locked_id) {
+    if (!players || !config || !locked_addr) return 0;
+    for (int i = 0; i < count; ++i) {
+        const RR_PLAYER* p = &players[i];
+        if (p->addr != locked_addr || p->id != locked_id) continue;
+        if (!p->valid || p->dead || p->is_vehicle || p->is_loot || p->local ||
+            p->hidden_in_object) return 0;
+        if (!rr_relationship_allowed(p->relationships, config->aa_target_clan,
+                                     config->aa_target_police)) return 0;
+        if (!isfinite(p->dist) || (config->aa_dist > 0 && p->dist > (float)config->aa_dist))
+            return 0;
+        return 1;
+    }
+    return 0;
+}
+
+int rr_aim_lock_dead(const RR_PLAYER* players, int count, uint64_t locked_addr,
+                     int32_t locked_id) {
+    if (!players || !locked_addr) return 0;
+    for (int i = 0; i < count; ++i) {
+        const RR_PLAYER* p = &players[i];
+        if (p->addr == locked_addr && p->id == locked_id) return p->dead ? 1 : 0;
+    }
+    return 0;
+}
+
 static float aim_response_base_ms(int smooth) {
     /* Snappy base ramp: 3.6 ms at smooth=1 up to 19.8 ms at smooth=10 before
      * the near/far dual-rate factor in rr_aim_response_ms speeds up close
@@ -126,61 +153,80 @@ int rr_aim_predict(RR_AIM_PREDICT* predictor, uint64_t addr, int32_t id, int gro
         predictor->frame_ms = 0.0f; predictor->samples = 0;
         return 0;
     }
+    /* The steering loop may re-lead the same snapshot on several rendered
+     * frames before the reader publishes a new one. dt == 0 means "same
+     * target sample, fresh camera": keep the filtered velocity and only move
+     * the lead forward with age_ms. A nonzero interval updates the filter. */
     unsigned dt = sample_at - predictor->sample_at;
-    if (dt < 4 || dt > 120) {
-        predictor->position = position; predictor->sample_at = sample_at;
-        predictor->vx = predictor->vy = predictor->vz = 0;
-        predictor->frame_ms = 0.0f; predictor->samples = 0;
-        return 0;
-    }
-    /* Track the snapshot cadence so the lead covers the time until the next
-     * snapshot, which is what the next steering step will act on. */
-    if (predictor->frame_ms <= 0.0f) predictor->frame_ms = (float)dt;
-    else predictor->frame_ms += ((float)dt - predictor->frame_ms) * 0.25f;
-    if (predictor->frame_ms < 4.0f) predictor->frame_ms = 4.0f;
-    if (predictor->frame_ms > 100.0f) predictor->frame_ms = 100.0f;
+    if (dt != 0) {
+        if (dt > 120) {
+            predictor->position = position; predictor->sample_at = sample_at;
+            predictor->vx = predictor->vy = predictor->vz = 0;
+            predictor->frame_ms = 0.0f; predictor->samples = 0;
+            return 0;
+        }
+        if (dt < 4) {
+            /* A genuinely new snapshot that arrived only a millisecond or two
+             * after the previous one (a fast reader): track the position but
+             * keep the filtered velocity, because a finite difference over
+             * 1-3 ms is mostly noise. Resetting here would throw away the
+             * lead every time the reader outpaces the 4 ms filter window. */
+            predictor->position = position;
+            predictor->sample_at = sample_at;
+        } else {
+            /* Track the snapshot cadence so the lead covers the time until the
+             * next snapshot, which is what the next steering step will act on. */
+            if (predictor->frame_ms <= 0.0f) predictor->frame_ms = (float)dt;
+            else predictor->frame_ms += ((float)dt - predictor->frame_ms) * 0.25f;
+            if (predictor->frame_ms < 4.0f) predictor->frame_ms = 4.0f;
+            if (predictor->frame_ms > 100.0f) predictor->frame_ms = 100.0f;
 
-    float inv = 1000.0f / (float)dt;
-    float ivx = (position.x - predictor->position.x) * inv;
-    float ivy = (position.y - predictor->position.y) * inv;
-    float ivz = (position.z - predictor->position.z) * inv;
-    predictor->position = position;
-    predictor->sample_at = sample_at;
-    if (!isfinite(ivx) || !isfinite(ivy) || !isfinite(ivz) ||
-        !isfinite(position.x) || !isfinite(position.y) || !isfinite(position.z)) {
-        predictor->vx = predictor->vy = predictor->vz = 0; predictor->samples = 0;
-        return 0;
-    }
-    float inst_speed = sqrtf(ivx * ivx + ivy * ivy + ivz * ivz);
-    if (inst_speed > 15.0f) {
-        /* Teleport or rig reset: restart the velocity estimate; the next
-         * sample seeds the new position before any leading resumes. */
-        predictor->addr = 0; predictor->id = 0; predictor->group = 0;
-        predictor->vx = predictor->vy = predictor->vz = 0; predictor->samples = 0;
-        return 0;
-    }
-    if (predictor->samples == 0) {
-        predictor->vx = ivx; predictor->vy = ivy; predictor->vz = ivz;
-        predictor->samples = 1;
-    } else {
-        /* Trust reversals faster than steady motion so juking targets do not
-         * overshoot; steady running gets smoother, less jittery leading. Scale
-         * the blend by snapshot interval so 30 Hz and 120 Hz sources converge
-         * in the same wall-clock time as 60 Hz. */
-        float dot = predictor->vx * ivx + predictor->vy * ivy + predictor->vz * ivz;
-        float alpha = dot < 0.0f ? 0.85f : 0.50f;
-        float f = predictor->frame_ms > 4.0f ? predictor->frame_ms : 4.0f;
-        if (f > 100.0f) f = 100.0f;
-        alpha = 1.0f - powf(1.0f - alpha, f / 16.6667f);
-        if (alpha > 0.92f) alpha = 0.92f;
-        predictor->vx += (ivx - predictor->vx) * alpha;
-        predictor->vy += (ivy - predictor->vy) * alpha;
-        predictor->vz += (ivz - predictor->vz) * alpha;
-        if (predictor->samples < 1000000) predictor->samples++;
+            float inv = 1000.0f / (float)dt;
+            float ivx = (position.x - predictor->position.x) * inv;
+            float ivy = (position.y - predictor->position.y) * inv;
+            float ivz = (position.z - predictor->position.z) * inv;
+            predictor->position = position;
+            predictor->sample_at = sample_at;
+            if (!isfinite(ivx) || !isfinite(ivy) || !isfinite(ivz) ||
+                !isfinite(position.x) || !isfinite(position.y) || !isfinite(position.z)) {
+                predictor->vx = predictor->vy = predictor->vz = 0; predictor->samples = 0;
+                return 0;
+            }
+            float inst_speed = sqrtf(ivx * ivx + ivy * ivy + ivz * ivz);
+            if (inst_speed > 15.0f) {
+                /* Teleport or rig reset: restart the velocity estimate; the next
+                 * sample seeds the new position before any leading resumes. */
+                predictor->addr = 0; predictor->id = 0; predictor->group = 0;
+                predictor->vx = predictor->vy = predictor->vz = 0; predictor->samples = 0;
+                return 0;
+            }
+            if (predictor->samples == 0) {
+                predictor->vx = ivx; predictor->vy = ivy; predictor->vz = ivz;
+                predictor->samples = 1;
+            } else {
+                /* Trust reversals faster than steady motion so juking targets do not
+                 * overshoot; steady running gets smoother, less jittery leading. Scale
+                 * the blend by snapshot interval so 30 Hz and 120 Hz sources converge
+                 * in the same wall-clock time as 60 Hz. */
+                float dot = predictor->vx * ivx + predictor->vy * ivy + predictor->vz * ivz;
+                float alpha = dot < 0.0f ? 0.85f : 0.50f;
+                float f = predictor->frame_ms > 4.0f ? predictor->frame_ms : 4.0f;
+                if (f > 100.0f) f = 100.0f;
+                alpha = 1.0f - powf(1.0f - alpha, f / 16.6667f);
+                if (alpha > 0.92f) alpha = 0.92f;
+                predictor->vx += (ivx - predictor->vx) * alpha;
+                predictor->vy += (ivy - predictor->vy) * alpha;
+                predictor->vz += (ivz - predictor->vz) * alpha;
+                if (predictor->samples < 1000000) predictor->samples++;
+            }
+        }
     }
     float speed = sqrtf(predictor->vx * predictor->vx + predictor->vy * predictor->vy +
                         predictor->vz * predictor->vz);
-    if (!isfinite(speed) || speed < 0.25f || speed > 13.0f || age_ms > 50) return 0;
+    /* A slow reader can leave the target sample well over 50 ms old; the
+     * camera loop is independent, so allow the lead to cover that age up to
+     * a bounded window instead of dropping back to raw lagging points. */
+    if (!isfinite(speed) || speed < 0.25f || speed > 13.0f || age_ms > 250) return 0;
 
     /* At steady state the post-step error is
      *   v * (lead - age_ms) - v * frame * (1 - g) / g
@@ -197,7 +243,7 @@ int rr_aim_predict(RR_AIM_PREDICT* predictor, uint64_t addr, int32_t id, int gro
     float lag_ms = g < 0.9999f ? frame * (1.0f - g) / g : 0.0f;
     if (lag_ms > 90.0f) lag_ms = 90.0f;
     float lead_ms = (float)age_ms + lag_ms;
-    if (lead_ms > 140.0f) lead_ms = 140.0f;
+    if (lead_ms > 200.0f) lead_ms = 200.0f;
     float seconds = lead_ms * 0.001f;
     if (seconds > 0.65f / speed) seconds = 0.65f / speed;
     *out = (RR_V3){ point.x + predictor->vx * seconds,

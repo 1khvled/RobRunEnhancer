@@ -37,7 +37,10 @@ static int source(uint64_t* world_out,uint64_t* data_out) {
     *world_out=world;*data_out=data;return 1;
 }
 static DWORD WINAPI los_worker(LPVOID unused) {
-    (void)unused;DWORD last_static=0,last_runtime=0;
+    (void)unused;
+    /* LOS refreshes are advisory; keep them below the sampling/aim loop. */
+    SetThreadPriority(GetCurrentThread(),THREAD_PRIORITY_BELOW_NORMAL);
+    DWORD last_static=0,last_runtime=0;
     while(InterlockedCompareExchange(&g_running,0,0)) {
         BR_Config* cfg=br_get();
         if(!cfg->aa_on||!cfg->aa_los_on) { Sleep(100);continue; }

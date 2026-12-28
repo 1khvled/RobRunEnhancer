@@ -11,7 +11,7 @@ window.ROBRUN_CONFIG = {
     full: ""
   },
   // Direct release archive, staged into /downloads/ at Vercel deploy time.
-  downloadUrl: "downloads/RobRunEnhancer-27672270-v1.3.0.zip",
+  downloadUrl: "downloads/RobRunEnhancer-27672270-v1.3.1.zip",
   // Public community/support links. Empty strings hide the link site-wide.
   discordUrl: "",
   supportEmail: "",

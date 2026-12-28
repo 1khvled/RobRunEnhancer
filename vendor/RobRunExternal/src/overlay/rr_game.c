@@ -689,6 +689,9 @@ static int     g_ninst_regions;
 
 static DWORD WINAPI char_scan_thread(LPVOID param) {
     SCAN_CTX* s = (SCAN_CTX*)param;
+    /* Heap sweeps run below the sampling/aim threads so a full scan never
+     * starves the frame loop on a busy CPU. */
+    SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
     static __declspec(thread) uint8_t buf[0x10000];
     for (uint64_t a = s->lo; a < s->hi; a += sizeof(buf)) {
         size_t n = (size_t)((s->hi - a) < sizeof(buf) ? (s->hi - a) : sizeof(buf));
@@ -906,6 +909,7 @@ static void fast_resolve_scene_classes(void) {
  */
 static DWORD WINAPI scan_worker(LPVOID p) {
     (void)p;
+    SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
     DWORD last_full = GetTickCount();
     DWORD last_camera_scan = GetTickCount() - 5000;
     DWORD last_battle_scan = GetTickCount() - 30000;
@@ -1578,6 +1582,7 @@ static uint64_t find_views_updater(const BATTLE_SCAN* scan, uint64_t battle) { r
 
 static DWORD WINAPI battle_scan_worker(LPVOID p) {
     BATTLE_SCAN* scan = (BATTLE_SCAN*)p;
+    SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
     uint64_t battle = scan->battle;
     if (!PL(battle) || rr_u64(battle + RR_OFF_BATTLE_WORLD) != scan->world)
         battle = find_battle_for_world(scan);
@@ -3846,7 +3851,7 @@ static int read_frame_clock(FRAME_CLOCK* clock) {
     memset(clock, 0, sizeof(*clock));
     uint64_t world = (uint64_t)InterlockedCompareExchange64(&g_time_world, 0, 0);
     uint64_t model = (uint64_t)InterlockedCompareExchange64(&g_time_model, 0, 0);
-    if (!world || world != g_world || !u_is(model, "TimeModel")) return 0;
+    if (!world || world != g_world || !PL(model)) return 0;
     unsigned char fields[0x68];
     if (!rr_read(model + 0x10, fields, sizeof(fields))) return 0;
     uint64_t simulated, player;
@@ -3854,13 +3859,46 @@ static int read_frame_clock(FRAME_CLOCK* clock) {
     memcpy(&simulated, fields + 0x50, 8);
     memcpy(&player, fields + 0x58, 8);
     memcpy(&clock->server, fields + 0x60, 8);
-    if (clock->period < 1 || clock->period > 1000 ||
-        !u_is(simulated, "SetNow") || !u_is(player, "SetNow") ||
-        !rr_read(simulated + 0x10, &clock->simulated, 8) ||
+    if (clock->period < 1 || clock->period > 1000) return 0;
+
+    /* Class names never change for a live TimeModel; cache the validated
+     * world/model/SetNow triple so high-rate frame polling costs three reads
+     * instead of re-walking metadata every call. */
+    static uint64_t v_world, v_model, v_sim, v_player;
+    if (world != v_world || model != v_model || simulated != v_sim || player != v_player) {
+        if (!u_is(model, "TimeModel") || !u_is(simulated, "SetNow") ||
+            !u_is(player, "SetNow")) return 0;
+        v_world = world; v_model = model; v_sim = simulated; v_player = player;
+    }
+    if (!rr_read(simulated + 0x10, &clock->simulated, 8) ||
         !rr_read(player + 0x10, &clock->player, 8) || world != g_world) return 0;
     clock->world = world;
     clock->model = model;
     return 1;
+}
+
+/* Hash of the game's frame clock. Returns 0 while no clock is available;
+ * callers treat a changed nonzero value as "the game advanced a frame" and
+ * use it to avoid sending a second correction off the same stale frame. */
+uint64_t game_frame_stamp(void) {
+    FRAME_CLOCK clock;
+    if (!read_frame_clock(&clock)) return 0;
+    uint64_t hash = 1469598103934665603ULL;
+#define RR_MIX64(v) do { \
+        uint64_t _v = (uint64_t)(v); \
+        for (int _i = 0; _i < 8; ++_i) { \
+            hash ^= (_v >> (_i * 8)) & 0xFFu; \
+            hash *= 1099511628211ULL; \
+        } \
+    } while (0)
+    RR_MIX64(clock.world);
+    RR_MIX64(clock.model);
+    RR_MIX64((uint32_t)clock.period);
+    RR_MIX64((uint64_t)clock.server);
+    RR_MIX64((uint64_t)clock.simulated);
+    RR_MIX64((uint64_t)clock.player);
+#undef RR_MIX64
+    return hash ? hash : 1;
 }
 
 static int frame_clock_changed(const FRAME_CLOCK* a, const FRAME_CLOCK* b) {
@@ -3873,11 +3911,22 @@ int game_snapshot(RR_PLAYER* out, int max, RR_CAMERA* cam) {
     FRAME_CLOCK before, after;
     int have_clock = read_frame_clock(&before);
     g_pose_clock_changed = have_clock && frame_clock_changed(&before, &previous);
+    LARGE_INTEGER t0, t1, qpf;
+    QueryPerformanceCounter(&t0);
     int count = snapshot_read(out, max, cam);
+    QueryPerformanceCounter(&t1);
     /* A boundary can split entity and camera reads. Retry once with fresh rigs.
-       The external reader cannot make Unity's transform writes atomic. */
+       The external reader cannot make Unity's transform writes atomic. When the
+       first pass took longer than a frame, a retry would almost always fire and
+       double an already slow loop (starving aim of fresh targets), so only pay
+       for it when the pass was cheap enough that the mixed-frame window is
+       small. */
     if (have_clock && read_frame_clock(&after)) {
-        if (frame_clock_changed(&before, &after)) {
+        QueryPerformanceFrequency(&qpf);
+        double pass_ms = qpf.QuadPart > 0
+            ? (double)(t1.QuadPart - t0.QuadPart) * 1000.0 / (double)qpf.QuadPart
+            : 1000.0;
+        if (frame_clock_changed(&before, &after) && pass_ms < 12.0) {
             g_pose_clock_changed = 1;
             count = snapshot_read(out, max, cam);
         }
