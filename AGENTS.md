@@ -55,3 +55,12 @@ No other dependencies.
 ## For development work
 
 Only if the user explicitly wants code changes: read `README.md` → *Build and run* → *Developer build*.
+
+### Never live-test the installer by extracting on this PC
+
+`ROBRUN_SETUP_NO_LAUNCH=1` skips the UAC step and therefore the Defender folder exclusion.
+Running it for real downloads and extracts `RobRun.exe` / `RobRunMapper.exe` into
+`%TEMP%\RobRunEnhancer-Setup-1.3.2`, where real-time protection quarantines both and fires a
+notification per file (observed 2026-12-28: 8 detections in 3 minutes). Do **not** run it as a
+live test on a machine without an active exclusion — verify the archive SHA-256 and the
+published script instead.
