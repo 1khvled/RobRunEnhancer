@@ -64,6 +64,10 @@
       <button type="button" class="copy-btn" data-copy-target="#install-cmd" aria-label="Copy one-line install command">Copy</button>
     </div>
     <p class="cmd-meta">Windows PowerShell 5.1 or PowerShell 7 on Windows 10/11 x64. The script is readable at <a href="install.ps1">install.ps1</a> — it verifies the SHA-256 before running anything and never disables Defender, SmartScreen or any security setting. Prefer doing it by hand? Follow the <a href="#steps">manual steps</a> or use the <a href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl">direct zip download</a>.</p>
+    <div class="callout warn">
+      <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9.5v4.5M12 17.2v.3"/></svg>
+      <div><strong>Defender flagged RobRunMapper.exe?</strong>Defender may remove <code>RobRunMapper.exe</code> as <code>Trojan:Win32/Wacatac.B!ml</code> (ML heuristic on the unsigned driver loader). The 30-second fix keeps protection on: <a href="#defender">exclude only the install folder</a> before installing, or restore the file from Protection history.</div>
+    </div>
   </div>
 </section>
 
@@ -132,6 +136,19 @@
       </div>
       <p>To use a hold key instead of automatic mode, turn <em>Always active</em> off and click the key pill next to <em>Aim assist active</em> to bind your own key (Alt by default).</p>
 
+      <h2 id="defender">Defender flagged RobRunMapper.exe?</h2>
+      <p>Microsoft Defender flags <code>RobRunMapper.exe</code> (the driver loader inside the release) as <code>Trojan:Win32/Wacatac.B!ml</code> — a machine-learning heuristic hit on an unsigned binary, not a specific malware signature. <code>RobRun.exe</code> may show as <code>Program:Win32/Wacapew.C!ml</code>. Fix it per folder — never by turning protection off:</p>
+      <ol class="steps-list">
+        <li><strong>Verify the SHA-256 first</strong>Check the zip hash against the <a href="security.html#verify">Security page</a> before doing anything else. If it does not match, stop and delete the file — do not exclude anything.</li>
+        <li><strong>Exclude only the install folder</strong>Windows Security → Virus &amp; threat protection → Manage settings → Exclusions → Add an exclusion → Folder → enter <code>%LOCALAPPDATA%\Programs\RobRunEnhancer</code>. Running portable? Exclude that extracted folder instead. Do this before the one-line installer runs so <code>RobRunMapper.exe</code> is not quarantined during extraction. Real-time protection stays on everywhere else.</li>
+        <li><strong>Already quarantined? Restore the file</strong>Windows Security → Virus &amp; threat protection → Protection history → click the <code>Trojan:Win32/Wacatac.B!ml</code> item (file: <code>RobRunMapper.exe</code>) → Actions → <em>Restore</em> (or <em>Allow on device</em>). Then run <code>RobRunEnhancer.cmd</code> again.</li>
+        <li><strong>Help get the detection corrected</strong>Report it to Microsoft at <a href="https://www.microsoft.com/en-us/wdsi/filesubmission" target="_blank" rel="noopener">microsoft.com/en-us/wdsi/filesubmission</a> as a software developer — copy the exact text and hashes from <a href="security.html#defender-report">Security → Report the false positive</a>.</li>
+      </ol>
+      <div class="callout warn">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9.5v4.5M12 17.2v.3"/></svg>
+        <div><strong>What not to do</strong>Do not disable real-time protection, tamper protection or SmartScreen globally, and never run "Defender fixer" scripts from strangers — they are malware. An exclusion only tells Defender to trust that one folder; it stays fully active for everything else.</div>
+      </div>
+
       <h2 id="troubleshooting">Troubleshooting</h2>
       <div class="faq">
         <details open>
@@ -187,6 +204,7 @@
           <li><a href="#steps">Setup steps</a></li>
           <li><a href="#controls">Controls</a></li>
           <li><a href="#config">Recommended settings</a></li>
+          <li><a href="#defender">Defender flagged it?</a></li>
           <li><a href="#troubleshooting">Troubleshooting</a></li>
         </ul>
       </div>

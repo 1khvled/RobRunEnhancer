@@ -976,3 +976,24 @@ a.chip:hover { border-color: var(--border-strong); color: #fff; background: rgba
 .copy-btn:active { transform: translateY(1px); }
 .copy-btn.is-copied { background: rgba(52, 211, 153, 0.2); border-color: var(--success); color: #d1fae5; }
 .cmd-meta { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+
+.report-box {
+  margin: 14px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(12, 11, 26, 0.78);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.report-box strong { display: block; color: #fff; margin-bottom: 6px; font-size: 15px; }
+.report-box pre {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #e9e4ff;
+}
