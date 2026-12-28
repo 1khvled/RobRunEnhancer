@@ -45,10 +45,10 @@ So every roulette interaction (place bet, cancel/chip change) is a **network com
 - `zxl.xwye(int id, brq data, vbu ctx)` is a generated replication handler (one of dozens of `Slot:` handlers on `zxl`, called by the replication/netcode layer through its interface table; no direct managed call site exists). It creates the client model `ybd` from the incoming `brq` composite provider plus presenter `nbg`, registers the entity and notifies `WorldEntitiesModel` (`eqj.xskh`).
 - `ybd`'s constructor (`0x40DCF20`) does not compute any value: it only wraps `brq+0x38` (`jjh<xlv>`), `brq+0x40` (`jjh<long>`), `brq+0x30` (`jjf : jmi<int>`) in `yzp<T>` observable wrappers.
 - `nbf.xkzw()` @ `0x140EA50` (wheel presenter tick) reads those replicated values:
-  - re-reads `ybd+0x20` (`ytoz`, `yzp<xlv>`), compares against cached `bhdh`, and tests it with `zt.lox` / `gfv.gzbp()`;
+  - re-reads `ybd+0x20` (`ytoz`, `yzp<xlv>`), compares it against the cached value at `nbf+0x40` (`zt.gsxy`) and, only when it also equals the current object from `gfv.gzbp()` (`zt.lox`), drives the wheel;
   - reads `ybd+0x28` (`ytol`, long) and `ybd+0x30` (`ytor`, int);
-  - computes `g = (ytol / bhdo + ytor) % nbc.bhdi` (`bhdo` = sum of long entries collected in the `nbf` constructor, `bhdi` = pocket count);
-  - calls `nbc.domz(ytor, g)`, which indexes `bhdb[s]` (pocket list), derives the wheel target angle `val / bhdb.Count * 360.0f`, updates `bhde.localRotation` and triggers `Animator` integer `bhdd` / trigger `bhdx`.
+  - computes `g = (ytol / bhdo + ytor) % nbc.bhdi` (`bhdo` = sum of `xlv.ybee` over the global `jff<xlv>` definition list, summed in the `nbf` constructor, `bhdi` = pocket count);
+  - calls `nbc.domz(ytor, g)`: `List<int>.IndexOf(ytor)` finds the winning number's slot in `bhdb` (the wheel's pocket list), target angle = `slot / bhdb.Count * 360.0f`, the delta is applied to `localRotation`, then `Animator.SetInteger(bhdd, g)` and `SetTrigger(bhdx)` fire. `g` only selects the spin animation variant; the landing pocket is fixed by `ytor`.
 
 The wheel/ball animation is therefore a **pure, deterministic function of replicated fields**. Nothing in the roulette path rolls a number locally.
 
