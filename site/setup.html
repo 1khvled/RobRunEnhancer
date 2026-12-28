@@ -12,7 +12,7 @@
   <meta property="og:description" content="How to install RobRun Enhancer for ROB RUN build 27672270: one-click installer and launcher, offline license activation, requirements, controls, recommended settings and troubleshooting.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="assets/css/style.css">
   <script defer src="assets/js/config.js"></script>
   <script defer src="assets/js/main.js"></script>
@@ -45,12 +45,25 @@
   <div class="container">
     <span class="eyebrow">Setup guide</span>
     <h1>From download to <span class="grad-text">first lock.</span></h1>
-    <p>Everything you need to get RobRun Enhancer running on ROB RUN. One double-click, one Windows admin prompt, one offline license paste, no reboot and no game files touched.</p>
+    <p>Everything you need to get RobRun Enhancer running on ROB RUN. Paste one command in PowerShell or download the zip — one Windows admin prompt, one offline license paste, no reboot and no game files touched.</p>
     <div class="btn-row">
       <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
-      <a class="btn btn-ghost btn-lg" href="#" data-link="downloadUrl" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.2 zip</a>
+      <a class="btn btn-ghost btn-lg" href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.2 zip</a>
       <a class="btn btn-ghost btn-lg" href="#troubleshooting">Troubleshooting <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <span class="eyebrow">Fastest way</span>
+    <h2 id="one-line">One-line install</h2>
+    <p>Open <strong>PowerShell</strong> (press <span class="kbd">Win</span>, type <code>PowerShell</code>, press Enter) and paste this single command. It downloads the 819 KB official release, checks its SHA-256 against the published hash, extracts it and runs the normal <code>Install.cmd</code>. Approve the single administrator prompt and RobRun Enhancer launches — no browser unzip, no folder hunting.</p>
+    <div class="cmd-box">
+      <code id="install-cmd">irm https://robrun-enhancer.vercel.app/install.ps1 | iex</code>
+      <button type="button" class="copy-btn" data-copy-target="#install-cmd" aria-label="Copy one-line install command">Copy</button>
+    </div>
+    <p class="cmd-meta">Windows PowerShell 5.1 or PowerShell 7 on Windows 10/11 x64. The script is readable at <a href="install.ps1">install.ps1</a> — it verifies the SHA-256 before running anything and never disables Defender, SmartScreen or any security setting. Prefer doing it by hand? Follow the <a href="#steps">manual steps</a> or use the <a href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl">direct zip download</a>.</p>
   </div>
 </section>
 
@@ -69,7 +82,7 @@
         </ul>
       </div>
 
-      <h2 id="steps">Setup in three steps</h2>
+      <h2 id="steps">Setup manually (4 steps)</h2>
       <ol class="steps-list">
         <li><strong>Download, verify and extract</strong>Get the v1.3.2 archive and check its SHA-256 against the <a href="security.html#verify">Security page</a> before running anything. Unzip it into its own folder anywhere on your PC and keep all the files together — avoid running from inside the zip.</li>
         <li><strong>Install or run portable</strong>Double-click <code>Install.cmd</code> for the full setup: it copies RobRun Enhancer to <code>%LOCALAPPDATA%\Programs\RobRunEnhancer</code>, adds Desktop and Start Menu shortcuts, registers an uninstaller in Windows Settings and launches the overlay. Prefer a portable folder? Skip this and run <code>RobRunEnhancer.cmd</code> directly.</li>
@@ -169,8 +182,9 @@
           <span class="panel-mock-title">On this page</span>
         </div>
         <ul class="toc">
+          <li><a href="#one-line">One-line install</a></li>
           <li><a href="#requirements">Requirements</a></li>
-          <li><a href="#steps">Setup in three steps</a></li>
+          <li><a href="#steps">Setup steps</a></li>
           <li><a href="#controls">Controls</a></li>
           <li><a href="#config">Recommended settings</a></li>
           <li><a href="#troubleshooting">Troubleshooting</a></li>
@@ -188,7 +202,7 @@
         <div class="mock-row"><span>Activation server</span><span><b>None</b></span></div>
         <div class="btn-row" style="margin-top:14px;flex-direction:column;align-items:stretch;gap:8px">
           <a class="btn btn-primary btn-sm btn-block" href="pricing.html">Get access</a>
-          <a class="btn btn-ghost btn-sm btn-block" href="#" data-link="downloadUrl" hidden>Download v1.3.2 zip</a>
+          <a class="btn btn-ghost btn-sm btn-block" href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl">Download v1.3.2 zip</a>
         </div>
       </div>
       <div class="panel-mock">
@@ -212,7 +226,7 @@
       <p>Get full access, run the one-click launcher and drop into your next ROB RUN match with a full view of the lobby.</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
-        <a class="btn btn-ghost btn-lg" href="#" data-link="downloadUrl" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.2 zip</a>
+        <a class="btn btn-ghost btn-lg" href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.2 zip</a>
         <a class="btn btn-ghost btn-lg" href="security.html">Security &amp; hashes</a>
       </div>
     </div>
@@ -238,7 +252,7 @@
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>
-          <li><a href="#" data-link="downloadUrl" hidden>Download v1.3.2</a></li>
+          <li><a href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl">Download v1.3.2</a></li>
         </ul>
       </div>
       <div class="footer-col">

@@ -7,6 +7,16 @@ Building from source is never needed to install and will fail without the full M
 
 ## The only install path
 
+**Fastest one-liner** (downloads, verifies SHA-256, extracts, starts `Install.cmd`; the user still approves the UAC prompt):
+
+```powershell
+irm https://robrun-enhancer.vercel.app/install.ps1 | iex
+```
+
+The script's source is https://robrun-enhancer.vercel.app/install.ps1 (it pins the SHA-256 below and never disables Defender or SmartScreen).
+
+**Manual equivalent:**
+
 1. Download the prebuilt release archive (v1.3.2, game build 27672270, 839,096 bytes):
    - Direct: `https://robrun-enhancer.vercel.app/downloads/RobRunEnhancer-27672270-v1.3.2.zip`
    - Mirror: GitHub Releases → `https://github.com/1khvled/RobRunEnhancer/releases/latest`

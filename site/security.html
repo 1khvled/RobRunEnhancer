@@ -12,7 +12,7 @@
   <meta property="og:description" content="RobRun Enhancer security: why Windows SmartScreen and antivirus may warn, how to verify release SHA-256 hashes, VirusTotal lookups and how the one-device offline license works.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="assets/css/style.css">
   <script defer src="assets/js/config.js"></script>
   <script defer src="assets/js/main.js"></script>
@@ -47,7 +47,7 @@
     <p class="lead">RobRun Enhancer is an unsigned, external overlay distributed as a zip download outside the Microsoft Store. Windows and antivirus engines may warn about it. This page explains why, how to verify exactly what you downloaded, and what the one-device offline license does — and does not — protect.</p>
     <div class="btn-row">
       <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
-      <a class="btn btn-ghost btn-lg" href="#" data-link="downloadUrl" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.2 zip</a>
+      <a class="btn btn-ghost btn-lg" href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.2 zip</a>
       <a class="btn btn-ghost btn-lg" href="#verify">Verify a download <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
@@ -70,7 +70,7 @@
       </div>
 
       <h2 id="verify">Verify your download (SHA-256)</h2>
-      <p>Every release is published with SHA-256 hashes. Check the zip <em>before</em> you extract or run anything: the hash of the exact file you downloaded must match the one below. The current v1.3.2 archive is <strong>839,096 bytes</strong> (about 819 KB) and contains 12 files — 11 shipped files plus <code>VERSION.txt</code>, which lists the SHA-256 of every one of them.</p>
+      <p>Every release is published with SHA-256 hashes. Check the zip <em>before</em> you extract or run anything: the hash of the exact file you downloaded must match the one below. The current v1.3.2 archive is <strong>839,096 bytes</strong> (about 819 KB) and contains 12 files — 11 shipped files plus <code>VERSION.txt</code>, which lists the SHA-256 of every one of them. The one-line installer (<code>irm https://robrun-enhancer.vercel.app/install.ps1 | iex</code>) downloads this exact archive, checks the same SHA-256 before extracting anything, and never disables Defender or SmartScreen.</p>
       <div class="hash-list">
         <div class="hash-item">
           <div class="hash-head"><strong>RobRunEnhancer-27672270-v1.3.2.zip</strong><a href="https://www.virustotal.com/gui/file/90a74cb9e0dac4c97b8f8b9021c7dde7ace3bde9d440f4d9167ee22235965782" rel="noopener" target="_blank">VirusTotal lookup</a></div>
@@ -240,7 +240,7 @@
       <p>Get Full Access, verify the archive hash, send your Machine ID and paste the license key you receive — then press F1.</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
-        <a class="btn btn-ghost btn-lg" href="#" data-link="downloadUrl" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.2 zip</a>
+        <a class="btn btn-ghost btn-lg" href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.2 zip</a>
         <a class="btn btn-ghost btn-lg" href="setup.html">Read the setup guide</a>
       </div>
     </div>
@@ -266,7 +266,7 @@
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>
-          <li><a href="#" data-link="downloadUrl" hidden>Download v1.3.2</a></li>
+          <li><a href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl">Download v1.3.2</a></li>
         </ul>
       </div>
       <div class="footer-col">

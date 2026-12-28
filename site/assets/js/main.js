@@ -107,6 +107,42 @@
     }
   }
 
+  // Copy-to-clipboard buttons (one-line install command)
+  function fallbackCopy(text) {
+    var ta = doc.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    doc.body.appendChild(ta);
+    ta.select();
+    try { doc.execCommand("copy"); } catch (e) {}
+    doc.body.removeChild(ta);
+  }
+  Array.prototype.forEach.call(doc.querySelectorAll("[data-copy-target]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var target = doc.querySelector(btn.getAttribute("data-copy-target"));
+      if (!target) return;
+      var text = target.textContent.trim();
+      var label = btn.getAttribute("data-label") || btn.textContent;
+      btn.setAttribute("data-label", label);
+      var done = function () {
+        btn.textContent = "Copied!";
+        btn.classList.add("is-copied");
+        window.setTimeout(function () {
+          btn.textContent = label;
+          btn.classList.remove("is-copied");
+        }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    });
+  });
+
   // Checkout page
   var checkoutRoot = doc.querySelector("[data-checkout]");
   if (checkoutRoot) {
