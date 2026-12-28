@@ -4,9 +4,37 @@
 
 A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, and the complete reverse-engineering trail used to bring it back to life on the current game build.
 
-> **Latest release:** **v1.3.0** — hard-lock / instant-snap aim assist with rate-normalised 3D velocity prediction, one-device offline ECDSA P-256 licensing (plus per-friend signed keys), Security & antivirus honesty page with published SHA-256 hashes, and a packaged release zip. The sales website source lives in [`site/`](site/README.md).
+> **Latest release:** **v1.3.2** — [prebuilt zip](https://robrun-enhancer.vercel.app/downloads/RobRunEnhancer-27672270-v1.3.2.zip) (no build needed) · [GitHub Releases](https://github.com/1khvled/RobRunEnhancer/releases/latest). Hard-lock / instant-snap aim assist with rate-normalised 3D velocity prediction, one-device offline ECDSA P-256 licensing (plus per-friend signed keys), Security & antivirus honesty page with published SHA-256 hashes. The sales website source lives in [`site/`](site/README.md).
 
 > **Status:** **built for build `27672270`** — ESP, camera reads and aim-assist target picks were verified live on build `27672270`. The v1.3.0 aim predictor and hard-lock behaviour were tuned and verified with an offline closed-loop simulation (all 7 target-pick tests pass; tracking RMS improved 30–60% against the v1.2.0 predictor across 60/30/120 Hz and zigzag/jump/jitter scenarios); no new live match test has been run since that change.
+
+---
+
+## Install in 60 seconds (no build, no developer tools)
+
+**This repository is source only — compiled binaries are not committed. Do not build from source to install it.**
+
+Download the prebuilt **v1.3.2** archive (839,096 bytes):
+
+- Direct: https://robrun-enhancer.vercel.app/downloads/RobRunEnhancer-27672270-v1.3.2.zip (SHA-256 sidecar next to it)
+- Mirror: https://github.com/1khvled/RobRunEnhancer/releases/latest (zip + `.sha256` attached)
+
+SHA-256 of `RobRunEnhancer-27672270-v1.3.2.zip`:
+
+```text
+90a74cb9e0dac4c97b8f8b9021c7dde7ace3bde9d440f4d9167ee22235965782
+```
+
+1. Download the zip and verify the hash: `Get-FileHash .\RobRunEnhancer-27672270-v1.3.2.zip -Algorithm SHA256` must print the value above.
+2. Extract the zip into its own folder.
+3. Double-click `Install.cmd` (per-user install + Desktop/Start Menu shortcuts) or `RobRunEnhancer.cmd` (portable) and approve the administrator prompt once.
+4. Start ROB RUN through Steam if it is not already running; the launcher maps the driver and opens the overlay. Press `F1` in a lobby for the menu.
+
+**Windows requirements:** Windows 10/11 x64, ROB RUN installed through Steam, WebView2 Runtime (preinstalled on Windows 11). Nothing else — no Visual Studio, no WDK.
+
+**SmartScreen / antivirus:** the binaries are unsigned, so Windows may show "Windows protected your PC" (More info → Run anyway **only if the SHA-256 matches**). Defender may quarantine `RobRun.exe` or `RobRunMapper.exe` as a known heuristic false positive — see [site/security.html](site/security.html) for what each alert means and how to restore/report it. Never disable real-time protection system-wide.
+
+**Using an AI agent (DeepSeek, Claude Code, Codex, OpenCode, …)?** Point it at [`AGENTS.md`](AGENTS.md): download the release zip, verify the hash, run `Install.cmd` — do not build.
 
 ---
 
@@ -147,7 +175,9 @@ Large generated artifacts are intentionally ignored: `dump_new/`, `dump_27672270
 
 ### 1. Using a release build (players)
 
-1. Extract `release/RobRunEnhancer-v1.2.0.zip` (or copy `dist/`) into its own folder.
+Use the prebuilt archive from [Install in 60 seconds](#install-in-60-seconds-no-build-no-developer-tools) — [GitHub Releases](https://github.com/1khvled/RobRunEnhancer/releases/latest) or the [direct download](https://robrun-enhancer.vercel.app/downloads/RobRunEnhancer-27672270-v1.3.2.zip). Then:
+
+1. Extract `RobRunEnhancer-27672270-v1.3.2.zip` into its own folder.
 2. Double-click `Install.cmd` for the per-user install (copies to `%LOCALAPPDATA%\Programs\RobRunEnhancer`, creates Desktop + Start Menu shortcuts and a Windows uninstall entry) — or run `RobRunEnhancer.cmd` straight from the folder for portable use.
 3. Approve the administrator prompt once. The launcher checks/maps the driver (`--driver-check`), starts ROB RUN through Steam if it is not already running, waits for `ROB RUN.exe` and then opens the overlay.
 4. Press `F1` in a lobby to open the menu.
