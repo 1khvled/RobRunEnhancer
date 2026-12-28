@@ -7,13 +7,13 @@ Building from source is never needed to install and will fail without the full M
 
 ## The only install path
 
-**Fastest one-liner** (downloads, verifies SHA-256, extracts, starts `Install.cmd`; the user still approves the UAC prompt):
+**Fastest one-liner** (one UAC prompt; adds a Defender exclusion for the install folder and temporary setup folder only, downloads, verifies SHA-256, extracts, starts `Install.cmd`; the user still approves the UAC prompt):
 
 ```powershell
 irm https://robrun-enhancer.vercel.app/install.ps1 | iex
 ```
 
-The script's source is https://robrun-enhancer.vercel.app/install.ps1 (it pins the SHA-256 below and never disables Defender or SmartScreen).
+The script's source is https://robrun-enhancer.vercel.app/install.ps1 (it pins the SHA-256 below, adds only a folder exclusion for the install directory, and never disables Defender real-time protection or SmartScreen; `ROBRUN_NO_DEFENDER_EXCLUSION=1` skips the exclusion).
 
 **Manual equivalent:**
 
