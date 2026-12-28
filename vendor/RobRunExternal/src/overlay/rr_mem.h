@@ -36,6 +36,10 @@ typedef struct RR_RD_REQ {
     void*    dst;
 } RR_RD_REQ;
 int  rr_read_batch(RR_RD_REQ* items, int n);
+/* Same transport as rr_read_batch, and when ok is non-NULL it records
+ * ok[i] = 1 for every item whose bytes were copied and 0 otherwise.
+ * Returns the copied-item count, or -1 when the batch transport failed. */
+int  rr_read_batch_ex(RR_RD_REQ* items, int n, uint8_t* ok);
 
 /* Small-read helpers return zero on failure. Check rr_ok() to distinguish
  * a failed read from a successfully read zero.

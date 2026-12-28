@@ -48,7 +48,10 @@ static ID2D1Bitmap1*            g_target;
 
 static IDWriteFactory5*         g_dwf;
 static IDWriteFontCollection1*  g_fontcoll;
-static IDWriteTextFormat*       g_fmt;          /* rebuilt when the size changes */
+#define GPU_FMT_CACHE 16
+static IDWriteTextFormat*       g_fmt_cache[GPU_FMT_CACHE];
+static float                    g_fmt_cache_px[GPU_FMT_CACHE];
+static IDWriteTextFormat*       g_fmt;          /* active format, owned by the cache */
 static float                    g_fmt_px = 13.0f;
 
 static ID2D1SolidColorBrush*    g_brush;
@@ -173,23 +176,43 @@ static void font_from_file(void) {
 }
 
 static int make_format(float px) {
-    if (g_fmt) { g_fmt->Release(); g_fmt = NULL; }
+    for (int i = 0; i < GPU_FMT_CACHE; ++i) {
+        if (g_fmt_cache[i] && fabsf(px - g_fmt_cache_px[i]) < 0.5f) {
+            g_fmt = g_fmt_cache[i];
+            g_fmt_px = g_fmt_cache_px[i];
+            return 1;
+        }
+    }
+    IDWriteTextFormat* fmt = NULL;
     const wchar_t* fam = L"TT Norms Std Trl Cnd";
     HRESULT hr = E_FAIL;
     if (g_fontcoll) {
         hr = g_dwf->CreateTextFormat(fam, g_fontcoll, DWRITE_FONT_WEIGHT_MEDIUM,
                                      DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL,
-                                     px, L"en-us", &g_fmt);
+                                     px, L"en-us", &fmt);
     }
-    if (FAILED(hr) || !g_fmt) {
+    if (FAILED(hr) || !fmt) {
         hr = g_dwf->CreateTextFormat(L"Segoe UI", NULL, DWRITE_FONT_WEIGHT_NORMAL,
                                      DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL,
-                                     px, L"en-us", &g_fmt);
+                                     px, L"en-us", &fmt);
     }
-    if (FAILED(hr) || !g_fmt) return 0;
-    g_fmt->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
-    g_fmt->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
-    g_fmt->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+    if (FAILED(hr) || !fmt) return 0;
+    fmt->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+    fmt->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+    fmt->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+    /* ESP drawing alternates between several sizes every frame; keep one
+     * format per size instead of rebuilding the DirectWrite object each call. */
+    int slot = -1;
+    for (int i = 0; i < GPU_FMT_CACHE; ++i)
+        if (!g_fmt_cache[i]) { slot = i; break; }
+    if (slot < 0) {
+        slot = 0;
+        if (g_fmt_cache[slot] == g_fmt && GPU_FMT_CACHE > 1) slot = 1;
+        if (g_fmt_cache[slot]) { g_fmt_cache[slot]->Release(); g_fmt_cache[slot] = NULL; }
+    }
+    g_fmt_cache[slot] = fmt;
+    g_fmt_cache_px[slot] = px;
+    g_fmt = fmt;
     g_fmt_px = px;
     return 1;
 }
@@ -621,7 +644,11 @@ void gpu_shutdown(void) {
     if (g_mesh_ps) { g_mesh_ps->Release(); g_mesh_ps=NULL; }
     g_mesh_vertices.clear();
     if (g_brush) { g_brush->Release(); g_brush = NULL; }
-    if (g_fmt) { g_fmt->Release(); g_fmt = NULL; }
+    for (int i = 0; i < GPU_FMT_CACHE; ++i) {
+        if (g_fmt_cache[i]) { g_fmt_cache[i]->Release(); g_fmt_cache[i] = NULL; }
+        g_fmt_cache_px[i] = 0.0f;
+    }
+    g_fmt = NULL;
     if (g_fontcoll) { g_fontcoll->Release(); g_fontcoll = NULL; }
     if (g_dwf) { g_dwf->Release(); g_dwf = NULL; }
     if (g_dvisual) { g_dvisual->Release(); g_dvisual = NULL; }

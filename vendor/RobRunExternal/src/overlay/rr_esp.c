@@ -79,6 +79,9 @@ static unsigned  g_snapshot_seq;
 static DWORD     g_snapshot_at;
 static volatile LONG g_repaint_pending;
 static volatile LONG g_present_retry;
+static HANDLE    g_snapshot_event;   /* reader -> renderer wakeup */
+static volatile LONG g_paint_count; /* WM_PAINT presentations, per diag second */
+static volatile LONG g_paint_age;   /* snapshot age (ms) at the last paint */
 static int       g_nrender = 0;
 static RR_PLAYER g_render[RR_MAX_PLAYERS];
 static RR_CAMERA g_rcam;
@@ -731,6 +734,7 @@ static DWORD WINAPI ReadThread(LPVOID unused) {
         ++g_snapshot_seq;
         g_snapshot_at = timeGetTime();
         LeaveCriticalSection(&g_cs);
+        if (g_snapshot_event && count > 0) SetEvent(g_snapshot_event);
 
         tick++;
 
@@ -886,14 +890,16 @@ static DWORD WINAPI RenderThread(LPVOID unused) {
                 if (fgw) GetWindowThreadProcessId(fgw, &fgpid);
                 BR_Config* dc = br_get();
                 int key_down = (GetAsyncKeyState(dc->aa_key) & 0x8000) != 0;
-                rr_diag("RENDER t=%lu nrender=%d camvalid=%d aa_on=%d aa_auto=%d aa_trig=%d aa_key=0x%x held=%d armed=%d async=0x%04x fgpid=%lu gamepid=%lu focused=%d menu=%d snapage=%lu aa_los=%d aa_bone=%d fovpx=%d aa_eval=%ld aa_send=%ld",
+                rr_diag("RENDER t=%lu nrender=%d camvalid=%d aa_on=%d aa_auto=%d aa_trig=%d aa_key=0x%x held=%d armed=%d async=0x%04x fgpid=%lu gamepid=%lu focused=%d menu=%d snapage=%lu aa_los=%d aa_bone=%d fovpx=%d aa_eval=%ld aa_send=%ld paints=%ld paintage=%ld",
                         (unsigned long)dn, g_nrender, g_rcam.valid, dc->aa_on, dc->aa_auto, dc->aa_trigger, dc->aa_key,
                         key_down, dc->aa_on && (dc->aa_auto || key_down),
                         (unsigned)(GetAsyncKeyState(dc->aa_key) & 0xFFFF),
                         (unsigned long)fgpid, (unsigned long)g_rr_pid, game_focused(),
                         dc->menu_open, (unsigned long)(dn - g_snapshot_at),
                         dc->aa_los_on, dc->aa_bone, dc->aa_fov_px,
-                        g_aim_diag_evals, g_aim_diag_sends);
+                        g_aim_diag_evals, g_aim_diag_sends,
+                        (long)InterlockedExchange(&g_paint_count, 0),
+                        (long)InterlockedCompareExchange(&g_paint_age, 0, 0));
                 g_aim_diag_evals = 0;
                 g_aim_diag_sends = 0;
             }
@@ -927,7 +933,13 @@ static DWORD WINAPI RenderThread(LPVOID unused) {
                 }
             }
         }
-        Sleep(g_nrender > 0 ? 1 : 48);
+        /* The reader signals this event right after publishing a non-empty
+         * snapshot, so the next copy/repaint starts within microseconds
+         * instead of waiting out a 1 ms sleep. */
+        if (g_snapshot_event)
+            WaitForSingleObject(g_snapshot_event, g_nrender > 0 ? 2 : 48);
+        else
+            Sleep(g_nrender > 0 ? 1 : 48);
     }
     return 0;
 }
@@ -952,6 +964,9 @@ static LRESULT CALLBACK OverlayProc(HWND hwnd, UINT message, WPARAM wparam, LPAR
         return HTTRANSPARENT;
     case WM_APP + 1:
         InvalidateRect(hwnd, NULL, FALSE);
+        /* Paint in this dispatch instead of yielding to the message queue;
+         * the frame is already selected and waiting for presentation. */
+        UpdateWindow(hwnd);
         return 0;
     case WM_HOTKEY:
         hk_deliver((int)wparam);
@@ -983,13 +998,29 @@ static LRESULT CALLBACK OverlayProc(HWND hwnd, UINT message, WPARAM wparam, LPAR
         RR_CAMERA camera;
         int count;
 
+        /* Present the newest published snapshot rather than RenderThread's
+         * copy from up to a loop earlier. Fall back to that copy if the
+         * newest snapshot has no valid camera yet. */
         EnterCriticalSection(&g_cs);
-        count = g_nrender;
+        count = g_nbuf[g_front];
         if (count < 0) count = 0;
         if (count > RR_MAX_PLAYERS) count = RR_MAX_PLAYERS;
-        memcpy(players, g_render, sizeof(RR_PLAYER) * (size_t)count);
-        camera = g_rcam;
+        camera = g_cam[g_front];
+        if (count > 0 && !camera.valid) {
+            /* Transient camera miss: present the last complete frame. */
+            camera = g_rcam;
+            count = g_nrender;
+            if (count < 0) count = 0;
+            if (count > RR_MAX_PLAYERS) count = RR_MAX_PLAYERS;
+            memcpy(players, g_render, sizeof(RR_PLAYER) * (size_t)count);
+        } else {
+            if (count == 0 && !camera.valid) camera = g_rcam;
+            memcpy(players, g_buf[g_front], sizeof(RR_PLAYER) * (size_t)count);
+        }
+        DWORD snapshot_at = g_snapshot_at;
         LeaveCriticalSection(&g_cs);
+        InterlockedIncrement(&g_paint_count);
+        InterlockedExchange(&g_paint_age, (LONG)(GetTickCount() - snapshot_at));
 
         BeginPaint(hwnd, &paint);
         RECT client;
@@ -1124,6 +1155,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
     g_sh = GetSystemMetrics(SM_CYSCREEN);
 
     InitializeCriticalSection(&g_cs);
+    g_snapshot_event = CreateEventW(NULL, FALSE, FALSE, NULL);
     br_get();
     br_config_load();
 

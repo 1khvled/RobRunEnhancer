@@ -93,26 +93,25 @@ void rr_drv_close(void) {
 
 /* Batch. */
 
-int rr_read_batch(RR_RD_REQ* items, int n) {
+static int read_batch_core(RR_RD_REQ* items, int n, uint8_t* ok) {
     size_t total = 0;
     int head = 0;
     size_t acc = 0;
-    int a, b;
 
-    if (!g_dev || !g_pdioc || !items || n <= 0 || n > RR_BATCH_MAX) return 0;
+    if (!g_dev || !g_pdioc || !items || n <= 0 || n > RR_BATCH_MAX) return -1;
 
     for (int i = 0; i < n; i++) total += items[i].size;
-    if (total == 0) return 0;
+    if (total == 0) return -1;
 
     /* Split batches that exceed the driver reply budget. Each returned item
      * status must still be checked before its bytes are used.
      */
     if (total > 0xF000u) {
         while (head < n && acc + items[head].size <= 0xF000u) acc += items[head].size, head++;
-        if (head == 0) return 0;                 /* one item is over budget */
-        if (head == n) return 0;                 /* no progress possible */
-        a = rr_read_batch(items, head);
-        b = rr_read_batch(items + head, n - head);
+        if (head == 0) return -1;                /* one item is over budget */
+        if (head == n) return -1;                /* no progress possible */
+        int a = read_batch_core(items, head, ok);
+        int b = read_batch_core(items + head, n - head, ok ? ok + head : NULL);
         if (a < 0 && b < 0) return -1;
         return (a > 0 ? a : 0) + (b > 0 ? b : 0);
     }
@@ -120,7 +119,7 @@ int rr_read_batch(RR_RD_REQ* items, int n) {
     size_t need = total + (size_t)n;
     if (need < sizeof(RR_BATCH)) need = sizeof(RR_BATCH);
     uint8_t* buf = (uint8_t*)malloc(need);
-    if (!buf) return 0;
+    if (!buf) return -1;
     memset(buf, 0, need);
 
     RR_BATCH* req = (RR_BATCH*)buf;
@@ -152,16 +151,33 @@ int rr_read_batch(RR_RD_REQ* items, int n) {
 
     const uint8_t* flags = buf + off;
     uint32_t data_off = 0;
-    int ok = 0;
+    int good = 0;
     for (int i = 0; i < n; i++) {
+        if (ok) ok[i] = 0;
         if (flags[i]) {
             memcpy(items[i].dst, buf + data_off, items[i].size);
-            ok++;
+            if (ok) ok[i] = 1;
+            good++;
         }
         data_off += items[i].size;
     }
     free(buf);
-    return ok > 0 ? ok : -1;
+    return good;
+}
+
+int rr_read_batch_ex(RR_RD_REQ* items, int n, uint8_t* ok) {
+    if (ok && items && n > 0 && n <= RR_BATCH_MAX) memset(ok, 0, (size_t)n);
+    return read_batch_core(items, n, ok);
+}
+
+int rr_read_batch(RR_RD_REQ* items, int n) {
+    if (!g_dev || !g_pdioc || !items || n <= 0 || n > RR_BATCH_MAX) return 0;
+    size_t total = 0;
+    for (int i = 0; i < n; i++) total += items[i].size;
+    if (total == 0) return 0;
+    int r = read_batch_core(items, n, NULL);
+    if (r < 0) return -1;
+    return r > 0 ? r : -1;
 }
 
 /* Read. */

@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-28 for ROB RUN build `27672270` (v1.3.1).
+Updated 2026-12-28 for ROB RUN build `27672270` (v1.3.2).
 
 ## Done
 
@@ -78,3 +78,16 @@ Updated 2026-12-28 for ROB RUN build `27672270` (v1.3.1).
 | Site + docs refreshed | Done | `site/` download URL, changelog v1.3.1 entry, FAQ item, security hashes/sizes updated; Vercel deploy staged with v1.3.1 zip |
 
 **Live state (2026-12-28 02:21):** game closed by user; overlay stopped for the v1.3.1 rebuild. All aim/snapshot fixes are in the packaged v1.3.1 binary. Roulette remains server-authoritative (no client-side outcome control; see `docs/roulette-analysis.md`).
+
+## v1.3.2 additions (2026-12-28)
+
+| Item | State | Evidence |
+| --- | --- | --- |
+| Batched transform reads | Built + offline compiled | `rr_mem.c/.h` adds `rr_read_batch_ex(items, n, ok)` surfacing the driver's per-item reply flags while `rr_read_batch` keeps its old return contract; `snapshot_read` reads every non-hidden player's `tr+CTM` in batches of up to 64 items (per-item `rr_read` fallback only if the batch transport fails) and shares those samples between local-player selection and the roster loop |
+| Batched rig prefetch | Built + offline compiled | `mesh_prefetch` gathers hierarchy headers (one batch) and the three rig arrays (one split batch; up to 20 closest candidates, 256-joint span, 5120-joint pool) for characters whose motion cache cannot be reused; `build_mesh_bones` takes the pooled slice via `mesh_prefetch_take` and keeps the direct-read fallback for anything not pooled |
+| Lower render / repaint latency | Built + offline compiled | reader publishes then signals `g_snapshot_event`; `RenderThread` waits on the event (2 ms active / 48 ms idle) instead of `Sleep(1)`; `WM_APP+1` calls `UpdateWindow` for synchronous paint; `WM_PAINT` copies the newest published `g_buf[g_front]`/`g_cam[g_front]` under `g_cs` (fallback to `g_render` on transient invalid camera); `RENDER` diag adds `paints=`/`paintage=` |
+| DirectWrite format cache | Built + offline compiled | `gpu.cpp` keeps up to 16 `IDWriteTextFormat` objects keyed by pixel size instead of recreating the format on every label; all released in `gpu_shutdown` |
+| v1.3.2 release package | Built | `tools/package-release.ps1 -Version 1.3.2` → `release/RobRunEnhancer-27672270-v1.3.2.zip` (839,096 bytes, SHA-256 `90a74cb9e0dac4c97b8f8b9021c7dde7ace3bde9d440f4d9167ee22235965782`); `VERSION.txt` lists 11 shipped files + itself; `RobRun.exe` 1,180,160 bytes SHA-256 `ce6fe05c1b2fc2af86811c018a4582f53af4c2cc4671a0e523615da6cd5eb238`, version 1.3.2.0 |
+| Site + docs refreshed | Done | `site/` download URL, changelog v1.3.2 entry, FAQ item, security hashes/sizes updated; Vercel deploy staged with v1.3.2 zip |
+
+**Live state (2026-12-28):** game closed; overlay not running. v1.3.2 is built and packaged; live timing of the batched reader and paint path is pending the next game session. Roulette remains server-authoritative (no client-side outcome control; see `docs/roulette-analysis.md`).

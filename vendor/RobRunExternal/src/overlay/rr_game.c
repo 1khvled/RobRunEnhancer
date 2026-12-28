@@ -244,6 +244,13 @@ static MOTION* motion_slot(uint64_t obj) {
     return &g_motion[free_i];
 }
 
+/* Look up an existing motion slot without allocating or evicting one. */
+static MOTION* motion_find(uint64_t obj) {
+    for (int i = 0; i < MOTION_SLOTS; i++)
+        if (g_motion[i].ok && g_motion[i].obj == obj) return &g_motion[i];
+    return NULL;
+}
+
 static ENT_CACHE g_cache[RR_MAX_PLAYERS];   /* published snapshot            */
 static ENT_CACHE g_stage[RR_MAX_PLAYERS];   /* scan target                   */
 #define RR_MAX_VEHICLES 128
@@ -3070,6 +3077,158 @@ static int reuse_mesh_pose(const ENT_CACHE* e, const MOTION* m, RR_PLAYER* p,
     return 1;
 }
 
+/* Batched rig prefetch. snapshot_read() gathers the hierarchy header and
+ * transform arrays of every character whose cached pose cannot be reused into
+ * a per-snapshot pool, using two driver round trips for the whole roster
+ * instead of two per character. build_mesh_bones() takes the entry matching
+ * its hierarchy and falls back to direct reads when the pool has none. */
+#define MESH_PF_MAX   20
+#define MESH_PF_SPAN  256
+#define MESH_PF_POOL  5120
+typedef struct {
+    uint64_t mesh_h, head_native;
+    int valid, first, count, offset;
+} MESH_PREFETCH;
+static MESH_PREFETCH g_mesh_pf[MESH_PF_MAX];
+static int      g_nmesh_pf;
+static int      g_mesh_pf_used;
+static MESH_TRS g_mesh_pf_trs[MESH_PF_POOL];
+static int      g_mesh_pf_hier[MESH_PF_POOL];
+static uint64_t g_mesh_pf_slots[MESH_PF_POOL];
+
+static void mesh_prefetch(const ENT_CACHE* snap, int n, const BR_Config* cfg,
+                          const float (*xf)[6], const uint8_t* xf_ok,
+                          int local_idx, DWORD now) {
+    g_nmesh_pf = 0;
+    g_mesh_pf_used = 0;
+    if (n <= 0 || !cfg || !(cfg->enabled || cfg->aa_on)) return;
+
+    /* Closest rigs first when more candidates exist than pool entries; only
+     * the on-screen ones benefit from lower latency. */
+    int   cand_i[MESH_PF_MAX];
+    float cand_d[MESH_PF_MAX];
+    int   nc = 0;
+    int   limit = n < RR_MAX_PLAYERS ? n : RR_MAX_PLAYERS;
+    for (int i = 0; i < limit; ++i) {
+        const ENT_CACHE* e = &snap[i];
+        if (e->hidden_in_object || !e->mesh_h || !PL(e->mesh_h)) continue;
+        if (e->inveh && !cfg->cham_on && !cfg->aa_on) continue;
+        if (!xf_ok[i]) continue;
+        int local = (i == local_idx) ? e->local : 0;
+        int use_cache = (cfg->show_skeleton || cfg->cham_on || cfg->aa_on) && !local;
+        if (use_cache) {
+            MOTION* m = motion_find(e->obj);
+            if (m && m->mesh_valid && m->mesh_h == e->mesh_h &&
+                m->mesh_head == e->mesh_native[0] && m->mesh_cham_ready == e->cham_ready &&
+                (!e->cham_ready || m->cham_root == e->cham_native[0]) &&
+                m->mesh_nbones > 0 && m->mesh_nbones <= RR_MAX_BONES &&
+                !g_pose_clock_changed && now - m->mesh_time < 4) {
+                float dx = xf[i][0] - m->mesh_origin.x;
+                float dy = xf[i][1] - m->mesh_origin.y;
+                float dz = xf[i][2] - m->mesh_origin.z;
+                if (dx * dx + dy * dy + dz * dz < 0.25f) continue;   /* build_mesh_bones cache hit */
+            }
+        }
+        float d = e->dist;
+        if (nc == MESH_PF_MAX && d >= cand_d[nc - 1]) continue;
+        int pos = nc < MESH_PF_MAX ? nc : MESH_PF_MAX - 1;
+        while (pos > 0 && cand_d[pos - 1] > d) {
+            cand_i[pos] = cand_i[pos - 1];
+            cand_d[pos] = cand_d[pos - 1];
+            --pos;
+        }
+        cand_i[pos] = i;
+        cand_d[pos] = d;
+        if (nc < MESH_PF_MAX) ++nc;
+    }
+    if (nc <= 0) return;
+
+    /* Phase 1: hierarchy headers in one batch. */
+    uint8_t hdr[MESH_PF_MAX][0x28];
+    RR_RD_REQ hreq[MESH_PF_MAX];
+    uint8_t hok[MESH_PF_MAX];
+    for (int k = 0; k < nc; ++k) {
+        const ENT_CACHE* e = &snap[cand_i[k]];
+        memset(hdr[k], 0, sizeof(hdr[k]));
+        hreq[k] = (RR_RD_REQ){ e->mesh_h + 0x10, (uint32_t)sizeof(hdr[k]), hdr[k] };
+    }
+    int hr = rr_read_batch_ex(hreq, nc, hok);
+    if (hr < 0) {
+        for (int k = 0; k < nc; ++k)
+            hok[k] = rr_read(hreq[k].addr, hreq[k].dst, hreq[k].size) ? 1 : 0;
+    }
+
+    /* Phase 2: validate each header and queue its three arrays. */
+    RR_RD_REQ areq[MESH_PF_MAX * 3];
+    uint8_t aok[MESH_PF_MAX * 3];
+    MESH_PREFETCH pend[MESH_PF_MAX];
+    int npend = 0, nitems = 0;
+    for (int k = 0; k < nc; ++k) {
+        if (!hok[k]) continue;
+        const ENT_CACHE* e = &snap[cand_i[k]];
+        int total_count = 0;
+        uint64_t matrices = 0, parents = 0, pointers = 0;
+        memcpy(&total_count, hdr[k], 4);
+        memcpy(&matrices, hdr[k] + 8, 8);
+        memcpy(&parents, hdr[k] + 0x10, 8);
+        memcpy(&pointers, hdr[k] + 0x20, 8);
+        if (total_count <= 0 || total_count > 2048 ||
+            !PL(matrices) || !PL(parents) || !PL(pointers)) continue;
+        int first = e->mesh_span > 0 ? e->mesh_first : 0;
+        int count = total_count;
+        if (e->mesh_span > 0) {
+            if (first < 0 || first >= total_count || e->mesh_span > total_count - first) continue;
+            count = e->mesh_span;
+        }
+        if (count <= 0 || count > MESH_PF_SPAN || g_mesh_pf_used + count > MESH_PF_POOL) continue;
+        int off = g_mesh_pf_used;
+        g_mesh_pf_used += count;
+        areq[nitems + 0] = (RR_RD_REQ){ matrices + (uint64_t)first * sizeof(MESH_TRS),
+                                        (uint32_t)(count * sizeof(MESH_TRS)), &g_mesh_pf_trs[off] };
+        areq[nitems + 1] = (RR_RD_REQ){ parents + (uint64_t)first * sizeof(int),
+                                        (uint32_t)(count * sizeof(int)), &g_mesh_pf_hier[off] };
+        areq[nitems + 2] = (RR_RD_REQ){ pointers + (uint64_t)first * sizeof(uint64_t),
+                                        (uint32_t)(count * sizeof(uint64_t)), &g_mesh_pf_slots[off] };
+        pend[npend].mesh_h = e->mesh_h;
+        pend[npend].head_native = e->mesh_native[0];
+        pend[npend].valid = 0;
+        pend[npend].first = first;
+        pend[npend].count = count;
+        pend[npend].offset = off;
+        nitems += 3;
+        npend++;
+    }
+    if (nitems <= 0) return;
+
+    int ar = rr_read_batch_ex(areq, nitems, aok);
+    if (ar < 0) {
+        for (int j = 0; j < nitems; ++j)
+            aok[j] = rr_read(areq[j].addr, areq[j].dst, areq[j].size) ? 1 : 0;
+    }
+    for (int k = 0; k < npend; ++k) {
+        if (!aok[k * 3] || !aok[k * 3 + 1] || !aok[k * 3 + 2]) continue;
+        g_mesh_pf[g_nmesh_pf] = pend[k];
+        g_mesh_pf[g_nmesh_pf].valid = 1;
+        ++g_nmesh_pf;
+    }
+}
+
+static int mesh_prefetch_take(const ENT_CACHE* e, int* first, int* count,
+                              MESH_TRS** trs, int** hierarchy, uint64_t** slots) {
+    for (int k = 0; k < g_nmesh_pf; ++k) {
+        MESH_PREFETCH* pf = &g_mesh_pf[k];
+        if (!pf->valid || pf->mesh_h != e->mesh_h || pf->head_native != e->mesh_native[0]) continue;
+        pf->valid = 0;   /* each pooled rig belongs to one character */
+        *first = pf->first;
+        *count = pf->count;
+        *trs = &g_mesh_pf_trs[pf->offset];
+        *hierarchy = &g_mesh_pf_hier[pf->offset];
+        *slots = &g_mesh_pf_slots[pf->offset];
+        return 1;
+    }
+    return 0;
+}
+
 static void filter_arm_branches(const ENT_CACHE* e,MOTION* motion,MESH_TRS* trs,int first,int count,
                                 DWORD now) {
     if(!motion || !e->cham_ready)return;
@@ -3156,33 +3315,38 @@ static int build_mesh_bones(const ENT_CACHE* e, RR_PLAYER* p, DWORD now) {
         motion->mesh_cham_valid=0;
         motion->cham_hold_pending=0;
     }
-    /* +0x10 is the allocated array size; +0x38 is a free-list index and can
-     * be smaller than a valid index or -1. Verify each slot's native pointer. */
-    uint8_t header[0x28]; int count=0; uint64_t matrices=0,parents=0,pointers=0;
-    if (!rr_read(e->mesh_h+0x10,header,sizeof(header))) return 0;
-    memcpy(&count,header,4); memcpy(&matrices,header+8,8);
-    memcpy(&parents,header+0x10,8); memcpy(&pointers,header+0x20,8);
-    if (count <= 0 || count > 2048 || !PL(matrices) || !PL(parents) || !PL(pointers)) return 0;
-    int first = e->mesh_span > 0 ? e->mesh_first : 0;
-    if (e->mesh_span > 0) {
-        if (first < 0 || first >= count || e->mesh_span > count - first) return 0;
-        count = e->mesh_span;
-    }
-    MESH_TRS trs[2048]; int hierarchy[2048]; uint64_t slots[2048]; RR_V3 pt[5];
-    RR_RD_REQ reads[] = {
-        {matrices + (uint64_t)first * sizeof(trs[0]), count * sizeof(trs[0]), trs},
-        {parents + (uint64_t)first * sizeof(hierarchy[0]), count * sizeof(hierarchy[0]), hierarchy},
-        {pointers + (uint64_t)first * sizeof(slots[0]), count * sizeof(slots[0]), slots},
-    };
-    int copied = -1;
-    if (mesh_batch_state >= 0 && reads[0].size + reads[1].size + reads[2].size <= 0xF000) {
-        copied = rr_read_batch(reads, (int)_countof(reads));
-        if (copied >= 0 && copied != _countof(reads)) return 0;
-        if (copied >= 0) mesh_batch_state = 1;
-        else if (!mesh_batch_state) mesh_batch_state = -1;
-    }
-    if (copied < 0) for (size_t i = 0; i < _countof(reads); ++i) {
-        if (!read_mesh_array(reads[i].addr, reads[i].dst, reads[i].size)) return 0;
+    MESH_TRS local_trs[2048]; int local_hierarchy[2048]; uint64_t local_slots[2048]; RR_V3 pt[5];
+    MESH_TRS* trs = local_trs; int* hierarchy = local_hierarchy; uint64_t* slots = local_slots;
+    int first = 0, count = 0;
+    if (!mesh_prefetch_take(e, &first, &count, &trs, &hierarchy, &slots)) {
+        /* +0x10 is the allocated array size; +0x38 is a free-list index and can
+         * be smaller than a valid index or -1. Verify each slot's native pointer. */
+        uint8_t header[0x28]; int total=0; uint64_t matrices=0,parents=0,pointers=0;
+        if (!rr_read(e->mesh_h+0x10,header,sizeof(header))) return 0;
+        memcpy(&total,header,4); memcpy(&matrices,header+8,8);
+        memcpy(&parents,header+0x10,8); memcpy(&pointers,header+0x20,8);
+        if (total <= 0 || total > 2048 || !PL(matrices) || !PL(parents) || !PL(pointers)) return 0;
+        first = e->mesh_span > 0 ? e->mesh_first : 0;
+        count = total;
+        if (e->mesh_span > 0) {
+            if (first < 0 || first >= count || e->mesh_span > count - first) return 0;
+            count = e->mesh_span;
+        }
+        RR_RD_REQ reads[] = {
+            {matrices + (uint64_t)first * sizeof(local_trs[0]), (uint32_t)(count * sizeof(local_trs[0])), local_trs},
+            {parents + (uint64_t)first * sizeof(local_hierarchy[0]), (uint32_t)(count * sizeof(local_hierarchy[0])), local_hierarchy},
+            {pointers + (uint64_t)first * sizeof(local_slots[0]), (uint32_t)(count * sizeof(local_slots[0])), local_slots},
+        };
+        int copied = -1;
+        if (mesh_batch_state >= 0 && reads[0].size + reads[1].size + reads[2].size <= 0xF000) {
+            copied = rr_read_batch(reads, (int)_countof(reads));
+            if (copied >= 0 && copied != _countof(reads)) return 0;
+            if (copied >= 0) mesh_batch_state = 1;
+            else if (!mesh_batch_state) mesh_batch_state = -1;
+        }
+        if (copied < 0) for (size_t i = 0; i < _countof(reads); ++i) {
+            if (!read_mesh_array(reads[i].addr, reads[i].dst, reads[i].size)) return 0;
+        }
     }
     for (int i = 0; i < count; ++i) {
         int parent = hierarchy[i];
@@ -3614,6 +3778,38 @@ static int snapshot_read(RR_PLAYER* out, int max, RR_CAMERA* cam) {
     DWORD tnow = GetTickCount();
     DWORD pose_now = timeGetTime();
 
+    /* Batch the replicated transform reads into a few driver round trips.
+     * The local-player selection and the roster loop share these samples. */
+    static float xf[RR_MAX_PLAYERS][6];
+    static uint8_t xf_ok[RR_MAX_PLAYERS];
+    {
+        int total = n < RR_MAX_PLAYERS ? n : RR_MAX_PLAYERS;
+        RR_RD_REQ reqs[RR_BATCH_MAX];
+        int idxs[RR_BATCH_MAX];
+        uint8_t oks[RR_BATCH_MAX];
+        for (int i = 0; i < total; ++i) xf_ok[i] = 0;
+        int base = 0;
+        while (base < total) {
+            int cnt = 0;
+            while (base < total && cnt < RR_BATCH_MAX) {
+                int i = base++;
+                if (snap[i].hidden_in_object) continue;   /* uses cached hidden_pos */
+                memset(xf[i], 0, sizeof(xf[i]));
+                idxs[cnt] = i;
+                reqs[cnt] = (RR_RD_REQ){ snap[i].tr + RR_OFF_CTM_X, (uint32_t)TR_READ_LEN, xf[i] };
+                cnt++;
+            }
+            if (cnt <= 0) continue;
+            int r = rr_read_batch_ex(reqs, cnt, oks);
+            if (r < 0) {
+                for (int k = 0; k < cnt; ++k)
+                    xf_ok[idxs[k]] = rr_read(reqs[k].addr, xf[idxs[k]], TR_READ_LEN) ? 1 : 0;
+            } else {
+                for (int k = 0; k < cnt; ++k) xf_ok[idxs[k]] = oks[k] ? 1 : 0;
+            }
+        }
+    }
+
     /* Several loose-scan objects can carry a non-null PBM (+0x260) flag. Pick
      * the plausible one: finite non-zero transform position, preferring the
      * entry nearest the validated scene camera. */
@@ -3625,9 +3821,8 @@ static int snapshot_read(RR_PLAYER* out, int max, RR_CAMERA* cam) {
             have_cp = rr_read(g_cam_obj + RR_OFF_CAM_POS, &cpos, sizeof(cpos));
         float best_d = 1e30f;
         for (int i = 0; i < n; ++i) {
-            if (!snap[i].local) continue;
-            float lf[6];
-            if (!rr_read(snap[i].tr + RR_OFF_CTM_X, lf, sizeof(lf))) continue;
+            if (!snap[i].local || !xf_ok[i]) continue;
+            const float* lf = xf[i];
             if (!isfinite(lf[0]) || !isfinite(lf[1]) || !isfinite(lf[2])) continue;
             if (fabsf(lf[0]) > 500000.0f || fabsf(lf[1]) > 500000.0f || fabsf(lf[2]) > 500000.0f) continue;
             float mag = fabsf(lf[0]) + fabsf(lf[1]) + fabsf(lf[2]);
@@ -3644,12 +3839,20 @@ static int snapshot_read(RR_PLAYER* out, int max, RR_CAMERA* cam) {
     int local_is_police = local && strcmp(local->role, "cop") == 0;
     const char* local_clan = local ? local->clan_tag : "";
 
+    /* Prefetch fresh rig arrays for this roster in two batched round trips. */
+    mesh_prefetch(snap, n, cfg, xf, xf_ok, local_idx, pose_now);
+
     int written = 0;
     for (int i = 0; i < n && written < max; i++) {
-        float f[6] = {0};
+        float hf[6] = {0};
+        const float* f;
         if (snap[i].hidden_in_object) {
-            f[0] = snap[i].hidden_pos.x; f[1] = snap[i].hidden_pos.y; f[2] = snap[i].hidden_pos.z;
-        } else if (!rr_read(snap[i].tr + RR_OFF_CTM_X, f, TR_READ_LEN)) continue;
+            hf[0] = snap[i].hidden_pos.x; hf[1] = snap[i].hidden_pos.y; hf[2] = snap[i].hidden_pos.z;
+            f = hf;
+        } else {
+            if (!xf_ok[i]) continue;
+            f = xf[i];
+        }
         if (!isfinite(f[0]) || !isfinite(f[1]) || !isfinite(f[2])) continue;
         if (fabsf(f[0]) > 500000.0f || fabsf(f[1]) > 500000.0f || fabsf(f[2]) > 500000.0f) continue;
 
