@@ -17,8 +17,9 @@ website's gated API, after a paid order or a valid friend code:
   and pays in Paddle's checkout. The success page (<https://robrun-enhancer.vercel.app/success.html>) then verifies the
   order, shows their offline `RR1.` license key and unlocks the download. Existing buyers can paste that key on the
   same page to re-download.
-- **Friends:** the user opens <https://robrun-enhancer.vercel.app/friends.html>, enters their friend code and downloads
-  the archive free. The same code activates the overlay.
+- **Friends:** the page <https://robrun-enhancer.vercel.app/friends.html> is unlisted (`noindex,nofollow`, not linked from any
+  public page) — only point friends to the direct URL. They enter their friend code and download the archive free.
+  The same code activates the overlay.
 - **Invited collaborators:** the archive and `.sha256` are attached to the private repo's GitHub Release.
 
 Do not try to bypass the gate, do not look for the zip in old Vercel deployments, and do not ask the user to

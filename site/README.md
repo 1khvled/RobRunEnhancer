@@ -15,7 +15,7 @@ Dependency-free multi-page site plus a small serverless API, deployed together t
 | `pricing.html` | Single $21 one-time Full Access plan, included-features table, buying FAQ |
 | `checkout.html` | Order summary, Machine ID entry + confirmation box, launches Paddle secure checkout |
 | `success.html` | Post-payment claim page: verifies the Paddle transaction, signs the offline `RR1.` license, unlocks the download; also accepts an existing license key for re-download |
-| `friends.html` | Friend-code unlock: verifies the code server-side and downloads the same release; explains how to activate with the same code |
+| `friends.html` | **Unlisted invite-only page** (`noindex,nofollow`, not linked from any public page): friend-code unlock verifies the code server-side, downloads the same release, and explains how to activate with the same code. Share the direct URL only with friends. |
 | `setup.html` | Requirements, how to get the installer, install/launcher, activation, controls, recommended settings, troubleshooting |
 | `security.html` | Why SmartScreen/AV may warn, published SHA-256 hashes, false-positive steps, offline license explained honestly |
 | `changelog.html` | Release notes per game build |
@@ -31,7 +31,7 @@ There are no public download links and no `install.ps1`; the old `/downloads/...
 1. **Checkout:** `checkout.html` asks for the buyer's Machine ID. `POST /api/checkout` (with `{ plan: "full", machine_id }`) creates a Paddle Billing transaction using an inline custom product/price: Full Access, `2100` USD cents, one-time, with `custom_data = { product: "robrun-enhancer", plan: "full", machine_id }`. The function returns the `txn_...` ID and the Paddle client token; the page opens Paddle.js overlay checkout (`Paddle.Checkout.open({ transactionId, settings: { displayMode: "overlay", successUrl } })`).
 2. **License claim:** Paddle redirects to `success.html?txn=<id>` (the page also accepts Paddle's `_ptxn` parameter). The buyer enters the payment email and Machine ID again. `POST /api/license` fetches `GET /transactions/{id}?include=customer` from Paddle and checks: status is `paid`/`completed`, `custom_data.product/plan` match, the Machine ID equals the one bound at checkout, the customer email matches, and grand total is at least 2100 USD cents. It then signs `RR1.<payload>.<sig>` with the ECDSA P-256 key and returns the license.
 3. **Gated download:** `POST /api/download` accepts either `{ license }` (verified offline from the token signature only, so re-downloads work without calling Paddle) or `{ code }` (friend code). On success it returns the bundled zip bytes with `Content-Disposition: attachment`.
-4. **Friends:** friend codes are checked by comparing `SHA-256("RR-FRIEND-v1|" + lowercase(code without spaces))` against the `FRIEND_CODE_SHA256` env var with a constant-time compare. The plaintext code is never stored in the site, repo or environment. The same code is accepted by `RobRun.exe`'s activation screen (the hash is baked into the client).
+4. **Friends (unlisted):** `friends.html` is reachable only at its direct URL, carries `noindex,nofollow` and is not linked from any other page or the public nav/footer. Friend codes are checked by comparing `SHA-256("RR-FRIEND-v1|" + lowercase(code without spaces))` against the `FRIEND_CODE_SHA256` env var with a constant-time compare. The plaintext code is never stored in the site, repo or environment. The same code is accepted by `RobRun.exe`'s activation screen (the hash is baked into the client).
 5. **Status:** `GET /api/status` returns release metadata (version, build, filename, size, sha256) and booleans for whether checkout and friends are configured.
 
 ### API endpoints
@@ -85,6 +85,8 @@ The script:
    - pages 200; `/api/status` reports the correct release, checkout and friends configured, production environment;
    - `/downloads/...`, `/install.ps1`, `/api/_common.js`, `/api/_release.js` return 404;
    - `POST /api/download` rejects a wrong friend code (401) and serves the zip (hash-matched) for a freshly signed test license.
+
+Latest verified production deploy: `dpl_2FzV12gJi7QLH7SWvwgJjJhja2Cs` (2026-12-29) — friends page hidden from public pages, hero/CTA/trust polish, all `deploy-site.ps1` live checks passed.
 
 Older immutable deployment URLs (e.g. `robrun-enhancer-<hash>-obisidans-projects.vercel.app`) are protected by the project's Vercel Authentication / SSO setting and redirect unauthenticated visitors to `vercel.com/sso-api`; only the public production alias `https://robrun-enhancer.vercel.app` is publicly readable.
 

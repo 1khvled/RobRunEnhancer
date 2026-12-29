@@ -6,11 +6,17 @@
   <title>Security &amp; antivirus — RobRun Enhancer</title>
   <meta name="description" content="RobRun Enhancer security: why Windows SmartScreen and antivirus may warn, how to verify release SHA-256 hashes, VirusTotal lookups and how the one-device offline license works.">
   <meta name="theme-color" content="#07070f">
+  <link rel="canonical" href="https://robrun-enhancer.vercel.app/security.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RobRun Enhancer">
+  <meta property="og:url" content="https://robrun-enhancer.vercel.app/security.html">
   <meta property="og:title" content="Security &amp; antivirus — RobRun Enhancer">
   <meta property="og:description" content="RobRun Enhancer security: why Windows SmartScreen and antivirus may warn, how to verify release SHA-256 hashes, VirusTotal lookups and how the one-device offline license works.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://robrun-enhancer.vercel.app/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://robrun-enhancer.vercel.app/assets/img/og.png">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -26,8 +32,8 @@
       <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html" aria-current="page">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-ghost btn-sm" href="setup.html">Setup guide</a>
-      <a class="btn btn-primary btn-sm" href="pricing.html">Get access</a>
+      <a class="btn btn-ghost btn-sm" href="success.html">Claim order</a>
+      <a class="btn btn-primary btn-sm" href="checkout.html?plan=full">Buy — $21</a>
       <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav" data-nav-toggle>
         <svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -37,7 +43,7 @@
 </header>
 <div class="mobile-nav" id="mobileNav" data-mobile-nav hidden>
   <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html" aria-current="page">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
-  <a class="btn btn-primary btn-block" href="pricing.html">Get access</a>
+  <a class="btn btn-primary btn-block" href="checkout.html?plan=full">Get Full Access — $21</a>
 </div>
 <main id="main">
 <section class="hero">
@@ -46,7 +52,7 @@
     <h1>Warnings, hashes and your license, <span class="grad-text">explained honestly.</span></h1>
     <p class="lead">RobRun Enhancer is an unsigned, external overlay distributed as a zip download outside the Microsoft Store. Windows and antivirus engines may warn about it. This page explains why, how to verify exactly what you downloaded, and what the one-device offline license does — and does not — protect.</p>
     <div class="btn-row">
-      <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
+      <a class="btn btn-primary btn-lg" href="checkout.html?plan=full"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get Full Access — $21</a>
       <a class="btn btn-ghost btn-lg" href="#verify">Verify a download <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
@@ -69,7 +75,7 @@
       </div>
 
       <h2 id="verify">Verify your download (SHA-256)</h2>
-      <p>Every release is published with SHA-256 hashes. Check the zip <em>before</em> you extract or run anything: the hash of the exact file you downloaded must match the one below. The current v1.3.3 archive is <strong>843,313 bytes</strong> (about 824 KB) and contains 12 files — 11 shipped files plus <code>VERSION.txt</code>, which lists the SHA-256 of every one of them. The archive is unlocked on the success page after purchase — or on the friends page with a friend code — and you should always verify that the file you downloaded matches this hash before extracting or running anything.</p>
+      <p>Every release is published with SHA-256 hashes. Check the zip <em>before</em> you extract or run anything: the hash of the exact file you downloaded must match the one below. The current v1.3.3 archive is <strong>843,313 bytes</strong> (about 824 KB) and contains 12 files — 11 shipped files plus <code>VERSION.txt</code>, which lists the SHA-256 of every one of them. The archive is unlocked on the success page after purchase, and you should always verify that the file you downloaded matches this hash before extracting or running anything.</p>
       <div class="hash-list">
         <div class="hash-item">
           <div class="hash-head"><strong>RobRunEnhancer-27672270-v1.3.3.zip</strong><a href="https://www.virustotal.com/gui/file/570ce66084e24c65cb5dcf11224ded3fde912e0541ecca7d8a21489c2e063fe0" rel="noopener" target="_blank">VirusTotal lookup</a></div>
@@ -107,7 +113,7 @@
       </div>
       <div class="callout">
         <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10v-6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-        <div><strong>No match? Stop there</strong>If the hash differs, do not run the file. Delete it and download again through this site's <a href="success.html">success page</a> or <a href="friends.html">friends page</a> only. Copies from mirrors, re-uploads or “cracked” bundles are not ours and cannot be trusted.</div>
+        <div><strong>No match? Stop there</strong>If the hash differs, do not run the file. Delete it and download the file again through this site's <a href="success.html">success page</a> only. Copies from mirrors, re-uploads or “cracked” bundles are not ours and cannot be trusted.</div>
       </div>
 
       <h2 id="virustotal">VirusTotal: what the links show — and what they don't</h2>
@@ -197,7 +203,7 @@ Hashes are published at https://robrun-enhancer.vercel.app/security.html. Contac
       <h2 id="report">Something looks wrong?</h2>
       <p>If a hash does not match, an antivirus engine flags a file, or you find a site or store selling RobRun Enhancer that is not ours, do not run the copy — contact us through the store page where you purchased, or the support email on your receipt, and we will look into it.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="pricing.html">Get Full Access — $21</a>
+        <a class="btn btn-primary" href="checkout.html?plan=full">Get Full Access — $21</a>
         <a class="btn btn-ghost" href="setup.html">Read the setup guide</a>
       </div>
     </div>
@@ -250,8 +256,7 @@ Hashes are published at https://robrun-enhancer.vercel.app/security.html. Contac
       <h2>Verified. Activated. Ready to play.</h2>
       <p>Get Full Access, enter your Machine ID at checkout and pay — your signed license key and the installer unlock on the success page right away. Verify the archive hash, paste the key, then press F1.</p>
       <div class="btn-row">
-        <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
-        <a class="btn btn-ghost btn-lg" href="friends.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Friends: free download</a>
+        <a class="btn btn-primary btn-lg" href="checkout.html?plan=full"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get Full Access — $21</a>
         <a class="btn btn-ghost btn-lg" href="setup.html">Read the setup guide</a>
       </div>
     </div>
@@ -266,6 +271,7 @@ Hashes are published at https://robrun-enhancer.vercel.app/security.html. Contac
         <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
         <p>External ESP and aim-assist overlay for ROB RUN. Built by players, for players who want every fight on their terms.</p>
         <div class="btn-row">
+          <a class="btn btn-ghost btn-sm" href="checkout.html?plan=full">Get Full Access — $21</a>
           <a class="btn btn-ghost btn-sm" href="#" data-link="discord" hidden>Join Discord</a>
           <a class="btn btn-ghost btn-sm" href="#" data-link="email" hidden>Email support</a>
         </div>
@@ -277,7 +283,6 @@ Hashes are published at https://robrun-enhancer.vercel.app/security.html. Contac
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>
-          <li><a href="friends.html">Friends: free download</a></li>
         </ul>
       </div>
       <div class="footer-col">
