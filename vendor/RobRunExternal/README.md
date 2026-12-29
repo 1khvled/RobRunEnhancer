@@ -58,9 +58,12 @@ Command-line helpers (all print and exit immediately without starting the overla
 
 ### Licensing & activation (offline, one PC)
 
-On first launch the menu shows a **Machine ID** (`XXXX-XXXX-XXXX-XXXX`) derived locally from your Windows Machine GUID, SMBIOS UUID and system-volume serial. Send that Machine ID with your order ID to the seller, receive a signed `license.key`, paste it into the activation screen and press **Activate** — or place the file at `%APPDATA%\RobRun\license.key` or beside `RobRun.exe`. The overlay verifies an ECDSA P-256 signature against its embedded public key and checks that the Machine ID matches this PC.
+On first launch the menu shows a **Machine ID** (`XXXX-XXXX-XXXX-XXXX`) derived locally from your Windows Machine GUID, SMBIOS UUID and system-volume serial. The same ID is shown by `RobRun.exe --machine-code` and by the read-only `machine-id.ps1` helper on the website.
 
-Activation never needs an internet connection and sends nothing anywhere. If you buy through a reseller, ask them for a per-friend signed key bound to your own Machine ID; sharing one key across PCs does not work. Deleting `license.key` locks the overlay until you paste it again. A Windows reinstall, motherboard/SMBIOS change or new system disk can change the Machine ID — contact the seller with your order ID and the new ID for a reissue.
+- **Full Access (paid):** enter your Machine ID on the [checkout page](https://robrun-enhancer.vercel.app/checkout.html?plan=full) before paying ($21 one-time via Paddle). Right after payment the success page verifies the order, signs a `license.key` bound to that Machine ID and unlocks the installer download. Paste the `RR1.` key into the activation screen and press **Activate** — or place the file at `%APPDATA%\RobRun\license.key` or beside `RobRun.exe`.
+- **Friends:** paste the friend code you were given into the same activation screen, or download the installer from the friends page with the same code.
+
+The overlay verifies an ECDSA P-256 signature against its embedded public key and checks that the Machine ID matches this PC. Activation never needs an internet connection and sends nothing anywhere; sharing a license key across PCs does not work. Deleting `license.key` locks the overlay until you paste it again. A Windows reinstall, motherboard/SMBIOS change or new system disk can change the Machine ID — contact support with your order ID and the new ID for a reissue.
 
 > **Security honesty:** RobRun Enhancer is unsigned and includes a kernel memory-read driver. Windows SmartScreen and antivirus engines may warn about the download or the mapper/driver. Always check the SHA-256 hashes in `VERSION.txt` and on the Security page before running anything; see the site's Security & antivirus page for the exact checks and false-positive reporting steps. Client-side license hardening is best effort, not uncrackable DRM.
 
@@ -165,4 +168,4 @@ Offsets for the supported game build are generated into `src/overlay/robrun_offs
 
 ## Support
 
-Support contact details are provided on the store page or website where you purchased your licence. Please include your order ID, your Machine ID if it is a licensing question, and a clear description (plus `overlay-diag.log` if you enabled diagnostics with `ROBRUN_DIAG=1`) so we can help quickly. For hash checks, SmartScreen and antivirus guidance, see the **Security & antivirus** page on the website.
+Support contact details are provided on the website where you purchased your licence. Please include your order ID, your Machine ID if it is a licensing question, and a clear description (plus `overlay-diag.log` if you enabled diagnostics with `ROBRUN_DIAG=1`) so we can help quickly. For hash checks, SmartScreen and antivirus guidance, see the **Security & antivirus** page on the website.

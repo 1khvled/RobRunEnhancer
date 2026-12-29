@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Checkout — RobRun Enhancer</title>
-  <meta name="description" content="Review your RobRun Enhancer order — Full Access, $21 one-time, offline one-PC license — and continue to secure checkout.">
+  <meta name="description" content="Review your RobRun Enhancer order — Full Access, $21 one-time, offline one-PC license — enter your Machine ID and continue to Paddle secure checkout.">
   <meta name="theme-color" content="#07070f">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RobRun Enhancer">
   <meta property="og:title" content="Checkout — RobRun Enhancer">
-  <meta property="og:description" content="Review your RobRun Enhancer order — Full Access, $21 one-time, offline one-PC license — and continue to secure checkout.">
+  <meta property="og:description" content="Review your RobRun Enhancer order — Full Access, $21 one-time, offline one-PC license — enter your Machine ID and continue to Paddle secure checkout.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet"></noscript>
@@ -45,7 +45,7 @@
   <div class="container">
     <span class="eyebrow">Checkout</span>
     <h1>Almost <span class="grad-text">in.</span></h1>
-    <p>Review your one-time Full Access purchase, then continue to our secure store to complete payment. Your download link is emailed right after checkout, and your offline license key is issued for your PC's Machine ID once you send it with your order ID.</p>
+    <p>Enter the Machine ID for the PC you will play on, then pay once ($21) in Paddle's secure checkout. Right after payment, the next page verifies your order with Paddle, signs your offline license key for that Machine ID and unlocks the installer download.</p>
   </div>
 </section>
 
@@ -58,55 +58,80 @@
 
       <div class="order-line"><span>Plan</span><b data-co-name>Full Access</b></div>
       <div class="order-line"><span>Billing</span><b data-co-period>one-time</b></div>
-      <div class="order-line"><span>Delivery</span><b>Email — instant download</b></div>
-      <div class="order-line"><span>License</span><b>Offline · 1 Windows PC</b></div>
+      <div class="order-line"><span>Delivery</span><b>Instant — license &amp; zip on the next page</b></div>
+      <div class="order-line"><span>License</span><b>Offline — 1 Windows PC</b></div>
       <div class="order-line order-total"><span>Total due today</span><b data-co-price>$21</b></div>
 
-      <div class="btn-row" style="margin-top:22px;flex-direction:column;align-items:stretch;gap:10px">
-        <a class="btn btn-primary btn-lg btn-block is-disabled" href="#" data-co-continue aria-disabled="true"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>Continue to secure checkout</span></a>
-      </div>
-      <div class="notice" data-co-soon hidden>Checkout is opening soon — our store link has not been connected yet. Check back shortly, or reach out via the support links once they are live.</div>
+      <form class="form-stack" data-co-form novalidate style="margin-top:22px">
+        <div class="field">
+          <label for="co-machine">Your PC's Machine ID</label>
+          <input class="input input-machine" id="co-machine" name="machine_id" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX-XXXX" data-machine-input data-co-machine required>
+          <p class="field-hint">The license is locked to this ID before payment and cannot be moved to another PC afterwards. Get it with the helper on the right first.</p>
+        </div>
+        <label class="check-confirm" for="co-confirm">
+          <input type="checkbox" id="co-confirm" data-co-confirm>
+          <span>I ran the Machine ID helper on the PC I will play on and entered the exact ID it printed.</span>
+        </label>
+        <div class="form-actions" style="flex-direction:column;align-items:stretch">
+          <button class="btn btn-primary btn-lg btn-block" type="submit" data-co-continue>Continue to secure checkout</button>
+        </div>
+        <div class="notice error" data-co-error role="alert" hidden></div>
+        <div class="notice" data-co-progress role="status" hidden></div>
+      </form>
 
       <ul class="secure-list">
-        <li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10v-6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Payment is processed securely by our store partner — we never see or store your card details.</span></li>
-        <li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg><span>Receipt and download link are emailed to the address you enter at checkout. Send the Machine ID shown in RobRun.exe with your order ID to receive your signed license.key.</span></li>
-        <li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>One-time payment of $21. No auto-renewal, no subscription and no hidden charges.</span></li>
-        <li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10v-6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>The license is verified offline against one Windows PC's Machine ID. No account, no login and no periodic phone-home check.</span></li>
+        <li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10v-6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Payment is processed securely by <strong>Paddle</strong>, our merchant of record — we never see or store your card details.</span></li>
+        <li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10v-6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>No account, no login and no subscription. One payment of $21, all future updates included.</span></li>
+        <li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Your license key is signed automatically on the success page and works fully offline.</span></li>
       </ul>
     </div>
 
     <div style="display:grid;gap:20px">
       <div class="panel-mock">
         <div class="panel-mock-head">
-          <span class="panel-mock-title"><img src="assets/img/logo.svg" alt="" width="26" height="26">Included with Full Access</span>
-          <span class="panel-mock-tag">Full kit</span>
+          <span class="panel-mock-title"><img src="assets/img/logo.svg" alt="" width="26" height="26">1. Get your Machine ID first</span>
+          <span class="panel-mock-tag">Required</span>
         </div>
-        <div class="mock-row"><span>Player ESP — boxes, skeletons, labels, chams</span><span style="color:var(--success);font-weight:700"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
-        <div class="mock-row"><span>Automatic aim assist — hard lock + velocity prediction</span><span style="color:var(--success);font-weight:700"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
-        <div class="mock-row"><span>Triggerbot — optional auto fire</span><span style="color:var(--success);font-weight:700"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
-        <div class="mock-row"><span>Loot, containers, doors &amp; vehicle intel</span><span style="color:var(--success);font-weight:700"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
-        <div class="mock-row"><span>Local radar with optional world markers</span><span style="color:var(--success);font-weight:700"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
-        <div class="mock-row"><span>WebView2 glass menu &amp; persistent settings</span><span style="color:var(--success);font-weight:700"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
-        <div class="mock-row"><span>Offline one-PC license — no account</span><span style="color:var(--success);font-weight:700"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
-        <div class="mock-row"><span>Support for game build 27672270</span><span style="color:var(--success);font-weight:700"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
-        <div class="mock-row"><span>One-click installer + launcher — no dev tools needed</span><span style="color:var(--success);font-weight:700"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
+        <p style="color:var(--muted);font-size:0.95rem;margin:0 0 6px">The helper prints the same <code>XXXX-XXXX-XXXX-XXXX</code> ID that RobRun.exe shows on its activation screen. It only reads Windows identifiers (MachineGuid, SMBIOS UUID and system-volume serial), hashes them locally and prints the ID — nothing is sent or changed.</p>
+        <ol class="flow-steps" style="margin-top:12px">
+          <li><strong>Download the helper</strong><a href="machine-id.ps1" download="machine-id.ps1">machine-id.ps1</a> — plain PowerShell text, you can open it in Notepad to read every line first.</li>
+          <li><strong>Run it in PowerShell</strong>Press <span class="kbd">Win</span>, type <code>PowerShell</code>, Enter, then paste this command:
+            <div class="cmd-box" style="margin:10px 0 0">
+              <code id="mid-cmd">powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\machine-id.ps1"</code>
+              <button type="button" class="copy-btn" data-copy-target="#mid-cmd" aria-label="Copy Machine ID helper command">Copy</button>
+            </div>
+          </li>
+          <li><strong>Copy the ID it prints</strong>It looks like <code>XXXX-XXXX-XXXX-XXXX</code>. Paste it into the Machine ID box on the left and tick the confirmation box.</li>
+        </ol>
+        <p class="fine-print" style="margin-top:12px">Saved the helper somewhere other than Downloads? Change the path in the command, or right-click the file → <em>Run with PowerShell</em>.</p>
+      </div>
+
+      <div class="panel-mock">
+        <div class="panel-mock-head">
+          <span class="panel-mock-title">2. What happens after payment</span>
+        </div>
+        <ul class="check-list" style="margin:4px 0 0">
+          <li><strong>Paddle checkout opens on this page.</strong> Pay by card, PayPal, Apple Pay or Google Pay where available. Paddle emails your receipt.</li>
+          <li><strong>You land on the success page.</strong> It shows your Paddle transaction ID and asks for the email you paid with plus your Machine ID, then verifies the order with Paddle.</li>
+          <li><strong>Your license key is signed instantly.</strong> A <code>RR1.</code> key bound to your Machine ID (and your order ID) is created on the spot and saved to <code>%APPDATA%\RobRun\license.key</code> when you paste it into the overlay.</li>
+          <li><strong>The installer unlocks on that same page.</strong> Download the v1.3.3 zip, verify its SHA-256 on the <a href="security.html#verify">Security page</a> and run <code>Install.cmd</code>. Your license key also unlocks re-downloads later on the <a href="success.html">claim page</a>.</li>
+        </ul>
       </div>
 
       <div class="panel-mock">
         <div class="panel-mock-head">
           <span class="panel-mock-title">Before you buy</span>
         </div>
-        <ul class="check-list" style="margin:0 0 4px">
-          <li><strong>One-time payment.</strong> Your $21 Full Access purchase never renews and has no recurring charges.</li>
-          <li><strong>One PC per license.</strong> The key is bound to one Windows PC's Machine ID and activates offline. <a href="security.html#license">How licensing works</a>.</li>
+        <ul class="check-list" style="margin:4px 0 0">
+          <li><strong>One PC per license.</strong> The key is bound to the Machine ID entered above. <a href="security.html#license">How licensing works</a>.</li>
           <li><strong>Check your setup.</strong> Windows 10/11 x64, one administrator approval for the launcher and ROB RUN build 27672270. <a href="setup.html#requirements">Requirements</a>.</li>
-          <li><strong>Digital delivery.</strong> The download link is emailed instantly and the current zip is also on this site. See the <a href="refunds.html">refund policy</a>, <a href="security.html">Security page</a> and <a href="terms.html">terms of service</a>.</li>
-          <li><strong>Use at your own risk.</strong> No third-party tool can guarantee zero ban risk; see the <a href="faq.html#safety">safety FAQ</a>.</li>
+          <li><strong>Use at your own risk.</strong> No third-party tool can guarantee zero ban risk; see the <a href="faq.html#safety">safety FAQ</a> and <a href="refunds.html">refund policy</a>.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
+
 </main>
 <footer class="site-footer">
   <div class="container">
@@ -126,7 +151,7 @@
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>
-          <li><a href="downloads/RobRunEnhancer-27672270-v1.3.3.zip" data-link="downloadUrl">Download v1.3.3</a></li>
+          <li><a href="friends.html">Friends: free download</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -136,6 +161,7 @@
           <li><a href="faq.html#requirements">Requirements</a></li>
           <li><a href="setup.html#troubleshooting">Troubleshooting</a></li>
           <li><a href="security.html">Security &amp; antivirus</a></li>
+          <li><a href="success.html">Claim license / re-download</a></li>
           <li><a href="checkout.html?plan=full">Checkout</a></li>
         </ul>
       </div>

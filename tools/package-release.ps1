@@ -16,7 +16,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Version = '1.3.0',
+    [string]$Version = '1.3.3',
     [string]$GameBuild = '27672270',
     [switch]$SkipBuild
 )
@@ -75,14 +75,16 @@ Get-ChildItem $stageDir -File | Sort-Object Name | ForEach-Object {
     $lines.Add(("{0}  {1}  {2}" -f $hash, $_.Length, $_.Name))
 }
 $lines.Add('')
-$lines.Add('Quick start: extract the folder and double-click Install.cmd, or run')
-$lines.Add('RobRunEnhancer.cmd directly. The launcher asks for administrator rights,')
-$lines.Add('maps the driver, starts ROB RUN if needed and opens the overlay.')
-$lines.Add('Press F1 for the menu, Insert to pause/resume, End to save and exit.')
+$lines.Add('Quick start: extract the folder, verify the archive SHA-256 against the')
+$lines.Add('Security page, then double-click Install.cmd (or run RobRunEnhancer.cmd')
+$lines.Add('directly). The launcher asks for administrator rights, maps the driver,')
+$lines.Add('starts ROB RUN if needed and opens the overlay. Press F1 for the menu,')
+$lines.Add('Insert to pause/resume, End to save and exit.')
 $lines.Add('')
-$lines.Add('License: each purchase covers one PC. On first launch the overlay shows a')
-$lines.Add('Machine ID; send it to the seller, then paste the license.key you receive')
-$lines.Add('into the activation screen and press Activate. See README.md for details.')
+$lines.Add('License: each purchase covers one PC. Buy Full Access on the website')
+$lines.Add('checkout page: enter your Machine ID before paying, then paste the signed')
+$lines.Add('license key from the success page into the activation screen. Friends can')
+$lines.Add('paste their friend code on the same screen. See README.md for details.')
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 [System.IO.File]::WriteAllLines((Join-Path $stageDir 'VERSION.txt'), $lines, $utf8)
 

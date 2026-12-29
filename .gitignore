@@ -31,6 +31,10 @@ Thumbs.db
 desktop.ini
 *.swp
 
-# Site staging / deploy-only artifacts (zip is copied in by tools/deploy-site.ps1)
+# Site staging leftovers (the release zip is never placed in site/; deploy embeds it server-side)
 /site/downloads/
 .vercel/
+
+# Generated release payload for serverless functions (built at deploy time)
+/server/api/_release.js
+

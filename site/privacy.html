@@ -61,21 +61,21 @@
       <li><strong>No accounts, no trackers.</strong> This is a static website. We do not set advertising cookies, run analytics scripts or build profiles of visitors.</li>
       <li><strong>Fonts.</strong> The site loads web fonts from Google Fonts, which means your browser sends a request — including your IP address and basic browser information — to Google when a page loads.</li>
       <li><strong>Hosting logs.</strong> Our hosting provider may keep standard server logs (such as IP address, user agent, time and requested URL) for security and operations, as most web hosts do.</li>
-      <li><strong>Third-party checkout.</strong> When you press continue to checkout you leave our site for our store partner's pages. Their own privacy policy governs the payment information you enter there.</li>
+      <li><strong>Third-party checkout.</strong> Continuing to checkout opens Paddle's secure checkout (Paddle is our payment provider and merchant of record). Their privacy policy governs the payment information you enter there; we never receive your full card details.</li>
     </ul>
 
     <h2>3. What we receive when you buy</h2>
-    <p>The store partner shares the information needed to fulfil and support your order — typically your email address, order ID, product purchased, purchase time and country. If you request a licence key, we also receive the Machine ID you send us and associate it with your order ID. We use it to deliver the download link and licence key, provide support, handle refunds and meet accounting obligations. We do not receive or store your full card number or bank credentials.</p>
+    <p>Paddle shares the information needed to fulfil and support your order — typically your email address, order ID, product purchased, purchase time and country. The Machine ID you enter before paying is stored with the order at Paddle so your licence can be signed for that PC and reissued if needed. We use this information to deliver the download and licence key, provide support, handle refunds and meet accounting obligations. We do not receive or store your full card number or bank credentials.</p>
 
     <h2>4. The overlay itself</h2>
     <p>RobRun Enhancer does not collect telemetry, analytics or usage statistics and does not upload gameplay data. It saves your preferences locally to <code>%APPDATA%\RobRun\RobRun.ini</code> (or a portable <code>RobRun.ini</code> beside the executable) and your licence to <code>%APPDATA%\RobRun\license.key</code>. If you explicitly opt in with <code>ROBRUN_DIAG=1</code>, it writes a local diagnostic log to <code>%APPDATA%\RobRun\overlay-diag.log</code> which stays on your PC unless you send it to support.</p>
-    <p>Your Machine ID is generated locally by hashing Windows identifiers (MachineGuid, the SMBIOS system UUID and the system-volume serial number) with SHA-256; it is shown to you on the activation screen and by <code>RobRun.exe --machine-code</code>. Licence activation is fully offline and sends nothing anywhere. The Machine ID reaches us only if you choose to send it to request or reissue a key.</p>
+    <p>Your Machine ID is generated locally by hashing Windows identifiers (MachineGuid, the SMBIOS system UUID and the system-volume serial number) with SHA-256; it is shown on the activation screen, by <code>RobRun.exe --machine-code</code> and by the read-only <code>machine-id.ps1</code> helper. Licence activation is fully offline and sends nothing anywhere. The only Machine ID we receive is the one you enter on the checkout page, stored with your Paddle order to issue your licence.</p>
 
     <h2>5. Why we use your information</h2>
     <ul>
-      <li>To fulfil your order and deliver the download link (performance of a contract).</li>
+      <li>To fulfil your order and deliver the download and licence key (performance of a contract).</li>
       <li>To answer support messages and handle refunds (performance of a contract or our legitimate interests).</li>
-      <li>To issue and reissue licence keys bound to the Machine ID you send us, and to detect licence sharing, fraud, abuse and chargebacks (legitimate interests and legal obligations).</li>
+      <li>To issue and reissue licence keys bound to the Machine ID stored with your order, and to detect licence sharing, fraud, abuse and chargebacks (legitimate interests and legal obligations).</li>
       <li>To keep accounting and tax records (legal obligation).</li>
     </ul>
 
@@ -114,7 +114,7 @@
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>
-          <li><a href="downloads/RobRunEnhancer-27672270-v1.3.3.zip" data-link="downloadUrl">Download v1.3.3</a></li>
+          <li><a href="friends.html">Friends: free download</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -124,6 +124,7 @@
           <li><a href="faq.html#requirements">Requirements</a></li>
           <li><a href="setup.html#troubleshooting">Troubleshooting</a></li>
           <li><a href="security.html">Security &amp; antivirus</a></li>
+          <li><a href="success.html">Claim license / re-download</a></li>
           <li><a href="checkout.html?plan=full">Checkout</a></li>
         </ul>
       </div>

@@ -118,7 +118,7 @@
       </details>
       <details data-reveal>
         <summary>Is it a subscription?</summary>
-        <div class="faq-body"><p>No. RobRun Enhancer costs $21 once. It is a single one-time purchase with no recurring charges, nothing renews automatically, and we never store card details — checkout is handled entirely by our store partner.</p></div>
+        <div class="faq-body"><p>No. RobRun Enhancer costs $21 once. It is a single one-time purchase with no recurring charges, nothing renews automatically, and we never store card details — checkout is handled entirely by Paddle, our payment provider and merchant of record.</p></div>
       </details>
     </div>
   </div>
@@ -133,15 +133,15 @@
     <div class="faq">
       <details open data-reveal>
         <summary>How do I buy RobRun Enhancer?</summary>
-        <div class="faq-body"><p>Open the <a href="pricing.html">Pricing</a> page and press <em>Get Full Access — $21</em>. You will land on our checkout summary page and then continue to the secure store to pay. If the checkout button shows “opening soon”, the store link is not connected yet — check back shortly.</p></div>
+        <div class="faq-body"><p>Open the <a href="pricing.html">Pricing</a> page and press <em>Get Full Access — $21</em>. On the checkout page, run the Machine ID helper on the PC you will play on, enter the ID it prints, confirm it and press <em>Continue to secure checkout</em> to pay in Paddle's secure checkout window. If checkout says it is still being activated, try again shortly.</p></div>
       </details>
       <details data-reveal>
         <summary>Which payment methods are supported?</summary>
-        <div class="faq-body"><p>Payment is processed by our store partner. The cards, wallets or other methods available in your region are listed on the store checkout page before you confirm payment. All prices are shown in USD and any applicable taxes are displayed by the store.</p></div>
+        <div class="faq-body"><p>Payment is processed by Paddle, our merchant of record. The cards, wallets or other methods available in your region are listed in the checkout window before you confirm payment. All prices are shown in USD and any applicable taxes are displayed at checkout.</p></div>
       </details>
       <details data-reveal>
         <summary>How do I receive my license and download?</summary>
-        <div class="faq-body"><p>Right after payment the store emails your receipt and download link to the address you used at checkout (the current release zip is also published on this site). To activate, open the overlay, copy the Machine ID from the activation screen and send it with your order ID to support; paste the signed <code>license.key</code> you receive and press Activate. If the email does not arrive within a few minutes, check spam and promotions, then contact support with your order ID.</p></div>
+        <div class="faq-body"><p>Automatically, on the success page right after payment. You enter the Paddle transaction ID (already pre-filled from checkout), the email you paid with and the Machine ID you used at checkout; our server verifies the order with Paddle, signs your <code>license.key</code> for that Machine ID and unlocks the v1.3.3 download on the same page. Paste the key into the overlay's activation screen and press Activate. You can return to the <a href="success.html">claim page</a> anytime to re-download. If the page still says the order is not paid, wait a few seconds and try again.</p></div>
       </details>
       <details data-reveal>
         <summary>Are there different plans or upgrades?</summary>
@@ -171,9 +171,9 @@
         <div class="faq-body">
           <p>One purchase covers one Windows PC. Everything happens locally, with no account and no activation server:</p>
           <ol>
-            <li>The overlay derives a <strong>Machine ID</strong> from your Windows identifiers and shows it on the activation screen as <code>XXXX-XXXX-XXXX-XXXX</code>.</li>
-            <li>Send that Machine ID with your order ID to receive your signed <code>license.key</code>.</li>
-            <li>Paste the key into the activation screen and press <strong>Activate</strong> — or place it at <code>%APPDATA%\RobRun\license.key</code> or beside <code>RobRun.exe</code>.</li>
+            <li>The overlay derives a <strong>Machine ID</strong> from your Windows identifiers and shows it on the activation screen as <code>XXXX-XXXX-XXXX-XXXX</code>. Before buying, the read-only <a href="machine-id.ps1" download="machine-id.ps1">Machine ID helper</a> prints the same ID on your PC.</li>
+            <li>Enter that Machine ID at <a href="checkout.html?plan=full">checkout</a>. It is bound to your order before you pay, so check it carefully — the license is issued for that exact ID.</li>
+            <li>After payment the success page verifies the order with Paddle and issues your signed <code>license.key</code> automatically. Paste it into the activation screen and press <strong>Activate</strong> — or place it at <code>%APPDATA%\RobRun\license.key</code> or beside <code>RobRun.exe</code>.</li>
           </ol>
           <p>The overlay checks the ECDSA P-256 signature against its embedded public key and verifies that the Machine ID matches this PC. The saved key is stored at <code>%APPDATA%\RobRun\license.key</code>.</p>
         </div>
@@ -196,11 +196,11 @@
       </details>
       <details data-reveal>
         <summary>I reinstalled Windows or upgraded my hardware — can I get a new key?</summary>
-        <div class="faq-body"><p>Yes. The Machine ID is derived from the Windows MachineGuid, the SMBIOS system UUID and the system-volume serial, so a Windows reinstall, motherboard change or new system disk can change it. Send your order ID and the new ID from <code>RobRun.exe --machine-code</code> to support and we will reissue the key. Keep a backup of your <code>license.key</code> — deleting it locks the overlay until you paste it again.</p></div>
+        <div class="faq-body"><p>Yes. The Machine ID is derived from the Windows MachineGuid, the SMBIOS system UUID and the system-volume serial, so a Windows reinstall, motherboard change or new system disk can change it. Because your order is bound to the Machine ID entered at checkout, contact support with your order ID and the new ID from <code>RobRun.exe --machine-code</code> and we will reissue the key. Keep a backup of your <code>license.key</code> — deleting it locks the overlay until you paste it again.</p></div>
       </details>
       <details data-reveal>
         <summary>Does activation need the internet or send my data anywhere?</summary>
-        <div class="faq-body"><p>No. Activation is fully offline and sends nothing anywhere. Your Machine ID only reaches the seller if you choose to send it to get a key. See the <a href="privacy.html">privacy policy</a>.</p></div>
+        <div class="faq-body"><p>No. Activation is fully offline and sends nothing anywhere. The Machine ID you enter at checkout is stored with your Paddle order so your license can be issued and bound to your PC. See the <a href="privacy.html">privacy policy</a>.</p></div>
       </details>
       <details data-reveal>
         <summary>Is the license uncrackable?</summary>
@@ -237,7 +237,7 @@
       </details>
       <details data-reveal>
         <summary>Do I need to install developer tools or compile anything?</summary>
-        <div class="faq-body"><p>Not at all. Fastest route: paste <code>irm https://robrun-enhancer.vercel.app/install.ps1 | iex</code> into PowerShell (see the <a href="setup.html#one-line">setup guide</a>) — it downloads the release, verifies the SHA-256 and runs <code>Install.cmd</code>. Or download the archive manually: it contains <code>RobRun.exe</code>, <code>RobRun.sys</code>, <code>RobRunMapper.exe</code>, <code>WebView2Loader.dll</code> and a few small scripts. Double-click <code>Install.cmd</code> once (or <code>RobRunEnhancer.cmd</code> directly) — the launcher requests admin approval, maps the driver and opens the overlay, where you paste your <code>license.key</code> on the activation screen. Manual <code>map-driver.cmd</code> and <code>run.cmd</code> are still included as fallbacks.</p></div>
+        <div class="faq-body"><p>Not at all. After payment your <a href="success.html">success page</a> unlocks the download and issues your <code>license.key</code> — or friends can use the <a href="friends.html">friends download page</a> with a friend code. The archive contains <code>RobRun.exe</code>, <code>RobRun.sys</code>, <code>RobRunMapper.exe</code>, <code>WebView2Loader.dll</code> and a few small scripts. Unzip it, double-click <code>Install.cmd</code> once (or <code>RobRunEnhancer.cmd</code> directly) — the launcher requests admin approval, maps the driver and opens the overlay, where you paste your <code>license.key</code> (or friend code) on the activation screen. Manual <code>map-driver.cmd</code> and <code>run.cmd</code> are still included as fallbacks.</p></div>
       </details>
       <details data-reveal>
         <summary>Should I play in fullscreen or borderless windowed?</summary>
@@ -264,11 +264,11 @@
       </details>
       <details data-reveal>
         <summary>Does RobRun Enhancer send my data anywhere?</summary>
-        <div class="faq-body"><p>The overlay does not collect telemetry or upload gameplay data. It writes your settings to <code>%APPDATA%\RobRun\RobRun.ini</code> and your license to <code>%APPDATA%\RobRun\license.key</code>, and only writes a diagnostic log when you explicitly opt in with <code>ROBRUN_DIAG=1</code>. License activation is offline; your Machine ID only reaches the seller if you send it yourself. The website and store are separate — see our <a href="privacy.html">privacy policy</a>.</p></div>
+        <div class="faq-body"><p>The overlay does not collect telemetry or upload gameplay data. It writes your settings to <code>%APPDATA%\RobRun\RobRun.ini</code> and your license to <code>%APPDATA%\RobRun\license.key</code>, and only writes a diagnostic log when you explicitly opt in with <code>ROBRUN_DIAG=1</code>. License activation is offline; the Machine ID you enter at checkout is stored with your Paddle order to issue your license. See our <a href="privacy.html">privacy policy</a>.</p></div>
       </details>
       <details data-reveal>
         <summary>Why does Windows or my antivirus warn about the files?</summary>
-        <div class="faq-body"><p>The kernel driver and mapper are unsigned, and memory-reading tools are commonly flagged as HackTool or riskware — Microsoft Defender on our own build machine quarantined the newly built <code>RobRunMapper.exe</code> as <code>Trojan:Win32/Wacatac.B!ml</code>, an ML heuristic hit rather than a specific signature. Only download from the official store link, check the SHA-256 against the <a href="security.html#verify">Security page</a> before running anything, and follow the <a href="security.html#smartscreen">SmartScreen &amp; Defender steps</a> there. We do not claim these warnings will not happen.</p></div>
+        <div class="faq-body"><p>The kernel driver and mapper are unsigned, and memory-reading tools are commonly flagged as HackTool or riskware — Microsoft Defender on our own build machine quarantined the newly built <code>RobRunMapper.exe</code> as <code>Trojan:Win32/Wacatac.B!ml</code>, an ML heuristic hit rather than a specific signature. Only download from this site's <a href="success.html">success page</a> or <a href="friends.html">friends page</a>, check the SHA-256 against the <a href="security.html#verify">Security page</a> before running anything, and follow the <a href="security.html#smartscreen">SmartScreen &amp; Defender steps</a> there. We do not claim these warnings will not happen.</p></div>
       </details>
       <details data-reveal>
         <summary>Is it safe to stream or record?</summary>
@@ -316,7 +316,7 @@
       <p>Get full access, run the one-click launcher and drop into your next ROB RUN match with a full view of the lobby.</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
-        <a class="btn btn-ghost btn-lg" href="downloads/RobRunEnhancer-27672270-v1.3.3.zip" data-link="downloadUrl"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.3 zip</a>
+        <a class="btn btn-ghost btn-lg" href="friends.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Friends: free download</a>
         <a class="btn btn-ghost btn-lg" href="setup.html">Read the setup guide</a>
       </div>
     </div>
@@ -342,7 +342,7 @@
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>
-          <li><a href="downloads/RobRunEnhancer-27672270-v1.3.3.zip" data-link="downloadUrl">Download v1.3.3</a></li>
+          <li><a href="friends.html">Friends: free download</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -352,6 +352,7 @@
           <li><a href="faq.html#requirements">Requirements</a></li>
           <li><a href="setup.html#troubleshooting">Troubleshooting</a></li>
           <li><a href="security.html">Security &amp; antivirus</a></li>
+          <li><a href="success.html">Claim license / re-download</a></li>
           <li><a href="checkout.html?plan=full">Checkout</a></li>
         </ul>
       </div>

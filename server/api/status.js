@@ -1,0 +1,27 @@
+'use strict';
+const { sendJson, methodNotAllowed, getPaddleConfig, getFriendConfigured, getRelease } = require('./_common');
+
+module.exports = async (req, res) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return methodNotAllowed(res, 'GET, HEAD');
+  const cfg = getPaddleConfig();
+  const rel = getRelease();
+  const body = {
+    ok: true,
+    service: 'robrun-enhancer',
+    release: rel
+      ? { version: rel.version, build: rel.build, filename: rel.filename, size: rel.size, sha256: rel.sha256 }
+      : null,
+    checkout: {
+      configured: Boolean(cfg.apiKey && cfg.clientToken),
+      environment: cfg.environment
+    },
+    friends: { configured: getFriendConfigured() }
+  };
+  const data = Buffer.from(JSON.stringify(body));
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Content-Length', String(data.length));
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.end(req.method === 'HEAD' ? undefined : data);
+};

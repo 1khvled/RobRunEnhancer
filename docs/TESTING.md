@@ -109,3 +109,12 @@ Expected output includes `GOOD w=<addr> n=<entries> live=<chars>` and a line lik
 | Mapper log | `tools\map-driver.log` |
 | Screenshots / probe output / old live logs | `recon\` |
 | Early session notes | `tools\STATE.md` |
+
+## 4. Website / licensing verification (no game required)
+
+The public site is private-mode: there are no public downloads.
+
+- **Deploy + live verification:** `powershell -ExecutionPolicy Bypass -File tools\deploy-site.ps1`. The script checks the release zip against its `.sha256` sidecar and `site/assets/js/config.js`, stages `site/` + `server/api/` in a temp folder (deleted in `finally`), embeds the zip into generated `api/_release.js`, deploys to Vercel production (`robrun-enhancer`, scope `obisidans-projects`), and verifies: pages 200; `/api/status` reports the expected release metadata and `checkout`/`friends` configured; `/downloads/<zip>`, `.sha256`, `/install.ps1`, `/api/_common.js`, `/api/_release.js` return 404; a wrong friend code returns 401; a locally signed `RR1.` test licence downloads the zip with matching size and SHA-256. Add `-SyncEnv` only when pushing the five server env vars from gitignored `secrets\deploy.env`.
+- **Expected API behaviour:** `POST /api/checkout` with `{"plan":"full","machine_id":"XXXX-XXXX-XXXX-XXXX"}` returns 200 with a Paddle `transactionId` once Paddle onboarding/enablement is complete; while onboarding is incomplete it returns 503 `{"ok":false,"code":"checkout_not_enabled",...}` (not a code bug). `POST /api/license` validates transaction/email/Machine ID/amount against Paddle and returns a signed `RR1.` token; `POST /api/download` accepts `{"license":"RR1..."}` or `{"code":"<friend code>"}` and returns `application/zip`.
+- **Never live-test installer extraction on this PC** (`ROBRUN_SETUP_NO_LAUNCH=1` previously skipped the Defender exclusion and caused repeated quarantines/popups); verify the archive SHA-256 and read `Install.cmd`/`VERSION.txt` only.
+- **Never print or commit** `secrets/` values, Paddle keys, signing keys or the plaintext friend code. `site/README.md` documents the environment variable names and staging layout.

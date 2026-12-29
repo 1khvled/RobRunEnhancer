@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claim license & download — RobRun Enhancer</title>
+  <meta name="description" content="Claim your RobRun Enhancer license key and installer download after paying with Paddle. Enter your transaction ID, email and Machine ID.">
+  <meta name="theme-color" content="#07070f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RobRun Enhancer">
+  <meta property="og:title" content="Claim license & download — RobRun Enhancer">
+  <meta property="og:description" content="Claim your RobRun Enhancer license key and installer download after paying with Paddle. Enter your transaction ID, email and Machine ID.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="setup.html">Setup guide</a>
+      <a class="btn btn-primary btn-sm" href="pricing.html">Get access</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav" data-nav-toggle>
+        <svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav" id="mobileNav" data-mobile-nav hidden>
+  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+  <a class="btn btn-primary btn-block" href="pricing.html">Get access</a>
+</div>
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Order complete</span>
+    <h1>Claim your <span class="grad-text">license &amp; installer.</span></h1>
+    <p>Paid with Paddle? Enter the transaction ID from your receipt (it is already filled in when you arrive from checkout), the email you paid with and your Machine ID. We verify the order with Paddle, sign your offline license key instantly and unlock the download.</p>
+  </div>
+</section>
+
+<section class="section" data-success style="padding-top:20px">
+  <div class="container checkout-grid">
+    <div class="stack-lg">
+      <div class="panel-mock">
+        <div class="panel-mock-head">
+          <span class="panel-mock-title"><img src="assets/img/logo.svg" alt="" width="26" height="26">1. Get your license</span>
+          <span class="panel-mock-tag">After payment</span>
+        </div>
+        <form class="form-stack" data-license-form novalidate style="margin-top:4px">
+          <div class="field">
+            <label for="lic-txn">Paddle transaction ID</label>
+            <input class="input" id="lic-txn" name="transaction_id" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="txn_..." data-license-txn required>
+            <p class="field-hint">Starts with <code>txn_</code>. It is on your Paddle receipt and in this page's address after <code>?txn=</code>.</p>
+          </div>
+          <div class="field">
+            <label for="lic-email">Email used at checkout</label>
+            <input class="input" id="lic-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" data-license-email required>
+            <p class="field-hint">Must match the email on the Paddle order.</p>
+          </div>
+          <div class="field">
+            <label for="lic-machine">Your PC's Machine ID</label>
+            <input class="input input-machine" id="lic-machine" name="machine_id" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX-XXXX" data-machine-input data-license-machine required>
+            <p class="field-hint">Must be the same Machine ID you entered before paying. Need it again? <a href="machine-id.ps1" download="machine-id.ps1">Download the helper</a> and run it in PowerShell.</p>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-lg" type="submit" data-license-submit>Get my license</button>
+          </div>
+          <div class="notice error" data-license-error role="alert" hidden></div>
+        </form>
+      </div>
+
+      <div class="panel-mock result-panel" data-license-result hidden>
+        <div class="panel-mock-head">
+          <span class="panel-mock-title">2. Your license key is ready</span>
+          <span class="panel-mock-tag">Signed offline key</span>
+        </div>
+        <p style="color:var(--muted);font-size:0.95rem;margin:0">Copy the complete key below into RobRun's activation screen and press <strong>Activate</strong>. The overlay verifies it locally and saves it to <code>%APPDATA%\RobRun\license.key</code>.</p>
+        <code class="license-token" id="license-token" data-license-token></code>
+        <div class="copy-row">
+          <button type="button" class="btn btn-ghost btn-sm" data-copy-target="#license-token">Copy license key</button>
+          <button type="button" class="btn btn-primary btn-sm" data-license-download>Download installer (.zip)</button>
+        </div>
+        <div class="notice error" data-download-error role="alert" hidden></div>
+        <div class="notice ok" role="status" hidden data-license-steps>
+          <strong>What to do next</strong>
+          <ol class="flow-steps" style="margin-top:12px">
+            <li><strong>Download and verify the archive</strong>Press <em>Download installer (.zip)</em> above. Check its SHA-256 against the hash on the right before extracting anything.</li>
+            <li><strong>Install or run portable</strong>Unzip into its own folder and double-click <code>Install.cmd</code> (or run <code>RobRunEnhancer.cmd</code> directly). Approve the administrator prompt once.</li>
+            <li><strong>Paste your license key</strong>On the activation screen in <code>RobRun.exe</code>, paste the <code>RR1.</code> key and press <strong>Activate</strong>. You can also save the key text as <code>%APPDATA%\RobRun\license.key</code> or beside <code>RobRun.exe</code>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:20px">
+      <div class="panel-mock">
+        <div class="panel-mock-head">
+          <span class="panel-mock-title">Installer unlock</span>
+          <span class="panel-mock-tag" data-release-version>v1.3.3</span>
+        </div>
+        <div class="mock-row"><span>Release file</span><b>RobRunEnhancer-27672270-v1.3.3.zip</b></div>
+        <div class="mock-row"><span>Size</span><b><span data-release-size>843,313</span> bytes</b></div>
+        <div class="mock-row" style="display:block"><span style="display:block;margin-bottom:6px">SHA-256</span><code class="hash" style="word-break:break-all" data-release-sha>570ce66084e24c65cb5dcf11224ded3fde912e0541ecca7d8a21489c2e063fe0</code></div>
+        <p class="fine-print" style="margin-top:12px">The same archive is served after your license key or a friend code is verified. Compare the hash with the full table on the <a href="security.html#verify">Security page</a>.</p>
+      </div>
+
+      <div class="panel-mock">
+        <div class="panel-mock-head">
+          <span class="panel-mock-title">Already have a license key?</span>
+        </div>
+        <p style="color:var(--muted);font-size:0.95rem;margin:0 0 12px">Bought earlier and only need the installer again? Paste your complete <code>RR1.</code> license key to verify it and download the current release. You do not need your order ID.</p>
+        <form class="form-stack" data-license-redownload-form novalidate style="margin-top:0">
+          <div class="field">
+            <label for="lic-existing">License key</label>
+            <textarea class="input" id="lic-existing" rows="3" spellcheck="false" autocomplete="off" placeholder="RR1..." data-license-redownload-input required></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-ghost btn-lg" type="submit" data-license-redownload-submit>Verify &amp; download</button>
+          </div>
+          <div class="notice error" data-license-redownload-error role="alert" hidden></div>
+        </form>
+      </div>
+
+      <div class="panel-mock">
+        <div class="panel-mock-head">
+          <span class="panel-mock-title">Trouble claiming?</span>
+        </div>
+        <ul class="check-list" style="margin:4px 0 0">
+          <li><strong>“Order has not been paid yet”</strong>Wait a few seconds after paying and press <em>Get my license</em> again.</li>
+          <li><strong>Email mismatch</strong>Use the exact email Paddle emailed the receipt to.</li>
+          <li><strong>Machine ID mismatch</strong>Each order is bound to the Machine ID entered at checkout. <a href="machine-id.ps1" download="machine-id.ps1">Run the helper</a> again to confirm yours, or contact support with your transaction ID through the footer links.</li>
+          <li><strong>Saved the zip but lost your key?</strong>Come back to this page and claim it again with the same order ID, email and Machine ID.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
+        <p>External ESP and aim-assist overlay for ROB RUN. Built by players, for players who want every fight on their terms.</p>
+        <div class="btn-row">
+          <a class="btn btn-ghost btn-sm" href="#" data-link="discord" hidden>Join Discord</a>
+          <a class="btn btn-ghost btn-sm" href="#" data-link="email" hidden>Email support</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="setup.html">Setup guide</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="friends.html">Friends: free download</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="faq.html#requirements">Requirements</a></li>
+          <li><a href="setup.html#troubleshooting">Troubleshooting</a></li>
+          <li><a href="security.html">Security &amp; antivirus</a></li>
+          <li><a href="success.html">Claim license / re-download</a></li>
+          <li><a href="checkout.html?plan=full">Checkout</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="terms.html">Terms of service</a></li>
+          <li><a href="refunds.html">Refund policy</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> RobRun Enhancer. All rights reserved.</p>
+      <p>Current supported game build: <strong>27672270</strong></p>
+    </div>
+    <p class="footer-disclaimer">RobRun Enhancer is an independent third-party project and is not affiliated with, endorsed by or associated with ROB RUN, its developers or Valve Corporation / Steam. Use of third-party software in multiplayer games carries risk; see the <a href="terms.html">Terms of service</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

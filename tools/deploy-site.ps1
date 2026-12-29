@@ -1,131 +1,254 @@
 <#
 .SYNOPSIS
-    Stage the static RobRun Enhancer site with the release zip and deploy it to Vercel.
+    Stage the RobRun Enhancer website with gated serverless functions and deploy it to Vercel production.
 
 .DESCRIPTION
-    Copies site/ to a throwaway staging folder under %TEMP%\opencode, adds
-    release\RobRunEnhancer-<build>-v<version>.zip and its .sha256 sidecar
-    under downloads/, then runs a production deployment with the Vercel CLI.
+    Static pages from site\ are copied to a throwaway staging folder under %TEMP%\opencode.
+    The API functions from server\api\ are added under api\, with the release zip embedded
+    as base64 in api\_release.js (built at deploy time; never committed, never a static file).
+    Vercel treats files starting with "_" inside api\ as shared modules, not routes.
 
-    The release zip is never committed: /site/downloads/ is gitignored and is
-    only assembled at deploy time. The staging folder is always deleted.
+    Optional -SyncEnv pushes the five server environment variables from secrets\deploy.env
+    to the Vercel production environment before deploying. The values are never printed.
 
-    Preconditions:
-      - release zip + .sha256 exist and match each other
-      - site\assets\js\config.js downloadUrl points at downloads/<zip>
-      - Vercel CLI is installed and logged in (vercel whoami)
+    After deploying, the live site is verified: pages return 200, /api/status reports the
+    right release + configuration, the old public download paths return 404, a wrong friend
+    code is rejected, and a freshly signed test license downloads a zip matching the local
+    SHA-256. The staging folder is always deleted.
+
+.PRECONDITIONS
+    - release\RobRunEnhancer-<build>-v<version>.zip and its .sha256 sidecar match
+    - site\assets\js\config.js release metadata matches that zip
+    - secrets\license-key.txt holds the PKCS#8 base64 ECDSA P-256 signing key
+    - Vercel CLI installed and logged in
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File tools\deploy-site.ps1
-    powershell -ExecutionPolicy Bypass -File tools\deploy-site.ps1 -Version 1.3.0
+    powershell -ExecutionPolicy Bypass -File tools\deploy-site.ps1 -SyncEnv
 #>
 [CmdletBinding()]
 param(
-    [string]$Version = '1.3.0',
+    [string]$Version = '1.3.3',
     [string]$GameBuild = '27672270',
     [string]$Project = 'robrun-enhancer',
-    [switch]$SkipDownloadCheck
+    [string]$Scope = 'obisidans-projects',
+    [string]$SiteUrl = 'https://robrun-enhancer.vercel.app',
+    [string]$EnvFile = '',
+    [switch]$SyncEnv,
+    [switch]$SkipVerify
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $site = Join-Path $root 'site'
+$serverApi = Join-Path $root 'server\api'
 $releaseDir = Join-Path $root 'release'
 $zipName = "RobRunEnhancer-$GameBuild-v$Version.zip"
 $zip = Join-Path $releaseDir $zipName
-$sha = "$zip.sha256"
+$shaFile = "$zip.sha256"
 $configPath = Join-Path $site 'assets\js\config.js'
+$keyFile = Join-Path $root 'secrets\license-key.txt'
+if (-not $EnvFile) { $EnvFile = Join-Path $root 'secrets\deploy.env' }
 
-if (-not (Test-Path (Join-Path $site 'index.html'))) { throw "Site folder not found: $site" }
-if (-not (Test-Path $zip)) { throw "Release zip not found: $zip (run tools\package-release.ps1 first)" }
-if (-not (Test-Path $sha)) { throw "Release hash sidecar not found: $sha" }
-
-$configText = Get-Content $configPath -Raw
-$expectedDownload = "downloads/$zipName"
-if ($configText -notmatch [regex]::Escape($expectedDownload)) {
-    throw "site\assets\js\config.js downloadUrl does not point to '$expectedDownload'"
+function Convert-CliOutput($raw) {
+    return @($raw | ForEach-Object {
+        if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.Exception.Message } else { "$_" }
+    })
 }
 
-$expectedHash = ((Get-Content $sha -Raw).Trim() -split '\s+')[0].ToLowerInvariant()
+if (-not (Test-Path (Join-Path $site 'index.html'))) { throw "Site folder not found: $site" }
+if (-not (Test-Path $serverApi)) { throw "Server functions folder not found: $serverApi" }
+if (-not (Test-Path $zip)) { throw "Release zip not found: $zip (run tools\package-release.ps1 first)" }
+if (-not (Test-Path $shaFile)) { throw "Release hash sidecar not found: $shaFile" }
+if (-not (Test-Path $keyFile)) { throw "License signing key not found: $keyFile" }
+if (-not (Get-Command vercel -ErrorAction SilentlyContinue)) { throw 'Vercel CLI not found on PATH. Install it with: npm install -g vercel' }
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js not found on PATH.' }
+
+# 1. Release zip integrity
+$expectedHash = ((Get-Content $shaFile -Raw).Trim() -split '\s+')[0].ToLowerInvariant()
 $actualHash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+$zipBytes = (Get-Item $zip).Length
 if ($actualHash -ne $expectedHash) {
     throw "Release zip hash mismatch: sidecar $expectedHash vs actual $actualHash"
 }
 
-if (-not (Get-Command vercel -ErrorAction SilentlyContinue)) {
-    throw 'Vercel CLI not found on PATH. Install it with: npm install -g vercel'
-}
+# 2. Public config metadata must match the release zip
+$configText = Get-Content $configPath -Raw -Encoding UTF8
+$mName = [regex]::Match($configText, 'zipName:\s*"([^"]+)"')
+$mSize = [regex]::Match($configText, 'sizeBytes:\s*(\d+)')
+$mSha = [regex]::Match($configText, 'sha256:\s*"([0-9a-fA-F]{64})"')
+$mVer = [regex]::Match($configText, 'release:\s*\{\s*version:\s*"([^"]+)"')
+if (-not $mName.Success -or $mName.Groups[1].Value -ne $zipName) { throw "site\assets\js\config.js release.zipName does not match $zipName" }
+if (-not $mSize.Success -or [int64]$mSize.Groups[1].Value -ne $zipBytes) { throw "site\assets\js\config.js release.sizeBytes does not match $zipBytes" }
+if (-not $mSha.Success -or $mSha.Groups[1].Value.ToLowerInvariant() -ne $actualHash) { throw 'site\assets\js\config.js release.sha256 does not match the release zip' }
+if (-not $mVer.Success -or $mVer.Groups[1].Value -ne $Version) { throw "site\assets\js\config.js release.version does not match $Version" }
+if ($configText -match 'downloads/') { throw 'site\assets\js\config.js still references a public downloads/ path' }
 
+# 3. Stage in a throwaway folder
 $stageParent = Join-Path ([IO.Path]::GetTempPath()) ("opencode\robrun-site-" + [Guid]::NewGuid().ToString('N').Substring(0, 8))
 $stage = Join-Path $stageParent 'site'
 
 try {
     New-Item -ItemType Directory -Force -Path $stage | Out-Null
-    Write-Host "==> Staging site files in $stage" -ForegroundColor Cyan
+    Write-Host "==> Staging static site" -ForegroundColor Cyan
     Copy-Item (Join-Path $site '*') $stage -Recurse -Force
 
-    # Never publish local-only folders if they happen to exist in the working tree.
-    foreach ($junk in @('downloads', '.vercel', 'node_modules')) {
+    foreach ($junk in @('downloads', '.vercel', 'node_modules', 'api', 'README.md')) {
         $junkPath = Join-Path $stage $junk
         if (Test-Path $junkPath) { Remove-Item -Recurse -Force $junkPath }
     }
 
-    $dlDir = Join-Path $stage 'downloads'
-    New-Item -ItemType Directory -Force -Path $dlDir | Out-Null
-    Copy-Item $zip (Join-Path $dlDir $zipName) -Force
-    Copy-Item $sha (Join-Path $dlDir "$zipName.sha256") -Force
+    $stageApi = Join-Path $stage 'api'
+    New-Item -ItemType Directory -Force -Path $stageApi | Out-Null
+    Copy-Item (Join-Path $serverApi '*.js') $stageApi -Force
 
-    $stageBytes = (Get-ChildItem $stage -Recurse -File | Measure-Object -Property Length -Sum).Sum
+    Write-Host "==> Embedding release archive into api\_release.js" -ForegroundColor Cyan
+    $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($zip))
+    $payload = [ordered]@{
+        version    = $Version
+        build      = $GameBuild
+        filename   = $zipName
+        size       = $zipBytes
+        sha256     = $actualHash
+        zip_base64 = $b64
+    }
+    $releaseJs = 'module.exports = ' + ($payload | ConvertTo-Json -Compress) + ';' + [char]10
+    [IO.File]::WriteAllText((Join-Path $stageApi '_release.js'), $releaseJs, [Text.Encoding]::ASCII)
+
+    $vercelJson = '{"functions":{"api/*.js":{"maxDuration":15}}}'
+    [IO.File]::WriteAllText((Join-Path $stage 'vercel.json'), $vercelJson, [Text.Encoding]::ASCII)
+
+    $stageFiles = Get-ChildItem $stage -Recurse -File
+    $stageBytes = ($stageFiles | Measure-Object -Property Length -Sum).Sum
     $stageMb = [math]::Round($stageBytes / 1MB, 2)
-    Write-Host ("==> Stage size: {0} MB ({1} files)" -f $stageMb, (Get-ChildItem $stage -Recurse -File).Count) -ForegroundColor Cyan
-    if ($stageBytes -gt 95MB) { throw "Staged site is $stageMb MB; Vercel Hobby static upload limit is 100 MB" }
+    Write-Host ("==> Stage size: {0} MB ({1} files)" -f $stageMb, $stageFiles.Count) -ForegroundColor Cyan
+    if ($stageBytes -gt 95MB) { throw "Staged site is $stageMb MB; Vercel Hobby static upload limit is 95 MB" }
 
+    # 4. Optionally push server env vars (never printed)
+    if ($SyncEnv) {
+        if (-not (Test-Path $EnvFile)) { throw "Env file not found: $EnvFile" }
+        $envValues = @{}
+        foreach ($line in (Get-Content $EnvFile -Encoding UTF8)) {
+            if ($line -match '^\s*#') { continue }
+            if ($line -match '^\s*([A-Za-z0-9_]+)\s*=\s*(.*)$') {
+                $value = $Matches[2].Trim()
+                if ($value.Length -ge 2 -and (($value[0] -eq '"' -and $value[-1] -eq '"') -or ($value[0] -eq "'" -and $value[-1] -eq "'"))) {
+                    $value = $value.Substring(1, $value.Length - 2)
+                }
+                $envValues[$Matches[1]] = $value
+            }
+        }
+        foreach ($name in @('PADDLE_API_KEY', 'PADDLE_CLIENT_TOKEN', 'PADDLE_ENVIRONMENT', 'LICENSE_SIGNING_KEY_B64', 'FRIEND_CODE_SHA256')) {
+            if (-not $envValues.ContainsKey($name) -or [string]::IsNullOrWhiteSpace($envValues[$name])) {
+                throw "Env file $EnvFile is missing a value for $name"
+            }
+        }
+        Write-Host '==> Syncing Vercel production environment variables' -ForegroundColor Cyan
+        foreach ($name in @('PADDLE_API_KEY', 'PADDLE_CLIENT_TOKEN', 'PADDLE_ENVIRONMENT', 'LICENSE_SIGNING_KEY_B64', 'FRIEND_CODE_SHA256')) {
+            $vcArgs = @('env', 'add', $name, '--environment', 'production', '--force', '--sensitive', '--value', $envValues[$name], '--project', $Project, '--scope', $Scope, '--yes')
+            $previousEnvEap = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            try {
+                $rawEnv = & vercel @vcArgs 2>&1
+                $envExit = $LASTEXITCODE
+            } finally {
+                $ErrorActionPreference = $previousEnvEap
+            }
+            $envLines = Convert-CliOutput $rawEnv
+            if ($envExit -ne 0) {
+                $envLines | ForEach-Object { Write-Host $_ }
+                throw "vercel env add $name failed with exit code $envExit"
+            }
+            Write-Host "    $name updated"
+        }
+    }
+
+    # 5. Deploy to production
     Write-Host "==> Deploying to Vercel project '$Project' (production)" -ForegroundColor Cyan
     $previousEap = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        $raw = & vercel deploy $stage --prod --yes --project $Project --create-if-missing 2>&1
+        $deployArgs = @('deploy', $stage, '--prod', '--yes', '--project', $Project, '--scope', $Scope, '--create-if-missing')
+        $raw = & vercel @deployArgs 2>&1
         $deployExit = $LASTEXITCODE
     } finally {
         $ErrorActionPreference = $previousEap
     }
-    $lines = @($raw | ForEach-Object {
-        if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.Exception.Message } else { "$_" }
-    })
+    $lines = Convert-CliOutput $raw
     $lines | ForEach-Object { Write-Host $_ }
     if ($deployExit -ne 0) { throw "vercel deploy failed with exit code $deployExit" }
 
-    $allText = ($lines -join "`n")
+    $allText = ($lines -join [Environment]::NewLine)
     $urlMatches = [regex]::Matches($allText, 'https://[A-Za-z0-9._-]+\.vercel\.app')
-    if ($urlMatches.Count -eq 0) { throw 'Deployment finished but no *.vercel.app URL was printed' }
-    $prodUrl = $urlMatches[$urlMatches.Count - 1].Value.TrimEnd('.', ',', ')')
-    Write-Host "Production URL: $prodUrl" -ForegroundColor Green
+    if ($urlMatches.Count -gt 0) {
+        Write-Host ("Deployment URL: {0}" -f $urlMatches[$urlMatches.Count - 1].Value) -ForegroundColor Green
+    }
 
-    if (-not $SkipDownloadCheck) {
-        Write-Host '==> Verifying production pages and release download' -ForegroundColor Cyan
-        $homeResp = Invoke-WebRequest -Uri "$prodUrl/" -Method Head -UseBasicParsing
-        if ($homeResp.StatusCode -ne 200) { throw "Home page check failed: HTTP $($homeResp.StatusCode)" }
+    if ($SkipVerify) {
+        Write-Host '==> Skipping live verification (-SkipVerify)' -ForegroundColor Yellow
+    } else {
+        # 6. Verify live site
+        $base = $SiteUrl.TrimEnd('/')
+        Write-Host "==> Verifying $base" -ForegroundColor Cyan
 
-        $dlUrl = "$prodUrl/downloads/$zipName"
-        $head = Invoke-WebRequest -Uri $dlUrl -Method Head -UseBasicParsing
-        if ($head.StatusCode -ne 200) { throw "Download check failed: HTTP $($head.StatusCode)" }
-        $contentLength = $head.Headers['Content-Length']
-        if ($contentLength -and [int64]$contentLength -ne (Get-Item $zip).Length) {
-            throw "Download Content-Length mismatch: remote $contentLength vs local $((Get-Item $zip).Length)"
+        function Get-UrlStatus([string]$url) {
+            try {
+                $resp = Invoke-WebRequest -Uri $url -UseBasicParsing -MaximumRedirection 5 -TimeoutSec 30 -ErrorAction Stop
+                return [int]$resp.StatusCode
+            } catch {
+                if ($_.Exception.Response) { return [int]$_.Exception.Response.StatusCode }
+                throw
+            }
         }
 
+        foreach ($path in @('/', '/pricing.html', '/checkout.html', '/friends.html', '/success.html', '/setup.html', '/security.html', '/faq.html', '/machine-id.ps1')) {
+            $code = Get-UrlStatus "$base$path"
+            if ($code -ne 200) { throw "Page check failed for $path : HTTP $code" }
+        }
+        Write-Host '    pages: 200 OK' -ForegroundColor Green
+
+        $status = Invoke-RestMethod -Uri "$base/api/status" -UseBasicParsing -TimeoutSec 30 -Headers @{ 'Cache-Control' = 'no-cache' }
+        if (-not $status.ok) { throw '/api/status did not report ok' }
+        if (-not $status.release -or $status.release.filename -ne $zipName -or [int64]$status.release.size -ne $zipBytes -or $status.release.sha256 -ne $actualHash) {
+            throw '/api/status release metadata does not match the staged release zip'
+        }
+        if (-not $status.checkout.configured) { throw '/api/status reports checkout as not configured (Paddle env vars missing)' }
+        if (-not $status.friends.configured) { throw '/api/status reports friends download as not configured (FRIEND_CODE_SHA256 missing)' }
+        if ($status.checkout.environment -ne 'production') { throw "/api/status checkout environment is '$($status.checkout.environment)', expected production" }
+        Write-Host '    api/status: release + checkout + friends configured' -ForegroundColor Green
+
+        foreach ($blocked in @("/downloads/$zipName", "/downloads/$zipName.sha256", '/install.ps1', '/api/_common.js', '/api/_release.js')) {
+            $code = Get-UrlStatus "$base$blocked"
+            if ($code -ne 404) { throw "Blocked path check failed for $blocked : expected 404, got HTTP $code" }
+        }
+        Write-Host '    old public downloads and shared server modules: 404' -ForegroundColor Green
+
+        $badCodeStatus = 0
+        try {
+            Invoke-WebRequest -Uri "$base/api/download" -Method Post -ContentType 'application/json' -Body '{"code":"wrong-code-deploy-check"}' -UseBasicParsing -TimeoutSec 30 -ErrorAction Stop | Out-Null
+            $badCodeStatus = 200
+        } catch {
+            if ($_.Exception.Response) { $badCodeStatus = [int]$_.Exception.Response.StatusCode } else { throw }
+        }
+        if ($badCodeStatus -ne 401) { throw "Wrong friend code should return 401, got HTTP $badCodeStatus" }
+        Write-Host '    api/download rejects wrong friend code: 401' -ForegroundColor Green
+
+        $commonPath = (Join-Path $serverApi '_common.js').Replace('\', '/')
+        $keyPath = $keyFile.Replace('\', '/')
+        $nodeScript = "const fs=require('fs');process.env.LICENSE_SIGNING_KEY_B64=fs.readFileSync(process.argv[1],'utf8').replace(/\s+/g,'');const c=require(process.argv[2]);process.stdout.write(c.signLicense('0000-0000-0000-0000'));"
+        $testToken = (& node -e $nodeScript $keyPath $commonPath).Trim()
+        if (-not $testToken.StartsWith('RR1.')) { throw 'Could not generate a local test license for download verification' }
         $tmpZip = Join-Path $stageParent 'downloaded.zip'
-        Invoke-WebRequest -Uri $dlUrl -OutFile $tmpZip -UseBasicParsing
+        $bodyJson = @{ license = $testToken } | ConvertTo-Json -Compress
+        Invoke-WebRequest -Uri "$base/api/download" -Method Post -ContentType 'application/json' -Body $bodyJson -OutFile $tmpZip -UseBasicParsing -TimeoutSec 60 -ErrorAction Stop | Out-Null
+        $remoteBytes = (Get-Item $tmpZip).Length
         $remoteHash = (Get-FileHash $tmpZip -Algorithm SHA256).Hash.ToLowerInvariant()
-        if ($remoteHash -ne $actualHash) { throw "Downloaded zip hash mismatch: $remoteHash vs $actualHash" }
+        if ($remoteBytes -ne $zipBytes -or $remoteHash -ne $actualHash) {
+            throw "Gated download mismatch: remote $remoteBytes bytes / $remoteHash vs local $zipBytes bytes / $actualHash"
+        }
+        Write-Host ("    gated api/download with signed license: {0} bytes, SHA-256 matches" -f $remoteBytes) -ForegroundColor Green
 
-        $shaUrl = "$dlUrl.sha256"
-        $shaResp = Invoke-WebRequest -Uri $shaUrl -UseBasicParsing
-        $sidecar = if ($shaResp.Content -is [byte[]]) { [Text.Encoding]::UTF8.GetString($shaResp.Content) } else { [string]$shaResp.Content }
-        if ($sidecar -notmatch [regex]::Escape($actualHash)) { throw "Remote .sha256 sidecar does not contain $actualHash" }
-
-        Write-Host ("Download verified: HTTP {0}, {1} bytes, SHA-256 {2}" -f $head.StatusCode, (Get-Item $zip).Length, $remoteHash) -ForegroundColor Green
-        Write-Host "Download URL: $dlUrl" -ForegroundColor Green
+        Write-Host "Deployment verified: $base" -ForegroundColor Green
     }
 } finally {
     if ($stageParent -and (Test-Path $stageParent)) {

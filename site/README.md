@@ -1,6 +1,10 @@
 # RobRun Enhancer — sales website
 
-Static, dependency-free multi-page site for selling RobRun Enhancer. Everything is plain HTML, CSS and JavaScript — no build step, no npm install, no framework.
+Dependency-free multi-page site plus a small serverless API, deployed together to Vercel (project `robrun-enhancer`, production `https://robrun-enhancer.vercel.app`).
+
+- Static pages live in `site/` (plain HTML, CSS and JavaScript — no build step).
+- API functions live in `server/api/` and are staged under `/api/` at deploy time. They run on Vercel's Node.js runtime.
+- **The release archive is never a public file.** It is embedded (base64) into `api/_release.js` during deployment and served only by `POST /api/download` after a valid signed license or friend code is presented.
 
 ## Pages
 
@@ -9,78 +13,85 @@ Static, dependency-free multi-page site for selling RobRun Enhancer. Everything 
 | `index.html` | Landing page: hero, highlights, features overview, how it works, pricing, FAQ, CTA |
 | `features.html` | Deep dive on ESP, aim assist, triggerbot, loot intel, radar, menu and reliability |
 | `pricing.html` | Single $21 one-time Full Access plan, included-features table, buying FAQ |
-| `setup.html` | Requirements, one-click install and launcher, activation, controls, recommended settings, troubleshooting |
-| `security.html` | Why SmartScreen/AV may warn, published SHA-256 hashes and VirusTotal links, false-positive steps, offline license explained honestly |
+| `checkout.html` | Order summary, Machine ID entry + confirmation box, launches Paddle secure checkout |
+| `success.html` | Post-payment claim page: verifies the Paddle transaction, signs the offline `RR1.` license, unlocks the download; also accepts an existing license key for re-download |
+| `friends.html` | Friend-code unlock: verifies the code server-side and downloads the same release; explains how to activate with the same code |
+| `setup.html` | Requirements, how to get the installer, install/launcher, activation, controls, recommended settings, troubleshooting |
+| `security.html` | Why SmartScreen/AV may warn, published SHA-256 hashes, false-positive steps, offline license explained honestly |
 | `changelog.html` | Release notes per game build |
 | `faq.html` | Full FAQ (basics, buying, compatibility, safety, technical) |
-| `checkout.html` | Order summary + continue button that redirects to the configured store link |
 | `terms.html`, `refunds.html`, `privacy.html` | Legal pages |
 | `404.html` | Not-found page |
+| `machine-id.ps1` | Read-only pre-purchase helper: prints the same Machine ID as `RobRun.exe --machine-code` |
 
-## Preview locally
+There are no public download links and no `install.ps1`; the old `/downloads/...` and `/install.ps1` URLs return 404.
 
-From the `site/` folder:
+## How the flow works
 
-```powershell
-python -m http.server 8080
-# open http://localhost:8080
-```
+1. **Checkout:** `checkout.html` asks for the buyer's Machine ID. `POST /api/checkout` (with `{ plan: "full", machine_id }`) creates a Paddle Billing transaction using an inline custom product/price: Full Access, `2100` USD cents, one-time, with `custom_data = { product: "robrun-enhancer", plan: "full", machine_id }`. The function returns the `txn_...` ID and the Paddle client token; the page opens Paddle.js overlay checkout (`Paddle.Checkout.open({ transactionId, settings: { displayMode: "overlay", successUrl } })`).
+2. **License claim:** Paddle redirects to `success.html?txn=<id>` (the page also accepts Paddle's `_ptxn` parameter). The buyer enters the payment email and Machine ID again. `POST /api/license` fetches `GET /transactions/{id}?include=customer` from Paddle and checks: status is `paid`/`completed`, `custom_data.product/plan` match, the Machine ID equals the one bound at checkout, the customer email matches, and grand total is at least 2100 USD cents. It then signs `RR1.<payload>.<sig>` with the ECDSA P-256 key and returns the license.
+3. **Gated download:** `POST /api/download` accepts either `{ license }` (verified offline from the token signature only, so re-downloads work without calling Paddle) or `{ code }` (friend code). On success it returns the bundled zip bytes with `Content-Disposition: attachment`.
+4. **Friends:** friend codes are checked by comparing `SHA-256("RR-FRIEND-v1|" + lowercase(code without spaces))` against the `FRIEND_CODE_SHA256` env var with a constant-time compare. The plaintext code is never stored in the site, repo or environment. The same code is accepted by `RobRun.exe`'s activation screen (the hash is baked into the client).
+5. **Status:** `GET /api/status` returns release metadata (version, build, filename, size, sha256) and booleans for whether checkout and friends are configured.
 
-Any static file server works. Opening `index.html` directly from disk also works, though relative `fetch` features are avoided on purpose.
+### API endpoints
+
+| Endpoint | Method | Notes |
+| --- | --- | --- |
+| `/api/status` | GET / HEAD | Public metadata, no secrets |
+| `/api/checkout` | POST | `{ plan, machine_id }` → `{ transactionId, checkoutUrl, clientToken, environment }`; returns `503 checkout_not_enabled` with a friendly message while Paddle onboarding is incomplete |
+| `/api/license` | POST | `{ transaction_id, email, machine_id }` → `{ license, release, ... }` |
+| `/api/download` | POST | `{ license }` or `{ code }` → `application/zip` attachment |
+
+Shared helpers live in `server/api/_common.js`. Files starting with `_` inside `api/` are not deployed as functions by Vercel. `_release.js` is generated at deploy time and is gitignored.
+
+## Environment variables (Vercel production)
+
+Set in the Vercel project (stored as sensitive). The deploy script can sync them from `secrets/deploy.env` (gitignored) with `-SyncEnv`.
+
+| Name | Value |
+| --- | --- |
+| `PADDLE_API_KEY` | Paddle Billing live API key (`pdl_live_...`) |
+| `PADDLE_CLIENT_TOKEN` | Paddle.js client-side token (`live_...`) |
+| `PADDLE_ENVIRONMENT` | `production` (or `sandbox` for a test store) |
+| `LICENSE_SIGNING_KEY_B64` | PKCS#8 DER base64 of the ECDSA P-256 license signing key (`secrets/license-key.txt`); the code refuses to sign unless it matches the public key embedded in `RobRun.exe` |
+| `FRIEND_CODE_SHA256` | 64-char hex SHA-256 of `"RR-FRIEND-v1|" + lowercased friend code` — the friend code already baked into `RobRun.exe` (value kept in `secrets/deploy.env` only) |
+
+Never commit secrets or put them in `assets/js/config.js` (it is public).
 
 ## Configure `assets/js/config.js`
 
-All product settings live in `assets/js/config.js`. Edit it and reload — no rebuild needed.
+Public values only: release metadata (`version`, `gameBuild`, `zipName`, `sizeBytes`, `sha256`), plan name/price/tagline, optional Discord/support links. The deploy script refuses to deploy if the release metadata does not match `release/RobRunEnhancer-<build>-v<version>.zip`.
 
-```js
-window.ROBRUN_CONFIG = {
-  brand: "RobRun Enhancer",
-  gameBuild: "27672270",
-  checkout: {
-    full: ""        // direct checkout URL for Full Access ($21 one-time)
-  },
-  downloadUrl: "downloads/RobRunEnhancer-27672270-v1.3.0.zip", // zip + .sha256 copied in by tools/deploy-site.ps1
-  discordUrl: "",   // shown in footer when non-empty
-  supportEmail: "", // shown in footer and legal pages when non-empty
-  plans: {
-    full: {
-      name: "Full Access",
-      price: "$21",
-      period: "one-time",
-      tagline: "Pay once. Every feature, all updates, no subscription."
-    }
-  }
-};
-```
+## Preview locally
 
-- **Checkout URL** — paste the direct product/checkout link for Full Access from your store (Gumroad, Lemon Squeezy, Payhip, Stripe Payment Link, etc.). While it is empty, `checkout.html` shows an "opening soon" notice and disables the button.
-- **Download URL** — relative path to the release zip staged by `tools/deploy-site.ps1`. Every `data-link="downloadUrl"` button hides itself while the value is empty, and the script refuses to deploy if this value and the zip filename disagree.
-- **Price and name** — the pricing card, checkout summary and comparison table all read from `plans.full`, so the $21 one-time price is changed in one place.
-- **Support links** — footer Discord and email buttons stay hidden until `discordUrl` / `supportEmail` are set.
-- `config.js` is public. Never put API secrets, store API keys or license signing keys in it.
-
-## Connect a store (going live checklist)
-
-1. Create one product in your store - RobRun Enhancer Full Access, $21 one-time - and attach the release archive as the product file (Gumroad, Lemon Squeezy, Payhip and similar stores can email the download link automatically). Licence keys are issued separately with `tools/license-keygen.ps1` for the buyer's Machine ID — the store does not need to generate keys.
-2. Copy the product's direct checkout URL into `checkout.full` in `assets/js/config.js`. The site passes no price to the store, so the store product price is the source of truth — keep it in sync with `plans.full`.
-3. Set `supportEmail` (and optionally `discordUrl`).
-4. Review `terms.html`, `refunds.html` and `privacy.html` and fill in your operator/contact details where needed. They are written as a practical starting point, not legal advice.
-5. Add an Open Graph share image (`assets/img/og.png`, 1200×630) and link it in the `<head>` of each page if you want rich link previews.
-6. Deploy **only the `site/` folder** as a static site. Keep the `RobRunEnhancer` code repository private.
+Static pages can be served from `site/` with any static server, but `/api/*` calls only work on Vercel (or with `vercel dev` against a linked project). Opening `index.html` from disk is fine for layout checks; forms that call the API will report a network error.
 
 ## Deploying
 
-The site is fully static, so any host works.
+```powershell
+# normal deploy (env vars already on Vercel)
+powershell -ExecutionPolicy Bypass -File tools\deploy-site.ps1
 
-- **Vercel CLI (this machine):** `tools/deploy-site.ps1` stages `site/` plus the current `release/*.zip` and `.sha256` into a temporary folder under `%TEMP%\opencode\`, runs `vercel deploy <stage> --prod --yes --project robrun-enhancer`, then deletes the staging folder. Hobby allows up to 100 MB of uploaded static source per deployment, so the zip stays out of git and is copied in only at deploy time. Set `downloadUrl` in `assets/js/config.js` to `downloads/<zip-name>` to expose the direct download link.
-- **Cloudflare Pages / Netlify** — drag-and-drop the `site/` folder or connect a separate public repo containing only the site files.
-- **Any shared host / VPS** — upload the contents of `site/` to your web root.
+# also push the five env vars from secrets\deploy.env to Vercel production
+powershell -ExecutionPolicy Bypass -File tools\deploy-site.ps1 -SyncEnv
+```
 
-Do not connect this private repository directly to a public host that would expose the source tree or the enhancer binaries. The release zip is staged at deploy time (not committed to the private git repository) and served from `/downloads/` alongside its `.sha256` sidecar; check the published SHA-256 hashes on `security.html` before running it.
+The script:
+
+1. Verifies the release zip against its `.sha256` sidecar and against `config.js`.
+2. Stages `site/` + `server/api/*.js` under `api/` + generated `api/_release.js` + `vercel.json` in a temp folder under `%TEMP%\opencode` (deleted in `finally`).
+3. Optionally syncs env vars, deploys with `vercel deploy --prod --yes --project robrun-enhancer --scope obisidans-projects`, then verifies:
+   - pages 200; `/api/status` reports the correct release, checkout and friends configured, production environment;
+   - `/downloads/...`, `/install.ps1`, `/api/_common.js`, `/api/_release.js` return 404;
+   - `POST /api/download` rejects a wrong friend code (401) and serves the zip (hash-matched) for a freshly signed test license.
+
+Older immutable deployment URLs (e.g. `robrun-enhancer-<hash>-obisidans-projects.vercel.app`) are protected by the project's Vercel Authentication / SSO setting and redirect unauthenticated visitors to `vercel.com/sso-api`; only the public production alias `https://robrun-enhancer.vercel.app` is publicly readable.
 
 ## Editing tips
 
 - Shared header, footer and page titles are duplicated in each HTML file on purpose so the site works with JavaScript disabled. When changing navigation, update all pages.
 - Styles live in `assets/css/style.css` with design tokens at the top (`:root`). Fonts are Russo One (headings) and Chakra Petch (body), loaded from Google Fonts.
-- `assets/js/main.js` handles mobile navigation, scroll reveal (respects `prefers-reduced-motion`), config-driven links/prices and the checkout handoff.
+- `assets/js/main.js` handles mobile navigation, scroll reveal, config-driven placeholders, Machine ID formatting, the Paddle.js checkout overlay, license claim, gated download and the friends flow.
 - Text sizes follow a minimum 12 px metadata floor, 13 px chips/buttons and 14 px+ body/rows so the site stays readable on mobile.
+- All HTML/JS files are UTF-8; edit them with a UTF-8 aware tool (PowerShell 5.1's `Get-Content` display can look garbled but the files are fine).

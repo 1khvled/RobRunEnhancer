@@ -47,7 +47,6 @@
     <p class="lead">RobRun Enhancer is an unsigned, external overlay distributed as a zip download outside the Microsoft Store. Windows and antivirus engines may warn about it. This page explains why, how to verify exactly what you downloaded, and what the one-device offline license does — and does not — protect.</p>
     <div class="btn-row">
       <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
-      <a class="btn btn-ghost btn-lg" href="downloads/RobRunEnhancer-27672270-v1.3.3.zip" data-link="downloadUrl"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.3 zip</a>
       <a class="btn btn-ghost btn-lg" href="#verify">Verify a download <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
@@ -70,11 +69,11 @@
       </div>
 
       <h2 id="verify">Verify your download (SHA-256)</h2>
-      <p>Every release is published with SHA-256 hashes. Check the zip <em>before</em> you extract or run anything: the hash of the exact file you downloaded must match the one below. The current v1.3.3 archive is <strong>842,930 bytes</strong> (about 823 KB) and contains 12 files — 11 shipped files plus <code>VERSION.txt</code>, which lists the SHA-256 of every one of them. The one-line installer (<code>irm https://robrun-enhancer.vercel.app/install.ps1 | iex</code>) downloads this exact archive, checks the same SHA-256 before extracting anything, and never disables Defender or SmartScreen.</p>
+      <p>Every release is published with SHA-256 hashes. Check the zip <em>before</em> you extract or run anything: the hash of the exact file you downloaded must match the one below. The current v1.3.3 archive is <strong>843,313 bytes</strong> (about 824 KB) and contains 12 files — 11 shipped files plus <code>VERSION.txt</code>, which lists the SHA-256 of every one of them. The archive is unlocked on the success page after purchase — or on the friends page with a friend code — and you should always verify that the file you downloaded matches this hash before extracting or running anything.</p>
       <div class="hash-list">
         <div class="hash-item">
-          <div class="hash-head"><strong>RobRunEnhancer-27672270-v1.3.3.zip</strong><a href="https://www.virustotal.com/gui/file/a92a8e73ccec2526aff3612729e6c53cc73abcfd46a2548a3ce569aa855c4c5e" rel="noopener" target="_blank">VirusTotal lookup</a></div>
-          <code class="hash">a92a8e73ccec2526aff3612729e6c53cc73abcfd46a2548a3ce569aa855c4c5e</code>
+          <div class="hash-head"><strong>RobRunEnhancer-27672270-v1.3.3.zip</strong><a href="https://www.virustotal.com/gui/file/570ce66084e24c65cb5dcf11224ded3fde912e0541ecca7d8a21489c2e063fe0" rel="noopener" target="_blank">VirusTotal lookup</a></div>
+          <code class="hash">570ce66084e24c65cb5dcf11224ded3fde912e0541ecca7d8a21489c2e063fe0</code>
         </div>
         <div class="hash-item">
           <div class="hash-head"><strong>RobRun.exe</strong><a href="https://www.virustotal.com/gui/file/3db3cbcfa92ad60b8c01637f0ba100e8e7d54d114ae20ddf4539624c9ec722c8" rel="noopener" target="_blank">VirusTotal lookup</a></div>
@@ -108,7 +107,7 @@
       </div>
       <div class="callout">
         <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10v-6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-        <div><strong>No match? Stop there</strong>If the hash differs, do not run the file. Delete it and download again through the official store link only. Copies from mirrors, re-uploads or “cracked” bundles are not ours and cannot be trusted.</div>
+        <div><strong>No match? Stop there</strong>If the hash differs, do not run the file. Delete it and download again through this site's <a href="success.html">success page</a> or <a href="friends.html">friends page</a> only. Copies from mirrors, re-uploads or “cracked” bundles are not ours and cannot be trusted.</div>
       </div>
 
       <h2 id="virustotal">VirusTotal: what the links show — and what they don't</h2>
@@ -125,14 +124,14 @@
         <li><strong>Check the hash first</strong>Compare the zip against the SHA-256 above before extracting anything. If it does not match, stop.</li>
         <li><strong>Unblock the archive before extracting</strong>Right-click the downloaded zip → Properties → tick <em>Unblock</em> → Apply. In PowerShell: <code>Unblock-File .\RobRunEnhancer-27672270-v1.3.3.zip</code>. This removes the “downloaded from the internet” mark so extracted files do not inherit it.</li>
         <li><strong>If SmartScreen shows “Windows protected your PC”</strong>Only after the hash matches: click <em>More info</em>, confirm the app name, then click <em>Run anyway</em>. SmartScreen shows this because the publisher is unsigned/unknown, not because it scanned the file and found malware.</li>
-        <li><strong>If Defender quarantines a file</strong>This is the most likely file to be flagged: <code>RobRunMapper.exe</code> (heuristic name on our build: <code>Trojan:Win32/Wacatac.B!ml</code>; <code>RobRun.exe</code> can show as <code>Program:Win32/Wacapew.C!ml</code>). <strong>Automatic fix:</strong> re-run the one-line installer — after verifying the hash it adds a folder exclusion for just <code>%LOCALAPPDATA%\Programs\RobRunEnhancer</code>, extracts clean files and relaunches the installer (one UAC prompt). <strong>Manual route:</strong> Windows Security → Virus &amp; threat protection → Protection history → click the item → <em>Actions → Restore</em> (or <em>Allow on device</em>) only if your hash matches; then excluding that folder via Manage settings → Exclusions → Add an exclusion → Folder stops it recurring. Real-time protection stays on everywhere else; never turn it off globally.</li>
+        <li><strong>If Defender quarantines a file</strong>This is the most likely file to be flagged: <code>RobRunMapper.exe</code> (heuristic name on our build: <code>Trojan:Win32/Wacatac.B!ml</code>; <code>RobRun.exe</code> can show as <code>Program:Win32/Wacapew.C!ml</code>). Only after the zip hash matches: open Windows Security → Virus &amp; threat protection → Protection history → click the item → <em>Actions → Restore</em> (or <em>Allow on device</em>). Then exclude only the install folder via Manage settings → Exclusions → Add an exclusion → Folder (<code>%LOCALAPPDATA%\Programs\RobRunEnhancer</code>, or your portable folder) so it does not recur. Real-time protection stays on everywhere else; never turn it off globally.</li>
         <li><strong>Report the false positive</strong>Send the file to Microsoft at <a href="https://www.microsoft.com/en-us/wdsi/filesubmission" rel="noopener" target="_blank">microsoft.com/en-us/wdsi/filesubmission</a> as <em>Software developer → Incorrectly detected as malware/malicious</em>, and to any antivirus vendor that flags it on VirusTotal. Use the copy-paste text in <a href="#defender-report">Report the false positive</a> below.</li>
       </ol>
 
       <h2 id="defender-report">Report the false positive (copy-paste)</h2>
       <p>Submitting the flagged file helps Microsoft correct the heuristic for every copy of the release. The form accepts one file per submission (max 50 MB) and asks for the detection name and up to 1,900 characters of details. Submit <code>RobRunMapper.exe</code> first (<code>Trojan:Win32/Wacatac.B!ml</code>), then <code>RobRun.exe</code> (<code>Program:Win32/Wacapew.C!ml</code>).</p>
       <div class="report-box"><strong>Form path</strong>microsoft.com/en-us/wdsi/filesubmission → sign in → "Submit file as a" <em>Software developer</em> → product <em>Microsoft Defender Antivirus (Windows 11)</em> → upload the extracted file (not the zip) → <em>Incorrectly detected as malware/malicious</em> → detection name from above → paste the text below.</div>
-      <div class="report-box"><strong>Additional information — edit the email, then paste</strong><pre>I am the developer of RobRun Enhancer (https://robrun-enhancer.vercel.app), an unsigned Windows utility for the game ROB RUN. Release archive: RobRunEnhancer-27672270-v1.3.3.zip (SHA-256 a92a8e73ccec2526aff3612729e6c53cc73abcfd46a2548a3ce569aa855c4c5e).
+      <div class="report-box"><strong>Additional information — edit the email, then paste</strong><pre>I am the developer of RobRun Enhancer (https://robrun-enhancer.vercel.app), an unsigned Windows utility for the game ROB RUN. Release archive: RobRunEnhancer-27672270-v1.3.3.zip (SHA-256 570ce66084e24c65cb5dcf11224ded3fde912e0541ecca7d8a21489c2e063fe0).
 
 RobRunMapper.exe (SHA-256 398f789a83aa55c973b52a7ef179c2050d6c98cddde01f486f603ee571c06ae4) is our driver loader. It maps the bundled custom kernel driver RobRun.sys (SHA-256 749b6b581cc81c240be2512080ec2d82c82f37fe616a94a5dfd5edd9eb073f03) into the kernel so the overlay can read game memory. RobRun.exe (SHA-256 3db3cbcfa92ad60b8c01637f0ba100e8e7d54d114ae20ddf4539624c9ec722c8) is the overlay itself.
 
@@ -144,10 +143,10 @@ Hashes are published at https://robrun-enhancer.vercel.app/security.html. Contac
       <h2 id="license">Your one-device license, explained</h2>
       <p>One purchase covers <strong>one Windows PC</strong>. Activation is fully offline — there is no account, no login and no periodic phone-home check.</p>
       <ul>
-        <li><strong>Your Machine ID is created locally.</strong> The overlay hashes the Windows <code>MachineGuid</code>, the SMBIOS system UUID and the system-volume serial number with SHA-256 and shows the first 10 bytes as 16 Crockford Base32 characters, like <code>XXXX-XXXX-XXXX-XXXX</code>. You can see it on the activation screen or with <code>RobRun.exe --machine-code</code>.</li>
-        <li><strong>Send it to the seller with your order ID.</strong> The seller signs a license with their private ECDSA P-256 key: plan <code>full</code>, your Machine ID, issue time and optionally your buyer name and order reference.</li>
-        <li><strong>You receive a <code>license.key</code> text.</strong> Paste it into the activation screen — or place it at <code>%APPDATA%\RobRun\license.key</code>, or beside <code>RobRun.exe</code>. The overlay verifies the signature against its embedded public key and checks the Machine ID matches this PC, then saves it to <code>%APPDATA%\RobRun\license.key</code>.</li>
-        <li><strong>It stays offline.</strong> The key unlocks nothing on another PC, and no license data leaves your machine. Your Machine ID only reaches the seller if you choose to send it to get a key.</li>
+        <li><strong>Your Machine ID is created locally.</strong> The overlay hashes the Windows <code>MachineGuid</code>, the SMBIOS system UUID and the system-volume serial number with SHA-256 and shows the first 10 bytes as 16 Crockford Base32 characters, like <code>XXXX-XXXX-XXXX-XXXX</code>. Before buying you can get it with the read-only <a href="machine-id.ps1" download="machine-id.ps1">Machine ID helper</a>; after installing, the activation screen and <code>RobRun.exe --machine-code</code> show the same ID.</li>
+        <li><strong>Enter it at checkout.</strong> The Machine ID is bound to your Paddle order before you pay — one license covers that one Windows PC. After payment the success page verifies the order with Paddle and signs a license with the seller's private ECDSA P-256 key: plan <code>full</code>, your Machine ID, issue time and your order reference.</li>
+        <li><strong>You receive a <code>license.key</code> text on the success page.</strong> Paste it into the activation screen — or place it at <code>%APPDATA%\RobRun\license.key</code>, or beside <code>RobRun.exe</code>. The overlay verifies the signature against its embedded public key and checks the Machine ID matches this PC, then saves it to <code>%APPDATA%\RobRun\license.key</code>.</li>
+        <li><strong>It stays offline.</strong> The key unlocks nothing on another PC, and no license data leaves your machine during activation. The only Machine ID sent to the seller is the one you enter on the checkout page (stored with your order at Paddle).</li>
       </ul>
       <p>Status values shown on the activation screen, in Settings → License &amp; Device, and by <code>RobRun.exe --license-status</code> (exit code 0 when active, 3 otherwise):</p>
       <div class="table-wrap">
@@ -249,10 +248,10 @@ Hashes are published at https://robrun-enhancer.vercel.app/security.html. Contac
     <div class="cta-band" data-reveal>
       <span class="eyebrow" style="justify-content:center">Ready when you are</span>
       <h2>Verified. Activated. Ready to play.</h2>
-      <p>Get Full Access, verify the archive hash, send your Machine ID and paste the license key you receive — then press F1.</p>
+      <p>Get Full Access, enter your Machine ID at checkout and pay — your signed license key and the installer unlock on the success page right away. Verify the archive hash, paste the key, then press F1.</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
-        <a class="btn btn-ghost btn-lg" href="downloads/RobRunEnhancer-27672270-v1.3.3.zip" data-link="downloadUrl"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.3 zip</a>
+        <a class="btn btn-ghost btn-lg" href="friends.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Friends: free download</a>
         <a class="btn btn-ghost btn-lg" href="setup.html">Read the setup guide</a>
       </div>
     </div>
@@ -278,7 +277,7 @@ Hashes are published at https://robrun-enhancer.vercel.app/security.html. Contac
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>
-          <li><a href="downloads/RobRunEnhancer-27672270-v1.3.3.zip" data-link="downloadUrl">Download v1.3.3</a></li>
+          <li><a href="friends.html">Friends: free download</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -288,6 +287,7 @@ Hashes are published at https://robrun-enhancer.vercel.app/security.html. Contac
           <li><a href="faq.html#requirements">Requirements</a></li>
           <li><a href="setup.html#troubleshooting">Troubleshooting</a></li>
           <li><a href="security.html">Security &amp; antivirus</a></li>
+          <li><a href="success.html">Claim license / re-download</a></li>
           <li><a href="checkout.html?plan=full">Checkout</a></li>
         </ul>
       </div>
