@@ -274,147 +274,368 @@
     });
   });
 
-  // Checkout page
+  // ---------- Crypto checkout & order tracking ----------
+  function clockText(totalSeconds) {
+    var s = Math.max(0, Math.floor(totalSeconds));
+    var m = Math.floor(s / 60);
+    var sec = s % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec;
+  }
+
+  function isOrderToken(value) {
+    return typeof value === "string" && /^RRO1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value);
+  }
+
+  var COIN_GLYPHS = { usdt: "\u20AE", usdc: "$", bnb: "B", btc: "\u20BF" };
+
   var checkoutRoot = doc.querySelector("[data-checkout]");
   if (checkoutRoot) {
-    var params = new URLSearchParams(window.location.search);
-    var planKey = (params.get("plan") || "full").toLowerCase();
+    var coParams = new URLSearchParams(window.location.search);
     var plans = cfg.plans || {};
+    var planKey = (coParams.get("plan") || "full").toLowerCase();
     if (!plans[planKey]) planKey = "full";
     var plan = plans[planKey] || { name: "Full Access", price: "$21", period: "one-time", tagline: "" };
 
-    function setText(sel, text) {
+    function coSetText(sel, text) {
       var el = doc.querySelector(sel);
       if (el) el.textContent = text;
     }
-    setText("[data-co-name]", plan.name || "");
-    setText("[data-co-price]", plan.price || "");
-    setText("[data-co-period]", plan.period || "");
-    setText("[data-co-tagline]", plan.tagline || "");
+    coSetText("[data-co-name]", plan.name || "");
+    coSetText("[data-co-price]", plan.price || "");
+    coSetText("[data-co-period]", plan.period || "");
+    coSetText("[data-co-tagline]", plan.tagline || "");
 
+    var formPanel = doc.querySelector("[data-co-form-panel]");
+    var payPanel = doc.querySelector("[data-co-pay]");
+    var resultPanel = doc.querySelector("[data-co-result]");
     var coForm = doc.querySelector("[data-co-form]");
     var coMachine = doc.querySelector("[data-co-machine]");
     var coContinue = doc.querySelector("[data-co-continue]");
     var coError = doc.querySelector("[data-co-error]");
-    var coProgress = doc.querySelector("[data-co-progress]");
-    var coFallback = doc.querySelector("[data-co-fallback]");
-    var coFallbackLink = doc.querySelector("[data-co-fallback-link]");
-    var currentTxn = "";
-    var completed = false;
-    var paddleHandler = null;
-    var paddleReady = null;
-    var paddleKey = "";
-    var PADDLE_SCRIPT = "https://cdn.paddle.com/paddle/v2/paddle.js";
+    var coCoins = doc.querySelector("[data-co-coins]");
+    var coCoinsNote = doc.querySelector("[data-co-coins-note]");
+    var coNewBtn = doc.querySelector("[data-co-new]");
+    var payAmountEl = doc.querySelector("[data-pay-amount]");
+    var paySymbolEl = doc.querySelector("[data-pay-symbol]");
+    var payAddressEl = doc.querySelector("[data-pay-address]");
+    var payAddrLabel = doc.querySelector("[data-pay-addr-label]");
+    var payContractRow = doc.querySelector("[data-pay-contract-row]");
+    var payContractEl = doc.querySelector("[data-pay-contract]");
+    var payNetworkEl = doc.querySelector("[data-pay-network]");
+    var payNetTag = doc.querySelector("[data-pay-net]");
+    var payTimerEl = doc.querySelector("[data-pay-timer]");
+    var payOrderIdEl = doc.querySelector("[data-pay-order-id]");
+    var payStatusEl = doc.querySelector("[data-pay-status]");
+    var payStatusText = doc.querySelector("[data-pay-status-text]");
+    var payWarnEl = doc.querySelector("[data-pay-warn]");
+    var payQrEl = doc.querySelector("[data-pay-qr]");
+    var licenseEl = doc.querySelector("#co-license");
+    var downloadBtn = doc.querySelector("[data-co-download]");
+    var downloadError = doc.querySelector("[data-co-download-error]");
+    var resultSteps = doc.querySelector("[data-co-steps]");
+    var resultMetaEl = doc.querySelector("[data-co-result-meta]");
 
-    function loadScript(src) {
-      return new Promise(function (resolve, reject) {
-        var existing = doc.querySelector('script[data-paddle-js="1"]');
-        if (existing) {
-          if (window.Paddle) { resolve(); return; }
-          existing.addEventListener("load", function () { resolve(); }, { once: true });
-          existing.addEventListener("error", function () { reject(new Error("Paddle.js failed to load")); }, { once: true });
-          return;
-        }
-        var s = doc.createElement("script");
-        s.src = src;
-        s.async = true;
-        s.setAttribute("data-paddle-js", "1");
-        s.onload = function () { resolve(); };
-        s.onerror = function () { reject(new Error("Paddle.js failed to load")); };
-        doc.head.appendChild(s);
-      });
-    }
+    var currentLicense = "";
+    var active = null;
+    var HISTORY_CHUNKS = 100;
 
-    function ensurePaddle(token, environment, handler) {
-      paddleHandler = handler;
-      var key = token + "|" + environment;
-      if (paddleReady && paddleKey === key) return paddleReady;
-      paddleKey = key;
-      paddleReady = loadScript(PADDLE_SCRIPT).then(function () {
-        if (!window.Paddle || typeof window.Paddle.Initialize !== "function") {
-          throw new Error("Paddle.js failed to initialise");
+    function renderCoins(coins) {
+      if (!coCoins) return;
+      coCoins.innerHTML = "";
+      var available = [];
+      for (var i = 0; i < coins.length; i += 1) {
+        var c = coins[i];
+        var label = doc.createElement("label");
+        label.className = "coin-card" + (c.available ? "" : " is-disabled");
+        var input = doc.createElement("input");
+        input.type = "radio";
+        input.name = "coin";
+        input.value = c.id;
+        input.id = "coin-" + c.id;
+        input.disabled = !c.available;
+        var badge = doc.createElement("span");
+        badge.className = "coin-badge";
+        badge.textContent = COIN_GLYPHS[c.id] || String(c.symbol || "?").charAt(0);
+        var meta = doc.createElement("span");
+        meta.className = "coin-meta";
+        var title = doc.createElement("b");
+        title.textContent = c.symbol;
+        var sub = doc.createElement("small");
+        sub.textContent = c.shortNetwork === "BTC" ? "Bitcoin network" : "BEP20 \u00B7 BNB Smart Chain";
+        meta.appendChild(title);
+        meta.appendChild(sub);
+        if (!c.available) {
+          var tag = doc.createElement("em");
+          tag.className = "coin-tag";
+          tag.textContent = "Not configured";
+          meta.appendChild(tag);
+        } else {
+          available.push(c.id);
         }
-        window.Paddle.Initialize({
-          token: token,
-          environment: environment,
-          eventCallback: function (event) {
-            if (paddleHandler) paddleHandler(event || {});
-          }
+        label.appendChild(input);
+        label.appendChild(badge);
+        label.appendChild(meta);
+        coCoins.appendChild(label);
+      }
+      if (!available.length) {
+        if (coContinue) {
+          coContinue.disabled = true;
+          coContinue.classList.add("is-disabled");
+        }
+        if (coCoinsNote) coCoinsNote.textContent = "Crypto checkout is not configured yet. Please check back shortly.";
+        return;
+      }
+      var saved = "";
+      try { saved = window.sessionStorage.getItem("rr_coin") || ""; } catch (e) {}
+      var pick = available.indexOf(saved) >= 0 ? saved : available[0];
+      var chosen = doc.getElementById("coin-" + pick);
+      if (chosen) chosen.checked = true;
+      Array.prototype.forEach.call(coCoins.querySelectorAll('input[name="coin"]'), function (radio) {
+        radio.addEventListener("change", function () {
+          if (!radio.checked) return;
+          try { window.sessionStorage.setItem("rr_coin", radio.value); } catch (e) {}
         });
-        return window.Paddle;
-      }).catch(function (err) {
-        paddleReady = null;
-        paddleKey = "";
-        throw err;
       });
-      return paddleReady;
     }
 
-    function resetCheckoutButton(label) {
-      setBusy(coContinue, false);
-      if (coContinue && label) coContinue.textContent = label;
+    if (coCoins) {
+      window.fetch("/api/status", { cache: "no-store" }).then(function (res) {
+        return res.json();
+      }).then(function (data) {
+        var coins = data && data.checkout && data.checkout.coins;
+        if (!Array.isArray(coins) || !coins.length) throw new Error("no coins");
+        renderCoins(coins);
+      }).catch(function () {
+        if (coCoins) coCoins.innerHTML = "";
+        if (coCoinsNote) coCoinsNote.textContent = "Could not load payment methods. Check your connection and reload the page.";
+      });
     }
 
-    function failCheckout(message) {
-      showError(coError, message || "Could not start checkout right now. Please try again.");
-      resetCheckoutButton("Continue to secure checkout");
-      if (coProgress) coProgress.hidden = true;
+    function setPayStatus(text, kind) {
+      if (payStatusText) payStatusText.textContent = text;
+      if (payStatusEl) payStatusEl.className = "pay-status is-" + (kind || "waiting");
     }
 
-    function successUrlFor(txn) {
-      var url = new URL("success.html?txn=" + encodeURIComponent(txn), window.location.href);
-      return url.href;
+    function renderQr(text) {
+      if (!payQrEl) return;
+      payQrEl.innerHTML = "";
+      if (typeof window.qrcode !== "function") return;
+      try {
+        var qr = window.qrcode(0, "M");
+        qr.addData(text);
+        qr.make();
+        payQrEl.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 3, scalable: true });
+      } catch (err) {
+        payQrEl.innerHTML = "";
+      }
     }
 
-    function openPaddleCheckout(session) {
-      var handler = function (event) {
-        var name = event && event.name;
-        if (!name) return;
-        if (name === "checkout.completed") {
-          completed = true;
-          var data = event.data || {};
-          var txn = String(data.transaction_id || "");
-          if (!/^txn_[a-z0-9]{26}$/.test(txn)) txn = currentTxn;
-          if (coProgress) coProgress.textContent = "Payment received — opening your license page…";
-          window.location.href = "success.html?txn=" + encodeURIComponent(txn);
-        } else if (name === "checkout.closed") {
-          if (!completed) {
-            resetCheckoutButton("Continue to secure checkout");
-            if (coProgress) coProgress.hidden = true;
-          }
-        } else if (name === "checkout.error" || name === "checkout.payment.error") {
-          var detail = typeof event.detail === "string" && event.detail.trim()
-            ? event.detail.trim()
-            : "Checkout could not be opened. Please try again.";
-          failCheckout(detail.slice(0, 300));
+    function renderOrder(order) {
+      if (!order) return;
+      if (payAmountEl) payAmountEl.textContent = order.amount;
+      if (paySymbolEl) paySymbolEl.textContent = order.symbol;
+      if (payAddressEl) payAddressEl.textContent = order.address;
+      if (payAddrLabel) payAddrLabel.textContent = order.chain === "btc" ? "Bitcoin deposit address" : "BEP20 deposit address";
+      if (payNetworkEl) payNetworkEl.textContent = order.network;
+      if (payNetTag) payNetTag.textContent = order.shortNetwork || order.network;
+      if (payOrderIdEl) payOrderIdEl.textContent = order.id;
+      if (payContractRow && payContractEl) {
+        if (order.contract && order.kind === "token") {
+          payContractEl.textContent = order.contract;
+          payContractRow.hidden = false;
+        } else {
+          payContractEl.textContent = "";
+          payContractRow.hidden = true;
         }
-      };
-      ensurePaddle(session.clientToken, session.environment, handler).then(function (paddle) {
-        try {
-          paddle.Checkout.open({
-            transactionId: session.transactionId,
-            settings: {
-              displayMode: "overlay",
-              theme: "light",
-              locale: "en",
-              variant: "one-page",
-              successUrl: successUrlFor(session.transactionId)
-            }
-          });
-        } catch (err) {
-          if (session.checkoutUrl) {
-            window.location.href = session.checkoutUrl;
+      }
+      renderQr(order.address);
+      if (payWarnEl) {
+        payWarnEl.innerHTML = "";
+        var strong = doc.createElement("strong");
+        strong.textContent = "Send the exact amount in one transfer.";
+        payWarnEl.appendChild(strong);
+        var msg = " The extra decimal digits are a random tag that identifies your order \u2014 rounded or different amounts are not detected automatically. ";
+        msg += order.kind === "token"
+          ? "Use " + order.symbol + " on " + order.network + " with the token contract shown above."
+          : "Use the " + order.network + " network.";
+        payWarnEl.appendChild(doc.createTextNode(msg));
+      }
+    }
+
+    function stopTimers() {
+      if (!active) return;
+      if (active.pollTimer) { window.clearTimeout(active.pollTimer); active.pollTimer = null; }
+      if (active.tickTimer) { window.clearInterval(active.tickTimer); active.tickTimer = null; }
+    }
+
+    function stopTracking() {
+      if (!active) return;
+      active.stopped = true;
+      stopTimers();
+      active = null;
+    }
+
+    function updateCountdown() {
+      if (!active || !active.order || !payTimerEl) return;
+      var now = Date.now() / 1000;
+      var o = active.order;
+      if (now < o.expires_at) {
+        payTimerEl.textContent = clockText(o.expires_at - now);
+        payTimerEl.classList.remove("is-over");
+      } else if (now < o.grace_until) {
+        payTimerEl.textContent = "Grace " + clockText(o.grace_until - now);
+        payTimerEl.classList.add("is-over");
+      } else {
+        payTimerEl.textContent = "Expired";
+        payTimerEl.classList.add("is-over");
+      }
+    }
+
+    function schedulePoll(ms) {
+      if (!active || active.stopped) return;
+      if (active.pollTimer) window.clearTimeout(active.pollTimer);
+      active.pollTimer = window.setTimeout(pollOnce, ms);
+    }
+
+    function pollOnce() {
+      if (!active || active.stopped) return;
+      active.pollTimer = null;
+      if (doc.hidden) { schedulePoll(2000); return; }
+      if (active.inFlight) return;
+      active.inFlight = true;
+      var token = active.token;
+      var payload = { order: token };
+      if (active.history) payload.history = active.history;
+      else if (active.cursor) payload.cursor = active.cursor;
+      if (active.tx) payload.tx = active.tx;
+      postJson("/api/license", payload).then(function (res) {
+        if (!active || active.token !== token) return;
+        active.inFlight = false;
+        if (active.stopped) return;
+        if (!res.ok) {
+          if (res.status === 400) {
+            setPayStatus(res.data && res.data.error ? res.data.error : "This order link is not valid. Start a new order.", "error");
+            stopTimers();
+            active.stopped = true;
             return;
           }
-          failCheckout("Could not open the secure checkout. Check your connection or content blocker and try again.");
-        }
-      }).catch(function () {
-        if (session.checkoutUrl) {
-          window.location.href = session.checkoutUrl;
+          setPayStatus("Connection issue \u2014 retrying\u2026", "error");
+          schedulePoll(5000);
           return;
         }
-        failCheckout("Could not load the secure checkout. Check your connection or content blocker and try again.");
+        handleOrderState(res.data);
       });
+    }
+
+    function renderResultMeta(data) {
+      if (!resultMetaEl) return;
+      resultMetaEl.innerHTML = "";
+      var o = data.order || {};
+      var add = function (label, value) {
+        var span = doc.createElement("span");
+        span.appendChild(doc.createTextNode(label + " "));
+        var b = doc.createElement("b");
+        b.textContent = value;
+        span.appendChild(b);
+        resultMetaEl.appendChild(span);
+      };
+      if (o.amount) add("Paid:", o.amount + " " + o.symbol);
+      if (o.id) add("Order:", o.id);
+      add("Machine ID:", data.machine_id || o.machine_id || "");
+      if (data.txid) {
+        var a = doc.createElement("a");
+        a.href = o.chain === "btc" ? "https://mempool.space/tx/" + data.txid : "https://bscscan.com/tx/" + data.txid;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = "View transaction \u2197";
+        resultMetaEl.appendChild(a);
+      }
+    }
+
+    function showOrderResult(data) {
+      currentLicense = data.license || "";
+      if (!currentLicense) return;
+      if (licenseEl) licenseEl.textContent = currentLicense;
+      if (formPanel) formPanel.hidden = true;
+      if (payPanel) payPanel.hidden = true;
+      if (resultPanel) resultPanel.hidden = false;
+      if (downloadError) showError(downloadError, "");
+      if (resultSteps) resultSteps.hidden = false;
+      renderResultMeta(data);
+      stopTimers();
+      if (active) active.stopped = true;
+      if (resultPanel && typeof resultPanel.scrollIntoView === "function") {
+        resultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function handleOrderState(data) {
+      if (!active || active.stopped) return;
+      if (data.order) {
+        active.order = data.order;
+        renderOrder(data.order);
+      }
+      if (typeof data.next_cursor === "number") active.cursor = data.next_cursor;
+      if (data.txid) active.tx = data.txid;
+      updateCountdown();
+
+      if (data.state === "confirmed") {
+        showOrderResult(data);
+        return;
+      }
+      if (data.state === "pending") {
+        active.history = null;
+        setPayStatus("Payment detected \u2014 confirming " + data.confirmations + " of " + data.required + "\u2026", "pending");
+        schedulePoll(5000);
+        return;
+      }
+      if (data.state === "expired") {
+        active.history = null;
+        setPayStatus("This quote expired. Start a new order for a fresh rate \u2014 if you already paid this quote, contact support with your transaction ID.", "expired");
+        stopTimers();
+        active.stopped = true;
+        return;
+      }
+      // waiting
+      if (data.quote_expired) setPayStatus("Quote expired \u2014 still watching for your payment during the grace period\u2026", "pending");
+      else setPayStatus("Waiting for your payment\u2026", "waiting");
+
+      if (data.history_next) {
+        active.history = data.history_next;
+        active.historyCount = (active.historyCount || 0) + 1;
+        if (active.historyCount <= HISTORY_CHUNKS) {
+          schedulePoll(40);
+        } else {
+          active.history = null;
+          schedulePoll(7000);
+        }
+        return;
+      }
+      active.history = null;
+      if (data.more) { schedulePoll(40); return; }
+      schedulePoll(7000);
+    }
+
+    function startOrder(token) {
+      stopTracking();
+      currentLicense = "";
+      if (licenseEl) licenseEl.textContent = "";
+      if (downloadError) showError(downloadError, "");
+      if (coError) showError(coError, "");
+      if (formPanel) formPanel.hidden = true;
+      if (resultPanel) resultPanel.hidden = true;
+      if (payPanel) payPanel.hidden = false;
+      if (payTimerEl) { payTimerEl.textContent = "\u2026"; payTimerEl.classList.remove("is-over"); }
+      setPayStatus("Checking your order on-chain\u2026", "waiting");
+      active = { token: token, order: null, cursor: null, history: null, tx: null, stopped: false, inFlight: false, pollTimer: null, tickTimer: null, historyCount: 0 };
+      try {
+        window.history.replaceState(null, "", window.location.pathname + "?plan=" + encodeURIComponent(planKey) + "&order=" + encodeURIComponent(token));
+      } catch (e) {}
+      active.tickTimer = window.setInterval(updateCountdown, 1000);
+      pollOnce();
+      if (payPanel && typeof payPanel.scrollIntoView === "function") {
+        payPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     if (coForm) {
@@ -422,10 +643,9 @@
         e.preventDefault();
         if (coContinue && coContinue.disabled) return;
         showError(coError, "");
-        if (coFallback) coFallback.hidden = true;
         var machine = normalizeMachineId(coMachine ? coMachine.value : "");
         if (!machine) {
-          showError(coError, "Enter your Machine ID in XXXX-XXXX-XXXX-XXXX format. Use the helper above if you do not have it yet.");
+          showError(coError, "Enter your Machine ID in XXXX-XXXX-XXXX-XXXX format. Use the helper on the right if you do not have it yet.");
           if (coMachine) coMachine.focus();
           return;
         }
@@ -435,139 +655,137 @@
           confirmBox.focus();
           return;
         }
+        var radio = coForm.querySelector('input[name="coin"]:checked');
+        var coin = radio ? radio.value : "";
+        if (!coin) {
+          showError(coError, "Choose a payment coin.");
+          return;
+        }
         if (coMachine) coMachine.value = machine;
         rememberMachine(machine);
-        completed = false;
-        setBusy(coContinue, true, "Opening secure checkout…");
-        if (coProgress) {
-          coProgress.textContent = "Creating your secure Paddle checkout…";
-          coProgress.hidden = false;
-        }
-        postJson("/api/checkout", { plan: planKey, machine_id: machine }).then(function (res) {
-          if (!res.ok || !res.data.transactionId || !res.data.clientToken) {
-            failCheckout(res.data && res.data.error ? res.data.error : "Could not start checkout right now. Please try again in a moment.");
+        setBusy(coContinue, true, "Creating your payment order\u2026");
+        postJson("/api/checkout", { plan: planKey, machine_id: machine, coin: coin }).then(function (res) {
+          setBusy(coContinue, false);
+          if (!res.ok || !res.data.order || !res.data.order.token) {
+            showError(coError, res.data && res.data.error ? res.data.error : "Could not create the payment order right now. Please try again in a moment.");
             return;
           }
-          currentTxn = res.data.transactionId;
-          if (coProgress) coProgress.textContent = "Opening Paddle secure checkout…";
-          openPaddleCheckout(res.data);
+          startOrder(res.data.order.token);
         });
       });
+    }
+
+    if (coNewBtn) {
+      coNewBtn.addEventListener("click", function () {
+        stopTracking();
+        currentLicense = "";
+        if (licenseEl) licenseEl.textContent = "";
+        if (payPanel) payPanel.hidden = true;
+        if (resultPanel) resultPanel.hidden = true;
+        if (formPanel) formPanel.hidden = false;
+        try {
+          window.history.replaceState(null, "", window.location.pathname + "?plan=" + encodeURIComponent(planKey));
+        } catch (e) {}
+        if (formPanel && typeof formPanel.scrollIntoView === "function") {
+          formPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+
+    if (downloadBtn) {
+      downloadBtn.addEventListener("click", function () {
+        showError(downloadError, "");
+        if (!currentLicense) {
+          showError(downloadError, "Your license is not ready yet. Wait for the payment to confirm.");
+          return;
+        }
+        setBusy(downloadBtn, true, "Preparing download\u2026");
+        requestDownload({ license: currentLicense }).then(function (res) {
+          setBusy(downloadBtn, false);
+          if (!res.ok) {
+            showError(downloadError, res.data && res.data.error ? res.data.error : "Could not download the release right now. Please try again.");
+            return;
+          }
+          saveBlob(res.blob, ZIP_NAME);
+        });
+      });
+    }
+
+    doc.addEventListener("visibilitychange", function () {
+      if (doc.hidden || !active || active.stopped || active.inFlight) return;
+      if (active.pollTimer) { window.clearTimeout(active.pollTimer); active.pollTimer = null; }
+      pollOnce();
+    });
+
+    var orderParam = coParams.get("order") || "";
+    if (orderParam) {
+      if (isOrderToken(orderParam)) {
+        startOrder(orderParam);
+      } else {
+        showError(coError, "That order link is not valid. Start a new order with the form above.");
+      }
     }
   }
 
-  // Success / license page
+  // ---------- Order status / claim page ----------
   var successRoot = doc.querySelector("[data-success]");
   if (successRoot) {
     var sParams = new URLSearchParams(window.location.search);
-    var sTxn = sParams.get("txn") || sParams.get("_ptxn") || sParams.get("transaction_id") || sParams.get("order_id") || "";
-    var lForm = doc.querySelector("[data-license-form]");
-    var lTxn = doc.querySelector("[data-license-txn]");
-    var lEmail = doc.querySelector("[data-license-email]");
-    var lMachine = doc.querySelector("[data-license-machine]");
-    var lSubmit = doc.querySelector("[data-license-submit]");
-    var lError = doc.querySelector("[data-license-error]");
-    var lResult = doc.querySelector("[data-license-result]");
-    var lTokenEl = doc.querySelector("[data-license-token]");
-    var lDownload = doc.querySelector("[data-license-download]");
-    var lSteps = doc.querySelector("[data-license-steps]");
-    var dError = doc.querySelector("[data-download-error]");
-    var rForm = doc.querySelector("[data-license-redownload-form]");
-    var rInput = doc.querySelector("[data-license-redownload-input]");
-    var rError = doc.querySelector("[data-license-redownload-error]");
-    var rSubmit = doc.querySelector("[data-license-redownload-submit]");
-    var currentLicense = "";
-
-    if (lTxn && sTxn) lTxn.value = sTxn;
-    if (lMachine) {
-      var savedMachine = recalledMachine();
-      if (savedMachine) lMachine.value = savedMachine;
-    }
-
-    if (lForm) {
-      lForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        showError(lError, "");
-        showError(dError, "");
-        var txn = (lTxn ? lTxn.value : "").trim().toLowerCase();
-        var email = (lEmail ? lEmail.value : "").trim();
-        var machine = normalizeMachineId(lMachine ? lMachine.value : "");
-        if (!/^txn_[a-z0-9]{26}$/.test(txn)) {
-          showError(lError, "Enter the Paddle transaction ID from your receipt or the page URL (it starts with txn_).");
-          if (lTxn) lTxn.focus();
-          return;
-        }
-        if (!email || email.indexOf("@") < 1) {
-          showError(lError, "Enter the email address you used at checkout.");
-          if (lEmail) lEmail.focus();
-          return;
-        }
-        if (!machine) {
-          showError(lError, "Enter your Machine ID in XXXX-XXXX-XXXX-XXXX format. Run the Machine ID helper again if needed.");
-          if (lMachine) lMachine.focus();
-          return;
-        }
-        if (lMachine) lMachine.value = machine;
-        rememberMachine(machine);
-        setBusy(lSubmit, true, "Verifying payment & signing license…");
-        postJson("/api/license", { transaction_id: txn, email: email, machine_id: machine }).then(function (res) {
-          setBusy(lSubmit, false);
-          if (!res.ok || !res.data.license) {
-            showError(lError, res.data && res.data.error ? res.data.error : "Could not issue the license right now. Please try again in a moment.");
-            if (lSubmit) lSubmit.textContent = "Get my license";
+    var sOrder = sParams.get("order") || "";
+    if (isOrderToken(sOrder)) {
+      window.location.replace("checkout.html?order=" + encodeURIComponent(sOrder));
+    } else {
+      var claimForm = doc.querySelector("[data-claim-order-form]");
+      var claimInput = doc.querySelector("[data-claim-order-input]");
+      var claimError = doc.querySelector("[data-claim-order-error]");
+      if (claimForm) {
+        claimForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          showError(claimError, "");
+          var raw = (claimInput ? claimInput.value : "").trim();
+          var token = "";
+          if (isOrderToken(raw)) {
+            token = raw;
+          } else {
+            var match = raw.match(/[?&]order=([^&\s]+)/);
+            if (match) {
+              try { token = decodeURIComponent(match[1]); } catch (err) { token = ""; }
+            }
+          }
+          if (!isOrderToken(token)) {
+            showError(claimError, "Paste the full order link (it contains ?order=RRO1\u2026) or the RRO1\u2026 token from your checkout page.");
+            if (claimInput) claimInput.focus();
             return;
           }
-          currentLicense = res.data.license;
-          if (lTokenEl) lTokenEl.textContent = currentLicense;
-          if (lResult) lResult.hidden = false;
-          if (lSteps) lSteps.hidden = false;
-          if (lSubmit) lSubmit.textContent = "Get license again";
-          if (lResult && typeof lResult.scrollIntoView === "function") {
-            lResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
+          window.location.href = "checkout.html?order=" + encodeURIComponent(token);
         });
-      });
-    }
+      }
 
-    if (lDownload) {
-      lDownload.addEventListener("click", function () {
-        showError(dError, "");
-        if (!currentLicense) {
-          showError(dError, "Get your license first, then download the installer here.");
-          return;
-        }
-        setBusy(lDownload, true, "Preparing download…");
-        requestDownload({ license: currentLicense }).then(function (res) {
-          setBusy(lDownload, false);
-          if (!res.ok) {
-            showError(dError, res.data && res.data.error ? res.data.error : "Could not download the release right now. Please try again.");
+      var rForm = doc.querySelector("[data-license-redownload-form]");
+      var rInput = doc.querySelector("[data-license-redownload-input]");
+      var rError = doc.querySelector("[data-license-redownload-error]");
+      var rSubmit = doc.querySelector("[data-license-redownload-submit]");
+      if (rForm) {
+        rForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          showError(rError, "");
+          var licenseToken = (rInput ? rInput.value : "").replace(/\s+/g, "");
+          if (licenseToken.indexOf("RR1.") !== 0) {
+            showError(rError, "Paste the full license key that starts with RR1.");
+            if (rInput) rInput.focus();
             return;
           }
-          saveBlob(res.blob, ZIP_NAME);
+          setBusy(rSubmit, true, "Preparing download\u2026");
+          requestDownload({ license: licenseToken }).then(function (res) {
+            setBusy(rSubmit, false);
+            if (!res.ok) {
+              showError(rError, res.data && res.data.error ? res.data.error : "That license key could not be verified. Paste the complete RR1. key.");
+              return;
+            }
+            saveBlob(res.blob, ZIP_NAME);
+          });
         });
-      });
-    }
-
-    if (rForm) {
-      rForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        showError(rError, "");
-        var token = (rInput ? rInput.value : "").replace(/\s+/g, "");
-        if (token.indexOf("RR1.") !== 0) {
-          showError(rError, "Paste the full license key that starts with RR1.");
-          if (rInput) rInput.focus();
-          return;
-        }
-        setBusy(rSubmit, true, "Preparing download…");
-        requestDownload({ license: token }).then(function (res) {
-          setBusy(rSubmit, false);
-          if (!res.ok) {
-            showError(rError, res.data && res.data.error ? res.data.error : "That license key could not be verified. Paste the complete RR1. key.");
-            return;
-          }
-          saveBlob(res.blob, ZIP_NAME);
-        });
-      });
+      }
     }
   }
 

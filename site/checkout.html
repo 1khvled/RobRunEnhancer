@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Checkout — RobRun Enhancer</title>
-  <meta name="description" content="Review your RobRun Enhancer order — Full Access, $21 one-time, offline one-PC license — enter your Machine ID and continue to Paddle secure checkout.">
+  <meta name="description" content="Pay for RobRun Enhancer Full Access ($21 one-time) in USDT, USDC, BNB or BTC. Direct wallet payment verified on-chain automatically — your offline license and installer unlock as soon as the transfer confirms.">
   <meta name="theme-color" content="#07070f">
   <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="https://robrun-enhancer.vercel.app/checkout.html">
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="RobRun Enhancer">
   <meta property="og:url" content="https://robrun-enhancer.vercel.app/checkout.html">
   <meta property="og:title" content="Checkout — RobRun Enhancer">
-  <meta property="og:description" content="Review your RobRun Enhancer order — Full Access, $21 one-time, offline one-PC license — enter your Machine ID and continue to Paddle secure checkout.">
+  <meta property="og:description" content="Pay in USDT, USDC, BNB or BTC. Verified on-chain in seconds — offline license and installer unlock automatically.">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://robrun-enhancer.vercel.app/assets/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="assets/css/style.css">
   <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/qrcode.js"></script>
   <script defer src="assets/js/main.js"></script>
 </head>
 <body>
@@ -30,7 +31,7 @@
   <div class="container nav">
     <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
     <nav aria-label="Primary">
-      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="compare.html">Compare</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
     </nav>
     <div class="nav-actions">
       <a class="btn btn-ghost btn-sm" href="success.html">Claim order</a>
@@ -43,54 +44,141 @@
   </div>
 </header>
 <div class="mobile-nav" id="mobileNav" data-mobile-nav hidden>
-  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="compare.html">Compare</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
   <a class="btn btn-primary btn-block" href="checkout.html?plan=full">Get Full Access — $21</a>
 </div>
 <main id="main">
 
 <section class="page-hero">
   <div class="container">
-    <span class="eyebrow">Checkout</span>
-    <h1>Almost <span class="grad-text">in.</span></h1>
-    <p>Enter the Machine ID for the PC you will play on, then pay once ($21) in Paddle's secure checkout. Right after payment, the next page verifies your order with Paddle, signs your offline license key for that Machine ID and unlocks the installer download.</p>
+    <span class="eyebrow">Crypto checkout</span>
+    <h1>Pay in crypto. <span class="grad-text">License in seconds.</span></h1>
+    <p>Enter the Machine ID for the PC you will play on, pick a coin and send <strong>$21</strong> straight to our wallet. We watch the blockchain live — the moment your transfer confirms, this page signs your offline <code>RR1.</code> license and unlocks the installer. No card, no account, no payment processor.</p>
   </div>
 </section>
 
 <section class="section" data-checkout style="padding-top:20px">
   <div class="container checkout-grid">
-    <div class="panel-mock order-summary">
-      <span class="plan-badge" style="position:static;display:inline-block;margin-bottom:10px;transform:none">One-time purchase</span>
-      <h2 style="font-size:clamp(1.5rem,2.6vw,2rem);margin:6px 0 4px" data-co-name>Full Access</h2>
-      <p style="color:var(--muted);font-size:0.98rem;margin-bottom:20px" data-co-tagline>Pay once. Every feature, all updates, no subscription.</p>
+    <div class="stack-lg">
 
-      <div class="order-line"><span>Plan</span><b data-co-name>Full Access</b></div>
-      <div class="order-line"><span>Billing</span><b data-co-period>one-time</b></div>
-      <div class="order-line"><span>Delivery</span><b>Instant — license &amp; zip on the next page</b></div>
-      <div class="order-line"><span>License</span><b>Offline — 1 Windows PC</b></div>
-      <div class="order-line order-total"><span>Total due today</span><b data-co-price>$21</b></div>
+      <!-- STEP 1: order form -->
+      <div class="panel-mock order-summary" data-co-form-panel>
+        <span class="plan-badge" style="position:static;display:inline-block;margin-bottom:10px;transform:none">One-time purchase</span>
+        <h2 style="font-size:clamp(1.5rem,2.6vw,2rem);margin:6px 0 4px" data-co-name>Full Access</h2>
+        <p style="color:var(--muted);font-size:0.98rem;margin-bottom:20px" data-co-tagline>Pay once. Every feature, all updates, no subscription.</p>
 
-      <form class="form-stack" data-co-form novalidate style="margin-top:22px">
-        <div class="field">
-          <label for="co-machine">Your PC's Machine ID</label>
-          <input class="input input-machine" id="co-machine" name="machine_id" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX-XXXX" data-machine-input data-co-machine required>
-          <p class="field-hint">The license is locked to this ID before payment and cannot be moved to another PC afterwards. Get it with the helper on the right first.</p>
+        <div class="order-line"><span>Plan</span><b data-co-name>Full Access</b></div>
+        <div class="order-line"><span>Billing</span><b data-co-period>one-time</b></div>
+        <div class="order-line"><span>Delivery</span><b>Instant — on this page after 1 confirmation</b></div>
+        <div class="order-line"><span>License</span><b>Offline — 1 Windows PC</b></div>
+        <div class="order-line order-total"><span>Total due today</span><b data-co-price>$21</b></div>
+
+        <form class="form-stack" data-co-form novalidate style="margin-top:20px">
+          <div class="field">
+            <label for="co-machine">Your PC's Machine ID</label>
+            <input class="input input-machine" id="co-machine" name="machine_id" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX-XXXX" data-machine-input data-co-machine required>
+            <p class="field-hint">Your license is bound to this ID before you pay and cannot be moved to another PC afterwards. Get it with the helper on the right first.</p>
+          </div>
+          <fieldset class="coin-field">
+            <legend>Pay with</legend>
+            <div class="coin-grid" data-co-coins role="radiogroup" aria-label="Payment coin"><p class="fine-print" style="grid-column:1/-1;margin:0">Loading payment methods…</p></div>
+            <p class="field-hint" data-co-coins-note>USDT, USDC and BNB are sent on <strong>BNB Smart Chain (BEP20)</strong> to the same wallet address. BTC uses a Bitcoin address.</p>
+          </fieldset>
+          <label class="check-confirm" for="co-confirm">
+            <input type="checkbox" id="co-confirm" data-co-confirm>
+            <span>I ran the Machine ID helper on the PC I will play on and entered the exact ID it printed.</span>
+          </label>
+          <div class="form-actions" style="flex-direction:column;align-items:stretch">
+            <button class="btn btn-primary btn-lg btn-block" type="submit" data-co-continue>Get payment details — $21</button>
+          </div>
+          <div class="notice error" data-co-error role="alert" hidden></div>
+        </form>
+
+        <ul class="secure-list">
+          <li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10v-6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><strong>Direct to our wallet.</strong> No payment processor, no card details, no account — just a coin transfer you control.</span></li>
+          <li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10v-6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><strong>Checked on-chain automatically.</strong> A signed order locks your Machine ID, coin, address and exact amount; the blockchain confirms the rest.</span></li>
+          <li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><strong>One payment of $21, all future updates included.</strong> Your offline license key never expires and needs no activation server.</span></li>
+        </ul>
+      </div>
+
+      <!-- STEP 2: pay -->
+      <div class="panel-mock order-summary pay-panel" data-co-pay hidden>
+        <div class="panel-mock-head">
+          <span class="panel-mock-title"><img src="assets/img/logo.svg" alt="" width="26" height="26">Send your payment</span>
+          <span class="panel-mock-tag" data-pay-net>BEP20</span>
         </div>
-        <label class="check-confirm" for="co-confirm">
-          <input type="checkbox" id="co-confirm" data-co-confirm>
-          <span>I ran the Machine ID helper on the PC I will play on and entered the exact ID it printed.</span>
-        </label>
-        <div class="form-actions" style="flex-direction:column;align-items:stretch">
-          <button class="btn btn-primary btn-lg btn-block" type="submit" data-co-continue>Continue to secure checkout — $21</button>
+        <div class="pay-top">
+          <div class="pay-amount-wrap">
+            <span class="pay-label">Send exactly</span>
+            <div class="pay-amount-row">
+              <strong class="pay-amount" id="co-pay-amount" data-pay-amount>—</strong>
+              <span class="pay-symbol" data-pay-symbol></span>
+              <button type="button" class="copy-btn copy-btn-sm" data-copy-target="#co-pay-amount" aria-label="Copy amount">Copy</button>
+            </div>
+            <p class="field-hint">Copy the full number including every decimal — do not round it.</p>
+          </div>
+          <div class="pay-qr" data-pay-qr aria-label="QR code for the deposit address"></div>
         </div>
-        <div class="notice error" data-co-error role="alert" hidden></div>
-        <div class="notice" data-co-progress role="status" hidden></div>
-      </form>
 
-      <ul class="secure-list">
-        <li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10v-6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Payment is processed securely by <strong>Paddle</strong>, our merchant of record — we never see or store your card details.</span></li>
-        <li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10v-6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>No account, no login and no subscription. One payment of $21, all future updates included.</span></li>
-        <li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Your license key is signed automatically on the success page and works fully offline.</span></li>
-      </ul>
+        <div class="pay-addr">
+          <span class="pay-label" data-pay-addr-label>Deposit address</span>
+          <div class="cmd-box" style="margin:8px 0 0">
+            <code id="co-pay-address" data-pay-address>—</code>
+            <button type="button" class="copy-btn" data-copy-target="#co-pay-address" aria-label="Copy deposit address">Copy</button>
+          </div>
+        </div>
+
+        <div class="pay-contract" data-pay-contract-row hidden>
+          <span class="pay-label">Token contract</span>
+          <div class="cmd-box" style="margin:8px 0 0">
+            <code id="co-pay-contract" data-pay-contract>—</code>
+            <button type="button" class="copy-btn" data-copy-target="#co-pay-contract" aria-label="Copy token contract">Copy</button>
+          </div>
+          <p class="field-hint" style="margin-top:8px">In your wallet choose this exact token on BNB Smart Chain (BEP20). Sending another token or using another network will not be detected.</p>
+        </div>
+
+        <div class="pay-meta">
+          <div class="pay-meta-item"><span>Network</span><b data-pay-network>—</b></div>
+          <div class="pay-meta-item"><span>Rate locked</span><b data-pay-timer>—</b></div>
+          <div class="pay-meta-item"><span>Order</span><b data-pay-order-id>—</b></div>
+        </div>
+
+        <div class="pay-status is-waiting" data-pay-status role="status" aria-live="polite">
+          <span class="pay-spinner" aria-hidden="true"></span>
+          <span data-pay-status-text>Waiting for your payment…</span>
+        </div>
+
+        <div class="notice" data-pay-warn></div>
+
+        <div class="form-actions" style="margin-top:14px">
+          <button type="button" class="btn btn-ghost btn-sm" data-co-new>Cancel / change coin</button>
+          <a class="btn btn-ghost btn-sm" href="success.html">Open this order later</a>
+        </div>
+      </div>
+
+      <!-- STEP 3: license ready -->
+      <div class="panel-mock result-panel" data-co-result hidden>
+        <div class="panel-mock-head">
+          <span class="panel-mock-title"><img src="assets/img/logo.svg" alt="" width="26" height="26">Payment confirmed — license ready</span>
+          <span class="panel-mock-tag">Signed offline key</span>
+        </div>
+        <p style="color:var(--muted);font-size:0.95rem;margin:0">Copy the complete key below into RobRun's activation screen and press <strong>Activate</strong>. The overlay verifies it locally and saves it to <code>%APPDATA%\RobRun\license.key</code>.</p>
+        <code class="license-token" id="co-license" data-co-license></code>
+        <div class="copy-row">
+          <button type="button" class="btn btn-ghost btn-sm" data-copy-target="#co-license">Copy license key</button>
+          <button type="button" class="btn btn-primary btn-sm" data-co-download>Download installer (.zip)</button>
+        </div>
+        <p class="result-meta" data-co-result-meta></p>
+        <div class="notice error" data-co-download-error role="alert" hidden></div>
+        <div class="notice ok" role="status" data-co-steps>
+          <strong>What to do next</strong>
+          <ol class="flow-steps" style="margin-top:12px">
+            <li><strong>Download and verify the archive</strong>Press <em>Download installer (.zip)</em> above. Check its SHA-256 against the hash on the right before extracting anything.</li>
+            <li><strong>Install or run portable</strong>Unzip into its own folder and double-click <code>Install.cmd</code> (or run <code>RobRunEnhancer.cmd</code> directly). Approve the administrator prompt once.</li>
+            <li><strong>Paste your license key</strong>On the activation screen in <code>RobRun.exe</code>, paste the <code>RR1.</code> key and press <strong>Activate</strong>. You can also save the key text as <code>%APPDATA%\RobRun\license.key</code> or beside <code>RobRun.exe</code>.</li>
+          </ol>
+        </div>
+      </div>
     </div>
 
     <div style="display:grid;gap:20px">
@@ -115,14 +203,25 @@
 
       <div class="panel-mock">
         <div class="panel-mock-head">
-          <span class="panel-mock-title">2. What happens after payment</span>
+          <span class="panel-mock-title">2. How crypto payment works</span>
         </div>
         <ul class="check-list" style="margin:4px 0 0">
-          <li><strong>Paddle checkout opens on this page.</strong> Pay by card, PayPal, Apple Pay or Google Pay where available. Paddle emails your receipt.</li>
-          <li><strong>You land on the success page.</strong> It shows your Paddle transaction ID and asks for the email you paid with plus your Machine ID, then verifies the order with Paddle.</li>
-          <li><strong>Your license key is signed instantly.</strong> A <code>RR1.</code> key bound to your Machine ID (and your order ID) is created on the spot and saved to <code>%APPDATA%\RobRun\license.key</code> when you paste it into the overlay.</li>
-          <li><strong>The installer unlocks on that same page.</strong> Download the v1.3.3 zip, verify its SHA-256 on the <a href="security.html#verify">Security page</a> and run <code>Install.cmd</code>. Your license key also unlocks re-downloads later on the <a href="success.html">claim page</a>.</li>
+          <li><strong>Create the order.</strong> We lock the current rate and give you a unique exact amount that is valid for 30 minutes — the last decimals are a random tag that identifies your order.</li>
+          <li><strong>Send the exact amount.</strong> Use the address (or scan the QR) with your wallet or exchange. For tokens, make sure the network is <strong>BEP20 (BNB Smart Chain)</strong> and the token contract matches the one shown.</li>
+          <li><strong>This page watches the chain live.</strong> It checks every few seconds. You will see <em>Payment detected</em> while the network confirms it (3 blocks on BSC, 1 block on Bitcoin) and then <em>confirmed</em>.</li>
+          <li><strong>License + installer unlock on the spot.</strong> Your <code>RR1.</code> key is signed for your Machine ID with the transaction reference embedded, and the v1.3.3 zip unlocks on this same page. Keep the order link to come back later — see the <a href="success.html">order page</a>.</li>
         </ul>
+      </div>
+
+      <div class="panel-mock">
+        <div class="panel-mock-head">
+          <span class="panel-mock-title">Installer unlock</span>
+          <span class="panel-mock-tag" data-release-version>v1.3.3</span>
+        </div>
+        <div class="mock-row"><span>Release file</span><b>RobRunEnhancer-27672270-v1.3.3.zip</b></div>
+        <div class="mock-row"><span>Size</span><b><span data-release-size>843,313</span> bytes</b></div>
+        <div class="mock-row" style="display:block"><span style="display:block;margin-bottom:6px">SHA-256</span><code class="hash" style="word-break:break-all" data-release-sha>570ce66084e24c65cb5dcf11224ded3fde912e0541ecca7d8a21489c2e063fe0</code></div>
+        <p class="fine-print" style="margin-top:12px">Served only after your payment is verified. Compare the hash with the table on the <a href="security.html#verify">Security page</a>.</p>
       </div>
 
       <div class="panel-mock">
@@ -131,8 +230,8 @@
         </div>
         <ul class="check-list" style="margin:4px 0 0">
           <li><strong>One PC per license.</strong> The key is bound to the Machine ID entered above. <a href="security.html#license">How licensing works</a>.</li>
+          <li><strong>Crypto is final.</strong> Send the exact amount on the right network. Rounded amounts, wrong tokens or wrong networks are not detected automatically and cannot be refunded — see the <a href="refunds.html">refund policy</a>.</li>
           <li><strong>Check your setup.</strong> Windows 10/11 x64, one administrator approval for the launcher and ROB RUN build 27672270. <a href="setup.html#requirements">Requirements</a>.</li>
-          <li><strong>Use at your own risk.</strong> No third-party tool can guarantee zero ban risk; see the <a href="faq.html#safety">safety FAQ</a> and <a href="refunds.html">refund policy</a>.</li>
         </ul>
       </div>
     </div>
@@ -156,6 +255,8 @@
         <h4>Product</h4>
         <ul>
           <li><a href="features.html">Features</a></li>
+          <li><a href="demo.html">Live demo</a></li>
+          <li><a href="compare.html">Compare prices</a></li>
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>

@@ -1,9 +1,9 @@
 'use strict';
-const { sendJson, methodNotAllowed, getPaddleConfig, getFriendConfigured, getRelease } = require('./_common');
+const { sendJson, methodNotAllowed, getFriendConfigured, getRelease } = require('./_common');
+const { getPublicCoins, isCheckoutConfigured, PRICE_USD } = require('./_crypto');
 
 module.exports = async (req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return methodNotAllowed(res, 'GET, HEAD');
-  const cfg = getPaddleConfig();
   const rel = getRelease();
   const body = {
     ok: true,
@@ -12,8 +12,9 @@ module.exports = async (req, res) => {
       ? { version: rel.version, build: rel.build, filename: rel.filename, size: rel.size, sha256: rel.sha256 }
       : null,
     checkout: {
-      configured: Boolean(cfg.apiKey && cfg.clientToken),
-      environment: cfg.environment
+      configured: isCheckoutConfigured(),
+      price_usd: PRICE_USD,
+      coins: getPublicCoins()
     },
     friends: { configured: getFriendConfigured() }
   };

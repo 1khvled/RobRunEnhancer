@@ -8,13 +8,15 @@
     as base64 in api\_release.js (built at deploy time; never committed, never a static file).
     Vercel treats files starting with "_" inside api\ as shared modules, not routes.
 
-    Optional -SyncEnv pushes the five server environment variables from secrets\deploy.env
-    to the Vercel production environment before deploying. The values are never printed.
+    Optional -SyncEnv pushes LICENSE_SIGNING_KEY_B64, FRIEND_CODE_SHA256 and any optional
+    CRYPTO_BEP20_ADDRESS / CRYPTO_BTC_ADDRESS from secrets\deploy.env to the Vercel production
+    environment before deploying. The values are never printed. Crypto checkout reads the
+    deposit wallet addresses from server\api\_crypto.js (public values, no payment processor).
 
     After deploying, the live site is verified: pages return 200, /api/status reports the
-    right release + configuration, the old public download paths return 404, a wrong friend
-    code is rejected, and a freshly signed test license downloads a zip matching the local
-    SHA-256. The staging folder is always deleted.
+    right release + a configured crypto checkout, the old public download paths return 404,
+    a wrong friend code is rejected, an invalid order token is rejected, and a freshly signed
+    test license downloads a zip matching the local SHA-256. The staging folder is always deleted.
 
 .PRECONDITIONS
     - release\RobRunEnhancer-<build>-v<version>.zip and its .sha256 sidecar match
@@ -63,6 +65,21 @@ if (-not (Test-Path $shaFile)) { throw "Release hash sidecar not found: $shaFile
 if (-not (Test-Path $keyFile)) { throw "License signing key not found: $keyFile" }
 if (-not (Get-Command vercel -ErrorAction SilentlyContinue)) { throw 'Vercel CLI not found on PATH. Install it with: npm install -g vercel' }
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js not found on PATH.' }
+
+# 0. Crypto wallet + no-Paddle pre-flight
+$cryptoPath = Join-Path $serverApi '_crypto.js'
+if (-not (Test-Path $cryptoPath)) { throw "Crypto module not found: $cryptoPath" }
+$cryptoText = Get-Content $cryptoPath -Raw -Encoding UTF8
+$walletMatch = [regex]::Match($cryptoText, "CRYPTO_BEP20_ADDRESS\s*\|\|\s*'([^']*)'")
+if ($env:CRYPTO_BEP20_ADDRESS) { $bep20Wallet = $env:CRYPTO_BEP20_ADDRESS.Trim() } elseif ($walletMatch.Success) { $bep20Wallet = $walletMatch.Groups[1].Value } else { $bep20Wallet = '' }
+if ($bep20Wallet -notmatch '^0x[0-9a-fA-F]{40}$') {
+    throw 'BEP20 deposit wallet is not configured. Replace the placeholder in server\api\_crypto.js (or set CRYPTO_BEP20_ADDRESS) with the real 0x wallet address before deploying.'
+}
+$paddleScan = @((Join-Path $site '*.html')) + @((Join-Path $site 'assets\js\main.js'), (Join-Path $site 'assets\js\config.js')) + @(Get-ChildItem $serverApi -Filter '*.js' | ForEach-Object { $_.FullName })
+foreach ($scan in $paddleScan) {
+    $hits = Select-String -Path $scan -Pattern 'paddle' -SimpleMatch -CaseSensitive:$false -ErrorAction SilentlyContinue
+    if ($hits) { throw ("Legacy payment-processor reference still present in {0}:{1} - remove it before deploying." -f $hits[0].Path, $hits[0].LineNumber) }
+}
 
 # 1. Release zip integrity
 $expectedHash = ((Get-Content $shaFile -Raw).Trim() -split '\s+')[0].ToLowerInvariant()
@@ -138,13 +155,19 @@ try {
                 $envValues[$Matches[1]] = $value
             }
         }
-        foreach ($name in @('PADDLE_API_KEY', 'PADDLE_CLIENT_TOKEN', 'PADDLE_ENVIRONMENT', 'LICENSE_SIGNING_KEY_B64', 'FRIEND_CODE_SHA256')) {
+        $requiredEnv = @('LICENSE_SIGNING_KEY_B64', 'FRIEND_CODE_SHA256')
+        $optionalEnv = @('CRYPTO_BEP20_ADDRESS', 'CRYPTO_BTC_ADDRESS')
+        foreach ($name in $requiredEnv) {
             if (-not $envValues.ContainsKey($name) -or [string]::IsNullOrWhiteSpace($envValues[$name])) {
                 throw "Env file $EnvFile is missing a value for $name"
             }
         }
+        $syncNames = @()
+        foreach ($name in ($requiredEnv + $optionalEnv)) {
+            if ($envValues.ContainsKey($name) -and -not [string]::IsNullOrWhiteSpace($envValues[$name])) { $syncNames += $name }
+        }
         Write-Host '==> Syncing Vercel production environment variables' -ForegroundColor Cyan
-        foreach ($name in @('PADDLE_API_KEY', 'PADDLE_CLIENT_TOKEN', 'PADDLE_ENVIRONMENT', 'LICENSE_SIGNING_KEY_B64', 'FRIEND_CODE_SHA256')) {
+        foreach ($name in $syncNames) {
             $vcArgs = @('env', 'add', $name, '--environment', 'production', '--force', '--sensitive', '--value', $envValues[$name], '--project', $Project, '--scope', $Scope, '--yes')
             $previousEnvEap = $ErrorActionPreference
             $ErrorActionPreference = 'Continue'
@@ -201,7 +224,7 @@ try {
             }
         }
 
-        foreach ($path in @('/', '/pricing.html', '/checkout.html', '/friends.html', '/success.html', '/setup.html', '/security.html', '/faq.html', '/machine-id.ps1')) {
+        foreach ($path in @('/', '/features.html', '/pricing.html', '/compare.html', '/demo.html', '/checkout.html', '/friends.html', '/success.html', '/setup.html', '/security.html', '/faq.html', '/sitemap.xml', '/machine-id.ps1')) {
             $code = Get-UrlStatus "$base$path"
             if ($code -ne 200) { throw "Page check failed for $path : HTTP $code" }
         }
@@ -212,10 +235,21 @@ try {
         if (-not $status.release -or $status.release.filename -ne $zipName -or [int64]$status.release.size -ne $zipBytes -or $status.release.sha256 -ne $actualHash) {
             throw '/api/status release metadata does not match the staged release zip'
         }
-        if (-not $status.checkout.configured) { throw '/api/status reports checkout as not configured (Paddle env vars missing)' }
+        if (-not $status.checkout.configured) { throw '/api/status reports crypto checkout as not configured (no wallet address available)' }
         if (-not $status.friends.configured) { throw '/api/status reports friends download as not configured (FRIEND_CODE_SHA256 missing)' }
-        if ($status.checkout.environment -ne 'production') { throw "/api/status checkout environment is '$($status.checkout.environment)', expected production" }
-        Write-Host '    api/status: release + checkout + friends configured' -ForegroundColor Green
+        $availableCoins = @($status.checkout.coins | Where-Object { $_.available } | ForEach-Object { $_.id })
+        if ($availableCoins -notcontains 'usdt') { throw '/api/status does not report USDT (BEP20) as available' }
+        Write-Host ("    api/status: release + crypto checkout ({0}) + friends configured" -f ($availableCoins -join ', ')) -ForegroundColor Green
+
+        $badOrderStatus = 0
+        try {
+            Invoke-WebRequest -Uri "$base/api/license" -Method Post -ContentType 'application/json' -Body '{"order":"RRO1.bad.token"}' -UseBasicParsing -TimeoutSec 30 -ErrorAction Stop | Out-Null
+            $badOrderStatus = 200
+        } catch {
+            if ($_.Exception.Response) { $badOrderStatus = [int]$_.Exception.Response.StatusCode } else { throw }
+        }
+        if ($badOrderStatus -ne 400) { throw "Invalid order token should return 400, got HTTP $badOrderStatus" }
+        Write-Host '    api/license rejects invalid order token: 400' -ForegroundColor Green
 
         foreach ($blocked in @("/downloads/$zipName", "/downloads/$zipName.sha256", '/install.ps1', '/api/_common.js', '/api/_release.js')) {
             $code = Get-UrlStatus "$base$blocked"

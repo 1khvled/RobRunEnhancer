@@ -14,9 +14,10 @@ website's gated API, after a paid order or a valid friend code:
 
 - **Paid (Full Access, $21 one-time):** the user opens <https://robrun-enhancer.vercel.app/checkout.html?plan=full>,
   enters the Machine ID of the PC they will play on (read-only helper: <https://robrun-enhancer.vercel.app/machine-id.ps1>),
-  and pays in Paddle's checkout. The success page (<https://robrun-enhancer.vercel.app/success.html>) then verifies the
-  order, shows their offline `RR1.` license key and unlocks the download. Existing buyers can paste that key on the
-  same page to re-download.
+  picks a coin (USDT, USDC or BNB on BEP20, or BTC) and sends the exact amount shown to the wallet on screen. The page
+  watches the blockchain and, once the transfer confirms, signs their offline `RR1.` license key for that Machine ID and
+  unlocks the download. The order link is the receipt; the claim page (<https://robrun-enhancer.vercel.app/success.html>)
+  re-opens an order or accepts an existing license key to re-download.
 - **Friends:** the page <https://robrun-enhancer.vercel.app/friends.html> is unlisted (`noindex,nofollow`, not linked from any
   public page) — only point friends to the direct URL. They enter their friend code and download the archive free.
   The same code activates the overlay.
@@ -63,8 +64,8 @@ Windows 11). No other dependencies.
 - Do not tell the user to install Visual Studio, WDK, Python, Node or any other developer tool.
 - Do not modify the source tree unless the user explicitly asked for development work on the code.
 - Do not bypass the website gate, scrape secrets, or use old public `/downloads/...` / `/install.ps1` URLs (404).
-- Do not commit or print secrets: `secrets/` (license signing key, `deploy.env`), Vercel env values, Paddle API
-  keys, client tokens, webhook secrets, private license keys, or the plaintext friend code.
+- Do not commit or print secrets: `secrets/` (license signing key, `deploy.env`), Vercel env values, private
+  license keys, or the plaintext friend code.
 
 ## For development work
 

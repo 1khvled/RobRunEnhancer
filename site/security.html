@@ -29,7 +29,7 @@
   <div class="container nav">
     <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
     <nav aria-label="Primary">
-      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html" aria-current="page">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="compare.html">Compare</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html" aria-current="page">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
     </nav>
     <div class="nav-actions">
       <a class="btn btn-ghost btn-sm" href="success.html">Claim order</a>
@@ -42,7 +42,7 @@
   </div>
 </header>
 <div class="mobile-nav" id="mobileNav" data-mobile-nav hidden>
-  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html" aria-current="page">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="compare.html">Compare</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html" aria-current="page">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
   <a class="btn btn-primary btn-block" href="checkout.html?plan=full">Get Full Access — $21</a>
 </div>
 <main id="main">
@@ -75,7 +75,7 @@
       </div>
 
       <h2 id="verify">Verify your download (SHA-256)</h2>
-      <p>Every release is published with SHA-256 hashes. Check the zip <em>before</em> you extract or run anything: the hash of the exact file you downloaded must match the one below. The current v1.3.3 archive is <strong>843,313 bytes</strong> (about 824 KB) and contains 12 files — 11 shipped files plus <code>VERSION.txt</code>, which lists the SHA-256 of every one of them. The archive is unlocked on the success page after purchase, and you should always verify that the file you downloaded matches this hash before extracting or running anything.</p>
+      <p>Every release is published with SHA-256 hashes. Check the zip <em>before</em> you extract or run anything: the hash of the exact file you downloaded must match the one below. The current v1.3.3 archive is <strong>843,313 bytes</strong> (about 824 KB) and contains 12 files — 11 shipped files plus <code>VERSION.txt</code>, which lists the SHA-256 of every one of them. The archive is unlocked on the checkout page once your payment confirms on-chain, and you should always verify that the file you downloaded matches this hash before extracting or running anything.</p>
       <div class="hash-list">
         <div class="hash-item">
           <div class="hash-head"><strong>RobRunEnhancer-27672270-v1.3.3.zip</strong><a href="https://www.virustotal.com/gui/file/570ce66084e24c65cb5dcf11224ded3fde912e0541ecca7d8a21489c2e063fe0" rel="noopener" target="_blank">VirusTotal lookup</a></div>
@@ -113,7 +113,7 @@
       </div>
       <div class="callout">
         <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10v-6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-        <div><strong>No match? Stop there</strong>If the hash differs, do not run the file. Delete it and download the file again through this site's <a href="success.html">success page</a> only. Copies from mirrors, re-uploads or “cracked” bundles are not ours and cannot be trusted.</div>
+        <div><strong>No match? Stop there</strong>If the hash differs, do not run the file. Delete it and download the file again through this site's <a href="checkout.html?plan=full">checkout page</a> only. Copies from mirrors, re-uploads or “cracked” bundles are not ours and cannot be trusted.</div>
       </div>
 
       <h2 id="virustotal">VirusTotal: what the links show — and what they don't</h2>
@@ -150,9 +150,9 @@ Hashes are published at https://robrun-enhancer.vercel.app/security.html. Contac
       <p>One purchase covers <strong>one Windows PC</strong>. Activation is fully offline — there is no account, no login and no periodic phone-home check.</p>
       <ul>
         <li><strong>Your Machine ID is created locally.</strong> The overlay hashes the Windows <code>MachineGuid</code>, the SMBIOS system UUID and the system-volume serial number with SHA-256 and shows the first 10 bytes as 16 Crockford Base32 characters, like <code>XXXX-XXXX-XXXX-XXXX</code>. Before buying you can get it with the read-only <a href="machine-id.ps1" download="machine-id.ps1">Machine ID helper</a>; after installing, the activation screen and <code>RobRun.exe --machine-code</code> show the same ID.</li>
-        <li><strong>Enter it at checkout.</strong> The Machine ID is bound to your Paddle order before you pay — one license covers that one Windows PC. After payment the success page verifies the order with Paddle and signs a license with the seller's private ECDSA P-256 key: plan <code>full</code>, your Machine ID, issue time and your order reference.</li>
-        <li><strong>You receive a <code>license.key</code> text on the success page.</strong> Paste it into the activation screen — or place it at <code>%APPDATA%\RobRun\license.key</code>, or beside <code>RobRun.exe</code>. The overlay verifies the signature against its embedded public key and checks the Machine ID matches this PC, then saves it to <code>%APPDATA%\RobRun\license.key</code>.</li>
-        <li><strong>It stays offline.</strong> The key unlocks nothing on another PC, and no license data leaves your machine during activation. The only Machine ID sent to the seller is the one you enter on the checkout page (stored with your order at Paddle).</li>
+        <li><strong>Enter it at checkout.</strong> The Machine ID is locked into your signed payment order before you pay — one license covers that one Windows PC. Once your transfer is detected and confirmed on-chain, the checkout page signs a license with the seller's private ECDSA P-256 key: plan <code>full</code>, your Machine ID, issue time and a transaction reference (<code>ord=…</code>).</li>
+        <li><strong>You receive a <code>license.key</code> text on the checkout page.</strong> Paste it into the activation screen — or place it at <code>%APPDATA%\RobRun\license.key</code>, or beside <code>RobRun.exe</code>. The overlay verifies the signature against its embedded public key and checks the Machine ID matches this PC, then saves it to <code>%APPDATA%\RobRun\license.key</code>.</li>
+        <li><strong>It stays offline.</strong> The key unlocks nothing on another PC, and no license data leaves your machine during activation. The only Machine ID sent to the seller is the one you enter on the checkout page — carried inside the signed order link rather than stored in an order database.</li>
       </ul>
       <p>Status values shown on the activation screen, in Settings → License &amp; Device, and by <code>RobRun.exe --license-status</code> (exit code 0 when active, 3 otherwise):</p>
       <div class="table-wrap">
@@ -170,7 +170,7 @@ Hashes are published at https://robrun-enhancer.vercel.app/security.html. Contac
       </div>
       <div class="callout warn">
         <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9.5v4.5M12 17.2v.3"/></svg>
-        <div><strong>Need a reissue?</strong>A Windows reinstall, a motherboard/SMBIOS change or a new system disk can change your Machine ID. Contact the seller with your order ID and the new Machine ID (from <code>RobRun.exe --machine-code</code>) and we will reissue the key. Keep a copy of your <code>license.key</code> — deleting it locks the overlay until you paste it again.</div>
+        <div><strong>Need a reissue?</strong>A Windows reinstall, a motherboard/SMBIOS change or a new system disk can change your Machine ID. Contact the seller with your order link or transaction hash and the new Machine ID (from <code>RobRun.exe --machine-code</code>) and we will reissue the key. Keep a copy of your <code>license.key</code> — deleting it locks the overlay until you paste it again.</div>
       </div>
 
       <h2 id="tamper">Anti-tamper: best effort, not magic</h2>
@@ -201,7 +201,7 @@ Hashes are published at https://robrun-enhancer.vercel.app/security.html. Contac
       </div>
 
       <h2 id="report">Something looks wrong?</h2>
-      <p>If a hash does not match, an antivirus engine flags a file, or you find a site or store selling RobRun Enhancer that is not ours, do not run the copy — contact us through the store page where you purchased, or the support email on your receipt, and we will look into it.</p>
+      <p>If a hash does not match, an antivirus engine flags a file, or you find a site or store selling RobRun Enhancer that is not ours, do not run the copy — contact us through the support email on this site and we will look into it.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="checkout.html?plan=full">Get Full Access — $21</a>
         <a class="btn btn-ghost" href="setup.html">Read the setup guide</a>
@@ -254,7 +254,7 @@ Hashes are published at https://robrun-enhancer.vercel.app/security.html. Contac
     <div class="cta-band" data-reveal>
       <span class="eyebrow" style="justify-content:center">Ready when you are</span>
       <h2>Verified. Activated. Ready to play.</h2>
-      <p>Get Full Access, enter your Machine ID at checkout and pay — your signed license key and the installer unlock on the success page right away. Verify the archive hash, paste the key, then press F1.</p>
+      <p>Get Full Access, enter your Machine ID at checkout and pay — your signed license key and the installer unlock on the checkout page as soon as the payment confirms. Verify the archive hash, paste the key, then press F1.</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="checkout.html?plan=full"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get Full Access — $21</a>
         <a class="btn btn-ghost btn-lg" href="setup.html">Read the setup guide</a>
@@ -280,6 +280,8 @@ Hashes are published at https://robrun-enhancer.vercel.app/security.html. Contac
         <h4>Product</h4>
         <ul>
           <li><a href="features.html">Features</a></li>
+          <li><a href="demo.html">Live demo</a></li>
+          <li><a href="compare.html">Compare prices</a></li>
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>

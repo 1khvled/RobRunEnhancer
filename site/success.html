@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Claim license & download — RobRun Enhancer</title>
-  <meta name="description" content="Claim your RobRun Enhancer license key and installer download after paying with Paddle. Enter your transaction ID, email and Machine ID.">
+  <title>Order status &amp; license — RobRun Enhancer</title>
+  <meta name="description" content="Open your RobRun Enhancer crypto order to check payment status, get your offline RR1 license key again and re-download the installer.">
   <meta name="theme-color" content="#07070f">
   <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="https://robrun-enhancer.vercel.app/success.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RobRun Enhancer">
   <meta property="og:url" content="https://robrun-enhancer.vercel.app/success.html">
-  <meta property="og:title" content="Claim license & download — RobRun Enhancer">
-  <meta property="og:description" content="Claim your RobRun Enhancer license key and installer download after paying with Paddle. Enter your transaction ID, email and Machine ID.">
+  <meta property="og:title" content="Order status &amp; license — RobRun Enhancer">
+  <meta property="og:description" content="Open your crypto order to check payment status, get your offline RR1 license key again and re-download the installer.">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://robrun-enhancer.vercel.app/assets/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="assets/css/style.css">
   <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/qrcode.js"></script>
   <script defer src="assets/js/main.js"></script>
 </head>
 <body>
@@ -30,7 +31,7 @@
   <div class="container nav">
     <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
     <nav aria-label="Primary">
-      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="compare.html">Compare</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
     </nav>
     <div class="nav-actions">
       <a class="btn btn-ghost btn-sm" href="success.html">Claim order</a>
@@ -43,16 +44,16 @@
   </div>
 </header>
 <div class="mobile-nav" id="mobileNav" data-mobile-nav hidden>
-  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="compare.html">Compare</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
   <a class="btn btn-primary btn-block" href="checkout.html?plan=full">Get Full Access — $21</a>
 </div>
 <main id="main">
 
 <section class="page-hero">
   <div class="container">
-    <span class="eyebrow">Order complete</span>
-    <h1>Claim your <span class="grad-text">license &amp; installer.</span></h1>
-    <p>Paid with Paddle? Enter the transaction ID from your receipt (it is already filled in when you arrive from checkout), the email you paid with and your Machine ID. We verify the order with Paddle, sign your offline license key instantly and unlock the download.</p>
+    <span class="eyebrow">Order status</span>
+    <h1>Track your <span class="grad-text">order &amp; license.</span></h1>
+    <p>Paid in crypto? Your order link is your receipt — open it to see live payment status, get your <code>RR1.</code> license key again and re-download the installer. No email, no password.</p>
   </div>
 </section>
 
@@ -61,52 +62,38 @@
     <div class="stack-lg">
       <div class="panel-mock">
         <div class="panel-mock-head">
-          <span class="panel-mock-title"><img src="assets/img/logo.svg" alt="" width="26" height="26">1. Get your license</span>
-          <span class="panel-mock-tag">After payment</span>
+          <span class="panel-mock-title"><img src="assets/img/logo.svg" alt="" width="26" height="26">1. Open an order</span>
+          <span class="panel-mock-tag">Order link or token</span>
         </div>
-        <form class="form-stack" data-license-form novalidate style="margin-top:4px">
+        <p style="color:var(--muted);font-size:0.95rem;margin:0 0 12px">Paste the full link from your checkout page (it contains <code>?order=RRO1…</code>) or just the token that starts with <code>RRO1.</code>. We check the blockchain again — if the payment is confirmed, your license and installer appear on the order page.</p>
+        <form class="form-stack" data-claim-order-form novalidate style="margin-top:4px">
           <div class="field">
-            <label for="lic-txn">Paddle transaction ID</label>
-            <input class="input" id="lic-txn" name="transaction_id" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="txn_..." data-license-txn required>
-            <p class="field-hint">Starts with <code>txn_</code>. It is on your Paddle receipt and in this page's address after <code>?txn=</code>.</p>
-          </div>
-          <div class="field">
-            <label for="lic-email">Email used at checkout</label>
-            <input class="input" id="lic-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" data-license-email required>
-            <p class="field-hint">Must match the email on the Paddle order.</p>
-          </div>
-          <div class="field">
-            <label for="lic-machine">Your PC's Machine ID</label>
-            <input class="input input-machine" id="lic-machine" name="machine_id" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX-XXXX" data-machine-input data-license-machine required>
-            <p class="field-hint">Must be the same Machine ID you entered before paying. Need it again? <a href="machine-id.ps1" download="machine-id.ps1">Download the helper</a> and run it in PowerShell.</p>
+            <label for="claim-order">Order link or token</label>
+            <textarea class="input" id="claim-order" rows="3" spellcheck="false" autocomplete="off" placeholder="https://robrun-enhancer.vercel.app/checkout.html?order=RRO1... or RRO1..." data-claim-order-input required></textarea>
           </div>
           <div class="form-actions">
-            <button class="btn btn-primary btn-lg" type="submit" data-license-submit>Get my license</button>
+            <button class="btn btn-primary btn-lg" type="submit">Check my order</button>
           </div>
-          <div class="notice error" data-license-error role="alert" hidden></div>
+          <div class="notice error" data-claim-order-error role="alert" hidden></div>
         </form>
       </div>
 
-      <div class="panel-mock result-panel" data-license-result hidden>
+      <div class="panel-mock">
         <div class="panel-mock-head">
-          <span class="panel-mock-title">2. Your license key is ready</span>
-          <span class="panel-mock-tag">Signed offline key</span>
+          <span class="panel-mock-title">2. Already have a license key?</span>
+          <span class="panel-mock-tag">Installer only</span>
         </div>
-        <p style="color:var(--muted);font-size:0.95rem;margin:0">Copy the complete key below into RobRun's activation screen and press <strong>Activate</strong>. The overlay verifies it locally and saves it to <code>%APPDATA%\RobRun\license.key</code>.</p>
-        <code class="license-token" id="license-token" data-license-token></code>
-        <div class="copy-row">
-          <button type="button" class="btn btn-ghost btn-sm" data-copy-target="#license-token">Copy license key</button>
-          <button type="button" class="btn btn-primary btn-sm" data-license-download>Download installer (.zip)</button>
-        </div>
-        <div class="notice error" data-download-error role="alert" hidden></div>
-        <div class="notice ok" role="status" hidden data-license-steps>
-          <strong>What to do next</strong>
-          <ol class="flow-steps" style="margin-top:12px">
-            <li><strong>Download and verify the archive</strong>Press <em>Download installer (.zip)</em> above. Check its SHA-256 against the hash on the right before extracting anything.</li>
-            <li><strong>Install or run portable</strong>Unzip into its own folder and double-click <code>Install.cmd</code> (or run <code>RobRunEnhancer.cmd</code> directly). Approve the administrator prompt once.</li>
-            <li><strong>Paste your license key</strong>On the activation screen in <code>RobRun.exe</code>, paste the <code>RR1.</code> key and press <strong>Activate</strong>. You can also save the key text as <code>%APPDATA%\RobRun\license.key</code> or beside <code>RobRun.exe</code>.</li>
-          </ol>
-        </div>
+        <p style="color:var(--muted);font-size:0.95rem;margin:0 0 12px">Only need the installer again? Paste your complete <code>RR1.</code> license key to verify it and download the current release. You do not need your order link.</p>
+        <form class="form-stack" data-license-redownload-form novalidate style="margin-top:0">
+          <div class="field">
+            <label for="lic-existing">License key</label>
+            <textarea class="input" id="lic-existing" rows="3" spellcheck="false" autocomplete="off" placeholder="RR1..." data-license-redownload-input required></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-ghost btn-lg" type="submit" data-license-redownload-submit>Verify &amp; download</button>
+          </div>
+          <div class="notice error" data-license-redownload-error role="alert" hidden></div>
+        </form>
       </div>
     </div>
 
@@ -119,35 +106,29 @@
         <div class="mock-row"><span>Release file</span><b>RobRunEnhancer-27672270-v1.3.3.zip</b></div>
         <div class="mock-row"><span>Size</span><b><span data-release-size>843,313</span> bytes</b></div>
         <div class="mock-row" style="display:block"><span style="display:block;margin-bottom:6px">SHA-256</span><code class="hash" style="word-break:break-all" data-release-sha>570ce66084e24c65cb5dcf11224ded3fde912e0541ecca7d8a21489c2e063fe0</code></div>
-        <p class="fine-print" style="margin-top:12px">The same archive is served once your order is verified. Compare the hash with the full table on the <a href="security.html#verify">Security page</a>.</p>
+        <p class="fine-print" style="margin-top:12px">The archive is served once your order or license key is verified. Compare the hash with the table on the <a href="security.html#verify">Security page</a>.</p>
       </div>
 
       <div class="panel-mock">
         <div class="panel-mock-head">
-          <span class="panel-mock-title">Already have a license key?</span>
-        </div>
-        <p style="color:var(--muted);font-size:0.95rem;margin:0 0 12px">Bought earlier and only need the installer again? Paste your complete <code>RR1.</code> license key to verify it and download the current release. You do not need your order ID.</p>
-        <form class="form-stack" data-license-redownload-form novalidate style="margin-top:0">
-          <div class="field">
-            <label for="lic-existing">License key</label>
-            <textarea class="input" id="lic-existing" rows="3" spellcheck="false" autocomplete="off" placeholder="RR1..." data-license-redownload-input required></textarea>
-          </div>
-          <div class="form-actions">
-            <button class="btn btn-ghost btn-lg" type="submit" data-license-redownload-submit>Verify &amp; download</button>
-          </div>
-          <div class="notice error" data-license-redownload-error role="alert" hidden></div>
-        </form>
-      </div>
-
-      <div class="panel-mock">
-        <div class="panel-mock-head">
-          <span class="panel-mock-title">Trouble claiming?</span>
+          <span class="panel-mock-title">How crypto orders work</span>
         </div>
         <ul class="check-list" style="margin:4px 0 0">
-          <li><strong>“Order has not been paid yet”</strong>Wait a few seconds after paying and press <em>Get my license</em> again.</li>
-          <li><strong>Email mismatch</strong>Use the exact email Paddle emailed the receipt to.</li>
-          <li><strong>Machine ID mismatch</strong>Each order is bound to the Machine ID entered at checkout. <a href="machine-id.ps1" download="machine-id.ps1">Run the helper</a> again to confirm yours, or contact support with your transaction ID through the footer links.</li>
-          <li><strong>Saved the zip but lost your key?</strong>Come back to this page and claim it again with the same order ID, email and Machine ID.</li>
+          <li><strong>Your order link is the receipt.</strong> When you create an order on the <a href="checkout.html?plan=full">checkout page</a>, the address bar switches to <code>checkout.html?order=RRO1…</code>. Bookmark or copy it — it is tied to your Machine ID and only unlocks that PC's license.</li>
+          <li><strong>How detection works.</strong> Each order has a unique exact amount and is watched on-chain for 30 minutes, plus 60 more minutes of grace if you sent the payment just before the quote expired. Opening the link again re-checks the chain from the start.</li>
+          <li><strong>Transaction sent but the page was closed?</strong> Open the order link and keep it open — the page will find the matching transfer and show your license as soon as it confirms.</li>
+          <li><strong>Lost the link after paying?</strong> Contact the seller with your transaction ID (tx hash) and Machine ID so the payment can be matched manually.</li>
+        </ul>
+      </div>
+
+      <div class="panel-mock">
+        <div class="panel-mock-head">
+          <span class="panel-mock-title">Trouble?</span>
+        </div>
+        <ul class="check-list" style="margin:4px 0 0">
+          <li><strong>Still “Waiting for your payment”</strong>Give the network a minute and keep the page open. Make sure you sent the <em>exact</em> amount shown (all decimals), on the right network, to the right address.</li>
+          <li><strong>“Quote expired”</strong>Start a new order on the checkout page for a fresh amount. If you already sent the expired quote's amount, go back to that order link during the 60-minute grace window.</li>
+          <li><strong>Wrong Machine ID?</strong>Each order is bound to the Machine ID entered at checkout. <a href="machine-id.ps1" download="machine-id.ps1">Run the helper</a> to confirm yours before paying.</li>
         </ul>
       </div>
     </div>
@@ -171,6 +152,8 @@
         <h4>Product</h4>
         <ul>
           <li><a href="features.html">Features</a></li>
+          <li><a href="demo.html">Live demo</a></li>
+          <li><a href="compare.html">Compare prices</a></li>
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>

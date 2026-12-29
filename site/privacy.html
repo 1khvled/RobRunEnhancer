@@ -29,7 +29,7 @@
   <div class="container nav">
     <a class="brand" href="index.html" aria-label="RobRun Enhancer — home"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span>ROBRUN <b>ENHANCER</b><small>ROB RUN EXTERNAL</small></span></a>
     <nav aria-label="Primary">
-      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="compare.html">Compare</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
     </nav>
     <div class="nav-actions">
       <a class="btn btn-ghost btn-sm" href="success.html">Claim order</a>
@@ -42,7 +42,7 @@
   </div>
 </header>
 <div class="mobile-nav" id="mobileNav" data-mobile-nav hidden>
-  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
+  <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="compare.html">Compare</a></li><li><a href="setup.html">Setup</a></li><li><a href="security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="faq.html">FAQ</a></li></ul>
   <a class="btn btn-primary btn-block" href="checkout.html?plan=full">Get Full Access — $21</a>
 </div>
 <main id="main">
@@ -57,39 +57,39 @@
 
 <section class="section" style="padding-top:20px">
   <div class="narrow prose">
-    <p class="prose-meta">Effective date: 27 December 2026</p>
+    <p class="prose-meta">Effective date: 29 December 2026</p>
 
     <h2>1. Who we are</h2>
-    <p>RobRun Enhancer is an independent project that sells a game overlay and operates this website. In this policy "we", "us" and "our" mean the operator of RobRun Enhancer. For privacy requests you can contact us at <a href="#" data-link="email">our support email</a>, or the contact address on your store receipt.</p>
+    <p>RobRun Enhancer is an independent project that sells a game overlay and operates this website. In this policy "we", "us" and "our" mean the operator of RobRun Enhancer. For privacy requests you can contact us at <a href="#" data-link="email">our support email</a>.</p>
 
     <h2>2. What this website collects</h2>
     <ul>
       <li><strong>No accounts, no trackers.</strong> This is a static website. We do not set advertising cookies, run analytics scripts or build profiles of visitors.</li>
       <li><strong>Fonts.</strong> The site loads web fonts from Google Fonts, which means your browser sends a request — including your IP address and basic browser information — to Google when a page loads.</li>
       <li><strong>Hosting logs.</strong> Our hosting provider may keep standard server logs (such as IP address, user agent, time and requested URL) for security and operations, as most web hosts do.</li>
-      <li><strong>Third-party checkout.</strong> Continuing to checkout opens Paddle's secure checkout (Paddle is our payment provider and merchant of record). Their privacy policy governs the payment information you enter there; we never receive your full card details.</li>
+      <li><strong>Direct crypto checkout.</strong> When you create an order, your browser sends the Machine ID and chosen coin to our own checkout API. Payment is sent straight from your wallet to our public wallet address on the blockchain; we use no card processor or payment intermediary and never receive card or bank details. Your order token (containing the Machine ID and payment details) lives in your browser's URL and history — not in a database — and the page asks our API to check the disclosed blockchain address for the matching transfer.</li>
     </ul>
 
     <h2>3. What we receive when you buy</h2>
-    <p>Paddle shares the information needed to fulfil and support your order — typically your email address, order ID, product purchased, purchase time and country. The Machine ID you enter before paying is stored with the order at Paddle so your licence can be signed for that PC and reissued if needed. We use this information to deliver the download and licence key, provide support, handle refunds and meet accounting obligations. We do not receive or store your full card number or bank credentials.</p>
+    <p>Because payment is on-chain, the transfer you send is public by design: the sending wallet address, amount, timestamp and destination are visible on the blockchain to anyone. We use the transaction hash, amount and destination address to verify your payment, sign your licence key, provide support and resolve disputes. The Machine ID you enter at checkout travels inside the signed order link you keep and is sent back to our server each time the order is checked. We do not run an order database or customer accounts; personal details such as your email are collected only if you contact support.</p>
 
     <h2>4. The overlay itself</h2>
     <p>RobRun Enhancer does not collect telemetry, analytics or usage statistics and does not upload gameplay data. It saves your preferences locally to <code>%APPDATA%\RobRun\RobRun.ini</code> (or a portable <code>RobRun.ini</code> beside the executable) and your licence to <code>%APPDATA%\RobRun\license.key</code>. If you explicitly opt in with <code>ROBRUN_DIAG=1</code>, it writes a local diagnostic log to <code>%APPDATA%\RobRun\overlay-diag.log</code> which stays on your PC unless you send it to support.</p>
-    <p>Your Machine ID is generated locally by hashing Windows identifiers (MachineGuid, the SMBIOS system UUID and the system-volume serial number) with SHA-256; it is shown on the activation screen, by <code>RobRun.exe --machine-code</code> and by the read-only <code>machine-id.ps1</code> helper. Licence activation is fully offline and sends nothing anywhere. The only Machine ID we receive is the one you enter on the checkout page, stored with your Paddle order to issue your licence.</p>
+    <p>Your Machine ID is generated locally by hashing Windows identifiers (MachineGuid, the SMBIOS system UUID and the system-volume serial number) with SHA-256; it is shown on the activation screen, by <code>RobRun.exe --machine-code</code> and by the read-only <code>machine-id.ps1</code> helper. Licence activation is fully offline and sends nothing anywhere. The only Machine ID the checkout server receives is the one you enter on the checkout page, used to issue and re-issue your licence for the same order link. Orders are stateless — the signed link itself carries the order details — and no order database is maintained.</p>
 
     <h2>5. Why we use your information</h2>
     <ul>
       <li>To fulfil your order and deliver the download and licence key (performance of a contract).</li>
       <li>To answer support messages and handle refunds (performance of a contract or our legitimate interests).</li>
-      <li>To issue and reissue licence keys bound to the Machine ID stored with your order, and to detect licence sharing, fraud, abuse and chargebacks (legitimate interests and legal obligations).</li>
+      <li>To issue and reissue licence keys for the Machine ID carried in a verified order link, and to detect licence sharing, fraud and abusive transactions (legitimate interests and legal obligations).</li>
       <li>To keep accounting and tax records (legal obligation).</li>
     </ul>
 
     <h2>6. Sharing</h2>
-    <p>We share data only as needed: with our store and payment partner to process your order, with hosting and email providers who run our infrastructure, with professional advisers or authorities where required by law, and in a sale or reorganisation of the project. We do not sell your personal information.</p>
+    <p>We share data only as needed: with our hosting provider, which runs this site and keeps standard server logs, with professional advisers or authorities where required by law, and in a sale or reorganisation of the project. We do not sell your personal information. Blockchain data is public by design and outside our control.</p>
 
     <h2>7. Retention and security</h2>
-    <p>We keep order records and licence records (the Machine ID linked to your order ID, used for reissues and abuse prevention) for as long as needed for support, disputes and accounting requirements, then delete or anonymise them. Support emails are kept only as long as needed to resolve your request. We use reasonable technical and organisational measures to protect data, but no method of transmission or storage is completely secure.</p>
+    <p>We keep no order database. Signed order links stay in your browser and are not stored on our servers; because we hold no order records, we cannot look up or resend a lost link by email — keep your order link somewhere safe. Support emails are kept only as long as needed to resolve your request. Hosting logs are retained according to our hosting provider's standard retention. We use reasonable technical and organisational measures to protect data, but no method of transmission or storage is completely secure.</p>
 
     <h2>8. Your rights</h2>
     <p>Depending on where you live, you may have the right to access, correct, delete or restrict processing of your personal data, to object to processing, to data portability, or to withdraw consent. To exercise any right, contact us. You can also complain to your local data protection authority. We will respond within the time required by applicable law.</p>
@@ -118,6 +118,8 @@
         <h4>Product</h4>
         <ul>
           <li><a href="features.html">Features</a></li>
+          <li><a href="demo.html">Live demo</a></li>
+          <li><a href="compare.html">Compare prices</a></li>
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>

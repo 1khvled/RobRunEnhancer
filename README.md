@@ -4,7 +4,7 @@
 
 A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, and the complete reverse-engineering trail used to bring it back to life on the current game build.
 
-> **Latest release:** **v1.3.3** — Full Access is sold on the website through Paddle checkout (one-time $21; the success page signs your offline license key and unlocks the installer): <https://robrun-enhancer.vercel.app/checkout.html?plan=full>. Friends download the same archive free with a friend code at <https://robrun-enhancer.vercel.app/friends.html>. The repository is private; the release archive is also attached to [GitHub Releases](https://github.com/1khvled/RobRunEnhancer/releases/latest) for invited collaborators. Enemy-role-only aim assist (cop vs robber, citizens and teammates skipped) with a one-click / F2 auto-aim toggle, hard lock and rate-normalised 3D velocity prediction, one-device offline ECDSA P-256 licensing (plus friend-code unlock), Security & antivirus honesty page with published SHA-256 hashes. The sales website source lives in [`site/`](site/README.md) with its Vercel functions in [`server/api/`](server/api/).
+> **Latest release:** **v1.3.3** — Full Access is sold on the website through autonomous crypto checkout (one-time $21; enter a Machine ID, pay in USDT, USDC or BNB on BEP20 or in BTC, and the checkout page verifies the transfer on-chain, signs your offline license key and unlocks the installer): <https://robrun-enhancer.vercel.app/checkout.html?plan=full>. Friends download the same archive free with a friend code at <https://robrun-enhancer.vercel.app/friends.html>. The repository is private; the release archive is also attached to [GitHub Releases](https://github.com/1khvled/RobRunEnhancer/releases/latest) for invited collaborators. Enemy-role-only aim assist (cop vs robber, citizens and teammates skipped) with a one-click / F2 auto-aim toggle, hard lock and rate-normalised 3D velocity prediction, one-device offline ECDSA P-256 licensing (plus friend-code unlock), Security & antivirus honesty page with published SHA-256 hashes, and a [competition study + price comparison](https://robrun-enhancer.vercel.app/compare.html) plus a live browser preview of the real overlay menu. The sales website source lives in [`site/`](site/README.md) with its Vercel functions in [`server/api/`](server/api/).
 
 > **Status:** **built for build `27672270`** — ESP, camera reads and aim-assist target picks were verified live on build `27672270`. The v1.3.0 aim predictor and hard-lock behaviour were tuned and verified with an offline closed-loop simulation (all 7 target-pick tests pass; tracking RMS improved 30–60% against the v1.2.0 predictor across 60/30/120 Hz and zigzag/jump/jitter scenarios); no new live match test has been run since that change.
 
@@ -16,7 +16,7 @@ A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, a
 
 **There is no public download and no one-line installer.** The v1.3.3 archive is served only through the website's gated API, after a paid order or a valid friend code (the old `/downloads/...` and `/install.ps1` URLs return 404):
 
-- **Paid — Full Access, $21 one-time:** open <https://robrun-enhancer.vercel.app/checkout.html?plan=full>, enter the Machine ID of the PC you will play on (run the read-only helper <https://robrun-enhancer.vercel.app/machine-id.ps1> if needed), and pay in Paddle's secure checkout. Right after payment, the [success page](https://robrun-enhancer.vercel.app/success.html) verifies your order with Paddle, signs your offline `RR1.` license key for that Machine ID and unlocks the download. Already bought? Paste your license key on the same claim page to re-download later.
+- **Paid — Full Access, $21 one-time:** open <https://robrun-enhancer.vercel.app/checkout.html?plan=full>, enter the Machine ID of the PC you will play on (run the read-only helper <https://robrun-enhancer.vercel.app/machine-id.ps1> if needed), pick a coin (USDT, USDC or BNB on BEP20, or BTC) and send the exact shown amount to the wallet on screen. The page watches the blockchain live: once the transfer confirms, it signs your offline `RR1.` license key for that Machine ID and unlocks the download. The order link (or the [success page](https://robrun-enhancer.vercel.app/success.html)) is your receipt — open it again any time to see payment status, get the license key and re-download. No card, no account, no payment processor. Before paying for the first time, try the [live menu demo](https://robrun-enhancer.vercel.app/demo.html) and read the [price comparison](https://robrun-enhancer.vercel.app/compare.html).
 - **Friends — free:** enter your friend code at <https://robrun-enhancer.vercel.app/friends.html> to download the same archive for free. The same code unlocks the overlay in the activation screen.
 - **Invited collaborators:** the archive and `.sha256` are attached to the private repo's GitHub Release.
 
@@ -69,7 +69,7 @@ The release archive is `RobRunEnhancer-27672270-v1.3.3.zip` (**843,313 bytes**).
 - **One-click install & launch** - `Install.cmd` installs per-user with Desktop and Start Menu shortcuts plus an HKCU uninstall entry; `RobRunEnhancer.cmd` elevates once, maps the driver automatically, opens ROB RUN through Steam if needed and starts the overlay. `Uninstall.cmd` removes everything (optionally saved settings). Manual `map-driver.cmd` / `run.cmd` remain as fallbacks.
 - **Release hardening (best effort)** - embedded menu markup is XOR-obfuscated into a generated `menu.dat` resource, release binaries ship no PDB paths, source names or plaintext UI markup, and the app icon/version resource are embedded. Not a guarantee against a determined reverse engineer.
 - **Offline one-device licensing** - `rr_license.c` derives a stable 16-character Machine ID from MachineGuid + SMBIOS UUID + volume serial, verifies `RR1.<payload>.<sig>` ECDSA P-256 tokens with Windows CNG against an obfuscated embedded public key, persists to `%APPDATA%\RobRun\license.key`, and gates ESP / aim / triggerbot until active. Friend codes are verified offline against an obfuscated constant hash and save only a machine-bound `RRF1.` token; no activation server, no plaintext friend code in the binary.
-- **Sales website + gated API** - dependency-free static site in `site/` with Vercel Node functions in `server/api/`: Paddle checkout for a single one-time $21 Full Access licence (no subscriptions), signed offline `RR1.` licence issuance after Paddle transaction verification, friend-code gated free download, and no public archive/installer URL. Deploy with `tools/deploy-site.ps1` (embeds the release zip server-side); see [`site/README.md`](site/README.md).
+- **Sales website + gated API** - dependency-free static site in `site/` with Vercel Node functions in `server/api/`: autonomous crypto checkout for a single one-time $21 Full Access licence (USDT, USDC, BNB on BEP20 or BTC — on-chain payment verification with unique per-order amounts, no payment processor, no accounts, no order database), signed offline `RR1.` licence issuance once the transfer confirms, order-link re-download, friend-code gated free download, and no public archive/installer URL. The site also ships real overlay screenshots, a live in-browser demo of the actual WebView2 menu (`demo.html`), and a sourced competition/price comparison page (`compare.html`, see [`docs/COMPETITION.md`](docs/COMPETITION.md)). Deploy with `tools/deploy-site.ps1` (embeds the release zip server-side; refuses to deploy until a real BEP20 wallet address is configured); see [`site/README.md`](site/README.md).
 - **Opt-in diagnostics** - zero I/O in normal operation; set `ROBRUN_DIAG=1` to stream structured READ / RENDER / AIM / scan / battle-log lines to `%APPDATA%\RobRun\overlay-diag.log`.
 
 ---
@@ -131,6 +131,7 @@ RobRunEnhancer/
 |-- README.md                     <- this file
 |-- docs/                         <- deep-dive documentation
 |   |-- ARCHITECTURE.md           threads, data flow, components
+|   |-- COMPETITION.md            market survey, price comparison sources, positioning
 |   |-- OFFSETS.md                build identifiers, aliases, native + managed offsets
 |   |-- ENGINEERING_LOG.md        chronological RE notes and root-cause write-ups
 |   |-- TESTING.md                offline checks + live validation runbook
@@ -146,7 +147,7 @@ RobRunEnhancer/
 |   |-- third_party/webview2/     WebView2 SDK headers + libs
 |   `-- build.ps1 / build.cmd     MSVC build entry points (All, Overlay, Driver, Mapper)
 |-- site/                         <- static sales website (edit assets/js/config.js; see site/README.md)
-|-- server/api/                   <- Vercel functions: status, checkout, Paddle licence, gated download
+|-- server/api/                   <- Vercel functions: status, crypto checkout + on-chain licence, gated download
 |-- release/                      <- packaged release zips (gitignored)
 |-- tools/                        <- reconnaissance scripts, live probes, elevated helpers
 |   |-- memsniff.c, memtool.c, rdprobe.c, regionprobe.c, wprobe.c, wscan.c, wscan2.c
@@ -177,7 +178,7 @@ Large generated artifacts are intentionally ignored: `dump_new/`, `dump_27672270
 
 ### 1. Using a release build (players)
 
-Use the prebuilt archive from [Install in 60 seconds](#install-in-60-seconds-no-build-no-developer-tools) — paid buyers get it on the [success page](https://robrun-enhancer.vercel.app/success.html) after Paddle checkout, friends use the [friends page](https://robrun-enhancer.vercel.app/friends.html), and invited collaborators can use [GitHub Releases](https://github.com/1khvled/RobRunEnhancer/releases/latest). Then:
+Use the prebuilt archive from [Install in 60 seconds](#install-in-60-seconds-no-build-no-developer-tools) — paid buyers get it on the [success page](https://robrun-enhancer.vercel.app/success.html) after crypto checkout confirms on-chain, friends use the [friends page](https://robrun-enhancer.vercel.app/friends.html), and invited collaborators can use [GitHub Releases](https://github.com/1khvled/RobRunEnhancer/releases/latest). Then:
 
 1. Extract `RobRunEnhancer-27672270-v1.3.3.zip` into its own folder.
 2. Double-click `Install.cmd` for the per-user install (copies to `%LOCALAPPDATA%\Programs\RobRunEnhancer`, creates Desktop + Start Menu shortcuts and a Windows uninstall entry) — or run `RobRunEnhancer.cmd` straight from the folder for portable use.
@@ -364,6 +365,7 @@ Earlier-build evidence remains in `recon/` (`live_esp1..4.png`, `game_with_overl
 - [docs/ENGINEERING_LOG.md](docs/ENGINEERING_LOG.md) - dated findings, probes and root-cause analyses.
 - [docs/TESTING.md](docs/TESTING.md) - offline checks and live validation runbook.
 - [docs/STATUS.md](docs/STATUS.md) - what is done, what is pending, known caveats.
+- [docs/COMPETITION.md](docs/COMPETITION.md) - ROB RUN cheat market survey, price comparison sources, feature gaps and positioning.
 - [tools/STATE.md](tools/STATE.md) - original early-session state notes (historical).
 
 ---

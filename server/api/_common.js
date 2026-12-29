@@ -1,17 +1,13 @@
 /* Shared server-side helpers for RobRun Enhancer API endpoints.
- * Runs as Vercel Node.js functions. All secrets come from Vercel env vars:
- *   PADDLE_API_KEY, PADDLE_CLIENT_TOKEN, PADDLE_ENVIRONMENT (production|sandbox)
- *   LICENSE_SIGNING_KEY_B64 (PKCS#8 DER base64, never committed)
+ * Runs as Vercel Node.js functions. Secrets come from Vercel env vars:
+ *   LICENSE_SIGNING_KEY_B64 (PKCS#8 DER base64, ECDSA P-256 license/order key)
  *   FRIEND_CODE_SHA256 (hex of SHA-256("RR-FRIEND-v1|" + lowercase code))
+ * Chain/wallet configuration lives in _crypto.js (public values only).
  */
 'use strict';
 
 const crypto = require('node:crypto');
 
-const PADDLE_API_BASES = {
-  production: 'https://api.paddle.com',
-  sandbox: 'https://sandbox-api.paddle.com'
-};
 const PRICE_USD_CENTS = '2100';
 const CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 
@@ -84,14 +80,6 @@ function normalizeMachineId(value) {
   return compact.replace(/(.{4})(?=.)/g, '$1-');
 }
 
-function normalizeEmail(value) {
-  if (typeof value !== 'string') return null;
-  const email = value.trim();
-  if (email.length < 3 || email.length > 320) return null;
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
-  return email.toLowerCase();
-}
-
 function cleanAsciiLower(value) {
   let out = '';
   for (let i = 0; i < value.length; i += 1) {
@@ -99,68 +87,6 @@ function cleanAsciiLower(value) {
     out += code >= 65 && code <= 90 ? String.fromCharCode(code + 32) : value[i];
   }
   return out;
-}
-
-function getPaddleConfig() {
-  const read = (name) => (process.env[name] || '').trim();
-  const apiKey = read('PADDLE_API_KEY');
-  const clientToken = read('PADDLE_CLIENT_TOKEN');
-  const explicit = read('PADDLE_ENVIRONMENT').toLowerCase();
-  let environment = 'production';
-  if (explicit === 'sandbox') environment = 'sandbox';
-  else if (explicit === 'production' || explicit === 'live') environment = 'production';
-  else if (apiKey.startsWith('pdl_sdbx_') || clientToken.startsWith('test_')) environment = 'sandbox';
-  return {
-    apiKey,
-    clientToken,
-    environment,
-    apiBase: PADDLE_API_BASES[environment]
-  };
-}
-
-async function paddleRequest(path, options) {
-  const opts = options || {};
-  const cfg = getPaddleConfig();
-  if (!cfg.apiKey) {
-    return { ok: false, status: 0, json: null, detail: 'Paddle API key is not configured', code: 'billing_unconfigured' };
-  }
-  const headers = {
-    Accept: 'application/json',
-    Authorization: 'Bearer ' + cfg.apiKey
-  };
-  if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
-  try {
-    const res = await fetch(cfg.apiBase + path, {
-      method: opts.method || 'GET',
-      headers,
-      body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
-      cache: 'no-store',
-      signal: AbortSignal.timeout(8000)
-    });
-    const text = await res.text().catch(() => '');
-    let json = null;
-    try {
-      json = text ? JSON.parse(text) : null;
-    } catch (err) {
-      json = null;
-    }
-    let detail = '';
-    let code = '';
-    if (json && json.error) {
-      if (typeof json.error.detail === 'string') detail = json.error.detail;
-      if (typeof json.error.code === 'string') code = json.error.code;
-    }
-    return { ok: res.ok, status: res.status, json, detail, code };
-  } catch (err) {
-    const timeout = err && (err.name === 'TimeoutError' || err.name === 'AbortError');
-    return {
-      ok: false,
-      status: 0,
-      json: null,
-      detail: timeout ? 'Paddle request timed out' : 'Paddle request failed',
-      code: 'network_error'
-    };
-  }
 }
 
 function signLicense(machineId, orderId) {
@@ -215,6 +141,41 @@ function verifyLicenseToken(token) {
   if (fields.ord !== undefined && !/^[\x21-\x7E]{1,32}$/.test(fields.ord)) return null;
   if (fields.name !== undefined && !/^[\x20-\x7E]{1,32}$/.test(fields.name)) return null;
   return { machine_id: fields.mc, order: fields.ord || null, issued_at: Number(fields.iat) };
+}
+
+/* Signed JSON tokens (used for crypto payment orders). Domain-separated by prefix. */
+function signJsonToken(prefix, obj) {
+  if (typeof prefix !== 'string' || !/^[A-Z0-9]{2,12}$/.test(prefix)) throw new Error('Invalid token prefix');
+  const payload = Buffer.from(JSON.stringify(obj), 'utf8');
+  const msg = Buffer.concat([Buffer.from(prefix + '.', 'ascii'), payload]);
+  const sig = crypto.sign('sha256', msg, { key: getSigningKey(), dsaEncoding: 'ieee-p1363' });
+  return prefix + '.' + b64url(payload) + '.' + b64url(sig);
+}
+
+function verifyJsonToken(prefix, token) {
+  if (typeof token !== 'string' || typeof prefix !== 'string') return null;
+  const clean = token.replace(/\s+/g, '');
+  const head = prefix + '.';
+  if (!clean.startsWith(head)) return null;
+  const parts = clean.slice(head.length).split('.');
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return null;
+  const payload = b64urlDecode(parts[0]);
+  const sig = b64urlDecode(parts[1]);
+  if (!payload || !sig || sig.length !== 64) return null;
+  let ok = false;
+  try {
+    ok = crypto.verify('sha256', Buffer.concat([Buffer.from(head, 'ascii'), payload]), { key: getPublicKey(), dsaEncoding: 'ieee-p1363' }, sig);
+  } catch (err) {
+    ok = false;
+  }
+  if (!ok) return null;
+  try {
+    const obj = JSON.parse(payload.toString('utf8'));
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+    return obj;
+  } catch (err) {
+    return null;
+  }
 }
 
 function getFriendConfigured() {
@@ -321,11 +282,10 @@ module.exports = {
   b64urlDecode,
   sha256Hex,
   normalizeMachineId,
-  normalizeEmail,
-  getPaddleConfig,
-  paddleRequest,
   signLicense,
   verifyLicenseToken,
+  signJsonToken,
+  verifyJsonToken,
   getFriendConfigured,
   verifyFriendCode,
   getRelease,
