@@ -146,7 +146,7 @@ static int config_load_at(const wchar_t* path, BR_Config* config) {
 
     BR_Config loaded = *config;
     int legacy_visible = -1, legacy_head = -1;
-    int have_los = 0, have_bone = 0;
+    int have_los = 0, have_bone = 0, have_enemy_only = 0;
     char line[256];
 
     while (fgets(line, sizeof(line), file)) {
@@ -186,6 +186,7 @@ static int config_load_at(const wchar_t* path, BR_Config* config) {
         else if (br_config_set(&loaded, line, (int)number)) {
             if (!strcmp(line, "aa_los_on")) have_los = 1;
             if (!strcmp(line, "aa_bone")) have_bone = 1;
+            if (!strcmp(line, "aa_enemy_only")) have_enemy_only = 1;
         }
     }
 
@@ -195,6 +196,15 @@ static int config_load_at(const wchar_t* path, BR_Config* config) {
 
     if (!have_los && legacy_visible >= 0) loaded.aa_los_on = legacy_visible;
     if (!have_bone && legacy_head >= 0) loaded.aa_bone = legacy_head ? 0 : 1;
+    /* Older profiles defaulted both teammates switches on, which made hard
+     * lock snap onto clan/group friends and police coworkers. On the first
+     * load of an old file, switch to enemy-role-only targeting and keep those
+     * teammate switches off; the saved file then stores the new keys. */
+    if (!have_enemy_only) {
+        loaded.aa_enemy_only = 1;
+        loaded.aa_target_clan = 0;
+        loaded.aa_target_police = 0;
+    }
 #define BR_APPLY(field, initial, minimum, maximum) config->field = loaded.field;
     BR_SETTINGS(BR_APPLY)
 #undef BR_APPLY

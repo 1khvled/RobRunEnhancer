@@ -1,4 +1,4 @@
-# RobRun Enhancer - one-line web installer (v1.3.2 / game build 27672270)
+# RobRun Enhancer - one-line web installer (v1.3.3 / game build 27672270)
 # Usage:  irm https://robrun-enhancer.vercel.app/install.ps1 | iex
 #
 # What it does:
@@ -15,10 +15,10 @@ param([switch]$Elevated)
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue'
 
-  $version   = '1.3.2'
+  $version   = '1.3.3'
   $gameBuild = '27672270'
   $zipName   = "RobRunEnhancer-$gameBuild-v$version.zip"
-  $expected  = '90a74cb9e0dac4c97b8f8b9021c7dde7ace3bde9d440f4d9167ee22235965782'
+  $expected  = 'a92a8e73ccec2526aff3612729e6c53cc73abcfd46a2548a3ce569aa855c4c5e'
   $siteBase  = 'https://robrun-enhancer.vercel.app'
   $zipUrls = @(
     "$siteBase/downloads/$zipName",
@@ -117,7 +117,7 @@ param([switch]$Elevated)
     $lastError = $null
     foreach ($url in $zipUrls) {
       try {
-        Write-Host "==> Downloading $zipName (819 KB)..."
+        Write-Host "==> Downloading $zipName (823 KB)..."
         $wc = New-Object Net.WebClient
         $wc.Headers.Add('User-Agent', "RobRunEnhancer-Setup/$version")
         $wc.DownloadFile($url, $zipPath)

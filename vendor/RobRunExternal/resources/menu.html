@@ -670,6 +670,39 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
   color: var(--accent);
   box-shadow: 0 0 8px var(--accent-glow);
 }
+.auto-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 4px;
+  border: 1px solid rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.12s;
+  box-shadow: 0 0 10px -4px rgba(16, 185, 129, 0.7);
+}
+.auto-toggle .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  flex: none;
+}
+.auto-toggle:hover { filter: brightness(1.15); }
+.auto-toggle.off {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+  box-shadow: 0 0 10px -4px rgba(239, 68, 68, 0.7);
+}
 .select-wrap {
   position: relative;
   width: 152px;
@@ -1486,17 +1519,21 @@ footer#foot {
                 <span class="gb-tag">Aimbot</span>
               </div>
               <div class="gb-body">
-                <label class="item-row">
-                  <span class="item-label">Aim assist active</span>
+                <div class="item-row static">
+                  <span class="item-label">Auto-aim toggle</span>
                   <div class="row-tools">
-                    <button class="key-pill" id="bind" type="button" title="Click to bind key">Alt</button>
-                    <span class="sw-wrap"><input type="checkbox" data-key="aa_on"><span class="sw-track"></span></span>
+                    <button class="key-pill" id="toggleBind" type="button" title="Click to bind the auto-aim toggle hotkey">F2</button>
+                    <button class="auto-toggle" id="autoToggle" type="button" aria-pressed="true" title="Toggle auto-aim on/off"><span class="dot"></span><span id="autoToggleLabel">AUTO-AIM ON</span></button>
                   </div>
-                </label>
+                </div>
                 <label class="item-row">
                   <span class="item-label">Always active (no key hold)</span>
                   <span class="sw-wrap"><input type="checkbox" data-key="aa_auto" checked><span class="sw-track"></span></span>
                 </label>
+                <div class="item-row static">
+                  <span class="item-label">Hold key (when always active is off)</span>
+                  <button class="key-pill" id="bind" type="button" title="Click to bind the hold-to-aim key">Alt</button>
+                </div>
                 <label class="item-row">
                   <span class="item-label">Triggerbot (auto fire)</span>
                   <span class="sw-wrap"><input type="checkbox" data-key="aa_trigger"><span class="sw-track"></span></span>
@@ -1522,8 +1559,9 @@ footer#foot {
                 <span class="gb-tag">Filter</span>
               </div>
               <div class="gb-body">
-                <label class="item-row"><span class="item-label">Target clan members</span><span class="sw-wrap"><input type="checkbox" data-key="aa_target_clan" checked><span class="sw-track"></span></span></label>
-                <label class="item-row"><span class="item-label">Target police coworkers</span><span class="sw-wrap"><input type="checkbox" data-key="aa_target_police" checked><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Enemy roles only (skip citizens)</span><span class="sw-wrap"><input type="checkbox" data-key="aa_enemy_only" checked><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Allow clan members</span><span class="sw-wrap"><input type="checkbox" data-key="aa_target_clan"><span class="sw-track"></span></span></label>
+                <label class="item-row"><span class="item-label">Allow police coworkers</span><span class="sw-wrap"><input type="checkbox" data-key="aa_target_police"><span class="sw-track"></span></span></label>
               </div>
             </div>
 
@@ -1609,6 +1647,8 @@ footer#foot {
                 <span class="gb-tag">Tips</span>
               </div>
               <div class="info-hint">
+                <span><b>Enemy roles only:</b> a cop locks robbers, a robber locks cops; citizens, hubbers and same-team players are skipped. Allow switches apply only when this is off.</span>
+                <span><b>Auto-aim toggle:</b> click AUTO-AIM or press the toggle key (F2 by default) to switch aim assist on/off instantly, even in a round.</span>
                 <span><b>Hard lock:</b> snaps straight onto the target and stays on it; smoothing is ignored while it is on.</span>
                 <span><b>Smoothing (1-10):</b> low snaps fast, high glides (soft assist, hard lock off).</span>
                 <span><b>Velocity prediction:</b> leads strafing, zigzagging and jumping targets at the current snapshot rate.</span>
@@ -2045,6 +2085,7 @@ footer#foot {
     <div class="foot-keys">
       <span><kbd>F1</kbd> Menu</span>
       <span><kbd>INS</kbd> ESP</span>
+      <span><kbd>F2</kbd> Auto-aim</span>
       <span><kbd>END</kbd> Unload</span>
       <span><kbd>Ctrl+K</kbd> Search</span>
     </div>
@@ -2330,53 +2371,97 @@ function toggleAllLoot(val) {
 $("lootAll").addEventListener("click", () => toggleAllLoot(true));
 $("lootNone").addEventListener("click", () => toggleAllLoot(false));
 
-/* Aim Keybind */
+/* Aim Keybinds & Auto-Aim Toggle */
 const keyNames = {
   1: "LMB", 2: "RMB", 4: "MMB", 5: "Mouse 4", 6: "Mouse 5", 9: "Tab",
   16: "Shift", 17: "Ctrl", 18: "Alt", 20: "Caps Lock", 32: "Space",
   13: "Enter", 27: "Esc", 192: "`", 189: "-", 187: "="
 };
-let aimKey = 0x12, binding = false;
+let aimKey = 0x12, toggleKey = 0x71, binding = false, bindWhich = "";
 function keyName(val) {
   if (val >= 112 && val <= 123) return "F" + (val - 111);
   if (val >= 48 && val <= 90) return String.fromCharCode(val);
   return keyNames[val] || ("0x" + val.toString(16).toUpperCase());
 }
 function paintKey() {
-  const btn = $("bind");
-  if (!btn) return;
-  btn.textContent = binding ? "Press key..." : keyName(aimKey);
-  btn.classList.toggle("binding", binding);
+  const hold = $("bind");
+  if (hold) {
+    const active = binding && bindWhich === "hold";
+    hold.textContent = active ? "Press key..." : keyName(aimKey);
+    hold.classList.toggle("binding", active);
+  }
+  const toggle = $("toggleBind");
+  if (toggle) {
+    const active = binding && bindWhich === "toggle";
+    toggle.textContent = active ? "Press key..." : keyName(toggleKey);
+    toggle.classList.toggle("binding", active);
+  }
 }
-$("bind").addEventListener("click", () => {
+function paintAutoToggle(on) {
+  const btn = $("autoToggle");
+  if (!btn) return;
+  btn.classList.toggle("off", !on);
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+  const label = $("autoToggleLabel");
+  if (label) label.textContent = on ? "AUTO-AIM ON" : "AUTO-AIM OFF";
+  btn.title = (on ? "Auto-aim is active" : "Auto-aim is off") +
+    " - click or press " + keyName(toggleKey) + " to toggle";
+}
+function applyBind(which, code) {
+  if (!code) return false;
+  if (which === "hold") {
+    if (code === toggleKey) { toast("Already used as the toggle hotkey"); return false; }
+    aimKey = code;
+    send("set:aa_key:" + code);
+    toast("Aim hold key set to " + keyName(code));
+  } else if (which === "toggle") {
+    if (code === aimKey) { toast("Already used as the aim hold key"); return false; }
+    if (code === 112 || code === 45 || code === 35) {
+      toast("F1, Insert and End are reserved hotkeys");
+      return false;
+    }
+    toggleKey = code;
+    send("set:aa_toggle_key:" + code);
+    const autoBtn = $("autoToggle");
+    if (autoBtn) paintAutoToggle(autoBtn.getAttribute("aria-pressed") === "true");
+    toast("Auto-aim toggle set to " + keyName(code));
+  } else {
+    return false;
+  }
+  return true;
+}
+function startBind(which) {
   binding = true;
+  bindWhich = which;
   paintKey();
-});
+}
+$("bind").addEventListener("click", () => startBind("hold"));
+const toggleBindBtn = $("toggleBind");
+if (toggleBindBtn) toggleBindBtn.addEventListener("click", () => startBind("toggle"));
+const autoToggleBtn = $("autoToggle");
+if (autoToggleBtn) {
+  autoToggleBtn.addEventListener("click", () => {
+    const next = autoToggleBtn.getAttribute("aria-pressed") !== "true";
+    paintAutoToggle(next);
+    send("set:aa_on:" + (next ? 1 : 0));
+    toast(next ? "Auto-aim enabled" : "Auto-aim disabled");
+  });
+}
 window.addEventListener("keydown", e => {
   if (!binding) return;
   e.preventDefault();
   e.stopImmediatePropagation();
-  let code = e.keyCode;
-  if (code === 27) { binding = false; paintKey(); return; }
-  aimKey = code;
-  binding = false;
-  paintKey();
-  send("set:aa_key:" + code);
-  toast("Aim hold key set to " + keyName(code));
+  const code = e.keyCode;
+  if (code === 27) { binding = false; bindWhich = ""; paintKey(); return; }
+  if (applyBind(bindWhich, code)) { binding = false; bindWhich = ""; paintKey(); }
 });
 window.addEventListener("mousedown", e => {
   if (!binding) return;
-  if (e.target.closest("#bind")) return;
+  if (e.target.closest("#bind, #toggleBind")) return;
   e.preventDefault();
   const buttonCodes = { 0: 1, 1: 4, 2: 2, 3: 5, 4: 6 };
-  let code = buttonCodes[e.button] || 0;
-  if (code) {
-    aimKey = code;
-    binding = false;
-    paintKey();
-    send("set:aa_key:" + code);
-    toast("Aim hold key set to " + keyName(code));
-  }
+  const code = buttonCodes[e.button] || 0;
+  if (code && applyBind(bindWhich, code)) { binding = false; bindWhich = ""; paintKey(); }
 });
 
 /* Acrylic & Theme Sync */
@@ -2488,6 +2573,7 @@ function indexControl(el, titleOverride) {
 }
 all("main [data-key]").forEach(c => indexControl(c));
 all("main [data-color]").forEach(c => indexControl(c));
+indexControl($("autoToggle"), "Auto-aim toggle");
 
 const searchBtn = $("searchBtn");
 const palette = $("palette");
@@ -2663,6 +2749,13 @@ function applyState(config) {
   if (typeof config.aa_key === "number") {
     aimKey = config.aa_key;
     paintKey();
+  }
+  if (typeof config.aa_toggle_key === "number") {
+    toggleKey = config.aa_toggle_key;
+    paintKey();
+  }
+  if (typeof config.aa_on === "number") {
+    paintAutoToggle(Boolean(config.aa_on));
   }
   if (typeof config.ui_accent === "number") {
     const hex = "#" + ("000000" + (config.ui_accent & 0xffffff).toString(16)).slice(-6);

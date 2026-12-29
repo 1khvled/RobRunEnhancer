@@ -12,6 +12,10 @@ extern "C" {
  * vw/vh are the overlay surface size in pixels. */
 void draw_esp(const RR_PLAYER* arr, int n, const RR_CAMERA* cam, int vw, int vh);
 
+/* Shows a brief "AUTO-AIM ON/OFF" badge after the toggle hotkey changes the
+ * master switch. Safe to call from the window/menu thread. */
+void rr_draw_aim_toggle_osd(int on);
+
 typedef struct {
     unsigned fresh, repeated, initial, state, gap, jump;
     unsigned max_gap_ms;

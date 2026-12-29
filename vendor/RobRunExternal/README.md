@@ -2,7 +2,7 @@
 
 **External ESP, aim assist and triggerbot overlay for ROB RUN.**
 
-Current release: **v1.3.0** · Supported ROB RUN build: **27672270** (Steam appid 4262460)
+Current release: **v1.3.3** · Supported ROB RUN build: **27672270** (Steam appid 4262460)
 
 > RobRun Enhancer is an independent third-party project and is not affiliated with, endorsed by or associated with ROB RUN, its developers or Valve Corporation / Steam. Use of third-party software carries risk — play on an account you can afford to lose.
 
@@ -11,7 +11,7 @@ Current release: **v1.3.0** · Supported ROB RUN build: **27672270** (Steam appi
 ## What's included
 
 - **Player ESP** — boxes, skeletons, head markers, names, held weapon, distance, armor, chams, crouch state and health text. Each marker is its own toggle, with options for your own character, clan members and police coworkers.
-- **Aim assist** — ten selectable joint groups, an FOV circle, automatic *always active* mode (no key hold) or a bindable hold key, **hard lock (instant snap, default on)** that stays locked on the acquired target until it dies or leaves validity, rate-normalised 3D velocity prediction for strafing / zigzagging / jumping targets, a 0.25 px dead-zone, smoothing and calibration for soft-assist mode, range limit, visibility filter and target filters.
+- **Aim assist** — ten selectable joint groups, an FOV circle, automatic *always active* mode (no key hold) or a bindable hold key, an **AUTO-AIM ON/OFF button and rebindable toggle hotkey (F2 by default)**, **hard lock (instant snap, default on)** that stays locked on the acquired target until it dies or leaves validity, rate-normalised 3D velocity prediction for strafing / zigzagging / jumping targets, a 0.25 px dead-zone, smoothing and calibration for soft-assist mode, range limit, visibility filter and **enemy-role targeting by default** (a cop locks robbers, a robber locks cops; citizens, hubbers, clan friends and police coworkers are skipped).
 - **Triggerbot (auto fire)** — optional companion to aim assist. It only clicks once the crosshair has settled within 3 px of the target joint with clear line of sight, uses short controlled pulses, never fires while you hold the left mouse button, and always releases on target loss, focus loss, menu open or exit.
 - **Loot & world intel** — loose ground items, resource loot nodes, storage containers and safes, doors & keycard access, dropped loot and vehicle loot, with seven rarity filter tiers.
 - **Vehicles & radar** — vehicle markers, occupant labels, vehicle chams and a local radar (25–500 m) with optional world markers.
@@ -38,7 +38,7 @@ RobRun Enhancer does **not** predict or control the roulette mini-game or any ot
 1. **Extract** the release archive into its own folder (not inside the zip, not in a synced cloud folder).
 2. **Install (recommended)** — double-click `Install.cmd`. It copies RobRun Enhancer to `%LOCALAPPDATA%\Programs\RobRunEnhancer`, adds Desktop and Start Menu shortcuts and registers an uninstall entry, then launches the game. Prefer a portable folder? Skip this step and run `RobRunEnhancer.cmd` directly from the extracted folder.
 3. **Approve the admin prompt** — `RobRunEnhancer.cmd` checks whether the driver is already mapped, maps `RobRun.sys` if needed, starts ROB RUN through Steam if it is not already running (waiting for `ROB RUN.exe` to appear) and then starts the overlay.
-4. **Play** — wait until you are in the lobby or a match, then press `F1` to open the menu and switch on **Aim assist active**.
+4. **Play** — wait until you are in the lobby or a match, then press `F1` to open the menu. Aim assist is on by default; press `F2` (rebindable) or the **AUTO-AIM** button in the menu to switch it on or off at any time.
 
 After a Windows reboot, run the **RobRun Enhancer** shortcut (or `RobRunEnhancer.cmd`) again — it re-maps the driver automatically. The manual scripts `map-driver.cmd` and `run.cmd` remain available if you prefer the individual steps.
 
@@ -48,8 +48,9 @@ After a Windows reboot, run the **RobRun Enhancer** shortcut (or `RobRunEnhancer
 | --- | --- |
 | `F1` | Open or close the settings menu |
 | `Insert` | Toggle the overlay (ESP + aim assist + triggerbot) on or off |
+| `F2` | Toggle auto-aim on or off (rebindable in the Aim section; only fires while the game or menu is focused) |
 | `End` | Save settings and exit |
-| `Ctrl` + `F1` / `Insert` / `End` | Backup hotkeys if another app captures the plain key |
+| `Ctrl` + `F1` / `Insert` / `F2` / `End` | Backup hotkeys if another app captures the plain key |
 
 > **Display mode:** borderless windowed (or fullscreen windowed) is recommended. Exclusive fullscreen can hide the overlay on some setups.
 
@@ -70,6 +71,7 @@ Activation never needs an internet connection and sends nothing anywhere. If you
 | Setting | Recommended | Notes |
 | --- | --- | --- |
 | Aim assist active | **On** | Master switch for aim assist and triggerbot |
+| Enemy roles only (skip citizens) | **On** | A cop targets robbers, a robber targets cops; citizens, hubbers and teammates are ignored |
 | Hard lock (instant snap) | **On** | Holds the acquired target with a single-step snap; turn off for smoothed soft assist |
 | Velocity prediction | **On** | Leads strafing, zigzagging and jumping targets using the current snapshot rate |
 | Always active (no key hold) | **On** | Armed whenever ROB RUN is focused; turn off to use a hold key (Alt by default) |

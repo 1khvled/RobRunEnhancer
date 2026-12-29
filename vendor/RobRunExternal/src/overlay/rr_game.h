@@ -14,6 +14,7 @@
 
 #include <stdint.h>
 #include <stddef.h>
+#include <string.h>
 #include "rr_cham_types.h"
 
 #ifdef __cplusplus
@@ -34,6 +35,25 @@ enum { RR_LOCAL_CONFIRMED = 1, RR_LOCAL_ESTIMATED = 2 };
 static inline int rr_relationship_allowed(unsigned flags, int clan, int police) {
     unsigned allowed = (clan ? RR_REL_CLAN : 0) | (police ? RR_REL_POLICE : 0);
     return (flags & ~allowed) == 0;
+}
+
+/* Replicated PlayerRoleDescription.Name classification. Only cops and
+ * robbers are combat roles: a cop's enemies are robbers and a robber's
+ * enemies are cops. Citizens, hubbers, settlers, prisoners and unknown role
+ * strings are non-combatants and are never aim-assist targets. */
+enum { RR_ROLE_OTHER = 0, RR_ROLE_CIVILIAN, RR_ROLE_COP, RR_ROLE_ROBBER };
+static inline int rr_role_kind(const char* role) {
+    if (!role || !role[0]) return RR_ROLE_OTHER;
+    if (strstr(role, "robber")) return RR_ROLE_ROBBER;
+    if (strstr(role, "cop")) return RR_ROLE_COP;
+    if (strstr(role, "hubber") || strstr(role, "civilian") ||
+        strstr(role, "citizen") || strstr(role, "settler") ||
+        strstr(role, "prisoner")) return RR_ROLE_CIVILIAN;
+    return RR_ROLE_OTHER;
+}
+static inline int rr_role_is_enemy(int local_role, int target_role) {
+    return (local_role == RR_ROLE_COP && target_role == RR_ROLE_ROBBER) ||
+           (local_role == RR_ROLE_ROBBER && target_role == RR_ROLE_COP);
 }
 
 typedef struct RR_PLAYER {

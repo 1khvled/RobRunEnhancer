@@ -610,6 +610,28 @@ static DWORD WINAPI menu_thread(LPVOID unused) {
             }
         }
 
+        /* Keep an open page in sync with live hotkeys: F2 (aa_toggle_key)
+         * flips aa_on and Insert flips enabled inside the overlay threads. */
+        {
+            static DWORD last_config_poll = 0;
+            static int seen_aa_on = -1, seen_aa_auto = -1;
+            static int seen_enabled = -1, seen_toggle_key = -1;
+            DWORD config_now = GetTickCount();
+            if (g_page_ready && config_now - last_config_poll >= 120) {
+                last_config_poll = config_now;
+                BR_Config* live = br_get();
+                if (live->aa_on != seen_aa_on || live->aa_auto != seen_aa_auto ||
+                    live->enabled != seen_enabled ||
+                    live->aa_toggle_key != seen_toggle_key) {
+                    if (seen_aa_on >= 0) wv_send("state:" + build_state_json(live));
+                    seen_aa_on = live->aa_on;
+                    seen_aa_auto = live->aa_auto;
+                    seen_enabled = live->enabled;
+                    seen_toggle_key = live->aa_toggle_key;
+                }
+            }
+        }
+
         if (!InterlockedCompareExchange(&g_visible, 0, 0)) {
             if (IsWindowVisible(g_hwnd)) {
                 if (g_controller) g_controller->put_IsVisible(FALSE);

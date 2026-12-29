@@ -48,7 +48,7 @@
     <p>Everything you need to get RobRun Enhancer running on ROB RUN. Paste one command in PowerShell or download the zip — one Windows admin prompt, one offline license paste, no reboot and no game files touched.</p>
     <div class="btn-row">
       <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
-      <a class="btn btn-ghost btn-lg" href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.2 zip</a>
+      <a class="btn btn-ghost btn-lg" href="downloads/RobRunEnhancer-27672270-v1.3.3.zip" data-link="downloadUrl"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.3 zip</a>
       <a class="btn btn-ghost btn-lg" href="#troubleshooting">Troubleshooting <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
@@ -58,12 +58,12 @@
   <div class="container">
     <span class="eyebrow">Fastest way</span>
     <h2 id="one-line">One-line install</h2>
-    <p>Open <strong>PowerShell</strong> (press <span class="kbd">Win</span>, type <code>PowerShell</code>, press Enter) and paste this single command. Approve the single administrator prompt and it does the rest automatically: adds a Microsoft Defender exclusion for the install folder only, downloads the 819 KB official release, checks its SHA-256 against the published hash, extracts it and runs the normal <code>Install.cmd</code>. No browser unzip, no folder hunting, no hand-clicking through Windows Security.</p>
+    <p>Open <strong>PowerShell</strong> (press <span class="kbd">Win</span>, type <code>PowerShell</code>, press Enter) and paste this single command. Approve the single administrator prompt and it does the rest automatically: adds a Microsoft Defender exclusion for the install folder only, downloads the 823 KB official release, checks its SHA-256 against the published hash, extracts it and runs the normal <code>Install.cmd</code>. No browser unzip, no folder hunting, no hand-clicking through Windows Security.</p>
     <div class="cmd-box">
       <code id="install-cmd">irm https://robrun-enhancer.vercel.app/install.ps1 | iex</code>
       <button type="button" class="copy-btn" data-copy-target="#install-cmd" aria-label="Copy one-line install command">Copy</button>
     </div>
-    <p class="cmd-meta">Windows PowerShell 5.1 or PowerShell 7 on Windows 10/11 x64. The script is readable at <a href="install.ps1">install.ps1</a>: it adds an exclusion only for <code>%LOCALAPPDATA%\Programs\RobRunEnhancer</code> and its temporary setup folder (Defender stays on everywhere else — set <code>ROBRUN_NO_DEFENDER_EXCLUSION=1</code> before running to skip it), verifies the SHA-256 before extracting anything, and never disables Defender, SmartScreen or any other security setting. Prefer doing it by hand? Follow the <a href="#steps">manual steps</a> or use the <a href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl">direct zip download</a>.</p>
+    <p class="cmd-meta">Windows PowerShell 5.1 or PowerShell 7 on Windows 10/11 x64. The script is readable at <a href="install.ps1">install.ps1</a>: it adds an exclusion only for <code>%LOCALAPPDATA%\Programs\RobRunEnhancer</code> and its temporary setup folder (Defender stays on everywhere else — set <code>ROBRUN_NO_DEFENDER_EXCLUSION=1</code> before running to skip it), verifies the SHA-256 before extracting anything, and never disables Defender, SmartScreen or any other security setting. Prefer doing it by hand? Follow the <a href="#steps">manual steps</a> or use the <a href="downloads/RobRunEnhancer-27672270-v1.3.3.zip" data-link="downloadUrl">direct zip download</a>.</p>
     <div class="callout warn">
       <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9.5v4.5M12 17.2v.3"/></svg>
       <div><strong>Defender flagged RobRunMapper.exe?</strong>The one-line installer above handles it automatically — it excludes only the install folder so <code>RobRunMapper.exe</code> (ML heuristic <code>Trojan:Win32/Wacatac.B!ml</code>) is not quarantined, while Defender stays on everywhere else. Already installed and a file was removed? Re-run the one-line command. Manual route: <a href="#defender">Defender flagged it?</a></div>
@@ -88,10 +88,10 @@
 
       <h2 id="steps">Setup manually (4 steps)</h2>
       <ol class="steps-list">
-        <li><strong>Download, verify and extract</strong>Get the v1.3.2 archive and check its SHA-256 against the <a href="security.html#verify">Security page</a> before running anything. Unzip it into its own folder anywhere on your PC and keep all the files together — avoid running from inside the zip.</li>
+        <li><strong>Download, verify and extract</strong>Get the v1.3.3 archive and check its SHA-256 against the <a href="security.html#verify">Security page</a> before running anything. Unzip it into its own folder anywhere on your PC and keep all the files together — avoid running from inside the zip.</li>
         <li><strong>Install or run portable</strong>Double-click <code>Install.cmd</code> for the full setup: it copies RobRun Enhancer to <code>%LOCALAPPDATA%\Programs\RobRunEnhancer</code>, adds Desktop and Start Menu shortcuts, registers an uninstaller in Windows Settings and launches the overlay. Prefer a portable folder? Skip this and run <code>RobRunEnhancer.cmd</code> directly.</li>
         <li><strong>Activate offline</strong>On first launch the activation screen shows your Machine ID (<code>XXXX-XXXX-XXXX-XXXX</code>). Send it with your order ID to receive your signed <code>license.key</code>, paste it in and press <strong>Activate</strong>. You can also drop the file at <code>%APPDATA%\RobRun\license.key</code> or beside <code>RobRun.exe</code>. No account, no login, no internet check. <code>RobRun.exe --machine-code</code> and <code>--license-status</code> print the ID and status without starting the overlay.</li>
-        <li><strong>Let the launcher do the rest</strong><code>RobRunEnhancer.cmd</code> asks for administrator approval once, maps <code>RobRun.sys</code> automatically, starts ROB RUN through Steam if it is not already open and starts the overlay. Press <span class="kbd">F1</span> for the glass menu, <span class="kbd">Insert</span> to pause/resume and <span class="kbd">End</span> to save and exit.</li>
+        <li><strong>Let the launcher do the rest</strong><code>RobRunEnhancer.cmd</code> asks for administrator approval once, maps <code>RobRun.sys</code> automatically, starts ROB RUN through Steam if it is not already open and starts the overlay. Press <span class="kbd">F1</span> for the glass menu, <span class="kbd">F2</span> to toggle auto-aim, <span class="kbd">Insert</span> to pause/resume and <span class="kbd">End</span> to save and exit.</li>
       </ol>
       <div class="callout">
         <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9.5v4.5M12 17.2v.3"/></svg>
@@ -108,9 +108,10 @@
           <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
           <tbody>
             <tr><th scope="row"><span class="kbd">F1</span></th><td>Open or close the settings menu</td></tr>
+            <tr><th scope="row"><span class="kbd">F2</span></th><td>Toggle auto-aim on or off (rebindable in the Aim section)</td></tr>
             <tr><th scope="row"><span class="kbd">Insert</span></th><td>Toggle the entire overlay on or off</td></tr>
             <tr><th scope="row"><span class="kbd">End</span></th><td>Save settings and exit the overlay</td></tr>
-            <tr><th scope="row"><span class="kbd">Ctrl</span> + <span class="kbd">F1</span> / <span class="kbd">Insert</span> / <span class="kbd">End</span></th><td>Backup hotkeys when another application captures the plain key</td></tr>
+            <tr><th scope="row"><span class="kbd">Ctrl</span> + <span class="kbd">F1</span> / <span class="kbd">Insert</span> / <span class="kbd">F2</span> / <span class="kbd">End</span></th><td>Backup hotkeys when another application captures the plain key</td></tr>
           </tbody>
         </table>
       </div>
@@ -122,6 +123,7 @@
           <thead><tr><th scope="col">Setting</th><th scope="col">Recommended</th><th scope="col">Why</th></tr></thead>
           <tbody>
             <tr><th scope="row">Aim assist active</th><td><strong>On</strong></td><td>Master switch for all targeting and triggerbot behaviour</td></tr>
+            <tr><th scope="row">Enemy roles only (skip citizens)</th><td><strong>On</strong></td><td>A cop targets robbers, a robber targets cops; citizens, hubbers and teammates are ignored</td></tr>
             <tr><th scope="row">Always active (no key hold)</th><td><strong>On</strong></td><td>Arms aim whenever ROB RUN is focused — no key to hold</td></tr>
             <tr><th scope="row">Visible only (LOS check)</th><td><strong>On</strong></td><td>Prefers targets with a clear line of sight and ignores shots through walls</td></tr>
             <tr><th scope="row">Hard lock (instant snap)</th><td><strong>On</strong></td><td>One clean snap onto the locked joint; stays pinned until the target dies or leaves validity</td></tr>
@@ -224,7 +226,7 @@
         <div class="mock-row"><span>Activation server</span><span><b>None</b></span></div>
         <div class="btn-row" style="margin-top:14px;flex-direction:column;align-items:stretch;gap:8px">
           <a class="btn btn-primary btn-sm btn-block" href="pricing.html">Get access</a>
-          <a class="btn btn-ghost btn-sm btn-block" href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl">Download v1.3.2 zip</a>
+          <a class="btn btn-ghost btn-sm btn-block" href="downloads/RobRunEnhancer-27672270-v1.3.3.zip" data-link="downloadUrl">Download v1.3.3 zip</a>
         </div>
       </div>
       <div class="panel-mock">
@@ -248,7 +250,7 @@
       <p>Get full access, run the one-click launcher and drop into your next ROB RUN match with a full view of the lobby.</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
-        <a class="btn btn-ghost btn-lg" href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.2 zip</a>
+        <a class="btn btn-ghost btn-lg" href="downloads/RobRunEnhancer-27672270-v1.3.3.zip" data-link="downloadUrl"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.3 zip</a>
         <a class="btn btn-ghost btn-lg" href="security.html">Security &amp; hashes</a>
       </div>
     </div>
@@ -274,7 +276,7 @@
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>
-          <li><a href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl">Download v1.3.2</a></li>
+          <li><a href="downloads/RobRunEnhancer-27672270-v1.3.3.zip" data-link="downloadUrl">Download v1.3.3</a></li>
         </ul>
       </div>
       <div class="footer-col">

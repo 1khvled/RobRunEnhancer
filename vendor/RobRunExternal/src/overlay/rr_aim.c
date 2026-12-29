@@ -8,10 +8,34 @@
 #include <math.h>
 #include <string.h>
 
+static int aim_local_kind(const RR_PLAYER* players, int count) {
+    for (int i = 0; i < count; ++i) {
+        if (players[i].valid && players[i].local)
+            return rr_role_kind(players[i].role);
+    }
+    return RR_ROLE_OTHER;
+}
+
+/* Shared target eligibility for acquisition and lock retention. Enemy-only
+ * locks a local cop onto robbers and a local robber onto cops, so citizens,
+ * hubbers and same-side players (clan/group friends and police coworkers) are
+ * never targeted. With enemy-only off, the explicit team switches decide. */
+static int aim_target_allowed(const RR_PLAYER* p, const BR_Config* config,
+                              int local_kind) {
+    if (!rr_relationship_allowed(p->relationships, config->aa_target_clan,
+                                 config->aa_target_police))
+        return 0;
+    if (config->aa_enemy_only &&
+        !rr_role_is_enemy(local_kind, rr_role_kind(p->role)))
+        return 0;
+    return 1;
+}
+
 RR_AIM_PICK rr_aim_pick(const RR_PLAYER* players, int count, const RR_CAMERA* camera,
                        int width, int height, const BR_Config* config,
                        uint64_t locked_addr, int32_t locked_id, int (*clear)(RR_V3, RR_V3)) {
     RR_AIM_PICK locked = {0}, best = {0};
+    int local_kind = aim_local_kind(players, count);
     float locked_d2 = INFINITY, best_priority = INFINITY, best_d2 = INFINITY;
     float cx = width * 0.5f, cy = height * 0.5f;
     float radius = (float)(config->aa_fov_px > 0 ? config->aa_fov_px : 150);
@@ -26,7 +50,7 @@ RR_AIM_PICK rr_aim_pick(const RR_PLAYER* players, int count, const RR_CAMERA* ca
             const RR_PLAYER* p = &players[i];
             if (p->addr != locked_addr || p->id != locked_id) continue;
             if (!p->valid || p->dead || p->is_vehicle || p->is_loot || p->local || p->hidden_in_object) continue;
-            if (!rr_relationship_allowed(p->relationships, config->aa_target_clan, config->aa_target_police)) continue;
+            if (!aim_target_allowed(p, config, local_kind)) continue;
             if (!isfinite(p->dist) || (config->aa_dist > 0 && p->dist > (float)config->aa_dist)) continue;
             lock_only = 1;
             break;
@@ -37,7 +61,7 @@ RR_AIM_PICK rr_aim_pick(const RR_PLAYER* players, int count, const RR_CAMERA* ca
         int is_locked = locked_addr && p->addr == locked_addr && p->id == locked_id;
         if (lock_only && !is_locked) continue;
         if (!p->addr || !p->valid || p->dead || p->is_vehicle || p->is_loot || p->local || p->hidden_in_object) continue;
-        if (!rr_relationship_allowed(p->relationships, config->aa_target_clan, config->aa_target_police)) continue;
+        if (!aim_target_allowed(p, config, local_kind)) continue;
         if (!isfinite(p->dist) || (config->aa_dist > 0 && p->dist > (float)config->aa_dist)) continue;
 
         float sx, sy;
@@ -88,13 +112,13 @@ RR_AIM_PICK rr_aim_pick(const RR_PLAYER* players, int count, const RR_CAMERA* ca
 int rr_aim_lock_present(const RR_PLAYER* players, int count, const BR_Config* config,
                         uint64_t locked_addr, int32_t locked_id) {
     if (!players || !config || !locked_addr) return 0;
+    int local_kind = aim_local_kind(players, count);
     for (int i = 0; i < count; ++i) {
         const RR_PLAYER* p = &players[i];
         if (p->addr != locked_addr || p->id != locked_id) continue;
         if (!p->valid || p->dead || p->is_vehicle || p->is_loot || p->local ||
             p->hidden_in_object) return 0;
-        if (!rr_relationship_allowed(p->relationships, config->aa_target_clan,
-                                     config->aa_target_police)) return 0;
+        if (!aim_target_allowed(p, config, local_kind)) return 0;
         if (!isfinite(p->dist) || (config->aa_dist > 0 && p->dist > (float)config->aa_dist))
             return 0;
         return 1;

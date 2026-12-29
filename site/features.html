@@ -48,7 +48,7 @@
     <p>RobRun Enhancer is a complete external toolkit for ROB RUN: visibility, targeting, loot intelligence and a polished menu — all driven by one lightweight process.</p>
     <div class="btn-row">
       <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
-      <a class="btn btn-ghost btn-lg" href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.2 zip</a>
+      <a class="btn btn-ghost btn-lg" href="downloads/RobRunEnhancer-27672270-v1.3.3.zip" data-link="downloadUrl"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.3 zip</a>
       <a class="btn btn-ghost btn-lg" href="setup.html">Setup guide <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
@@ -114,13 +114,15 @@
         <p>Aim assist acquires the best target in your FOV circle. Hard lock is on by default: one clean snap to the joint, then it stays pinned until the target dies or leaves validity. Turn hard lock off for the smoothed soft-assist mode with a 0.25 px settle.</p>
         <ul class="check-list">
           <li><strong>Always active — no key hold.</strong> Flip the switch and aim assistance is armed whenever ROB RUN is focused. Prefer manual control? Turn off always-active and hold a key you bind yourself.</li>
+          <li><strong>Enemy roles only (default).</strong> A cop locks robbers, a robber locks cops; citizens, hubbers, settlers, prisoners, clan friends and police coworkers are skipped. Turn it off to use the clan and police switches instead.</li>
+          <li><strong>One-click toggle + hotkey.</strong> Switch auto-aim on or off from the AUTO-AIM button or with a rebindable key (F2 by default) and see a brief on-screen confirmation.</li>
           <li><strong>Ten joint groups.</strong> Head, neck &amp; shoulders, chest &amp; spine, pelvis &amp; hips, closest joint, arms, legs, face, hands &amp; fingers, feet &amp; toes.</li>
           <li><strong>Hard lock — default on.</strong> Applies full speed in a single step and stays locked on the acquired target, even outside the FOV circle, until it dies or becomes invalid. It will not switch to a different target mid-pull.</li>
           <li><strong>Velocity prediction.</strong> A rate-normalised 3D velocity filter leads strafing, zigzagging and jumping targets using the current snapshot rate and a small lead allowance, so the lock stays ahead of the movement.</li>
           <li><strong>Soft-assist mode.</strong> Turn hard lock off for smoothed tracking: response ramp, per-step speed cap, 0.25 px dead-zone and a 1–10 smoothing slider.</li>
           <li><strong>Response ramp &amp; calibration.</strong> Pixel-per-step scales with your sensitivity calibration and caps each mouse step so the pull never jumps past the target.</li>
           <li><strong>Visibility aware.</strong> A line-of-sight filter prefers targets you can actually see, with a safe geometry-only fallback while LOS data is loading.</li>
-          <li><strong>Filters.</strong> FOV radius, max range, closest-first priority, and switches for clan members and police coworkers as targets.</li>
+          <li><strong>Filters.</strong> FOV radius, max range, closest-first priority, enemy-role targeting, and optional switches for clan members and police coworkers (off by default).</li>
         </ul>
         <p><a class="btn btn-ghost" href="setup.html#config">Recommended settings <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
@@ -131,6 +133,8 @@
             <span class="panel-mock-tag">Auto</span>
           </div>
           <div class="mock-row"><span><b>Aim assist active</b></span><span class="sw on"></span></div>
+          <div class="mock-row"><span><b>AUTO-AIM ON/OFF</b> (F2)</span><span class="sw on"></span></div>
+          <div class="mock-row"><span><b>Enemy roles only</b> (skip citizens)</span><span class="sw on"></span></div>
           <div class="mock-row"><span><b>Always active</b> (no key hold)</span><span class="sw on"></span></div>
           <div class="mock-row"><span><b>Hard lock</b> (instant snap)</span><span class="sw on"></span></div>
           <div class="mock-row"><span><b>Velocity prediction</b> (3D)</span><span class="sw on"></span></div>
@@ -142,7 +146,7 @@
           <div class="mock-grid" style="margin-top:16px">
             <div class="mock-tile"><span>Hard lock</span><b class="ok">Instant</b></div>
             <div class="mock-tile"><span>Dead-zone (soft)</span><b>0.25 px</b></div>
-            <div class="mock-tile"><span>Hold key</span><b>Alt (optional)</b></div>
+            <div class="mock-tile"><span>Toggle</span><b>F2</b></div>
             <div class="mock-tile"><span>LOS state</span><b class="ok">Clear</b></div>
           </div>
         </div>
@@ -442,7 +446,7 @@
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="pricing.html"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>Get access</a>
         <a class="btn btn-ghost btn-lg" href="setup.html">Read the setup guide</a>
-        <a class="btn btn-ghost btn-lg" href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.2 zip</a>
+        <a class="btn btn-ghost btn-lg" href="downloads/RobRunEnhancer-27672270-v1.3.3.zip" data-link="downloadUrl"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download v1.3.3 zip</a>
       </div>
     </div>
   </div>
@@ -467,7 +471,7 @@
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="setup.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>
-          <li><a href="downloads/RobRunEnhancer-27672270-v1.3.2.zip" data-link="downloadUrl">Download v1.3.2</a></li>
+          <li><a href="downloads/RobRunEnhancer-27672270-v1.3.3.zip" data-link="downloadUrl">Download v1.3.3</a></li>
         </ul>
       </div>
       <div class="footer-col">

@@ -4,7 +4,7 @@
 
 A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, and the complete reverse-engineering trail used to bring it back to life on the current game build.
 
-> **Latest release:** **v1.3.2** — [prebuilt zip](https://robrun-enhancer.vercel.app/downloads/RobRunEnhancer-27672270-v1.3.2.zip) (no build needed) · [GitHub Releases](https://github.com/1khvled/RobRunEnhancer/releases/latest). Hard-lock / instant-snap aim assist with rate-normalised 3D velocity prediction, one-device offline ECDSA P-256 licensing (plus per-friend signed keys), Security & antivirus honesty page with published SHA-256 hashes. The sales website source lives in [`site/`](site/README.md).
+> **Latest release:** **v1.3.3** — [prebuilt zip](https://robrun-enhancer.vercel.app/downloads/RobRunEnhancer-27672270-v1.3.3.zip) (no build needed) · [GitHub Releases](https://github.com/1khvled/RobRunEnhancer/releases/latest). Enemy-role-only aim assist (cop vs robber, citizens and teammates skipped) with a one-click / F2 auto-aim toggle, hard lock and rate-normalised 3D velocity prediction, one-device offline ECDSA P-256 licensing (plus per-friend signed keys), Security & antivirus honesty page with published SHA-256 hashes. The sales website source lives in [`site/`](site/README.md).
 
 > **Status:** **built for build `27672270`** — ESP, camera reads and aim-assist target picks were verified live on build `27672270`. The v1.3.0 aim predictor and hard-lock behaviour were tuned and verified with an offline closed-loop simulation (all 7 target-pick tests pass; tracking RMS improved 30–60% against the v1.2.0 predictor across 60/30/120 Hz and zigzag/jump/jitter scenarios); no new live match test has been run since that change.
 
@@ -20,18 +20,18 @@ Fastest - paste one line into PowerShell (one UAC prompt; adds a Defender exclus
 irm https://robrun-enhancer.vercel.app/install.ps1 | iex
 ```
 
-Or download the prebuilt **v1.3.2** archive (839,096 bytes) manually:
+Or download the prebuilt **v1.3.3** archive (842,930 bytes) manually:
 
-- Direct: https://robrun-enhancer.vercel.app/downloads/RobRunEnhancer-27672270-v1.3.2.zip (SHA-256 sidecar next to it)
+- Direct: https://robrun-enhancer.vercel.app/downloads/RobRunEnhancer-27672270-v1.3.3.zip (SHA-256 sidecar next to it)
 - Mirror: https://github.com/1khvled/RobRunEnhancer/releases/latest (zip + `.sha256` attached)
 
-SHA-256 of `RobRunEnhancer-27672270-v1.3.2.zip`:
+SHA-256 of `RobRunEnhancer-27672270-v1.3.3.zip`:
 
 ```text
-90a74cb9e0dac4c97b8f8b9021c7dde7ace3bde9d440f4d9167ee22235965782
+a92a8e73ccec2526aff3612729e6c53cc73abcfd46a2548a3ce569aa855c4c5e
 ```
 
-1. Download the zip and verify the hash: `Get-FileHash .\RobRunEnhancer-27672270-v1.3.2.zip -Algorithm SHA256` must print the value above.
+1. Download the zip and verify the hash: `Get-FileHash .\RobRunEnhancer-27672270-v1.3.3.zip -Algorithm SHA256` must print the value above.
 2. Extract the zip into its own folder.
 3. Double-click `Install.cmd` (per-user install + Desktop/Start Menu shortcuts) or `RobRunEnhancer.cmd` (portable) and approve the administrator prompt once.
 4. Start ROB RUN through Steam if it is not already running; the launcher maps the driver and opens the overlay. Press `F1` in a lobby for the menu.
@@ -67,7 +67,7 @@ SHA-256 of `RobRunEnhancer-27672270-v1.3.2.zip`:
 - **Kernel memory transport** - `RobRun.sys` mapped with a kdmapper-based loader, request/response ABI with batched reads, region queries and process base discovery.
 - **Runtime-resolved IL2CPP classes** - obfuscated runtime class names (`vtt`, `ago`, `agk`, `zdd`, `zxl`, `kjt`, `eqj`, `ilb`, ...) are mapped to clean semantic names in one alias table; fast class resolution uses cached class-object slots instead of rescanning the heap.
 - **Full ESP suite** - player boxes, skeletons, head markers, names, weapons, distance, armour, health, crouch and hidden-in-object state; loot, containers, doors, dropped / vehicle loot with rarity filters; vehicle markers, chams and occupants; skinned chams; local radar.
-- **Aim assist** - ten selectable joint groups, pixel FOV, fully automatic mode (`aa_auto`, no key hold) or hold-key activation, **hard lock (instant snap, `aa_hard_lock=1` by default)** that holds the locked target outside the FOV circle until it dies or becomes invalid, rate-normalised 3D velocity prediction (`aa_predict`) with reversal-aware alpha and snapshot-age + easing-lag lead, smoothing / calibration for soft-assist mode, range limit, clan / police filters, and a tri-state line-of-sight filter with automatic geometry-only fallback.
+- **Aim assist** - ten selectable joint groups, pixel FOV, fully automatic mode (`aa_auto`, no key hold) or hold-key activation, **hard lock (instant snap, `aa_hard_lock=1` by default)** that holds the locked target outside the FOV circle until it dies or becomes invalid, rate-normalised 3D velocity prediction (`aa_predict`) with reversal-aware alpha and snapshot-age + easing-lag lead, smoothing / calibration for soft-assist mode, range limit, enemy-role targeting by default (citizens, hubbers and same-team players skipped; clan / police switches are opt-in), a tri-state line-of-sight filter with automatic geometry-only fallback, and an AUTO-AIM ON/OFF button plus rebindable toggle hotkey (F2 by default).
 - **Roulette analysis** - static pass shows the roulette mini-game is server-authoritative: bets are network commands, table/wheel state is replicated data, and no roulette class uses RNG ([docs/roulette-analysis.md](docs/roulette-analysis.md)).
 - **Resilient world discovery** - three-pass memory sweep (recent character regions -> private writable heap -> all committed readable regions), persisted validated world hint, adaptive retry cadence and a hard CPU idle guard when the game is not running.
 - **WebView2 menu** - Liquid-style acrylic panel, live search, five themed pages (Visuals / Aim / World / Colours / Settings), accent / background / opacity / UI scale controls, named theme presets, 15 colour slots, profile Save INI / Reload / Reset defaults, persisted settings in `%APPDATA%\RobRun\RobRun.ini`.
@@ -181,9 +181,9 @@ Large generated artifacts are intentionally ignored: `dump_new/`, `dump_27672270
 
 ### 1. Using a release build (players)
 
-Use the prebuilt archive from [Install in 60 seconds](#install-in-60-seconds-no-build-no-developer-tools) — [GitHub Releases](https://github.com/1khvled/RobRunEnhancer/releases/latest) or the [direct download](https://robrun-enhancer.vercel.app/downloads/RobRunEnhancer-27672270-v1.3.2.zip). Then:
+Use the prebuilt archive from [Install in 60 seconds](#install-in-60-seconds-no-build-no-developer-tools) — [GitHub Releases](https://github.com/1khvled/RobRunEnhancer/releases/latest) or the [direct download](https://robrun-enhancer.vercel.app/downloads/RobRunEnhancer-27672270-v1.3.3.zip). Then:
 
-1. Extract `RobRunEnhancer-27672270-v1.3.2.zip` into its own folder.
+1. Extract `RobRunEnhancer-27672270-v1.3.3.zip` into its own folder.
 2. Double-click `Install.cmd` for the per-user install (copies to `%LOCALAPPDATA%\Programs\RobRunEnhancer`, creates Desktop + Start Menu shortcuts and a Windows uninstall entry) — or run `RobRunEnhancer.cmd` straight from the folder for portable use.
 3. Approve the administrator prompt once. The launcher checks/maps the driver (`--driver-check`), starts ROB RUN through Steam if it is not already running, waits for `ROB RUN.exe` and then opens the overlay.
 4. Press `F1` in a lobby to open the menu.
@@ -236,6 +236,7 @@ The helper stops any running overlay, builds the overlay, sets `ROBRUN_DIAG=1`, 
 | --- | --- |
 | `Ctrl+F1` / `F1` | Toggle WebView2 menu |
 | `Ctrl+Insert` / `Insert` | Toggle rendering (ESP / radar / overlay) |
+| `Ctrl+F2` / `F2` | Toggle auto-aim on or off (rebindable with `aa_toggle_key`; only while the game or menu is focused) |
 | `Ctrl+End` / `End` | Exit overlay |
 | Hold `aa_key` (optional) | Hold-to-aim when `aa_auto=0`; with `aa_auto=1` (default) aim assist runs whenever the game window is focused, no key needed |
 
@@ -260,19 +261,21 @@ Settings live in `%APPDATA%\RobRun\RobRun.ini`; a `RobRun.ini` next to the execu
 | `show_loot`, `show_loot_nodes`, `loot_tier_*` | 0 / 1 | Loot ESP and rarity filters |
 | `show_containers`, `show_doors`, `show_dropped_loot`, `show_vehicle_loot` | 0 | World marker groups |
 | `vehicle_chams`, `show_vehicle_markers`, `show_vehicle_occupants` | 0 | Vehicle ESP |
-| `aa_on` | 0 | Aim assist master switch |
+| `aa_on` | 1 | Aim assist master switch (toggled live by `aa_toggle_key` or the menu AUTO-AIM button) |
 | `aa_auto` | 1 | Always active while the game is focused (no key hold) |
 | `aa_key` | `0x12` (Alt) | Hold-to-aim virtual key used only when `aa_auto=0` |
+| `aa_toggle_key` | `0x71` (F2) | Auto-aim on/off hotkey (virtual key code 1-254) |
 | `aa_fov_px` | 300 | Acquisition radius in pixels at 1080p reference |
 | `aa_smooth` | 2 | 1 = fastest, 10 = smoothest (response 4..22 ms) |
 | `aa_aim_cal` | 100 | Mouse counts per reference pixel (100 = 1 count/px) |
 | `aa_bone` | 0 | 0 head, 1 neck, 2 chest, 3 pelvis, 4 closest, 5 arms, 6 legs, 7 face, 8 hands, 9 feet |
 | `aa_los_on` | 1 | Prefer targets with a clear line of sight (falls back safely) |
 | `aa_dist` | 0 | Max aim distance (0 = unlimited) |
-| `aa_target_clan`, `aa_target_police` | 1 | Include clan / police relationships |
+| `aa_enemy_only` | 1 | Only target the opposite combat role (cop→robber, robber→cop); citizens, hubbers and teammates skipped |
+| `aa_target_clan`, `aa_target_police` | 0 | Include clan / police relationships (used when `aa_enemy_only=0`) |
 | `ui_accent`, `ui_bg`, `ui_opacity`, `ui_scale` | theme | WebView2 menu theme and scale (accent 0x4C8DFF, background 0x0A0E16, opacity 82, scale 100; scale range 80–120) |
 
-Current live test profile: `aa_on=1`, `aa_auto=1`, `aa_smooth=1`, `aa_aim_cal=100`, `aa_fov_px=300`, `aa_key=18`, `aa_bone=0`, `aa_los_on=1`, `aa_closest_first=0`, `aa_target_clan=1`, `aa_target_police=1`.
+Current live profile: `aa_on=1`, `aa_auto=1`, `aa_toggle_key=113` (F2), `aa_enemy_only=1`, `aa_smooth=1`, `aa_aim_cal=100`, `aa_fov_px=300`, `aa_key=18`, `aa_bone=0`, `aa_los_on=1`, `aa_closest_first=0`, `aa_target_clan=0`, `aa_target_police=0` (older `RobRun.ini` files without `aa_enemy_only` are migrated to these values on load).
 
 ---
 
@@ -292,7 +295,7 @@ Diagnostics are **opt-in**: `rr_diag` / `gdiag` return immediately unless `ROBRU
 | `HINT loaded` / `HINT saved` | persisted world hint validated against live roster, or saved on discovery |
 | `WS done` | world sweep finished (regions scanned, chunks, hits, found) |
 | `READ` | reader tick: pid, image base, world, discovery state, count, camera validity, FOV |
-| `RENDER` | renderer tick: `nrender`, `camvalid`, `aa_on`/`aa_auto`/`aa_key`/`held`/`armed`, foreground / game pid, focus, menu |
+| `RENDER` | renderer tick: `nrender`, `camvalid`, `aa_on`/`aa_auto`/`aa_key`/`aa_toggle`/`aa_enemy`/`held`/`armed`, foreground / game pid, focus, menu |
 | `AIM pick` / `AIM nopick` | target candidate chosen or rejected, projected error, mouse step |
 | `losprobe` | LOS tri-state samples |
 

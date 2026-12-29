@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-28 for ROB RUN build `27672270` (v1.3.2).
+Updated 2026-12-29 for ROB RUN build `27672270` (v1.3.3).
 
 ## Done
 
@@ -91,3 +91,15 @@ Updated 2026-12-28 for ROB RUN build `27672270` (v1.3.2).
 | Site + docs refreshed | Done | `site/` download URL, changelog v1.3.2 entry, FAQ item, security hashes/sizes updated; Vercel deploy staged with v1.3.2 zip |
 
 **Live state (2026-12-28):** game closed; overlay not running. v1.3.2 is built and packaged; live timing of the batched reader and paint path is pending the next game session. Roulette remains server-authoritative (no client-side outcome control; see `docs/roulette-analysis.md`).
+
+## v1.3.3 additions (2026-12-29)
+
+| Item | State | Evidence |
+| --- | --- | --- |
+| Enemy-only aim targeting | Built + offline tested | `rr_game.h` `rr_role_kind`/`rr_role_is_enemy`; `rr_aim.c` `aim_target_allowed` applied in both `rr_aim_pick` loops and `rr_aim_lock_present`: cop locks robbers, robber locks cops; citizens/hubbers/settlers/prisoners/unknown and same-team players skipped. 13/13 offline cases pass against the real `rr_aim.c` |
+| Auto-aim toggle button + F2 hotkey | Built + offline compiled | `menu_bridge.h` `BR_VERSION 22u` adds `aa_toggle_key` (default `0x71` F2), `aa_enemy_only` (default 1), `aa_on` default 1, clan/police defaults 0; `rr_esp.c` hotkey id 4 with focus/menu gate + dynamic polled fallback; `rr_draw.c/.h` `rr_draw_aim_toggle_osd` badge; `menu.html` `#autoToggle` button, `#toggleBind` pill, enemy-only row; `menu_webview.cpp` 120 ms live state sync |
+| Existing config migration | Built + offline compiled | `rr_config.c` `config_load_at` forces `aa_enemy_only=1`, `aa_target_clan=0`, `aa_target_police=0` when the loaded INI has no `aa_enemy_only` key |
+| v1.3.3 release package | Built | `tools/package-release.ps1 -Version 1.3.3` -> `release/RobRunEnhancer-27672270-v1.3.3.zip` (842,930 bytes, SHA-256 `a92a8e73ccec2526aff3612729e6c53cc73abcfd46a2548a3ce569aa855c4c5e`); `RobRun.exe` 1,188,352 bytes `3db3cbcfa92ad60b8c01637f0ba100e8e7d54d114ae20ddf4539624c9ec722c8` (1.3.3.0); `RobRun.sys` `749b6b581cc81c240be2512080ec2d82c82f37fe616a94a5dfd5edd9eb073f03`; `RobRunMapper.exe` `398f789a83aa55c973b52a7ef179c2050d6c98cddde01f486f603ee571c06ae4` |
+| Site + docs refreshed | Done | Download URL, `install.ps1` (v1.3.3 + hash), security hashes/sizes, changelog v1.3.3 entry, FAQ, setup controls, features/index copy, bundled README, root README; deployed to Vercel |
+
+**Live state (2026-12-29):** game closed; overlay not running. v1.3.3 is built, packaged and deployed; no in-game match test has been run for the enemy-role filter or toggle hotkey. Roulette remains server-authoritative (no client-side outcome control; see `docs/roulette-analysis.md`).

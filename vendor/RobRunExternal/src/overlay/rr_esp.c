@@ -93,8 +93,10 @@ static volatile LONG g_rescan_now = 0;
  * polled fallback. The physical key state and a short debounce collapse
  * duplicate deliveries into one action. */
 static HHOOK g_kb_hook = NULL;
-static DWORD g_hk_last[4] = { 0, 0, 0, 0 };
-static volatile LONG g_hk_down[4] = { 0, 0, 0, 0 };
+static DWORD g_hk_last[5] = { 0, 0, 0, 0, 0 };
+static volatile LONG g_hk_down[5] = { 0, 0, 0, 0, 0 };
+
+static int game_focused(void);
 
 static void hk_action(int id) {
     BR_Config* config = br_get();
@@ -112,6 +114,13 @@ static void hk_action(int id) {
         }
         InterlockedExchange(&g_quit, 1);
         if (g_hwnd) PostMessageA(g_hwnd, WM_CLOSE, 0, 0);
+    } else if (id == 4) {
+        /* Auto-aim master toggle. Ignored while another application is in
+         * front so a rebindable letter key can never fire while typing. */
+        if (rr_license_valid() && (game_focused() || config->menu_open)) {
+            config->aa_on = !config->aa_on;
+            rr_draw_aim_toggle_osd(config->aa_on);
+        }
     }
 }
 
@@ -119,15 +128,17 @@ static int vk_to_id(int vk) {
     if (vk == VK_F1) return 1;
     if (vk == VK_INSERT) return 2;
     if (vk == VK_END) return 3;
+    int toggle = br_get()->aa_toggle_key;
+    if (toggle >= 1 && toggle <= 254 && vk == toggle) return 4;
     return 0;
 }
 
 static void hk_release(int id) {
-    if (id >= 1 && id <= 3) InterlockedExchange(&g_hk_down[id], 0);
+    if (id >= 1 && id <= 4) InterlockedExchange(&g_hk_down[id], 0);
 }
 
 static void hk_deliver(int id) {
-    if (id < 1 || id > 3) return;
+    if (id < 1 || id > 4) return;
 
     DWORD now = GetTickCount();
     int was_down = (int)InterlockedCompareExchange(&g_hk_down[id], 1, 0);
@@ -844,6 +855,7 @@ static DWORD WINAPI RenderThread(LPVOID unused) {
     SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
     timeBeginPeriod(1);
     int f1_down = 0, insert_down = 0, end_down = 0;
+    int toggle_down = 0, toggle_vk = 0;
     uint64_t last_signature = 0;
     DWORD last_post = 0;
     unsigned render_seq = 0;
@@ -860,6 +872,20 @@ static DWORD WINAPI RenderThread(LPVOID unused) {
             break;
         } else if (!end_down) {
             hk_release(3);
+        }
+        {
+            int current_toggle = br_get()->aa_toggle_key;
+            if (current_toggle != toggle_vk) {
+                toggle_vk = current_toggle;
+                toggle_down = 0;
+            }
+            if (toggle_vk >= 1 && toggle_vk <= 254 && toggle_vk != VK_F1 &&
+                toggle_vk != VK_INSERT && toggle_vk != VK_END &&
+                key_pressed(toggle_vk, &toggle_down)) {
+                hk_deliver(4);
+            } else if (!toggle_down) {
+                hk_release(4);
+            }
         }
 
         /* Copy the published snapshot only when the reader produced a new
@@ -890,8 +916,9 @@ static DWORD WINAPI RenderThread(LPVOID unused) {
                 if (fgw) GetWindowThreadProcessId(fgw, &fgpid);
                 BR_Config* dc = br_get();
                 int key_down = (GetAsyncKeyState(dc->aa_key) & 0x8000) != 0;
-                rr_diag("RENDER t=%lu nrender=%d camvalid=%d aa_on=%d aa_auto=%d aa_trig=%d aa_key=0x%x held=%d armed=%d async=0x%04x fgpid=%lu gamepid=%lu focused=%d menu=%d snapage=%lu aa_los=%d aa_bone=%d fovpx=%d aa_eval=%ld aa_send=%ld paints=%ld paintage=%ld",
+                rr_diag("RENDER t=%lu nrender=%d camvalid=%d aa_on=%d aa_auto=%d aa_trig=%d aa_key=0x%x aa_toggle=0x%x aa_enemy=%d held=%d armed=%d async=0x%04x fgpid=%lu gamepid=%lu focused=%d menu=%d snapage=%lu aa_los=%d aa_bone=%d fovpx=%d aa_eval=%ld aa_send=%ld paints=%ld paintage=%ld",
                         (unsigned long)dn, g_nrender, g_rcam.valid, dc->aa_on, dc->aa_auto, dc->aa_trigger, dc->aa_key,
+                        dc->aa_toggle_key, dc->aa_enemy_only,
                         key_down, dc->aa_on && (dc->aa_auto || key_down),
                         (unsigned)(GetAsyncKeyState(dc->aa_key) & 0xFFFF),
                         (unsigned long)fgpid, (unsigned long)g_rr_pid, game_focused(),
@@ -1200,6 +1227,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
     RegisterHotKey(g_hwnd, 1, MOD_CONTROL | MOD_NOREPEAT, VK_F1);
     RegisterHotKey(g_hwnd, 2, MOD_CONTROL | MOD_NOREPEAT, VK_INSERT);
     RegisterHotKey(g_hwnd, 3, MOD_CONTROL | MOD_NOREPEAT, VK_END);
+    RegisterHotKey(g_hwnd, 4, MOD_CONTROL | MOD_NOREPEAT, (UINT)br_get()->aa_toggle_key);
     g_kb_hook = SetWindowsHookExW(WH_KEYBOARD_LL, kb_hook_proc,
                                   GetModuleHandleW(NULL), 0);
     sync_game_window();
@@ -1226,6 +1254,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
     UnregisterHotKey(g_hwnd, 1);
     UnregisterHotKey(g_hwnd, 2);
     UnregisterHotKey(g_hwnd, 3);
+    UnregisterHotKey(g_hwnd, 4);
     CloseHandle(single_instance);
     return 0;
 }

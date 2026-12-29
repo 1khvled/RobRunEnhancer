@@ -22,6 +22,33 @@
 #include "rr_body_joints.h"
 #include "rr_vehicle_cham_model.h"
 
+static volatile LONG g_aim_osd_until = 0;
+static volatile LONG g_aim_osd_on = 0;
+
+void rr_draw_aim_toggle_osd(int on) {
+    InterlockedExchange(&g_aim_osd_on, on ? 1 : 0);
+    InterlockedExchange(&g_aim_osd_until, (LONG)(GetTickCount() + 1600));
+}
+
+static void draw_aim_toggle_osd(int vw, int vh) {
+    DWORD until = (DWORD)InterlockedCompareExchange(&g_aim_osd_until, 0, 0);
+    if (!until || (LONG)(GetTickCount() - until) >= 0) return;
+    int on = InterlockedCompareExchange(&g_aim_osd_on, 0, 0) != 0;
+    char text[40];
+    snprintf(text, sizeof(text), "AUTO-AIM  %s", on ? "ON" : "OFF");
+    RGBA accent = on ? RRGB(52, 211, 153) : RRGB(248, 113, 113);
+    gpu_font(20.0f);
+    float tw = r_text_width(text);
+    float th = r_text_height();
+    float x = (float)vw * 0.5f - tw * 0.5f;
+    float y = (float)vh * 0.15f;
+    if (tw <= 0.0f) return;
+    if (y + th + 16.0f > (float)vh) y = 24.0f;
+    r_fill(x - 16.0f, y - 9.0f, tw + 32.0f, th + 18.0f, RARGB(214, 10, 13, 20));
+    r_rect(x - 16.0f, y - 9.0f, tw + 32.0f, th + 18.0f, accent, 1.5f);
+    r_text(x, y, text, accent, RT_LEFT | RT_OUTLINE);
+}
+
 static RGBA slot_color(int i) {
     BR_Config* b = br_get();
     if (i < 0 || i >= BR_COLOR_COUNT) return RRGB(255, 255, 255);
@@ -440,6 +467,7 @@ static void draw_loot(const RR_PLAYER* p, const RR_CAMERA* cam, int vw, int vh) 
 void draw_esp(const RR_PLAYER* arr, int n, const RR_CAMERA* cam, int vw, int vh) {
     if (!rr_license_valid()) return;
     BR_Config* b = br_get();
+    if (vw >= 16 && vh >= 16) draw_aim_toggle_osd(vw, vh);
     if (!b->enabled) return;
     /* The screen-space FOV circle does not depend on a player or camera. */
     if (!arr || !cam || !cam->valid || n < 0) n = 0;

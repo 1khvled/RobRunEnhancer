@@ -14,7 +14,7 @@ extern "C" {
 #endif
 
 #define BR_MAGIC 0x57444D31u
-#define BR_VERSION 21u
+#define BR_VERSION 22u
 #define BR_COLOR_COUNT 15
 
 /* Shared schema for the WebView, defaults and on-disk settings.
@@ -37,8 +37,9 @@ extern "C" {
     X(line_w, 1, 1, 4) \
     X(radar_on, 1, 0, 1) \
     X(radar_range, 150, 25, 500) \
-    X(aa_on, 0, 0, 1) \
+    X(aa_on, 1, 0, 1) \
     X(aa_auto, 1, 0, 1) \
+    X(aa_toggle_key, 0x71, 1, 254) \
     X(aa_trigger, 0, 0, 1) \
     X(aa_show_fov, 1, 0, 1) \
     X(aa_fov_px, 300, 30, 600) \
@@ -46,8 +47,9 @@ extern "C" {
     X(aa_smooth, 2, 1, 10) \
     X(aa_aim_cal, 100, 10, 2000) \
     X(aa_dist, 0, 0, 1000) \
-    X(aa_target_clan, 1, 0, 1) \
-    X(aa_target_police, 1, 0, 1) \
+    X(aa_enemy_only, 1, 0, 1) \
+    X(aa_target_clan, 0, 0, 1) \
+    X(aa_target_police, 0, 0, 1) \
     X(aa_bone, 0, 0, 9) \
     X(aa_los_on, 1, 0, 1) \
     X(aa_closest_first, 0, 0, 1) \

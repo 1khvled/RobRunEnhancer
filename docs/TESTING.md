@@ -78,10 +78,13 @@ Expected output includes `GOOD w=<addr> n=<entries> live=<chars>` and a line lik
 
 4. **Verify aim assist**
 
-   - Hold right mouse button (default `aa_key=0x12`) while a target is inside the FOV circle and the game window is focused.
-   - Check log for `AIM pick` lines, e.g. `AIM pick ... dx= dy= step mx,my`.
-   - `mx` / `my` must be non-zero when the crosshair is off target.
+   - With `aa_auto=1` (default) no key is held: aim assist runs whenever ROB RUN is focused and a valid enemy is inside the FOV circle.
+   - Press `F2` (or the toggle key bound in the Aim section) or click **AUTO-AIM ON/OFF** in the menu: `RENDER` should flip `aa_on=1`/`aa_on=0`, a brief `AUTO-AIM ON/OFF` badge appears on the overlay, and the menu button updates live while the menu is open. F2 must not toggle while another application is focused.
+   - With `aa_enemy_only=1` (default), a cop should only lock robbers and a robber only cops; citizens, hubbers, clan friends and police coworkers must never be picked. `RENDER` shows `aa_enemy=1`. `AIM pick id=...` lines must never point at a non-combat role.
+   - Check `%APPDATA%\RobRun\overlay-diag.log`: `AIM pick ... dx= dy= step mx,my`, `mx`/`my` non-zero while off target; `AIM nopick` while only citizens/teammates are nearby.
    - If movement overshoots / undershoots, tune `aa_aim_cal` (lower = weaker, higher = stronger) or `aa_smooth` (1 fastest .. 10 smoothest).
+   - Legacy `aa_auto=0`: hold `aa_key` (Alt by default) instead; `RENDER` shows `held=1`/`armed=1`.
+   - Offline filter check: build a tiny harness against `rr_aim.c` (see ENGINEERING_LOG section 19) and assert the role/relationship cases when changing target eligibility.
 
 5. **Verify line of sight**
 
