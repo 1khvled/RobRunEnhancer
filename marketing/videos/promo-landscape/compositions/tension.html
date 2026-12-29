@@ -1,0 +1,89 @@
+<template>
+  <style>
+    @font-face { font-family: 'Russo One'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/RussoOne-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/ChakraPetch-500.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/ChakraPetch-600.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/ChakraPetch-700.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070f; color: #eef0f8; font-family: 'Chakra Petch', 'Segoe UI', sans-serif; }
+    .lt-layer { position: absolute; inset: 0; overflow: hidden; }
+    #lt-b { opacity: 0; visibility: hidden; }
+    #lt-a { background: #f43f5e; color: #1a0510; }
+    .lt-a-pattern { position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(18,3,10,.075) 0 16px, rgba(18,3,10,0) 16px 34px); }
+    .lt-a-water { position: absolute; right: 30px; top: 120px; font-family: 'Russo One', sans-serif; font-size: 860px; line-height: 1; color: rgba(18,3,10,.07); }
+    .lt-safe { position: absolute; left: 200px; width: 760px; }
+    #lt-a .lt-safe { top: 246px; }
+    .lt-a-kick { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: .12em; color: #2a0713; line-height: 1.1; white-space: nowrap; }
+    .lt-a-price { display: flex; align-items: baseline; margin: 30px 0 0 0; font-family: 'Russo One', sans-serif; line-height: .84; transform-origin: 20% 70%; }
+    .lt-a-num { font-size: 320px; letter-spacing: -.02em; }
+    .lt-a-per { font-size: 100px; margin-left: 8px; }
+    .lt-a-line { margin: 32px 0 0; font-size: 44px; font-weight: 700; line-height: 1.12; white-space: nowrap; }
+    .lt-a-small { margin: 16px 0 0; font-size: 34px; font-weight: 700; line-height: 1.2; color: #3b0b1a; white-space: nowrap; }
+    #lt-b { background: #07070f; color: #eef0f8; }
+    .lt-b-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(167,139,250,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,.07) 1px, transparent 1px); background-size: 72px 72px; }
+    .lt-b-glow { position: absolute; right: -260px; top: 120px; width: 1000px; height: 1000px; background: radial-gradient(circle, rgba(244,63,94,.24) 0%, rgba(7,7,15,0) 64%); }
+    #lt-b .lt-safe { top: 186px; width: 740px; }
+    .lt-b-kick { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: .12em; color: #fb7185; white-space: nowrap; line-height: 1; }
+    .lt-b-num { margin: 16px 0 0 0; font-family: 'Russo One', sans-serif; font-size: 280px; line-height: .84; letter-spacing: -.02em; color: #eef0f8; transform-origin: 25% 75%; }
+    .lt-b-yr { margin: 8px 0 0 0; font-family: 'Russo One', sans-serif; font-size: 104px; line-height: .95; color: #fb7185; white-space: nowrap; }
+    .lt-b-line { margin: 20px 0 0; font-size: 40px; font-weight: 700; color: #cbd5e1; white-space: nowrap; }
+    .lt-b-card { display: inline-flex; align-items: center; gap: 16px; margin-top: 30px; padding: 18px 24px; background: #14122a; border: 2px solid rgba(52,211,153,.55); border-left: 10px solid #34d399; border-radius: 18px; transform-origin: 30% 100%; }
+    .lt-b-card svg { flex: 0 0 auto; width: 46px; height: 46px; }
+    .lt-b-card p { margin: 0; }
+    .lt-b-name { font-size: 30px; font-weight: 700; line-height: 1.1; color: #cbd5e1; white-space: nowrap; }
+    .lt-b-price { margin-top: 5px !important; font-size: 36px; font-weight: 700; line-height: 1.1; color: #eef0f8; white-space: nowrap; }
+    .lt-b-price span { color: #34d399; }
+    .lt-meter { position: absolute; left: 1000px; top: 350px; padding: 30px; border-radius: 24px; background: rgba(12,11,26,.82); border: 1.5px solid rgba(167,139,250,.28); display: grid; grid-template-columns: repeat(4, 133px); grid-auto-rows: 78px; gap: 16px; }
+    .lt-cell { display: block; border-radius: 14px; background: #14122a; border: 1px solid rgba(251,113,133,.24); }
+  </style>
+  <div id="root" data-composition-id="s-tension" data-width="1920" data-height="1080">
+    <section id="lt-a" class="lt-layer">
+      <div class="lt-a-pattern" data-layout-ignore></div>
+      <div class="lt-a-water" data-layout-ignore>$</div>
+      <div class="lt-safe">
+        <p class="lt-a-kick">ROB RUN CHEAT MARKET</p>
+        <div class="lt-a-price"><span id="lt-a-num" class="lt-a-num">$30</span><span id="lt-a-per" class="lt-a-per">/mo</span></div>
+        <p id="lt-a-line" class="lt-a-line">median of 27 providers</p>
+        <p id="lt-a-small" class="lt-a-small">range $12–$40 per month</p>
+      </div>
+    </section>
+    <section id="lt-b" class="lt-layer">
+      <div class="lt-b-grid" data-layout-ignore></div>
+      <div class="lt-b-glow" data-layout-ignore></div>
+      <div class="lt-safe">
+        <p id="lt-b-kick" class="lt-b-kick">RENTING IT FOR A YEAR</p>
+        <div id="lt-b-num" class="lt-b-num">$360</div>
+        <div id="lt-b-yr" class="lt-b-yr">A YEAR.</div>
+        <p id="lt-b-line" class="lt-b-line">12 months × $30.</p>
+        <div id="lt-b-card" class="lt-b-card">
+          <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="#34d399"/><path d="M13 24l7 7 13-15" fill="none" stroke="#06281d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <p class="lt-b-name">RobRun Enhancer</p>
+            <p class="lt-b-price"><span>$21 once.</span> No renewal.</p>
+          </div>
+        </div>
+      </div>
+      <div id="lt-meter" class="lt-meter" data-layout-ignore><span class="lt-cell"></span><span class="lt-cell"></span><span class="lt-cell"></span><span class="lt-cell"></span><span class="lt-cell"></span><span class="lt-cell"></span><span class="lt-cell"></span><span class="lt-cell"></span><span class="lt-cell"></span><span class="lt-cell"></span><span class="lt-cell"></span><span class="lt-cell"></span></div>
+    </section>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo('#lt-a-num', { scale: 1.24, filter: 'blur(12px)', opacity: 0 }, { scale: 1, filter: 'blur(0px)', opacity: 1, duration: 0.32, ease: 'expo.out' }, 0);
+      tl.fromTo('#lt-a-per', { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.28, ease: 'power4.out' }, 0.08);
+      tl.fromTo('#lt-a-line', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out' }, 0.14);
+      tl.fromTo('#lt-a-small', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out' }, 0.2);
+
+      tl.set('#lt-a', { autoAlpha: 0 }, 2.5);
+      tl.set('#lt-b', { autoAlpha: 1 }, 2.5);
+      tl.fromTo('#lt-b-kick', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out' }, 2.5);
+      tl.fromTo('#lt-b-num', { scale: 1.28, filter: 'blur(14px)', opacity: 0 }, { scale: 1, filter: 'blur(0px)', opacity: 1, duration: 0.32, ease: 'expo.out' }, 2.5);
+      tl.fromTo('#lt-b-yr', { opacity: 0, x: -34, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power4.out' }, 2.6);
+      tl.fromTo('#lt-b-line', { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.26, ease: 'power3.out' }, 2.68);
+      tl.fromTo('#lt-b-card', { opacity: 0, y: 36, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: 'back.out(1.5)' }, 2.82);
+      tl.fromTo('#lt-meter', { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.34, ease: 'power3.out' }, 2.56);
+      tl.to('#lt-meter .lt-cell', { backgroundColor: '#f43f5e', borderColor: '#fb7185', duration: 0.16, stagger: 0.07, ease: 'power1.out' }, 2.9);
+      tl.to('#lt-meter', { boxShadow: '0 0 70px rgba(244,63,94,.38)', duration: 0.4, ease: 'power2.out' }, 3.55);
+      window.__timelines['s-tension'] = tl;
+    })();
+  </script>
+</template>

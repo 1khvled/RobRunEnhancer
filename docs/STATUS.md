@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-29 for ROB RUN build `27672270` (v1.3.3). Latest work: crypto checkout + competition/live-demo site built and locally tested — **not deployed yet** (waiting for the real BEP20 wallet address).
+Updated 2026-12-29 for ROB RUN build `27672270` (v1.3.3). Latest work: crypto checkout + competition/live-demo site built and locally tested — **not deployed yet** (waiting for the real BEP20 wallet address); two HyperFrames marketing videos rendered + full marketing plan written ([docs/MARKETING.md](MARKETING.md)).
 
 ## Done
 
@@ -120,3 +120,13 @@ Updated 2026-12-29 for ROB RUN build `27672270` (v1.3.3). Latest work: crypto ch
 **Next:** supply a real BEP20 `0x…` deposit wallet (and a BTC address if BTC should stay offered) → place it in `server/api/_crypto.js` and/or `secrets/deploy.env` + Vercel env → run `tools/deploy-site.ps1` (add `-SyncEnv` when using env overrides) → verify live `/api/status`, `/api/checkout`, `compare.html`, `demo.html`, `sitemap.xml` → commit + push `master`.
 
 **Live state (2026-12-29):** game closed; overlay not running. The live site (latest deploy `dpl_2FzV12gJi7QLH7SWvwgJjJhja2Cs`, pre-crypto build) still serves the old Paddle-era checkout, which returns 503 `checkout_not_enabled`; the local working tree replaces it with the crypto checkout + competition/live-demo pages, verified locally but **not deployed** until the real BEP20 wallet address is supplied. v1.3.3 rebuilt package is deployed to https://robrun-enhancer.vercel.app (latest deploy `dpl_2FzV12gJi7QLH7SWvwgJjJhja2Cs` — friends page unlisted, hero/CTA polish) and live-verified (status reports 843,313 bytes / `570ce660...`; gated download via signed test licence matches SHA-256; wrong friend code 401; old public paths 404). Paid checkout returns 503 `checkout_not_enabled` until the Paddle account onboarding/KYC + website approval is completed — the rest of the buyer flow is ready. No in-game match test has been run for the enemy-role filter or toggle hotkey. Roulette remains server-authoritative (no client-side outcome control; see `docs/roulette-analysis.md`).
+
+
+## Marketing assets (2026-12-29, rendered locally — not uploaded)
+
+- `docs/MARKETING.md` — market snapshot (ROB RUN: 226,009 current players; 73,972 reviews/30 d at 47% positive; official Discord 881,503 members / 271,512 online; YouTube cheat uploads within hours; funnel sites wolfcheats.cc / atlascheats.wtf), ranked channels, funnel, pricing/promo budget, 10 content hooks, cold-outreach templates, 7/30-day calendars, KPIs, compliance.
+- `marketing/videos/short-21-once/` — 1080×1920, 30 s, 7 scenes ("The receipt": $21 once vs $30/mo → $360/yr) + STORYLINES / SPEC / REVIEW; `check` **ok, 0 errors, 0 warnings** (22 contrast elements).
+- `marketing/videos/promo-landscape/` — 1920×1080, 30 s re-composition + docs; `check` **ok, 0 errors, 0 warnings** (24 contrast elements).
+- Renders: `marketing/renders/robrun-enhancer-short-1080x1920.mp4` (6.58 MB; −13.3 LUFS, −1.4 dBTP, 0 clipping) and `robrun-enhancer-promo-1920x1080.mp4` (7.83 MB; same audio) + posters and contact strips.
+- Uses real overlay menu renders only — **no gameplay footage**; no voiceover; music "Drift Phonk Beat By JH" by Johnnie_Holiday (CC BY 4.0, credit mandatory).
+- **Not done:** videos not uploaded, no outreach sent, audio not auditioned by ear, no affiliate/coupon or analytics tracking. Site deploy still blocked on the real BEP20 (and optional BTC) wallet address — deploy before publishing any video.

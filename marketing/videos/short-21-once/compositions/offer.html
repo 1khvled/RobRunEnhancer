@@ -1,0 +1,94 @@
+<template>
+  <style>
+    @font-face { font-family: 'Russo One'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/RussoOne-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/ChakraPetch-500.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/ChakraPetch-600.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/ChakraPetch-700.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070f; color: #eef0f8; font-family: 'Chakra Petch', 'Segoe UI', sans-serif; }
+    .of-layer { position: absolute; inset: 0; overflow: hidden; }
+    #of-b { opacity: 0; visibility: hidden; background: #07070f; color: #eef0f8; }
+    #of-a { background: #7c3aed; color: #ffffff; }
+    .of-a-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.075) 1px, transparent 1px); background-size: 72px 72px; }
+    .of-a-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,3,10,0) 45%, rgba(18,3,10,.36) 100%); }
+    .of-safe { position: absolute; left: 120px; top: 300px; width: 660px; }
+    .of-a-kick { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: .12em; color: #ffffff; white-space: nowrap; }
+    .of-a-price { margin: 22px 0 0 0; font-family: 'Russo One', sans-serif; font-size: 392px; line-height: .82; letter-spacing: -.02em; color: #ffffff; transform-origin: 28% 78%; }
+    .of-a-bar { display: inline-block; margin-top: 28px; padding: 14px 26px 16px; border-radius: 16px; background: #12030a; color: #ffffff; font-family: 'Russo One', sans-serif; font-size: 58px; line-height: 1; letter-spacing: .01em; white-space: nowrap; }
+    .of-a-chips { display: flex; gap: 14px; margin-top: 30px; }
+    .of-a-chips span { display: inline-block; padding: 12px 20px 13px; border-radius: 12px; border: 2px solid rgba(255,255,255,.55); background: rgba(18,3,10,.34); font-size: 30px; font-weight: 700; letter-spacing: .06em; color: #ffffff; white-space: nowrap; line-height: 1; }
+    .of-b-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(167,139,250,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,.07) 1px, transparent 1px); background-size: 72px 72px; }
+    .of-b-glow { position: absolute; right: -320px; top: -160px; width: 900px; height: 900px; background: radial-gradient(circle, rgba(124,58,237,.4) 0%, rgba(7,7,15,0) 64%); }
+    .of-b-kick { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: .12em; color: #fb7185; white-space: nowrap; line-height: 1; }
+    .of-b-head { margin: 20px 0 0 0; font-family: 'Russo One', sans-serif; font-size: 84px; line-height: 1.02; letter-spacing: -.005em; color: #eef0f8; }
+    .of-b-head div { white-space: nowrap; }
+    .of-b-head .of-b-out { color: #a78bfa; }
+    .of-coins { display: flex; gap: 12px; margin-top: 30px; }
+    .of-coin { flex: 0 0 auto; padding: 12px 16px 11px; border-radius: 14px; background: #14122a; border: 2px solid rgba(167,139,250,.4); text-align: center; }
+    .of-coin b { display: block; font-family: 'Russo One', sans-serif; font-weight: 400; font-size: 42px; line-height: 1; color: #eef0f8; }
+    .of-coin small { display: block; margin-top: 7px; font-size: 28px; font-weight: 700; letter-spacing: .06em; color: #a78bfa; line-height: 1; }
+    .of-flow { margin: 32px 0 0; display: flex; flex-direction: column; gap: 10px; }
+    .of-flow p { margin: 0; font-size: 34px; font-weight: 600; line-height: 1.2; color: #eef0f8; white-space: nowrap; }
+    .of-flow .of-b-flow2 { color: #d1fae5; }
+    .of-flow .of-b-flow2 em { font-style: normal; color: #34d399; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="s-offer" data-width="1080" data-height="1920">
+    <section id="of-a" class="of-layer">
+      <div class="of-a-grid" data-layout-ignore></div>
+      <div class="of-a-shade" data-layout-ignore></div>
+      <div class="of-safe">
+        <p id="of-a-kick" class="of-a-kick">NO SUBSCRIPTION. EVER.</p>
+        <div id="of-a-price" class="of-a-price">$21</div>
+        <div id="of-a-bar" class="of-a-bar">ONCE. LIFETIME.</div>
+        <div class="of-a-chips"><span id="of-a-chip1">ONE PC</span><span id="of-a-chip2">OFFLINE RR1. LICENSE</span></div>
+      </div>
+    </section>
+    <section id="of-b" class="of-layer">
+      <div class="of-b-grid" data-layout-ignore></div>
+      <div class="of-b-glow" data-layout-ignore></div>
+      <div class="of-safe">
+        <p id="of-b-kick" class="of-b-kick">CRYPTO CHECKOUT · NO CARD</p>
+        <div class="of-b-head">
+          <div id="of-b-h1">Crypto in.</div>
+          <div id="of-b-h2" class="of-b-out">License out.</div>
+        </div>
+        <div class="of-coins">
+          <div id="of-coin1" class="of-coin"><b>USDT</b><small>BEP20</small></div>
+          <div id="of-coin2" class="of-coin"><b>USDC</b><small>BEP20</small></div>
+          <div id="of-coin3" class="of-coin"><b>BNB</b><small>BEP20</small></div>
+          <div id="of-coin4" class="of-coin"><b>BTC</b><small>BITCOIN</small></div>
+        </div>
+        <div class="of-flow">
+          <p id="of-b-flow1">Pay on-chain. No account.</p>
+          <p id="of-b-flow2" class="of-b-flow2">License + download in <em>one page</em>.</p>
+          <p id="of-b-flow3">Verified on-chain.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      // A — $21 (0 – 2.5)
+      tl.fromTo('#of-a-price', { scale: 1.32, filter: 'blur(14px)', opacity: 0 }, { scale: 1, filter: 'blur(0px)', opacity: 1, duration: 0.32, ease: 'expo.out' }, 0);
+      tl.fromTo('#of-a-kick', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out' }, 0.02);
+      tl.fromTo('#of-a-bar', { opacity: 0, y: 44, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'back.out(1.5)' }, 0.16);
+      tl.fromTo('#of-a-chip1', { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'back.out(1.6)' }, 0.36);
+      tl.fromTo('#of-a-chip2', { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'back.out(1.6)' }, 0.46);
+
+      // B — crypto (2.5 – 5)
+      tl.set('#of-a', { autoAlpha: 0 }, 2.5);
+      tl.set('#of-b', { autoAlpha: 1 }, 2.5);
+      tl.fromTo('#of-b-kick', { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.22, ease: 'power3.out' }, 2.52);
+      tl.fromTo('#of-b-h1', { opacity: 0, y: 26, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'expo.out' }, 2.56);
+      tl.fromTo('#of-b-h2', { opacity: 0, y: 26, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'expo.out' }, 2.64);
+      tl.fromTo('#of-coin1', { opacity: 0, y: 28, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'back.out(1.6)' }, 2.78);
+      tl.fromTo('#of-coin2', { opacity: 0, y: 28, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'back.out(1.6)' }, 2.84);
+      tl.fromTo('#of-coin3', { opacity: 0, y: 28, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'back.out(1.6)' }, 2.9);
+      tl.fromTo('#of-coin4', { opacity: 0, y: 28, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'back.out(1.6)' }, 2.96);
+      tl.fromTo('#of-b-flow1', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.24, ease: 'power3.out' }, 2.86);
+      tl.fromTo('#of-b-flow2', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.24, ease: 'power3.out' }, 2.92);
+      tl.fromTo('#of-b-flow3', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.24, ease: 'power3.out' }, 2.98);
+      window.__timelines['s-offer'] = tl;
+    })();
+  </script>
+</template>

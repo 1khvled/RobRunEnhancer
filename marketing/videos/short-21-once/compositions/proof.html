@@ -1,0 +1,103 @@
+<template>
+  <style>
+    @font-face { font-family: 'Russo One'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/RussoOne-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/ChakraPetch-500.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/ChakraPetch-600.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/ChakraPetch-700.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070f; color: #eef0f8; font-family: 'Chakra Petch', 'Segoe UI', sans-serif; }
+    .pf-beat { position: absolute; inset: 0; overflow: hidden; background: #07070f; }
+    #pf-b2, #pf-b3, #pf-b4 { opacity: 0; visibility: hidden; }
+    .pf-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(167,139,250,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,.07) 1px, transparent 1px); background-size: 72px 72px; }
+    .pf-ghost { position: absolute; right: 30px; top: 258px; font-family: 'Russo One', sans-serif; font-size: 250px; line-height: .8; color: rgba(167,139,250,.13); letter-spacing: -.03em; }
+    .pf-plate { position: absolute; left: 120px; top: 300px; width: 660px; z-index: 2; }
+    .pf-kick { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: .12em; line-height: 1; color: #fb7185; white-space: nowrap; }
+    .pf-kick-green { color: #34d399; }
+    .pf-head { margin: 14px 0 0 0; font-family: 'Russo One', sans-serif; font-weight: 400; font-size: 84px; line-height: 1.0; letter-spacing: -.005em; color: #eef0f8; white-space: nowrap; }
+    .pf-desc { margin: 14px 0 0 0; font-size: 34px; font-weight: 600; line-height: 1.2; color: #cbd5e1; white-space: nowrap; }
+    .pf-frame { position: absolute; left: 120px; top: 690px; width: 768px; height: 504px; border-radius: 24px; overflow: hidden; border: 2px solid rgba(167,139,250,.38); box-shadow: 0 30px 70px rgba(0,0,0,.6); background: #0c0b1a; }
+    .pf-frame img { position: absolute; left: 0; top: 0; width: 768px; height: 504px; display: block; }
+  </style>
+  <div id="root" data-composition-id="s-proof" data-width="1080" data-height="1920">
+    <section id="pf-b1" class="pf-beat">
+      <div class="pf-grid" data-layout-ignore></div>
+      <div class="pf-ghost" data-layout-ignore>01</div>
+      <div class="pf-plate">
+        <p id="pf-b1-kick" class="pf-kick">VISUALS · ESP</p>
+        <h2 id="pf-b1-head" class="pf-head">See everyone.</h2>
+        <p id="pf-b1-desc" class="pf-desc">Boxes, skeletons, names, distance.</p>
+      </div>
+      <div class="pf-frame">
+        <img data-layout-ignore id="pf-b1-img" src="assets/img/overlay-visuals.webp" alt="">
+      </div>
+    </section>
+    <section id="pf-b2" class="pf-beat">
+      <div class="pf-grid" data-layout-ignore></div>
+      <div class="pf-ghost" data-layout-ignore>02</div>
+      <div class="pf-plate">
+        <p id="pf-b2-kick" class="pf-kick">AIM ASSIST</p>
+        <h2 id="pf-b2-head" class="pf-head">Lock on.</h2>
+        <p id="pf-b2-desc" class="pf-desc">Enemy-role targeting. Hard lock.</p>
+      </div>
+      <div class="pf-frame">
+        <img data-layout-ignore id="pf-b2-img" src="assets/img/overlay-aim.webp" alt="">
+      </div>
+    </section>
+    <section id="pf-b3" class="pf-beat">
+      <div class="pf-grid" data-layout-ignore></div>
+      <div class="pf-ghost" data-layout-ignore>03</div>
+      <div class="pf-plate">
+        <p id="pf-b3-kick" class="pf-kick">WORLD INTEL</p>
+        <h2 id="pf-b3-head" class="pf-head">Loot &amp; radar.</h2>
+        <p id="pf-b3-desc" class="pf-desc">Items, keycards, drops, 2D radar.</p>
+      </div>
+      <div class="pf-frame">
+        <img data-layout-ignore id="pf-b3-img" src="assets/img/overlay-world.webp" alt="">
+      </div>
+    </section>
+    <section id="pf-b4" class="pf-beat">
+      <div class="pf-grid" data-layout-ignore></div>
+      <div class="pf-ghost" data-layout-ignore>04</div>
+      <div class="pf-plate">
+        <p id="pf-b4-kick" class="pf-kick pf-kick-green">REAL OVERLAY MENU</p>
+        <h2 id="pf-b4-head" class="pf-head">Make it yours.</h2>
+        <p id="pf-b4-desc" class="pf-desc">Accent presets, glass, hotkeys.</p>
+      </div>
+      <div class="pf-frame">
+        <img data-layout-ignore id="pf-b4-img1" src="assets/img/overlay-colors.webp" alt="">
+        <img data-layout-ignore id="pf-b4-img2" src="assets/img/overlay-settings.webp" alt="">
+      </div>
+    </section>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      // Beat 1 — VISUALS (0 – 2.5)
+      tl.fromTo('#pf-b1-img', { scale: 1.28, transformOrigin: '28% 32%' }, { scale: 1, duration: 0.9, ease: 'power3.out' }, 0);
+      tl.fromTo('#pf-b1-kick', { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.22, ease: 'power3.out' }, 0.02);
+      tl.fromTo('#pf-b1-head', { opacity: 0, y: 24, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'expo.out' }, 0.06);
+      tl.fromTo('#pf-b1-desc', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.24, ease: 'power3.out' }, 0.14);
+      tl.set('#pf-b1', { autoAlpha: 0 }, 2.5);
+      tl.set('#pf-b2', { autoAlpha: 1 }, 2.5);
+      tl.fromTo('#pf-b2-img', { scale: 1.28, transformOrigin: '72% 24%' }, { scale: 1, duration: 0.9, ease: 'power3.out' }, 2.5);
+      tl.fromTo('#pf-b2-kick', { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.22, ease: 'power3.out' }, 2.52);
+      tl.fromTo('#pf-b2-head', { opacity: 0, y: 24, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'expo.out' }, 2.56);
+      tl.fromTo('#pf-b2-desc', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.24, ease: 'power3.out' }, 2.64);
+      tl.set('#pf-b2', { autoAlpha: 0 }, 5);
+      tl.set('#pf-b3', { autoAlpha: 1 }, 5);
+      tl.fromTo('#pf-b3-img', { scale: 1.28, transformOrigin: '30% 58%' }, { scale: 1, duration: 0.9, ease: 'power3.out' }, 5);
+      tl.fromTo('#pf-b3-kick', { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.22, ease: 'power3.out' }, 5.02);
+      tl.fromTo('#pf-b3-head', { opacity: 0, y: 24, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'expo.out' }, 5.06);
+      tl.fromTo('#pf-b3-desc', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.24, ease: 'power3.out' }, 5.14);
+      // Beat 4 — MENU (7.5 – 10)
+      tl.set('#pf-b3', { autoAlpha: 0 }, 7.5);
+      tl.set('#pf-b4', { autoAlpha: 1 }, 7.5);
+      tl.fromTo('#pf-b4-img1', { scale: 1.1, transformOrigin: '50% 42%' }, { scale: 1, duration: 0.7, ease: 'power3.out' }, 7.5);
+      tl.fromTo('#pf-b4-kick', { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.22, ease: 'power3.out' }, 7.52);
+      tl.fromTo('#pf-b4-head', { opacity: 0, y: 24, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'expo.out' }, 7.56);
+      tl.fromTo('#pf-b4-desc', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.24, ease: 'power3.out' }, 7.64);
+      tl.fromTo('#pf-b4-img2', { xPercent: 100 }, { xPercent: 0, duration: 0.42, ease: 'power3.out' }, 8.7);
+      tl.fromTo('#pf-b4-img1', { xPercent: 0 }, { xPercent: -14, duration: 0.42, ease: 'power3.out' }, 8.7);
+      window.__timelines['s-proof'] = tl;
+    })();
+  </script>
+</template>

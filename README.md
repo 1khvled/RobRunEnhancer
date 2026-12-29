@@ -366,6 +366,7 @@ Earlier-build evidence remains in `recon/` (`live_esp1..4.png`, `game_with_overl
 - [docs/TESTING.md](docs/TESTING.md) - offline checks and live validation runbook.
 - [docs/STATUS.md](docs/STATUS.md) - what is done, what is pending, known caveats.
 - [docs/COMPETITION.md](docs/COMPETITION.md) - ROB RUN cheat market survey, price comparison sources, feature gaps and positioning.
+- [docs/MARKETING.md](docs/MARKETING.md) - go-to-market plan: market snapshot, channel ranking, 7/30-day calendars, cold-outreach scripts, KPIs, compliance rules (companion: [marketing/README.md](marketing/README.md)).
 - [tools/STATE.md](tools/STATE.md) - original early-session state notes (historical).
 
 ---
@@ -376,3 +377,4 @@ Earlier-build evidence remains in `recon/` (`live_esp1..4.png`, `game_with_overl
 - **kdmapper** - driver mapping framework vendored under `src/mapper/kdmapper`.
 - **Il2CppDumper** - metadata / dump generation tools used during reconnaissance.
 - **Microsoft WebView2 SDK** - vendored under `third_party/webview2`.
+- **Marketing videos** (`marketing/videos/*`) - music "Drift Phonk Beat By JH" by Johnnie_Holiday (Freesound 704714, CC BY 4.0); fonts Russo One and Chakra Petch (SIL OFL).

@@ -1,0 +1,51 @@
+<template>
+  <style>
+    @font-face { font-family: 'Russo One'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/RussoOne-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/ChakraPetch-500.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/ChakraPetch-600.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/ChakraPetch-700.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #7c3aed; color: #ffffff; font-family: 'Chakra Petch', 'Segoe UI', sans-serif; }
+    .rv-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.075) 1px, transparent 1px); background-size: 72px 72px; }
+    .rv-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,3,10,0) 40%, rgba(18,3,10,.42) 100%); }
+    .rv-safe { position: absolute; left: 120px; top: 300px; width: 660px; }
+    .rv-brand { display: flex; align-items: center; gap: 20px; }
+    .rv-brand img { width: 96px; height: 96px; display: block; }
+    .rv-name { margin: 0; font-family: 'Russo One', sans-serif; font-size: 54px; line-height: 1; letter-spacing: .01em; color: #ffffff; white-space: nowrap; }
+    .rv-meta { margin: 10px 0 0; font-size: 30px; font-weight: 700; letter-spacing: .12em; color: #ede9fe; white-space: nowrap; line-height: 1; }
+    .rv-tag { margin: 36px 0 0; font-family: 'Russo One', sans-serif; font-size: 84px; line-height: 1.02; letter-spacing: -.005em; color: #ffffff; }
+    .rv-tag div { white-space: nowrap; }
+    .rv-tag b { font-weight: 400; color: #12030a; }
+    .rv-shot { position: absolute; left: 100px; top: 730px; width: 880px; border-radius: 26px; overflow: hidden; border: 2px solid rgba(255,255,255,.38); box-shadow: 0 40px 90px rgba(18,3,10,.55); }
+    .rv-shot img { display: block; width: 100%; height: auto; }
+  </style>
+  <div id="root" data-composition-id="s-reveal" data-width="1080" data-height="1920">
+    <div class="rv-grid" data-layout-ignore></div>
+    <div class="rv-shade" data-layout-ignore></div>
+    <div class="rv-safe">
+      <div class="rv-brand">
+        <img id="rv-logo" src="assets/img/logo.svg" alt="">
+        <div>
+          <p id="rv-name" class="rv-name">ROBRUN ENHANCER</p>
+          <p id="rv-meta" class="rv-meta">EXTERNAL OVERLAY · v1.3.3</p>
+        </div>
+      </div>
+      <div class="rv-tag">
+        <div id="rv-t1">See everything.</div>
+        <div id="rv-t2">Hit everything.</div>
+      </div>
+    </div>
+    <div id="rv-shot" class="rv-shot"><img src="assets/img/overlay-visuals.webp" alt=""></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo('#rv-shot', { y: 200, opacity: 0, scale: 1.03 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' }, 0.03);
+      tl.fromTo('#rv-logo', { scale: 0.5, rotate: -22, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.4, ease: 'back.out(1.6)' }, 0);
+      tl.fromTo('#rv-name', { opacity: 0, x: -28, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.3, ease: 'power4.out' }, 0.06);
+      tl.fromTo('#rv-meta', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.26, ease: 'power3.out' }, 0.14);
+      tl.fromTo('#rv-t1', { opacity: 0, y: 30, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.32, ease: 'expo.out' }, 0.22);
+      tl.fromTo('#rv-t2', { opacity: 0, y: 30, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.32, ease: 'expo.out' }, 0.32);
+      window.__timelines['s-reveal'] = tl;
+    })();
+  </script>
+</template>

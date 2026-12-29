@@ -1,0 +1,111 @@
+<template>
+  <style>
+    @font-face { font-family: 'Russo One'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/RussoOne-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/ChakraPetch-500.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/ChakraPetch-600.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/ChakraPetch-700.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070f; color: #eef0f8; font-family: 'Chakra Petch', 'Segoe UI', sans-serif; }
+    .lp-beat { position: absolute; inset: 0; overflow: hidden; background: #07070f; }
+    #lp-b2, #lp-b3, #lp-b4 { opacity: 0; visibility: hidden; }
+    .lp-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(167,139,250,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,.07) 1px, transparent 1px); background-size: 72px 72px; }
+    .lp-plate { position: absolute; left: 200px; top: 210px; width: 660px; z-index: 2; }
+    .lp-kick { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: .12em; line-height: 1; color: #fb7185; white-space: nowrap; }
+    .lp-kick-green { color: #34d399; }
+    .lp-head { margin: 14px 0 0 0; font-family: 'Russo One', sans-serif; font-weight: 400; font-size: 90px; line-height: 1.0; letter-spacing: -.005em; color: #eef0f8; white-space: nowrap; }
+    .lp-desc { margin: 14px 0 0 0; font-size: 34px; font-weight: 600; line-height: 1.2; color: #cbd5e1; white-space: nowrap; }
+    .lp-ghost { position: absolute; left: 192px; top: 470px; font-family: 'Russo One', sans-serif; font-size: 360px; line-height: .82; color: rgba(167,139,250,.12); letter-spacing: -.03em; }
+    .lp-bars { position: absolute; left: 202px; top: 846px; display: flex; gap: 10px; }
+    .lp-bar { display: block; width: 64px; height: 8px; border-radius: 4px; background: rgba(167,139,250,.22); }
+    .lp-bar-on { background: #fb7185; }
+    .lp-bar-on-g { background: #34d399; }
+    .lp-frame { position: absolute; left: 920px; top: 248px; width: 800px; height: 525px; border-radius: 26px; overflow: hidden; border: 2px solid rgba(167,139,250,.38); box-shadow: 0 34px 80px rgba(0,0,0,.6); background: #0c0b1a; }
+    .lp-frame img { position: absolute; left: 0; top: 0; width: 800px; height: 525px; display: block; }
+  </style>
+  <div id="root" data-composition-id="s-proof" data-width="1920" data-height="1080">
+    <section id="lp-b1" class="lp-beat">
+      <div class="lp-grid" data-layout-ignore></div>
+      <div class="lp-plate">
+        <p id="lp-b1-kick" class="lp-kick">VISUALS · ESP</p>
+        <h2 id="lp-b1-head" class="lp-head">See everyone.</h2>
+        <p id="lp-b1-desc" class="lp-desc">Boxes, skeletons, names, distance.</p>
+      </div>
+      <div class="lp-ghost" data-layout-ignore>01</div>
+      <div class="lp-bars" data-layout-ignore><span class="lp-bar lp-bar-on"></span><span class="lp-bar"></span><span class="lp-bar"></span><span class="lp-bar"></span></div>
+      <div class="lp-frame">
+        <img data-layout-ignore id="lp-b1-img" src="assets/img/overlay-visuals.webp" alt="">
+      </div>
+    </section>
+    <section id="lp-b2" class="lp-beat">
+      <div class="lp-grid" data-layout-ignore></div>
+      <div class="lp-plate">
+        <p id="lp-b2-kick" class="lp-kick">AIM ASSIST</p>
+        <h2 id="lp-b2-head" class="lp-head">Lock on.</h2>
+        <p id="lp-b2-desc" class="lp-desc">Enemy-role targeting. Hard lock.</p>
+      </div>
+      <div class="lp-ghost" data-layout-ignore>02</div>
+      <div class="lp-bars" data-layout-ignore><span class="lp-bar"></span><span class="lp-bar lp-bar-on"></span><span class="lp-bar"></span><span class="lp-bar"></span></div>
+      <div class="lp-frame">
+        <img data-layout-ignore id="lp-b2-img" src="assets/img/overlay-aim.webp" alt="">
+      </div>
+    </section>
+    <section id="lp-b3" class="lp-beat">
+      <div class="lp-grid" data-layout-ignore></div>
+      <div class="lp-plate">
+        <p id="lp-b3-kick" class="lp-kick">WORLD INTEL</p>
+        <h2 id="lp-b3-head" class="lp-head">Loot &amp; radar.</h2>
+        <p id="lp-b3-desc" class="lp-desc">Items, keycards, drops, 2D radar.</p>
+      </div>
+      <div class="lp-ghost" data-layout-ignore>03</div>
+      <div class="lp-bars" data-layout-ignore><span class="lp-bar"></span><span class="lp-bar"></span><span class="lp-bar lp-bar-on"></span><span class="lp-bar"></span></div>
+      <div class="lp-frame">
+        <img data-layout-ignore id="lp-b3-img" src="assets/img/overlay-world.webp" alt="">
+      </div>
+    </section>
+    <section id="lp-b4" class="lp-beat">
+      <div class="lp-grid" data-layout-ignore></div>
+      <div class="lp-plate">
+        <p id="lp-b4-kick" class="lp-kick lp-kick-green">REAL OVERLAY MENU</p>
+        <h2 id="lp-b4-head" class="lp-head">Make it yours.</h2>
+        <p id="lp-b4-desc" class="lp-desc">Accent presets, glass, hotkeys.</p>
+      </div>
+      <div class="lp-ghost" data-layout-ignore>04</div>
+      <div class="lp-bars" data-layout-ignore><span class="lp-bar"></span><span class="lp-bar"></span><span class="lp-bar"></span><span class="lp-bar lp-bar-on-g"></span></div>
+      <div class="lp-frame">
+        <img data-layout-ignore id="lp-b4-img1" src="assets/img/overlay-colors.webp" alt="">
+        <img data-layout-ignore id="lp-b4-img2" src="assets/img/overlay-settings.webp" alt="">
+      </div>
+    </section>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      // Beat 1 — VISUALS (0 – 2.5)
+      tl.fromTo('#lp-b1-img', { scale: 1.24, transformOrigin: '28% 32%' }, { scale: 1, duration: 0.9, ease: 'power3.out' }, 0);
+      tl.fromTo('#lp-b1-kick', { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.22, ease: 'power3.out' }, 0.02);
+      tl.fromTo('#lp-b1-head', { opacity: 0, y: 22, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'expo.out' }, 0.06);
+      tl.fromTo('#lp-b1-desc', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.24, ease: 'power3.out' }, 0.14);
+      tl.set('#lp-b1', { autoAlpha: 0 }, 2.5);
+      tl.set('#lp-b2', { autoAlpha: 1 }, 2.5);
+      tl.fromTo('#lp-b2-img', { scale: 1.24, transformOrigin: '72% 24%' }, { scale: 1, duration: 0.9, ease: 'power3.out' }, 2.5);
+      tl.fromTo('#lp-b2-kick', { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.22, ease: 'power3.out' }, 2.52);
+      tl.fromTo('#lp-b2-head', { opacity: 0, y: 22, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'expo.out' }, 2.56);
+      tl.fromTo('#lp-b2-desc', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.24, ease: 'power3.out' }, 2.64);
+      tl.set('#lp-b2', { autoAlpha: 0 }, 5);
+      tl.set('#lp-b3', { autoAlpha: 1 }, 5);
+      tl.fromTo('#lp-b3-img', { scale: 1.24, transformOrigin: '30% 58%' }, { scale: 1, duration: 0.9, ease: 'power3.out' }, 5);
+      tl.fromTo('#lp-b3-kick', { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.22, ease: 'power3.out' }, 5.02);
+      tl.fromTo('#lp-b3-head', { opacity: 0, y: 22, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'expo.out' }, 5.06);
+      tl.fromTo('#lp-b3-desc', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.24, ease: 'power3.out' }, 5.14);
+      // Beat 4 — MENU (7.5 – 10)
+      tl.set('#lp-b3', { autoAlpha: 0 }, 7.5);
+      tl.set('#lp-b4', { autoAlpha: 1 }, 7.5);
+      tl.fromTo('#lp-b4-img1', { scale: 1.08, transformOrigin: '50% 42%' }, { scale: 1, duration: 0.7, ease: 'power3.out' }, 7.5);
+      tl.fromTo('#lp-b4-kick', { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.22, ease: 'power3.out' }, 7.52);
+      tl.fromTo('#lp-b4-head', { opacity: 0, y: 22, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'expo.out' }, 7.56);
+      tl.fromTo('#lp-b4-desc', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.24, ease: 'power3.out' }, 7.64);
+      tl.fromTo('#lp-b4-img2', { xPercent: 100 }, { xPercent: 0, duration: 0.42, ease: 'power3.out' }, 8.7);
+      tl.fromTo('#lp-b4-img1', { xPercent: 0 }, { xPercent: -14, duration: 0.42, ease: 'power3.out' }, 8.7);
+      window.__timelines['s-proof'] = tl;
+    })();
+  </script>
+</template>

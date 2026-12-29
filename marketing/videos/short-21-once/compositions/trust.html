@@ -1,0 +1,45 @@
+<template>
+  <style>
+    @font-face { font-family: 'Russo One'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/RussoOne-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/ChakraPetch-500.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/ChakraPetch-600.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/ChakraPetch-700.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070f; color: #eef0f8; font-family: 'Chakra Petch', 'Segoe UI', sans-serif; }
+    .tr-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(167,139,250,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,.07) 1px, transparent 1px); background-size: 72px 72px; }
+    .tr-glow { position: absolute; left: -300px; bottom: -240px; width: 880px; height: 880px; background: radial-gradient(circle, rgba(244,63,94,.22) 0%, rgba(7,7,15,0) 64%); }
+    .tr-safe { position: absolute; left: 120px; top: 300px; width: 660px; }
+    .tr-kick { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: .14em; color: #fb7185; line-height: 1; }
+    .tr-h1 { margin: 18px 0 0 0; font-family: 'Russo One', sans-serif; font-size: 150px; line-height: .92; letter-spacing: -.01em; color: #eef0f8; white-space: nowrap; }
+    .tr-h2 { margin: 4px 0 0 0; font-family: 'Russo One', sans-serif; font-size: 100px; line-height: .95; letter-spacing: -.01em; color: #fb7185; white-space: nowrap; }
+    .tr-list { margin-top: 40px; display: flex; flex-direction: column; gap: 18px; }
+    .tr-item { display: flex; align-items: center; gap: 16px; font-size: 36px; font-weight: 700; line-height: 1.1; color: #eef0f8; white-space: nowrap; }
+    .tr-check { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; background: rgba(52,211,153,.16); border: 2px solid rgba(52,211,153,.6); display: flex; align-items: center; justify-content: center; }
+    .tr-check svg { width: 28px; height: 28px; display: block; }
+  </style>
+  <div id="root" data-composition-id="s-trust" data-width="1080" data-height="1920">
+    <div class="tr-grid" data-layout-ignore></div>
+    <div class="tr-glow" data-layout-ignore></div>
+    <div class="tr-safe">
+      <p id="tr-kick" class="tr-kick">NO HYPE</p>
+      <h2 id="tr-h1" class="tr-h1">NO FAKE</h2>
+      <div id="tr-h2" class="tr-h2">UNDETECTED.</div>
+      <div class="tr-list">
+        <div id="tr-i1" class="tr-item"><span class="tr-check"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 16l6 6 12-13" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Published SHA-256 hashes</div>
+        <div id="tr-i2" class="tr-item"><span class="tr-check"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 16l6 6 12-13" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Honest about EAC risk</div>
+        <div id="tr-i3" class="tr-item"><span class="tr-check"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 16l6 6 12-13" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No account · no loader</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo('#tr-kick', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out' }, 0);
+      tl.fromTo('#tr-h1', { opacity: 0, y: 34, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.3, ease: 'expo.out' }, 0.02);
+      tl.fromTo('#tr-h2', { opacity: 0, y: 32, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.3, ease: 'expo.out' }, 0.12);
+      tl.fromTo('#tr-i1', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.26, ease: 'power3.out' }, 0.24);
+      tl.fromTo('#tr-i2', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.26, ease: 'power3.out' }, 0.34);
+      tl.fromTo('#tr-i3', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.26, ease: 'power3.out' }, 0.44);
+      window.__timelines['s-trust'] = tl;
+    })();
+  </script>
+</template>

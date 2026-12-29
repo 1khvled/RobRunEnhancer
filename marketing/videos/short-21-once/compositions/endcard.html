@@ -1,0 +1,46 @@
+<template>
+  <style>
+    @font-face { font-family: 'Russo One'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/RussoOne-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/ChakraPetch-500.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/ChakraPetch-600.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/ChakraPetch-700.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070f; color: #eef0f8; font-family: 'Chakra Petch', 'Segoe UI', sans-serif; }
+    .ec-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(167,139,250,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,.07) 1px, transparent 1px); background-size: 72px 72px; }
+    .ec-glow { position: absolute; left: 90px; top: 180px; width: 900px; height: 900px; background: radial-gradient(circle, rgba(124,58,237,.46) 0%, rgba(7,7,15,0) 64%); }
+    .ec-safe { position: absolute; left: 120px; top: 300px; width: 660px; height: 948px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .ec-brand { display: flex; align-items: center; gap: 18px; }
+    .ec-brand img { width: 96px; height: 96px; display: block; }
+    .ec-name { font-family: 'Russo One', sans-serif; font-size: 52px; line-height: 1; color: #eef0f8; white-space: nowrap; }
+    .ec-url { margin-top: 36px; padding: 16px 24px 18px; border-radius: 18px; background: #7c3aed; color: #ffffff; font-size: 40px; font-weight: 700; letter-spacing: .01em; line-height: 1; white-space: nowrap; }
+    .ec-cta1 { margin: 32px 0 0; font-size: 42px; font-weight: 700; line-height: 1.2; color: #eef0f8; white-space: nowrap; }
+    .ec-cta1 span { color: #34d399; }
+    .ec-cta2 { margin: 6px 0 0; font-size: 42px; font-weight: 700; line-height: 1.2; color: #eef0f8; white-space: nowrap; }
+    .ec-coins { margin: 18px 0 0; font-size: 30px; font-weight: 700; letter-spacing: .08em; color: #fb7185; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="s-endcard" data-width="1080" data-height="1920">
+    <div class="ec-grid" data-layout-ignore></div>
+    <div class="ec-glow" data-layout-ignore></div>
+    <div class="ec-safe">
+      <div id="ec-brand" class="ec-brand">
+        <img id="ec-logo" src="assets/img/logo.svg" alt="">
+        <span id="ec-name" class="ec-name">ROBRUN ENHANCER</span>
+      </div>
+      <div id="ec-url" class="ec-url">robrun-enhancer.vercel.app</div>
+      <p id="ec-cta1" class="ec-cta1">Try the live menu <span>free</span></p>
+      <p id="ec-cta2" class="ec-cta2">Lifetime license: $21.</p>
+      <p id="ec-coins" class="ec-coins">USDT · USDC · BNB · BTC</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo('#ec-logo', { scale: 0.4, rotate: -18, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.34, ease: 'back.out(1.6)' }, 0);
+      tl.fromTo('#ec-name', { opacity: 0, x: -24, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.26, ease: 'power4.out' }, 0.04);
+      tl.fromTo('#ec-url', { opacity: 0, y: 48, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'back.out(1.5)' }, 0.1);
+      tl.fromTo('#ec-cta1', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.26, ease: 'power3.out' }, 0.24);
+      tl.fromTo('#ec-coins', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: 'power3.out' }, 0.32);
+      tl.fromTo('#ec-cta2', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.26, ease: 'power3.out' }, 0.38);
+      window.__timelines['s-endcard'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,52 @@
+<template>
+  <style>
+    @font-face { font-family: 'Russo One'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/RussoOne-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/ChakraPetch-500.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/ChakraPetch-600.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/ChakraPetch-700.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070f; color: #eef0f8; font-family: 'Chakra Petch', 'Segoe UI', sans-serif; }
+    .ltr-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(167,139,250,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,.07) 1px, transparent 1px); background-size: 72px 72px; }
+    .ltr-glow { position: absolute; left: -280px; bottom: -420px; width: 940px; height: 940px; background: radial-gradient(circle, rgba(244,63,94,.22) 0%, rgba(7,7,15,0) 64%); }
+    .ltr-safe { position: absolute; left: 200px; top: 186px; width: 680px; }
+    .ltr-kick { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: .14em; color: #fb7185; line-height: 1; }
+    .ltr-h1 { margin: 14px 0 0 0; font-family: 'Russo One', sans-serif; font-size: 130px; line-height: .92; letter-spacing: -.01em; color: #eef0f8; white-space: nowrap; }
+    .ltr-h2 { margin: 2px 0 0 0; font-family: 'Russo One', sans-serif; font-size: 84px; line-height: .95; letter-spacing: -.01em; color: #fb7185; white-space: nowrap; }
+    .ltr-list { margin-top: 34px; display: flex; flex-direction: column; gap: 16px; }
+    .ltr-item { display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 700; line-height: 1.1; color: #eef0f8; white-space: nowrap; }
+    .ltr-check { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 11px; background: rgba(52,211,153,.16); border: 2px solid rgba(52,211,153,.6); display: flex; align-items: center; justify-content: center; }
+    .ltr-check svg { width: 26px; height: 26px; display: block; }
+    .ltr-mark { position: absolute; left: 1180px; top: 252px; width: 440px; height: 440px; border-radius: 50%; background: radial-gradient(circle, rgba(52,211,153,.17) 0%, rgba(7,7,15,0) 68%); border: 2px solid rgba(52,211,153,.3); display: flex; align-items: center; justify-content: center; }
+    .ltr-mark img { width: 280px; height: 280px; display: block; }
+    .ltr-outer { position: absolute; left: 1120px; top: 192px; width: 560px; height: 560px; border-radius: 50%; border: 1.5px dashed rgba(167,139,250,.3); }
+  </style>
+  <div id="root" data-composition-id="s-trust" data-width="1920" data-height="1080">
+    <div class="ltr-grid" data-layout-ignore></div>
+    <div class="ltr-glow" data-layout-ignore></div>
+    <div class="ltr-safe">
+      <p id="ltr-kick" class="ltr-kick">NO HYPE</p>
+      <h2 id="ltr-h1" class="ltr-h1">NO FAKE</h2>
+      <div id="ltr-h2" class="ltr-h2">UNDETECTED.</div>
+      <div class="ltr-list">
+        <div id="ltr-i1" class="ltr-item"><span class="ltr-check"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 16l6 6 12-13" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Published SHA-256 hashes</div>
+        <div id="ltr-i2" class="ltr-item"><span class="ltr-check"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 16l6 6 12-13" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Honest about EAC risk</div>
+        <div id="ltr-i3" class="ltr-item"><span class="ltr-check"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 16l6 6 12-13" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No account · no loader</div>
+      </div>
+    </div>
+    <div id="ltr-outer" class="ltr-outer" data-layout-ignore></div>
+    <div id="ltr-mark" class="ltr-mark" data-layout-ignore><img src="assets/img/logo.svg" alt=""></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo('#ltr-kick', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out' }, 0);
+      tl.fromTo('#ltr-h1', { opacity: 0, y: 30, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.3, ease: 'expo.out' }, 0.02);
+      tl.fromTo('#ltr-h2', { opacity: 0, y: 28, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.3, ease: 'expo.out' }, 0.12);
+      tl.fromTo('#ltr-i1', { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.26, ease: 'power3.out' }, 0.24);
+      tl.fromTo('#ltr-i2', { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.26, ease: 'power3.out' }, 0.34);
+      tl.fromTo('#ltr-i3', { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.26, ease: 'power3.out' }, 0.44);
+      tl.fromTo('#ltr-mark', { scale: 0.7, opacity: 0, rotate: -14 }, { scale: 1, opacity: 1, rotate: 0, duration: 0.5, ease: 'back.out(1.4)' }, 0.06);
+      tl.fromTo('#ltr-outer', { scale: 0.8, opacity: 0, rotate: 0 }, { scale: 1, opacity: 1, rotate: 24, duration: 0.7, ease: 'power2.out' }, 0.04);
+      window.__timelines['s-trust'] = tl;
+    })();
+  </script>
+</template>

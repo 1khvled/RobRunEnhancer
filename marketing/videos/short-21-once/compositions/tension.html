@@ -1,0 +1,81 @@
+<template>
+  <style>
+    @font-face { font-family: 'Russo One'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/RussoOne-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/ChakraPetch-500.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/ChakraPetch-600.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/ChakraPetch-700.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070f; color: #eef0f8; font-family: 'Chakra Petch', 'Segoe UI', sans-serif; }
+    .tn-layer { position: absolute; inset: 0; overflow: hidden; }
+    #tn-b { opacity: 0; visibility: hidden; }
+    #tn-a { background: #f43f5e; color: #1a0510; }
+    .tn-a-pattern { position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(18,3,10,.075) 0 16px, rgba(18,3,10,0) 16px 34px); }
+    .tn-a-water { position: absolute; right: -90px; top: 560px; font-family: 'Russo One', sans-serif; font-size: 600px; line-height: 1; color: rgba(18,3,10,.07); }
+    .tn-safe { position: absolute; left: 120px; top: 300px; width: 660px; }
+    .tn-a-kick { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: .1em; color: #2a0713; line-height: 1.1; white-space: nowrap; }
+    .tn-a-price { display: flex; align-items: baseline; margin: 36px 0 0 0; font-family: 'Russo One', sans-serif; line-height: .84; transform-origin: 20% 70%; }
+    .tn-a-num { font-size: 250px; letter-spacing: -.02em; }
+    .tn-a-per { font-size: 84px; margin-left: 6px; }
+    .tn-a-line { margin: 34px 0 0; font-size: 42px; font-weight: 700; line-height: 1.12; white-space: nowrap; }
+    .tn-a-small { margin: 18px 0 0; font-size: 34px; font-weight: 700; line-height: 1.2; color: #3b0b1a; white-space: nowrap; }
+    #tn-b { background: #07070f; color: #eef0f8; }
+    .tn-b-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(167,139,250,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,.07) 1px, transparent 1px); background-size: 72px 72px; }
+    .tn-b-glow { position: absolute; right: -340px; top: 560px; width: 900px; height: 900px; background: radial-gradient(circle, rgba(244,63,94,.26) 0%, rgba(7,7,15,0) 64%); }
+    .tn-b-kick { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: .12em; color: #fb7185; white-space: nowrap; }
+    .tn-b-num { margin: 24px 0 0 0; font-family: 'Russo One', sans-serif; font-size: 250px; line-height: .84; letter-spacing: -.02em; color: #eef0f8; transform-origin: 25% 75%; }
+    .tn-b-yr { margin: 10px 0 0 0; font-family: 'Russo One', sans-serif; font-size: 92px; line-height: .95; color: #fb7185; white-space: nowrap; }
+    .tn-b-line { margin: 24px 0 0; font-size: 40px; font-weight: 700; color: #cbd5e1; white-space: nowrap; }
+    .tn-b-card { display: flex; align-items: center; gap: 16px; margin-top: 34px; padding: 22px 24px; background: #14122a; border: 2px solid rgba(52,211,153,.55); border-left: 10px solid #34d399; border-radius: 18px; transform-origin: 50% 100%; }
+    .tn-b-card svg { flex: 0 0 auto; width: 46px; height: 46px; }
+    .tn-b-card p { margin: 0; }
+    .tn-b-name { font-size: 32px; font-weight: 700; line-height: 1.1; color: #cbd5e1; white-space: nowrap; }
+    .tn-b-price { margin-top: 6px !important; font-size: 38px; font-weight: 700; line-height: 1.1; color: #eef0f8; white-space: nowrap; }
+    .tn-b-price span { color: #34d399; }
+  </style>
+  <div id="root" data-composition-id="s-tension" data-width="1080" data-height="1920">
+    <section id="tn-a" class="tn-layer">
+      <div class="tn-a-pattern" data-layout-ignore></div>
+      <div class="tn-a-water" data-layout-ignore>$</div>
+      <div class="tn-safe">
+        <p class="tn-a-kick">ROB RUN CHEAT MARKET</p>
+        <div class="tn-a-price"><span id="tn-a-num" class="tn-a-num">$30</span><span id="tn-a-per" class="tn-a-per">/mo</span></div>
+        <p id="tn-a-line" class="tn-a-line">median of 27 providers</p>
+        <p id="tn-a-small" class="tn-a-small">range $12–$40 per month</p>
+      </div>
+    </section>
+    <section id="tn-b" class="tn-layer">
+      <div class="tn-b-grid" data-layout-ignore></div>
+      <div class="tn-b-glow" data-layout-ignore></div>
+      <div class="tn-safe">
+        <p id="tn-b-kick" class="tn-b-kick">RENTING IT FOR A YEAR</p>
+        <div id="tn-b-num" class="tn-b-num">$360</div>
+        <div id="tn-b-yr" class="tn-b-yr">A YEAR.</div>
+        <p id="tn-b-line" class="tn-b-line">12 months × $30.</p>
+        <div id="tn-b-card" class="tn-b-card">
+          <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="#34d399"/><path d="M13 24l7 7 13-15" fill="none" stroke="#06281d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <p class="tn-b-name">RobRun Enhancer</p>
+            <p class="tn-b-price"><span>$21 once.</span> No renewal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo('#tn-a-num', { scale: 1.26, filter: 'blur(12px)', opacity: 0 }, { scale: 1, filter: 'blur(0px)', opacity: 1, duration: 0.32, ease: 'expo.out' }, 0);
+      tl.fromTo('#tn-a-per', { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.28, ease: 'power4.out' }, 0.08);
+      tl.fromTo('#tn-a-line', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out' }, 0.14);
+      tl.fromTo('#tn-a-small', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out' }, 0.2);
+
+      tl.set('#tn-a', { autoAlpha: 0 }, 2.5);
+      tl.set('#tn-b', { autoAlpha: 1 }, 2.5);
+      tl.fromTo('#tn-b-kick', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out' }, 2.5);
+      tl.fromTo('#tn-b-num', { scale: 1.3, filter: 'blur(14px)', opacity: 0 }, { scale: 1, filter: 'blur(0px)', opacity: 1, duration: 0.32, ease: 'expo.out' }, 2.5);
+      tl.fromTo('#tn-b-yr', { opacity: 0, x: -34, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power4.out' }, 2.6);
+      tl.fromTo('#tn-b-line', { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.26, ease: 'power3.out' }, 2.68);
+      tl.fromTo('#tn-b-card', { opacity: 0, y: 40, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: 'back.out(1.5)' }, 2.82);
+      window.__timelines['s-tension'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,47 @@
+<template>
+  <style>
+    @font-face { font-family: 'Russo One'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/RussoOne-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/ChakraPetch-500.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/ChakraPetch-600.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/ChakraPetch-700.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070f; color: #eef0f8; font-family: 'Chakra Petch', 'Segoe UI', sans-serif; }
+    .hk-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(167,139,250,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,.075) 1px, transparent 1px); background-size: 72px 72px; }
+    .hk-glow { position: absolute; left: -300px; top: -200px; width: 980px; height: 980px; background: radial-gradient(circle, rgba(124,58,237,.5) 0%, rgba(7,7,15,0) 64%); }
+    .hk-safe { position: absolute; left: 120px; top: 320px; width: 660px; }
+    .hk-kick { margin: 0; font-size: 38px; font-weight: 700; letter-spacing: .14em; color: #fb7185; line-height: 1; }
+    .hk-hero { margin: 20px 0 0 0; font-family: 'Russo One', sans-serif; font-weight: 400; font-size: 392px; line-height: .82; letter-spacing: -.02em; color: #eef0f8; transform-origin: 30% 80%; }
+    .hk-hero span { color: #a78bfa; }
+    .hk-once { margin: 10px 0 0 0; font-family: 'Russo One', sans-serif; font-weight: 400; font-size: 150px; line-height: .92; letter-spacing: .01em; color: #fb7185; white-space: nowrap; }
+    .hk-sub { margin: 30px 0 0 0; font-size: 52px; font-weight: 600; line-height: 1.15; color: #eef0f8; white-space: nowrap; }
+    .hk-sub s { text-decoration: line-through; text-decoration-color: #f43f5e; text-decoration-thickness: 6px; color: #a3acc2; }
+    .hk-badge { display: inline-flex; align-items: center; gap: 14px; margin-top: 28px; padding: 14px 24px; border-radius: 14px; background: #14122a; border: 2px solid rgba(52,211,153,.55); font-size: 30px; font-weight: 700; letter-spacing: .06em; color: #d1fae5; white-space: nowrap; line-height: 1; }
+    .hk-badge i { display: block; width: 14px; height: 14px; border-radius: 50%; background: #34d399; }
+    .hk-shot { position: absolute; left: 100px; top: 1070px; width: 880px; border-radius: 26px; overflow: hidden; border: 2px solid rgba(167,139,250,.42); box-shadow: 0 40px 90px rgba(0,0,0,.7); }
+    .hk-shot img { display: block; width: 100%; height: auto; }
+    .hk-fade { position: absolute; left: 0; top: 1540px; width: 1080px; height: 380px; background: linear-gradient(180deg, rgba(7,7,15,0) 0%, rgba(7,7,15,.94) 60%, #07070f 100%); }
+  </style>
+  <div id="root" data-composition-id="s-hook" data-width="1080" data-height="1920">
+    <div class="hk-grid" data-layout-ignore></div>
+    <div class="hk-glow" data-layout-ignore></div>
+    <div class="hk-safe">
+      <p class="hk-kick">ROB RUN CHEAT</p>
+      <h1 id="hk-hero" class="hk-hero"><span>$</span>21</h1>
+      <p id="hk-once" class="hk-once">ONCE.</p>
+      <p id="hk-sub" class="hk-sub">Not <s>$30 a month.</s></p>
+      <div id="hk-badge" class="hk-badge"><i></i>LIFETIME LICENSE · ONE PC</div>
+    </div>
+    <div id="hk-shot" class="hk-shot"><img src="assets/img/overlay-aim.webp" alt=""></div>
+    <div class="hk-fade" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo('#hk-shot', { y: 180, opacity: 0, rotate: 1.6 }, { y: 0, opacity: 1, rotate: 0, duration: 0.62, ease: 'power3.out' }, 0.03);
+      tl.fromTo('#hk-hero', { scale: 1.07, y: 16 }, { scale: 1, y: 0, duration: 0.5, ease: 'expo.out' }, 0);
+      tl.fromTo('#hk-once', { opacity: 0, y: 42, filter: 'blur(14px)', scale: 1.08 }, { opacity: 1, y: 0, filter: 'blur(0px)', scale: 1, duration: 0.32, ease: 'expo.out' }, 0.1);
+      tl.fromTo('#hk-sub', { opacity: 0, x: -40, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power4.out' }, 0.32);
+      tl.fromTo('#hk-badge', { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'back.out(1.6)' }, 0.42);
+      window.__timelines['s-hook'] = tl;
+    })();
+  </script>
+</template>

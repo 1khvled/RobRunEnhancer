@@ -1,0 +1,51 @@
+<template>
+  <style>
+    @font-face { font-family: 'Russo One'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/RussoOne-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/ChakraPetch-500.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/ChakraPetch-600.woff2') format('woff2'); }
+    @font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/ChakraPetch-700.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070f; color: #eef0f8; font-family: 'Chakra Petch', 'Segoe UI', sans-serif; }
+    .lk-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(167,139,250,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,.07) 1px, transparent 1px); background-size: 72px 72px; }
+    .lk-glow { position: absolute; left: -300px; top: -320px; width: 1060px; height: 1060px; background: radial-gradient(circle, rgba(124,58,237,.5) 0%, rgba(7,7,15,0) 64%); }
+    .lk-glow2 { position: absolute; right: -240px; bottom: -420px; width: 940px; height: 940px; background: radial-gradient(circle, rgba(244,63,94,.22) 0%, rgba(7,7,15,0) 64%); }
+    .lk-safe { position: absolute; left: 200px; top: 168px; width: 740px; }
+    .lk-kick { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: .14em; color: #fb7185; line-height: 1; }
+    .lk-hero { margin: 14px 0 0 0; font-family: 'Russo One', sans-serif; font-weight: 400; font-size: 300px; line-height: .82; letter-spacing: -.02em; color: #eef0f8; transform-origin: 26% 80%; }
+    .lk-hero span { color: #a78bfa; }
+    .lk-once { margin: 8px 0 0 0; font-family: 'Russo One', sans-serif; font-weight: 400; font-size: 120px; line-height: .92; letter-spacing: .01em; color: #fb7185; white-space: nowrap; }
+    .lk-sub { margin: 22px 0 0 0; font-size: 44px; font-weight: 600; line-height: 1.15; color: #eef0f8; white-space: nowrap; }
+    .lk-sub s { text-decoration: line-through; text-decoration-color: #f43f5e; text-decoration-thickness: 5px; color: #a3acc2; }
+    .lk-badge { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; padding: 12px 20px; border-radius: 12px; background: #14122a; border: 2px solid rgba(52,211,153,.55); font-size: 28px; font-weight: 700; letter-spacing: .05em; color: #d1fae5; white-space: nowrap; line-height: 1; }
+    .lk-badge i { display: block; width: 13px; height: 13px; border-radius: 50%; background: #34d399; }
+    .lk-shot { position: absolute; left: 960px; top: 230px; width: 760px; border-radius: 24px; overflow: hidden; border: 2px solid rgba(167,139,250,.42); box-shadow: 0 40px 90px rgba(0,0,0,.7); background: #0c0b1a; }
+    .lk-shot img { display: block; width: 100%; height: auto; }
+    .lk-tag { position: absolute; left: 986px; top: 768px; padding: 12px 20px; border-radius: 12px; background: rgba(20,18,42,.92); border: 1px solid rgba(52,211,153,.4); font-size: 28px; font-weight: 700; color: #d1fae5; letter-spacing: .03em; white-space: nowrap; line-height: 1; }
+    .lk-tag b { color: #34d399; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="s-hook" data-width="1920" data-height="1080">
+    <div class="lk-grid" data-layout-ignore></div>
+    <div class="lk-glow" data-layout-ignore></div>
+    <div class="lk-glow2" data-layout-ignore></div>
+    <div class="lk-safe">
+      <p class="lk-kick">ROB RUN CHEAT</p>
+      <h1 id="lk-hero" class="lk-hero"><span>$</span>21</h1>
+      <p id="lk-once" class="lk-once">ONCE.</p>
+      <p id="lk-sub" class="lk-sub">Not <s>$30 a month.</s></p>
+      <div id="lk-badge" class="lk-badge"><i></i>LIFETIME LICENSE · ONE PC</div>
+    </div>
+    <div id="lk-shot" class="lk-shot"><img src="assets/img/overlay-aim.webp" alt=""></div>
+    <div id="lk-tag" class="lk-tag">v1.3.3 · build <b>27672270</b></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo('#lk-shot', { x: 140, opacity: 0, rotate: 1.4 }, { x: 0, opacity: 1, rotate: 0, duration: 0.6, ease: 'power3.out' }, 0.03);
+      tl.fromTo('#lk-tag', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.26, ease: 'power3.out' }, 0.32);
+      tl.fromTo('#lk-hero', { scale: 1.06, y: 14 }, { scale: 1, y: 0, duration: 0.5, ease: 'expo.out' }, 0);
+      tl.fromTo('#lk-once', { opacity: 0, y: 34, filter: 'blur(12px)', scale: 1.06 }, { opacity: 1, y: 0, filter: 'blur(0px)', scale: 1, duration: 0.3, ease: 'expo.out' }, 0.1);
+      tl.fromTo('#lk-sub', { opacity: 0, x: -34, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.26, ease: 'power4.out' }, 0.3);
+      tl.fromTo('#lk-badge', { opacity: 0, y: 22, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: 'back.out(1.6)' }, 0.42);
+      window.__timelines['s-hook'] = tl;
+    })();
+  </script>
+</template>
