@@ -8,6 +8,7 @@ const {
   getRelease
 } = require('./_common');
 const { TOKEN_PREFIX, validateOrderPayload, checkOrder, CryptoError } = require('./_crypto');
+const { recordOrderStatus, issueLicenseForOrder } = require('./_db');
 
 function parseOpts(body) {
   const opts = {};
@@ -63,20 +64,37 @@ module.exports = async (req, res) => {
     });
   }
 
+  /* Persist the latest on-chain status (best effort; never blocks the stateless flow). */
+  try {
+    await recordOrderStatus(payload, result, token);
+  } catch (err) {
+    console.error('[license] order record failed: ' + (err instanceof Error ? err.message : 'unknown'));
+  }
+
   if (result.state !== 'confirmed') {
     return sendJson(res, 200, { ok: true, ...result });
   }
 
-  let license;
+  /* Confirmed: reuse the stored license for this order if there is one, otherwise
+   * sign + persist it. If the DB is unavailable, sign statelessly as before. */
+  let license = null;
   try {
-    license = signLicense(payload.mc, result.tx_ref);
+    const issued = await issueLicenseForOrder(payload, result.txid, result.tx_ref);
+    if (issued && issued.license) license = issued.license;
   } catch (err) {
-    console.error('[license] signing failed:', err instanceof Error ? err.message : 'unknown error');
-    return sendJson(res, 503, {
-      ok: false,
-      code: 'signing_unavailable',
-      error: 'License signing is temporarily unavailable. Please try again shortly.'
-    });
+    console.error('[license] order license issue failed: ' + (err instanceof Error ? err.message : 'unknown'));
+  }
+  if (!license) {
+    try {
+      license = signLicense(payload.mc, result.tx_ref);
+    } catch (err) {
+      console.error('[license] signing failed:', err instanceof Error ? err.message : 'unknown error');
+      return sendJson(res, 503, {
+        ok: false,
+        code: 'signing_unavailable',
+        error: 'License signing is temporarily unavailable. Please try again shortly.'
+      });
+    }
   }
   const rel = getRelease();
   return sendJson(res, 200, {

@@ -8,15 +8,20 @@
     as base64 in api\_release.js (built at deploy time; never committed, never a static file).
     Vercel treats files starting with "_" inside api\ as shared modules, not routes.
 
-    Optional -SyncEnv pushes LICENSE_SIGNING_KEY_B64, FRIEND_CODE_SHA256 and any optional
+    Optional -SyncEnv pushes LICENSE_SIGNING_KEY_B64, FRIEND_CODE_SHA256, SUPABASE_URL,
+    SUPABASE_SERVICE_ROLE_KEY, ADMIN_PASSWORD_HASH, ADMIN_SESSION_SECRET and any optional
     CRYPTO_BEP20_ADDRESS / CRYPTO_BTC_ADDRESS from secrets\deploy.env to the Vercel production
     environment before deploying. The values are never printed. Crypto checkout reads the
     deposit wallet addresses from server\api\_crypto.js (public values, no payment processor).
 
-    After deploying, the live site is verified: pages return 200, /api/status reports the
-    right release + a configured crypto checkout, the old public download paths return 404,
-    a wrong friend code is rejected, an invalid order token is rejected, and a freshly signed
-    test license downloads a zip matching the local SHA-256. The staging folder is always deleted.
+    After deploying, the live site is verified: pages (including /admin.html) return 200,
+    /api/status reports the right release + a configured crypto checkout + admin, the old
+    public download paths return 404, a wrong friend code is rejected, an invalid order token
+    is rejected, a freshly signed test license downloads a zip matching the local SHA-256,
+    /api/admin rejects a wrong password (401) and accepts the password from
+    secrets\admin-password.txt (200) to read the overview, /api/track answers 204 for a bot
+    beacon (nothing stored), and internal _*.js modules return 404. The staging folder is
+    always deleted.
 
 .PRECONDITIONS
     - release\RobRunEnhancer-<build>-v<version>.zip and its .sha256 sidecar match
@@ -50,6 +55,7 @@ $zip = Join-Path $releaseDir $zipName
 $shaFile = "$zip.sha256"
 $configPath = Join-Path $site 'assets\js\config.js'
 $keyFile = Join-Path $root 'secrets\license-key.txt'
+$adminPwFile = Join-Path $root 'secrets\admin-password.txt'
 if (-not $EnvFile) { $EnvFile = Join-Path $root 'secrets\deploy.env' }
 
 function Convert-CliOutput($raw) {
@@ -155,7 +161,7 @@ try {
                 $envValues[$Matches[1]] = $value
             }
         }
-        $requiredEnv = @('LICENSE_SIGNING_KEY_B64', 'FRIEND_CODE_SHA256')
+        $requiredEnv = @('LICENSE_SIGNING_KEY_B64', 'FRIEND_CODE_SHA256', 'SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'ADMIN_PASSWORD_HASH', 'ADMIN_SESSION_SECRET')
         $optionalEnv = @('CRYPTO_BEP20_ADDRESS', 'CRYPTO_BTC_ADDRESS')
         foreach ($name in $requiredEnv) {
             if (-not $envValues.ContainsKey($name) -or [string]::IsNullOrWhiteSpace($envValues[$name])) {
@@ -224,7 +230,7 @@ try {
             }
         }
 
-        foreach ($path in @('/', '/features.html', '/pricing.html', '/compare.html', '/demo.html', '/checkout.html', '/friends.html', '/success.html', '/setup.html', '/security.html', '/faq.html', '/sitemap.xml', '/machine-id.ps1')) {
+        foreach ($path in @('/', '/features.html', '/pricing.html', '/compare.html', '/demo.html', '/checkout.html', '/friends.html', '/success.html', '/setup.html', '/security.html', '/faq.html', '/admin.html', '/sitemap.xml', '/machine-id.ps1')) {
             $code = Get-UrlStatus "$base$path"
             if ($code -ne 200) { throw "Page check failed for $path : HTTP $code" }
         }
@@ -251,7 +257,45 @@ try {
         if ($badOrderStatus -ne 400) { throw "Invalid order token should return 400, got HTTP $badOrderStatus" }
         Write-Host '    api/license rejects invalid order token: 400' -ForegroundColor Green
 
-        foreach ($blocked in @("/downloads/$zipName", "/downloads/$zipName.sha256", '/install.ps1', '/api/_common.js', '/api/_release.js')) {
+        # Admin console + tracking checks
+        $adminMe = Invoke-RestMethod -Uri "$base/api/admin?action=me" -UseBasicParsing -TimeoutSec 30 -Headers @{ 'Cache-Control' = 'no-cache' }
+        if (-not $adminMe.ok -or -not $adminMe.configured) { throw '/api/admin?action=me reports admin as not configured (ADMIN_PASSWORD_HASH / ADMIN_SESSION_SECRET / SUPABASE_* missing on Vercel)' }
+        if ($adminMe.authenticated) { throw '/api/admin?action=me reported authenticated without a cookie' }
+
+        $wrongLoginStatus = 0
+        try {
+            Invoke-WebRequest -Uri "$base/api/admin?action=login" -Method Post -ContentType 'application/json' -Body '{"password":"wrong-deploy-check-password"}' -UseBasicParsing -TimeoutSec 30 -ErrorAction Stop | Out-Null
+            $wrongLoginStatus = 200
+        } catch {
+            if ($_.Exception.Response) { $wrongLoginStatus = [int]$_.Exception.Response.StatusCode } else { throw }
+        }
+        if ($wrongLoginStatus -ne 401) { throw "Admin login with a wrong password should return 401, got HTTP $wrongLoginStatus" }
+
+        if (-not (Test-Path $adminPwFile)) { throw "Admin password file not found for login verification: $adminPwFile" }
+        $adminPw = (Get-Content $adminPwFile -Raw -Encoding UTF8).Trim()
+        if ($adminPw.Length -lt 12) { throw 'Admin password file looks empty' }
+        $loginBody = @{ password = $adminPw } | ConvertTo-Json -Compress
+        $adminSession = $null
+        $loginResp = Invoke-WebRequest -Uri "$base/api/admin?action=login" -Method Post -ContentType 'application/json' -Body $loginBody -UseBasicParsing -TimeoutSec 30 -SessionVariable adminSession -ErrorAction Stop
+        $loginData = $loginResp.Content | ConvertFrom-Json
+        if (-not $loginData.ok) { throw 'Admin login with the stored password did not report ok (ADMIN_PASSWORD_HASH on Vercel out of sync with secrets\admin-password.txt?)' }
+        $overviewData = Invoke-RestMethod -Uri "$base/api/admin?action=overview&days=1" -UseBasicParsing -TimeoutSec 30 -WebSession $adminSession -Headers @{ 'Cache-Control' = 'no-cache' }
+        if (-not $overviewData.ok -or -not $overviewData.meta.db) { throw 'Admin overview did not report ok with database enabled after login' }
+        Write-Host ("    admin console: /admin.html 200, wrong password 401, login + overview OK (db={0}, visits total={1})" -f $overviewData.meta.db, $overviewData.stats.visits.total) -ForegroundColor Green
+
+        $trackStatus = 0
+        try {
+            $trackResp = Invoke-WebRequest -Uri "$base/api/track" -Method Post -ContentType 'application/json' -UserAgent 'deploy-check-bot/1.0' -Body '{"path":"/deploy-check","session":"deploycheck00001"}' -UseBasicParsing -TimeoutSec 30 -ErrorAction Stop
+            $trackStatus = [int]$trackResp.StatusCode
+        } catch {
+            if ($_.Exception.Response) { $trackStatus = [int]$_.Exception.Response.StatusCode } else { throw }
+        }
+        if ($trackStatus -ne 204) { throw "POST /api/track should return 204, got HTTP $trackStatus" }
+        $trackStatus = Get-UrlStatus "$base/api/track"
+        if ($trackStatus -ne 405) { throw "GET /api/track should return 405, got HTTP $trackStatus" }
+        Write-Host '    api/track: beacon 204 (bot), GET 405' -ForegroundColor Green
+
+        foreach ($blocked in @("/downloads/$zipName", "/downloads/$zipName.sha256", '/install.ps1', '/api/_common.js', '/api/_release.js', '/api/_db.js', '/api/_track.js', '/api/_admin.js', '/api/_crypto.js')) {
             $code = Get-UrlStatus "$base$blocked"
             if ($code -ne 404) { throw "Blocked path check failed for $blocked : expected 404, got HTTP $code" }
         }

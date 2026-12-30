@@ -8,6 +8,7 @@ const {
   getRelease,
   sendZip
 } = require('./_common');
+const { recordDownload } = require('./_db');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return methodNotAllowed(res, 'POST');
@@ -37,6 +38,7 @@ module.exports = async (req, res) => {
         error: 'That license key is not valid. Paste the complete RR1. license key.'
       });
     }
+    await recordDownload('license', { machine_id: info.machine_id, order: info.order, bytes: rel.size });
     return sendZip(res, rel);
   }
   if (code) {
@@ -47,6 +49,7 @@ module.exports = async (req, res) => {
         error: 'That friend code is not valid. Check the code with whoever gave it to you.'
       });
     }
+    await recordDownload('friend', { bytes: rel.size });
     return sendZip(res, rel);
   }
   return sendJson(res, 400, {

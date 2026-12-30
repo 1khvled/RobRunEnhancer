@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Admin — RobRun Enhancer</title>
+  <meta name="theme-color" content="#07070f">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script defer src="assets/js/admin.js"></script>
+</head>
+<body class="admin-body">
+  <main id="loginView" class="admin-login" hidden>
+    <form id="loginForm" class="admin-login-card" novalidate>
+      <div class="admin-brand">
+        <img src="assets/img/logo.svg" alt="" width="40" height="40">
+        <span>ROBRUN <b>ENHANCER</b><small>ADMIN CONSOLE</small></span>
+      </div>
+      <h1>Sign in</h1>
+      <p class="admin-muted">Orders, licenses and visitors for robrun-enhancer.vercel.app. This page is unlisted and never linked from the public site.</p>
+      <label class="admin-label" for="loginPassword">Admin password</label>
+      <div class="admin-pw-row">
+        <input id="loginPassword" name="password" type="password" class="admin-input" autocomplete="current-password" spellcheck="false" required>
+        <button type="button" class="btn btn-ghost btn-sm" id="loginReveal" aria-label="Show password">Show</button>
+      </div>
+      <p class="admin-error" id="loginError" role="alert" hidden></p>
+      <p class="admin-note" id="loginNote" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block" id="loginSubmit">Sign in</button>
+      <p class="admin-footnote">Session lasts 12 hours · HttpOnly cookie · stored server-side in the site database.</p>
+    </form>
+  </main>
+
+  <div id="appView" class="admin-app" hidden>
+    <header class="admin-top">
+      <div class="admin-top-row">
+        <a class="admin-brand admin-brand-sm" href="#overview" aria-label="Admin overview">
+          <img src="assets/img/logo.svg" alt="" width="32" height="32">
+          <span>ROBRUN <b>ENHANCER</b><small>ADMIN</small></span>
+        </a>
+        <nav class="admin-tabs" id="adminTabs" aria-label="Admin sections">
+          <button type="button" class="admin-tab" data-tab="overview">Overview</button>
+          <button type="button" class="admin-tab" data-tab="orders">Orders</button>
+          <button type="button" class="admin-tab" data-tab="licenses">Licenses</button>
+          <button type="button" class="admin-tab" data-tab="visitors">Visitors</button>
+          <button type="button" class="admin-tab" data-tab="events">Events</button>
+        </nav>
+        <div class="admin-top-actions">
+          <label class="admin-select admin-select-sm" for="rangeSelect"><span>Range</span>
+            <select id="rangeSelect">
+              <option value="7">7 days</option>
+              <option value="30" selected>30 days</option>
+              <option value="90">90 days</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-ghost btn-sm" id="refreshBtn">Refresh</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <!-- OVERVIEW -->
+      <section class="admin-panel" data-panel="overview" hidden>
+        <div class="admin-stats" id="ovStats"></div>
+        <div class="admin-grid admin-grid-2">
+          <article class="admin-card">
+            <header class="admin-card-head"><h2>Visits</h2><span class="admin-meta" id="ovVisitsMeta"></span></header>
+            <div class="admin-chart" id="ovVisitsChart"></div>
+          </article>
+          <article class="admin-card">
+            <header class="admin-card-head"><h2>Orders</h2><span class="admin-meta" id="ovOrdersMeta"></span></header>
+            <div class="admin-chart" id="ovOrdersChart"></div>
+          </article>
+        </div>
+        <div class="admin-grid admin-grid-3">
+          <article class="admin-card">
+            <header class="admin-card-head"><h2>Top pages</h2></header>
+            <ol class="admin-rank" id="ovPages"></ol>
+          </article>
+          <article class="admin-card">
+            <header class="admin-card-head"><h2>Referrers</h2></header>
+            <ol class="admin-rank" id="ovRefs"></ol>
+          </article>
+          <article class="admin-card">
+            <header class="admin-card-head"><h2>Countries</h2></header>
+            <ol class="admin-rank" id="ovGeo"></ol>
+          </article>
+        </div>
+        <div class="admin-grid admin-grid-2">
+          <article class="admin-card">
+            <header class="admin-card-head"><h2>Recent paid orders</h2><span class="admin-meta" id="ovDevices"></span></header>
+            <div id="ovRecent"></div>
+          </article>
+          <article class="admin-card">
+            <header class="admin-card-head"><h2>Events · last 7 days</h2></header>
+            <div class="admin-chips" id="ovEvents"></div>
+          </article>
+        </div>
+        <article class="admin-card">
+          <header class="admin-card-head"><h2>Deployment</h2><span class="admin-meta" id="ovGenerated"></span></header>
+          <dl class="admin-kv" id="ovMeta"></dl>
+        </article>
+      </section>
+
+      <!-- ORDERS -->
+      <section class="admin-panel" data-panel="orders" hidden>
+        <div class="admin-toolbar">
+          <form class="admin-search" id="ordersSearchForm">
+            <input id="ordersQ" class="admin-input" type="search" placeholder="Order id, machine ID or txid" autocomplete="off" aria-label="Search orders">
+            <button type="submit" class="btn btn-ghost btn-sm">Search</button>
+          </form>
+          <label class="admin-select" for="ordersState"><span>State</span>
+            <select id="ordersState">
+              <option value="">All states</option>
+              <option value="waiting">Waiting</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="expired">Expired</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-primary btn-sm" id="ordersSyncBtn">Detect payments · sync open orders</button>
+        </div>
+        <div class="admin-card admin-table-card">
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="ordersTable">
+              <thead>
+                <tr><th>Created</th><th>Order</th><th>Machine ID</th><th>Coin</th><th>Amount</th><th>State</th><th>Tx</th><th>License</th><th></th></tr>
+              </thead>
+              <tbody id="ordersBody"></tbody>
+            </table>
+          </div>
+          <div class="admin-pager" id="ordersPager"></div>
+        </div>
+      </section>
+
+      <!-- LICENSES -->
+      <section class="admin-panel" data-panel="licenses" hidden>
+        <div class="admin-grid admin-grid-2 admin-grid-start">
+          <article class="admin-card admin-gen-card">
+            <header class="admin-card-head"><h2>Generate a license</h2></header>
+            <p class="admin-muted">Manually issues a signed offline <code>RR1.</code> license for one PC (same format the overlay activates). The buyer pastes it into the activation screen.</p>
+            <form id="genForm" class="admin-gen-form" novalidate>
+              <label class="admin-label" for="genMachine">Machine ID</label>
+              <input id="genMachine" class="admin-input admin-mono" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24" autocomplete="off" spellcheck="false" required>
+              <label class="admin-label" for="genNote">Note <span class="admin-muted">(optional, private)</span></label>
+              <input id="genNote" class="admin-input" type="text" maxlength="200" placeholder="e.g. giveaway, replacement, order #…" autocomplete="off">
+              <p class="admin-error" id="genError" role="alert" hidden></p>
+              <button type="submit" class="btn btn-primary" id="genSubmit">Generate license</button>
+            </form>
+            <div class="admin-gen-result" id="genResult" hidden>
+              <div class="admin-gen-result-head"><strong>License issued</strong><span class="admin-meta" id="genResultMeta"></span></div>
+              <textarea class="admin-license" id="genResultKey" readonly rows="3" spellcheck="false" aria-label="Generated license key"></textarea>
+              <button type="button" class="btn btn-ghost btn-sm" id="genCopyBtn">Copy license key</button>
+            </div>
+          </article>
+          <article class="admin-card">
+            <header class="admin-card-head"><h2>License mix</h2></header>
+            <div id="licSummary" class="admin-summary"></div>
+          </article>
+        </div>
+        <div class="admin-toolbar">
+          <form class="admin-search" id="licSearchForm">
+            <input id="licQ" class="admin-input" type="search" placeholder="Machine ID, order id or license id" autocomplete="off" aria-label="Search licenses">
+            <button type="submit" class="btn btn-ghost btn-sm">Search</button>
+          </form>
+          <label class="admin-select" for="licSource"><span>Source</span>
+            <select id="licSource">
+              <option value="">All sources</option>
+              <option value="purchase">Purchase</option>
+              <option value="manual">Manual</option>
+            </select>
+          </label>
+        </div>
+        <div class="admin-card admin-table-card">
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="licTable">
+              <thead>
+                <tr><th>Issued</th><th>Machine ID</th><th>Source</th><th>Order</th><th>Tx</th><th>Note</th><th></th></tr>
+              </thead>
+              <tbody id="licBody"></tbody>
+            </table>
+          </div>
+          <div class="admin-pager" id="licPager"></div>
+        </div>
+      </section>
+
+      <!-- VISITORS -->
+      <section class="admin-panel" data-panel="visitors" hidden>
+        <div class="admin-toolbar">
+          <label class="admin-select" for="visDays"><span>Period</span>
+            <select id="visDays">
+              <option value="1">Today (24 h)</option>
+              <option value="7">7 days</option>
+              <option value="30" selected>30 days</option>
+              <option value="90">90 days</option>
+              <option value="0">All time</option>
+            </select>
+          </label>
+          <label class="admin-select" for="visDevice"><span>Device</span>
+            <select id="visDevice">
+              <option value="">All devices</option>
+              <option value="desktop">Desktop</option>
+              <option value="mobile">Mobile</option>
+              <option value="tablet">Tablet</option>
+            </select>
+          </label>
+          <form class="admin-search" id="visFilterForm">
+            <input id="visPath" class="admin-input" type="text" placeholder="Path, e.g. /pricing.html" autocomplete="off" aria-label="Filter by page path">
+            <input id="visCountry" class="admin-input admin-input-sm" type="text" placeholder="CC" maxlength="2" autocomplete="off" aria-label="Filter by country code">
+            <button type="submit" class="btn btn-ghost btn-sm">Filter</button>
+          </form>
+        </div>
+        <div class="admin-card admin-table-card">
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="visTable">
+              <thead>
+                <tr><th>Time (UTC)</th><th>Page</th><th>Referrer</th><th>Country</th><th>Device</th><th>Browser</th><th>Visitor</th><th>Session</th></tr>
+              </thead>
+              <tbody id="visBody"></tbody>
+            </table>
+          </div>
+          <div class="admin-pager" id="visPager"></div>
+        </div>
+        <p class="admin-footnote">No cookies and no raw IP addresses are stored: visitors are counted with a keyed, daily-rotating pseudonym. Events and logins from the admin panel are not tracked.</p>
+      </section>
+
+      <!-- EVENTS -->
+      <section class="admin-panel" data-panel="events" hidden>
+        <div class="admin-toolbar">
+          <label class="admin-select" for="evDays"><span>Period</span>
+            <select id="evDays">
+              <option value="1">Today (24 h)</option>
+              <option value="7">7 days</option>
+              <option value="30" selected>30 days</option>
+              <option value="90">90 days</option>
+              <option value="0">All time</option>
+            </select>
+          </label>
+          <label class="admin-select" for="evType"><span>Type</span>
+            <select id="evType">
+              <option value="">All events</option>
+              <option value="order_created">order_created</option>
+              <option value="order_pending">order_pending</option>
+              <option value="order_paid">order_paid</option>
+              <option value="order_expired">order_expired</option>
+              <option value="license_issued">license_issued</option>
+              <option value="license_manual">license_manual</option>
+              <option value="download_license">download_license</option>
+              <option value="download_friend">download_friend</option>
+              <option value="admin_login">admin_login</option>
+              <option value="admin_login_failed">admin_login_failed</option>
+            </select>
+          </label>
+        </div>
+        <div class="admin-card admin-table-card">
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="evTable">
+              <thead>
+                <tr><th>Time (UTC)</th><th>Event</th><th>Order</th><th>Machine ID</th><th>Coin / amount</th><th>Details</th></tr>
+              </thead>
+              <tbody id="evBody"></tbody>
+            </table>
+          </div>
+          <div class="admin-pager" id="evPager"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="admin-toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="modal" class="admin-modal" hidden>
+    <div class="admin-modal-backdrop" data-close-modal></div>
+    <div class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="admin-modal-head">
+        <h2 id="modalTitle"></h2>
+        <button type="button" class="admin-modal-close" data-close-modal aria-label="Close">×</button>
+      </header>
+      <div class="admin-modal-body" id="modalBody"></div>
+    </div>
+  </div>
+</body>
+</html>

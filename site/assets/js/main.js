@@ -9,6 +9,55 @@
   var ZIP_NAME = RELEASE.zipName || "RobRunEnhancer-27672270-v1.3.3.zip";
   var CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
+  // Anonymous visit counting: no cookies, no raw IP stored (the server keeps a
+  // daily-rotating keyed pseudonym). Never allowed to break the page.
+  function trackVisit() {
+    try {
+      var p = location.pathname || "/";
+      if (p === "/admin" || p === "/admin.html" || p.indexOf("/admin/") === 0) return;
+      var sid = "";
+      try {
+        sid = sessionStorage.getItem("rr_sid") || "";
+        if (!/^[A-Za-z0-9_-]{8,64}$/.test(sid)) {
+          var bytes = new Uint8Array(12);
+          if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+          else for (var bi = 0; bi < bytes.length; bi += 1) bytes[bi] = Math.floor(Math.random() * 256);
+          var hex = "";
+          for (var hi = 0; hi < bytes.length; hi += 1) hex += (bytes[hi] < 16 ? "0" : "") + bytes[hi].toString(16);
+          sid = "s_" + hex;
+          sessionStorage.setItem("rr_sid", sid);
+        }
+      } catch (e) { sid = ""; }
+      var utm = {};
+      try {
+        var q = new URLSearchParams(location.search);
+        ["source", "medium", "campaign", "content", "term"].forEach(function (k) {
+          var v = q.get("utm_" + k);
+          if (v) utm[k] = v.slice(0, 64);
+        });
+      } catch (e) { utm = {}; }
+      var payload = JSON.stringify({
+        path: p,
+        session: sid,
+        referrer: doc.referrer || "",
+        lang: (navigator.language || "").slice(0, 16),
+        utm: utm
+      });
+      if (window.fetch) {
+        fetch("/api/track", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+          keepalive: true,
+          credentials: "omit"
+        }).catch(function () {});
+      } else if (navigator.sendBeacon) {
+        navigator.sendBeacon("/api/track", new Blob([payload], { type: "application/json" }));
+      }
+    } catch (e) { /* tracking must never affect the page */ }
+  }
+  trackVisit();
+
   // Mobile navigation
   var toggle = doc.querySelector("[data-nav-toggle]");
   var mobile = doc.querySelector("[data-mobile-nav]");

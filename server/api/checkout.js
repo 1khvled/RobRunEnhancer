@@ -1,6 +1,8 @@
 'use strict';
 const { readJsonBody, sendJson, methodNotAllowed, normalizeMachineId } = require('./_common');
 const { createOrder, CryptoError } = require('./_crypto');
+const { recordOrderCreated } = require('./_db');
+const { getGeo, visitorHash, headerValue, referrerInfo } = require('./_track');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return methodNotAllowed(res, 'POST');
@@ -26,6 +28,18 @@ module.exports = async (req, res) => {
   }
   try {
     const order = await createOrder(coin, machineId);
+    try {
+      const ref = referrerInfo(req, headerValue(req, 'referer') || headerValue(req, 'referrer'));
+      await recordOrderCreated(order, {
+        country: getGeo(req).country || null,
+        ip_hash: visitorHash(req),
+        user_agent: headerValue(req, 'user-agent').slice(0, 300) || null,
+        referrer: ref.referrer || null
+      });
+    } catch (err) {
+      /* Order persistence is best-effort: the signed order token still works statelessly. */
+      console.error('[checkout] order record failed: ' + (err instanceof Error ? err.message : 'unknown'));
+    }
     return sendJson(res, 200, { ok: true, order });
   } catch (err) {
     if (err instanceof CryptoError) {
