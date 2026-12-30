@@ -324,7 +324,7 @@ the first line with something real from their video. Keep it short; no attachmen
 > https://robrun-enhancer.vercel.app/compare.html
 >
 > Try the real menu free (no signup): https://robrun-enhancer.vercel.app/demo.html
-> Release v1.4.0 (build 27754565) SHA-256: `78a85e8d…e57c46dce4` — full hash on security page.
+> Release v1.4.0 (build 27754565) SHA-256: `3b5e8361…70184759b0` — full hash on security page.
 > Questions welcome in this thread; I answer everything.
 
 ### 8.5 Reply to "where do I get a ROB RUN cheat" posts (only where promo/help replies are allowed)

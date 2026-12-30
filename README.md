@@ -20,10 +20,10 @@ A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, a
 - **Friends — free:** enter your friend code at <https://robrun-enhancer.vercel.app/friends.html> to download the same archive for free. The same code unlocks the overlay in the activation screen.
 - **Invited collaborators:** the archive and `.sha256` are attached to the private repo's GitHub Release.
 
-The release archive is `RobRunEnhancer-27754565-v1.4.0.zip` (**843,866 bytes**). SHA-256:
+The release archive is `RobRunEnhancer-27754565-v1.4.0.zip` (**843,955 bytes**). SHA-256:
 
 ```text
-78a85e8d3c5aa7601a6a23d11e843258cfd9617b61c31cf5a571e3e57c46dce4
+3b5e83612d4404c9b5064d7d3fcc0b9f77c75a1d4c5dd7cdcf95c070184759b0
 ```
 
 1. Download the zip from the success page (paid) or the friends page (friend code) and verify the hash: `Get-FileHash .\RobRunEnhancer-27754565-v1.4.0.zip -Algorithm SHA256` must print the value above. A `.sha256` sidecar is attached to the GitHub Release.
@@ -87,7 +87,7 @@ The release archive is `RobRunEnhancer-27754565-v1.4.0.zip` (**843,866 bytes**).
 | Roulette mini-game | Analysed (static) | Server-authoritative: `icf`/`ifg : mew : met` commands via `pfg`/`pfy`, replicated `brq : jja` -> `ybd`, deterministic `nbf.xkzw` -> `nbc.domz`; no client RNG |
 | CPU usage without game | Fixed | Scanner idles when no process is attached; attach checks throttled to 1 Hz |
 | Latest overlay binary | Built | `vendor/RobRunExternal/dist/RobRun.exe` v1.4.0.0 (2026-12-30; build `27754565` aliases/offsets + Raw Input hold-key fix); packaged in `release/RobRunEnhancer-27754565-v1.4.0.zip` |
-| Latest release package | Built | `dist/` (11 files) and `release/RobRunEnhancer-27754565-v1.4.0.zip` (843,866 bytes, SHA-256 `78a85e8d...e57c46dce4`, 12 files) with `.sha256` sidecar and `VERSION.txt`; elevated CLI `--version` not re-run on 1.4.0 |
+| Latest release package | Built | `dist/` (11 files) and `release/RobRunEnhancer-27754565-v1.4.0.zip` (843,955 bytes, SHA-256 `3b5e8361...70184759b0`, 12 files) with `.sha256` sidecar and `VERSION.txt`; elevated CLI `--version` not re-run on 1.4.0 |
 | Live match validation of latest fixes | **Done for `27672270` (2026-12-26); not yet run on `27754565`** | `READ ... cam=1`, `RENDER ... camvalid=1`, `WD`, `CAM` and `AIM pick` lines in `%APPDATA%\RobRun\overlay-diag.log` from build `27672270` only |
 
 ---
@@ -327,7 +327,7 @@ Full detail and evidence: [docs/ENGINEERING_LOG.md](docs/ENGINEERING_LOG.md) and
 ### Offline (verified)
 
 - Overlay compiles and links with MSVC; only two pre-existing `C4702` unreachable-code warnings remain in `rr_game.c`.
-- **Build `27754565` static re-derivation (2026-12-30):** decrypted `global-metadata.dat` offline (v39), `Il2CppDumper_v39` -> `dump_27754565/dump.cs` (74,648,608 B, 2,149,298 lines); structural old-to-new alignment `tools/align_27754565.pkl` (34,971 pairs); all 88 aliases and moved offsets re-derived and compiled clean; package built (`RobRunEnhancer-27754565-v1.4.0.zip`, 843,866 B, SHA-256 `78a85e8d...e57c46dce4`). **Not live-verified.**
+- **Build `27754565` static re-derivation (2026-12-30):** decrypted `global-metadata.dat` offline (v39), `Il2CppDumper_v39` -> `dump_27754565/dump.cs` (74,648,608 B, 2,149,298 lines); structural old-to-new alignment `tools/align_27754565.pkl` (34,971 pairs); all 88 aliases and moved offsets re-derived and compiled clean; package built (`RobRunEnhancer-27754565-v1.4.0.zip`, 843,955 B, SHA-256 `3b5e8361...70184759b0`). **Not live-verified.**
 - **On build `27672270` (historical):** `tools/_cmp_pairs.py` confirmed only the 7 mapped classes listed above changed on `27672270`; every other mapped clean class kept identical field counts and offsets; raw runtime names (including generic arity backticks) were confirmed from `dump_27672270/global-metadata-dec.dat` and parsed into `tools/types_new.pkl`.
 - Roulette static analysis (2026-12-26): disassembled `nvr.nva/nvz/nvl.MoveNext`, `pfy.djop`, `zxl.xwye`, `ybd..ctor`, `nbf.xkzw`, `nbc.domz`; RNG call-site scan found no roulette caller. Details in [docs/roulette-analysis.md](docs/roulette-analysis.md).
 - Auto-aim rebuild: `RobRun.exe` 2026-12-26 04:25:05 built clean; live `RENDER ... aa_on=1 aa_auto=1 aa_key=0x12 held=0 armed=1` with no key held.

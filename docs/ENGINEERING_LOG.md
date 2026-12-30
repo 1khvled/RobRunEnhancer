@@ -347,6 +347,13 @@ User requests: "fuck paddel lets do autonomos crypto wallet checker only BEP20 B
 ### Packaging and verification limits
 
 - `resources/version.h` -> `1.4.0.0`; `build.ps1 -Target All -Deploy` compiled clean (only pre-existing C4702 warnings at `rr_game.c`); `Install.cmd` fallback version -> 1.4.0; stale `rr_game.c` comment updated; `dump_27754565/` added to `.gitignore`.
-- `release/RobRunEnhancer-27754565-v1.4.0.zip` (final repack after `Install.cmd` fallback fix): 843,866 B, SHA-256 `78a85e8d3c5aa7601a6a23d11e843258cfd9617b61c31cf5a571e3e57c46dce4`, 12 files (11 shipped + `VERSION.txt`), `.sha256` sidecar. Binaries unchanged from the build: `RobRun.exe` 1,188,864 B `8cda2c98...5f61` (1.4.0.0), `RobRun.sys` 9,728 B `fd1ffa05...6085`, `RobRunMapper.exe` 458,240 B `64f749aa...f923`.
+- `release/RobRunEnhancer-27754565-v1.4.0.zip` (final repack after `Install.cmd` fallback fix): 843,955 B, SHA-256 `3b5e83612d4404c9b5064d7d3fcc0b9f77c75a1d4c5dd7cdcf95c070184759b0`, 12 files (11 shipped + `VERSION.txt`), `.sha256` sidecar. Binaries unchanged from the build: `RobRun.exe` 1,188,864 B `aff3835d...a39d` (1.4.0.0), `RobRun.sys` 9,728 B `fd1ffa05...6085`, `RobRunMapper.exe` 458,240 B `64f749aa...f923`.
 - Site metadata + docs updated locally for v1.4.0 / build `27754565`; hero wording changed to "Built for ROB RUN"; `changelog.html` got the v1.4.0 entry and `security.html` a static-verification note. Site deploy remains blocked on the real BEP20 wallet address, so production still serves the older deploy.
 - Not verified: no live match on `27754565` (discovery/camera/ESP/aim), no in-game test of the Raw Input hold-key fix, elevated `RobRun.exe --version` / `--driver-check` not re-run on 1.4.0. Static checks only.
+
+## 24. 2026-12-30 — Friend-code rotation for v1.4.0 (client + server)
+
+- Rotated the single friend code: replaced the baked hash material in `vendor/RobRunExternal/src/overlay/rr_license.c` (`E_FRIEND_KEY`, still XOR-obfuscated; plaintext code is not stored in the repo, site, docs or environment) and updated `FRIEND_CODE_SHA256` in gitignored `secrets/deploy.env` and the Vercel production environment (secret, value never printed).
+- Rebuilt `build.ps1 -Target All -Deploy` (clean; only pre-existing C4702 warnings at `rr_game.c`) and repackaged `release/RobRunEnhancer-27754565-v1.4.0.zip` with `package-release.ps1 -Version 1.4.0 -GameBuild 27754565 -SkipBuild`.
+- New archive: 843,955 B, SHA-256 `3b5e83612d4404c9b5064d7d3fcc0b9f77c75a1d4c5dd7cdcf95c070184759b0` (12 files + fresh `VERSION.txt`; bundled README now carries the static-verification caveat). New overlay binary: `RobRun.exe` 1,188,864 B SHA-256 `aff3835d0116b5817d7f31c3e62f3036eb073c040c787086f6b121271a42a39d`; `RobRun.sys` and `RobRunMapper.exe` unchanged. Site metadata, security page, README, AGENTS and docs hashes/sizes updated to the new archive. Site still not deployed (blocked on the real BEP20 wallet).
+

@@ -75,19 +75,19 @@
       </div>
 
       <h2 id="verify">Verify your download (SHA-256)</h2>
-      <p>Every release is published with SHA-256 hashes. Check the zip <em>before</em> you extract or run anything: the hash of the exact file you downloaded must match the one below. The current v1.4.0 archive is <strong>843,866 bytes</strong> (about 824 KB) and contains 12 files — 11 shipped files plus <code>VERSION.txt</code>, which lists the SHA-256 of every one of them. The archive is unlocked on the checkout page once your payment confirms on-chain, and you should always verify that the file you downloaded matches this hash before extracting or running anything.</p>
+      <p>Every release is published with SHA-256 hashes. Check the zip <em>before</em> you extract or run anything: the hash of the exact file you downloaded must match the one below. The current v1.4.0 archive is <strong>843,955 bytes</strong> (about 824 KB) and contains 12 files — 11 shipped files plus <code>VERSION.txt</code>, which lists the SHA-256 of every one of them. The archive is unlocked on the checkout page once your payment confirms on-chain, and you should always verify that the file you downloaded matches this hash before extracting or running anything.</p>
       <div class="callout warn">
         <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9.5v4.5M12 17.2v.3"/></svg>
         <div><strong>v1.4.0 verification note</strong>The ROB RUN build 27754565 update is a static re-derivation from the new game metadata: all 88 class aliases and the moved offsets were rebuilt offline and the overlay compiled, but it has <strong>not yet been live-tested</strong> in a running match. The last live-verified build was 27672270. Test it in a lobby first and report anything that looks wrong.</div>
       </div>
       <div class="hash-list">
         <div class="hash-item">
-          <div class="hash-head"><strong>RobRunEnhancer-27754565-v1.4.0.zip</strong><a href="https://www.virustotal.com/gui/file/78a85e8d3c5aa7601a6a23d11e843258cfd9617b61c31cf5a571e3e57c46dce4" rel="noopener" target="_blank">VirusTotal lookup</a></div>
-          <code class="hash">78a85e8d3c5aa7601a6a23d11e843258cfd9617b61c31cf5a571e3e57c46dce4</code>
+          <div class="hash-head"><strong>RobRunEnhancer-27754565-v1.4.0.zip</strong><a href="https://www.virustotal.com/gui/file/3b5e83612d4404c9b5064d7d3fcc0b9f77c75a1d4c5dd7cdcf95c070184759b0" rel="noopener" target="_blank">VirusTotal lookup</a></div>
+          <code class="hash">3b5e83612d4404c9b5064d7d3fcc0b9f77c75a1d4c5dd7cdcf95c070184759b0</code>
         </div>
         <div class="hash-item">
-          <div class="hash-head"><strong>RobRun.exe</strong><a href="https://www.virustotal.com/gui/file/8cda2c9891ecaea2ea5c96a365fe28a7fababb244692fe3c186e17e837475f61" rel="noopener" target="_blank">VirusTotal lookup</a></div>
-          <code class="hash">8cda2c9891ecaea2ea5c96a365fe28a7fababb244692fe3c186e17e837475f61</code>
+          <div class="hash-head"><strong>RobRun.exe</strong><a href="https://www.virustotal.com/gui/file/aff3835d0116b5817d7f31c3e62f3036eb073c040c787086f6b121271a42a39d" rel="noopener" target="_blank">VirusTotal lookup</a></div>
+          <code class="hash">aff3835d0116b5817d7f31c3e62f3036eb073c040c787086f6b121271a42a39d</code>
         </div>
         <div class="hash-item">
           <div class="hash-head"><strong>RobRun.sys</strong><a href="https://www.virustotal.com/gui/file/fd1ffa051b0d2c4c461fd3ad91cb6ca80c27d25c97276ec0c0005ad6bae36085" rel="noopener" target="_blank">VirusTotal lookup</a></div>
@@ -141,9 +141,9 @@
       <h2 id="defender-report">Report the false positive (copy-paste)</h2>
       <p>Submitting the flagged file helps Microsoft correct the heuristic for every copy of the release. The form accepts one file per submission (max 50 MB) and asks for the detection name and up to 1,900 characters of details. Submit <code>RobRunMapper.exe</code> first (<code>Trojan:Win32/Wacatac.B!ml</code>), then <code>RobRun.exe</code> (<code>Program:Win32/Wacapew.C!ml</code>).</p>
       <div class="report-box"><strong>Form path</strong>microsoft.com/en-us/wdsi/filesubmission → sign in → "Submit file as a" <em>Software developer</em> → product <em>Microsoft Defender Antivirus (Windows 11)</em> → upload the extracted file (not the zip) → <em>Incorrectly detected as malware/malicious</em> → detection name from above → paste the text below.</div>
-      <div class="report-box"><strong>Additional information — edit the email, then paste</strong><pre>I am the developer of RobRun Enhancer (https://robrun-enhancer.vercel.app), an unsigned Windows utility for the game ROB RUN. Release archive: RobRunEnhancer-27754565-v1.4.0.zip (SHA-256 78a85e8d3c5aa7601a6a23d11e843258cfd9617b61c31cf5a571e3e57c46dce4).
+      <div class="report-box"><strong>Additional information — edit the email, then paste</strong><pre>I am the developer of RobRun Enhancer (https://robrun-enhancer.vercel.app), an unsigned Windows utility for the game ROB RUN. Release archive: RobRunEnhancer-27754565-v1.4.0.zip (SHA-256 3b5e83612d4404c9b5064d7d3fcc0b9f77c75a1d4c5dd7cdcf95c070184759b0).
 
-RobRunMapper.exe (SHA-256 64f749aadd466d706b62037b2aa6a7cf4959d090d75faac03c48222bd24ef923) is our driver loader. It maps the bundled custom kernel driver RobRun.sys (SHA-256 fd1ffa051b0d2c4c461fd3ad91cb6ca80c27d25c97276ec0c0005ad6bae36085) into the kernel so the overlay can read game memory. RobRun.exe (SHA-256 8cda2c9891ecaea2ea5c96a365fe28a7fababb244692fe3c186e17e837475f61) is the overlay itself.
+RobRunMapper.exe (SHA-256 64f749aadd466d706b62037b2aa6a7cf4959d090d75faac03c48222bd24ef923) is our driver loader. It maps the bundled custom kernel driver RobRun.sys (SHA-256 fd1ffa051b0d2c4c461fd3ad91cb6ca80c27d25c97276ec0c0005ad6bae36085) into the kernel so the overlay can read game memory. RobRun.exe (SHA-256 aff3835d0116b5817d7f31c3e62f3036eb073c040c787086f6b121271a42a39d) is the overlay itself.
 
 The detections Trojan:Win32/Wacatac.B!ml (RobRunMapper.exe) and Program:Win32/Wacapew.C!ml (RobRun.exe) appear to be machine-learning heuristic hits on unsigned binaries (a kdmapper-style loader and a memory reader). The software does not contain malware, droppers, persistence, credential theft or ransomware. It is a game overlay / cheat tool distributed outside the Microsoft Store; we understand Microsoft may classify it as PUA or unwanted software by policy, but we ask that the specific malware heuristic detections be reviewed and, if appropriate, corrected or reclassified. The binaries are not code-signed yet.
 

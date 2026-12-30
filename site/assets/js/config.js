@@ -10,8 +10,8 @@ window.ROBRUN_CONFIG = {
     version: "1.4.0",
     gameBuild: "27754565",
     zipName: "RobRunEnhancer-27754565-v1.4.0.zip",
-    sizeBytes: 843866,
-    sha256: "78a85e8d3c5aa7601a6a23d11e843258cfd9617b61c31cf5a571e3e57c46dce4"
+    sizeBytes: 843955,
+    sha256: "3b5e83612d4404c9b5064d7d3fcc0b9f77c75a1d4c5dd7cdcf95c070184759b0"
   },
   // Public community/support links. Empty strings hide the link site-wide.
   discordUrl: "",

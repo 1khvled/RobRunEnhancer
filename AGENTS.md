@@ -9,7 +9,7 @@ Building from source is never needed to install and will fail without the full M
 
 **There is no public download and no one-line installer.** The old
 `https://robrun-enhancer.vercel.app/downloads/...` and `/install.ps1` URLs return 404 and must not be used.
-The v1.4.0 archive (`RobRunEnhancer-27754565-v1.4.0.zip`, 843,866 bytes) is served only through the
+The v1.4.0 archive (`RobRunEnhancer-27754565-v1.4.0.zip`, 843,955 bytes) is served only through the
 website's gated API, after a paid order or a valid friend code:
 
 - **Paid (Full Access, $21 one-time):** the user opens <https://robrun-enhancer.vercel.app/checkout.html?plan=full>,
@@ -29,8 +29,8 @@ stop and explain the options — do not improvise.
 
 **After the user has the archive (or points you at it):**
 
-1. Verify the archive is `RobRunEnhancer-27754565-v1.4.0.zip` (843,866 bytes) and that its SHA-256 matches:
-   `78a85e8d3c5aa7601a6a23d11e843258cfd9617b61c31cf5a571e3e57c46dce4`
+1. Verify the archive is `RobRunEnhancer-27754565-v1.4.0.zip` (843,955 bytes) and that its SHA-256 matches:
+   `3b5e83612d4404c9b5064d7d3fcc0b9f77c75a1d4c5dd7cdcf95c070184759b0`
 
    ```powershell
    (Get-FileHash .\RobRunEnhancer-27754565-v1.4.0.zip -Algorithm SHA256).Hash.ToLower()
