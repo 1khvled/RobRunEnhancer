@@ -9,7 +9,7 @@ Building from source is never needed to install and will fail without the full M
 
 **There is no public download and no one-line installer.** The old
 `https://robrun-enhancer.vercel.app/downloads/...` and `/install.ps1` URLs return 404 and must not be used.
-The v1.3.3 archive (`RobRunEnhancer-27672270-v1.3.3.zip`, 843,313 bytes) is served only through the
+The v1.4.0 archive (`RobRunEnhancer-27754565-v1.4.0.zip`, 843,866 bytes) is served only through the
 website's gated API, after a paid order or a valid friend code:
 
 - **Paid (Full Access, $21 one-time):** the user opens <https://robrun-enhancer.vercel.app/checkout.html?plan=full>,
@@ -29,11 +29,11 @@ stop and explain the options — do not improvise.
 
 **After the user has the archive (or points you at it):**
 
-1. Verify the archive is `RobRunEnhancer-27672270-v1.3.3.zip` (843,313 bytes) and that its SHA-256 matches:
-   `570ce66084e24c65cb5dcf11224ded3fde912e0541ecca7d8a21489c2e063fe0`
+1. Verify the archive is `RobRunEnhancer-27754565-v1.4.0.zip` (843,866 bytes) and that its SHA-256 matches:
+   `78a85e8d3c5aa7601a6a23d11e843258cfd9617b61c31cf5a571e3e57c46dce4`
 
    ```powershell
-   (Get-FileHash .\RobRunEnhancer-27672270-v1.3.3.zip -Algorithm SHA256).Hash.ToLower()
+   (Get-FileHash .\RobRunEnhancer-27754565-v1.4.0.zip -Algorithm SHA256).Hash.ToLower()
    ```
    If it does not match, stop, delete the file and obtain it again through the same page.
 2. Extract the zip into its own folder. It contains `Install.cmd`, `RobRunEnhancer.cmd`, `RobRun.exe`,
@@ -46,7 +46,7 @@ stop and explain the options — do not improvise.
    **Activate**; activation is fully offline. Alternatively save the key text as `%APPDATA%\RobRun\license.key`.
 5. The launcher maps the driver, starts ROB RUN via Steam if needed and opens the overlay.
 
-Requirements: Windows 10/11 x64, ROB RUN installed via Steam (build 27672270), WebView2 Runtime (preinstalled on
+Requirements: Windows 10/11 x64, ROB RUN installed via Steam (build 27754565), WebView2 Runtime (preinstalled on
 Windows 11). No other dependencies.
 
 ## If Windows blocks it

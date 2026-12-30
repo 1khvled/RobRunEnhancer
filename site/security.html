@@ -75,23 +75,27 @@
       </div>
 
       <h2 id="verify">Verify your download (SHA-256)</h2>
-      <p>Every release is published with SHA-256 hashes. Check the zip <em>before</em> you extract or run anything: the hash of the exact file you downloaded must match the one below. The current v1.3.3 archive is <strong>843,313 bytes</strong> (about 824 KB) and contains 12 files — 11 shipped files plus <code>VERSION.txt</code>, which lists the SHA-256 of every one of them. The archive is unlocked on the checkout page once your payment confirms on-chain, and you should always verify that the file you downloaded matches this hash before extracting or running anything.</p>
+      <p>Every release is published with SHA-256 hashes. Check the zip <em>before</em> you extract or run anything: the hash of the exact file you downloaded must match the one below. The current v1.4.0 archive is <strong>843,866 bytes</strong> (about 824 KB) and contains 12 files — 11 shipped files plus <code>VERSION.txt</code>, which lists the SHA-256 of every one of them. The archive is unlocked on the checkout page once your payment confirms on-chain, and you should always verify that the file you downloaded matches this hash before extracting or running anything.</p>
+      <div class="callout warn">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9.5v4.5M12 17.2v.3"/></svg>
+        <div><strong>v1.4.0 verification note</strong>The ROB RUN build 27754565 update is a static re-derivation from the new game metadata: all 88 class aliases and the moved offsets were rebuilt offline and the overlay compiled, but it has <strong>not yet been live-tested</strong> in a running match. The last live-verified build was 27672270. Test it in a lobby first and report anything that looks wrong.</div>
+      </div>
       <div class="hash-list">
         <div class="hash-item">
-          <div class="hash-head"><strong>RobRunEnhancer-27672270-v1.3.3.zip</strong><a href="https://www.virustotal.com/gui/file/570ce66084e24c65cb5dcf11224ded3fde912e0541ecca7d8a21489c2e063fe0" rel="noopener" target="_blank">VirusTotal lookup</a></div>
-          <code class="hash">570ce66084e24c65cb5dcf11224ded3fde912e0541ecca7d8a21489c2e063fe0</code>
+          <div class="hash-head"><strong>RobRunEnhancer-27754565-v1.4.0.zip</strong><a href="https://www.virustotal.com/gui/file/78a85e8d3c5aa7601a6a23d11e843258cfd9617b61c31cf5a571e3e57c46dce4" rel="noopener" target="_blank">VirusTotal lookup</a></div>
+          <code class="hash">78a85e8d3c5aa7601a6a23d11e843258cfd9617b61c31cf5a571e3e57c46dce4</code>
         </div>
         <div class="hash-item">
-          <div class="hash-head"><strong>RobRun.exe</strong><a href="https://www.virustotal.com/gui/file/3db3cbcfa92ad60b8c01637f0ba100e8e7d54d114ae20ddf4539624c9ec722c8" rel="noopener" target="_blank">VirusTotal lookup</a></div>
-          <code class="hash">3db3cbcfa92ad60b8c01637f0ba100e8e7d54d114ae20ddf4539624c9ec722c8</code>
+          <div class="hash-head"><strong>RobRun.exe</strong><a href="https://www.virustotal.com/gui/file/8cda2c9891ecaea2ea5c96a365fe28a7fababb244692fe3c186e17e837475f61" rel="noopener" target="_blank">VirusTotal lookup</a></div>
+          <code class="hash">8cda2c9891ecaea2ea5c96a365fe28a7fababb244692fe3c186e17e837475f61</code>
         </div>
         <div class="hash-item">
-          <div class="hash-head"><strong>RobRun.sys</strong><a href="https://www.virustotal.com/gui/file/749b6b581cc81c240be2512080ec2d82c82f37fe616a94a5dfd5edd9eb073f03" rel="noopener" target="_blank">VirusTotal lookup</a></div>
-          <code class="hash">749b6b581cc81c240be2512080ec2d82c82f37fe616a94a5dfd5edd9eb073f03</code>
+          <div class="hash-head"><strong>RobRun.sys</strong><a href="https://www.virustotal.com/gui/file/fd1ffa051b0d2c4c461fd3ad91cb6ca80c27d25c97276ec0c0005ad6bae36085" rel="noopener" target="_blank">VirusTotal lookup</a></div>
+          <code class="hash">fd1ffa051b0d2c4c461fd3ad91cb6ca80c27d25c97276ec0c0005ad6bae36085</code>
         </div>
         <div class="hash-item">
-          <div class="hash-head"><strong>RobRunMapper.exe</strong><a href="https://www.virustotal.com/gui/file/398f789a83aa55c973b52a7ef179c2050d6c98cddde01f486f603ee571c06ae4" rel="noopener" target="_blank">VirusTotal lookup</a></div>
-          <code class="hash">398f789a83aa55c973b52a7ef179c2050d6c98cddde01f486f603ee571c06ae4</code>
+          <div class="hash-head"><strong>RobRunMapper.exe</strong><a href="https://www.virustotal.com/gui/file/64f749aadd466d706b62037b2aa6a7cf4959d090d75faac03c48222bd24ef923" rel="noopener" target="_blank">VirusTotal lookup</a></div>
+          <code class="hash">64f749aadd466d706b62037b2aa6a7cf4959d090d75faac03c48222bd24ef923</code>
         </div>
         <div class="hash-item">
           <div class="hash-head"><strong>WebView2Loader.dll</strong><a href="https://www.virustotal.com/gui/file/9468470d6a4d11179ec179183d130465a380e0dedfdbe1fc2ab404c86c45a85e" rel="noopener" target="_blank">VirusTotal lookup</a></div>
@@ -102,11 +106,11 @@
           <code class="hash">7fcb0ad1e9540d0d4c1b787bd660ea7bc473268d0a03acd0a08bc41b48c26b77</code>
         </div>
       </div>
-      <p>Templates for the exact archive and files in the <strong>v1.3.3</strong> release (game build 27672270). One-line checks in PowerShell or Command Prompt:</p>
+      <p>Templates for the exact archive and files in the <strong>v1.4.0</strong> release (game build 27754565). One-line checks in PowerShell or Command Prompt:</p>
       <div class="table-wrap">
         <table class="compare" style="min-width:0">
           <tbody>
-            <tr><th scope="row"><code>PowerShell</code></th><td><code>Get-FileHash .\RobRunEnhancer-27672270-v1.3.3.zip -Algorithm SHA256</code></td></tr>
+            <tr><th scope="row"><code>PowerShell</code></th><td><code>Get-FileHash .\RobRunEnhancer-27754565-v1.4.0.zip -Algorithm SHA256</code></td></tr>
             <tr><th scope="row"><code>Command Prompt</code></th><td><code>certutil -hashfile RobRun.exe SHA256</code></td></tr>
           </tbody>
         </table>
@@ -128,7 +132,7 @@
       <h2 id="smartscreen">SmartScreen &amp; Defender: safe handling steps</h2>
       <ol class="steps-list">
         <li><strong>Check the hash first</strong>Compare the zip against the SHA-256 above before extracting anything. If it does not match, stop.</li>
-        <li><strong>Unblock the archive before extracting</strong>Right-click the downloaded zip → Properties → tick <em>Unblock</em> → Apply. In PowerShell: <code>Unblock-File .\RobRunEnhancer-27672270-v1.3.3.zip</code>. This removes the “downloaded from the internet” mark so extracted files do not inherit it.</li>
+        <li><strong>Unblock the archive before extracting</strong>Right-click the downloaded zip → Properties → tick <em>Unblock</em> → Apply. In PowerShell: <code>Unblock-File .\RobRunEnhancer-27754565-v1.4.0.zip</code>. This removes the “downloaded from the internet” mark so extracted files do not inherit it.</li>
         <li><strong>If SmartScreen shows “Windows protected your PC”</strong>Only after the hash matches: click <em>More info</em>, confirm the app name, then click <em>Run anyway</em>. SmartScreen shows this because the publisher is unsigned/unknown, not because it scanned the file and found malware.</li>
         <li><strong>If Defender quarantines a file</strong>This is the most likely file to be flagged: <code>RobRunMapper.exe</code> (heuristic name on our build: <code>Trojan:Win32/Wacatac.B!ml</code>; <code>RobRun.exe</code> can show as <code>Program:Win32/Wacapew.C!ml</code>). Only after the zip hash matches: open Windows Security → Virus &amp; threat protection → Protection history → click the item → <em>Actions → Restore</em> (or <em>Allow on device</em>). Then exclude only the install folder via Manage settings → Exclusions → Add an exclusion → Folder (<code>%LOCALAPPDATA%\Programs\RobRunEnhancer</code>, or your portable folder) so it does not recur. Real-time protection stays on everywhere else; never turn it off globally.</li>
         <li><strong>Report the false positive</strong>Send the file to Microsoft at <a href="https://www.microsoft.com/en-us/wdsi/filesubmission" rel="noopener" target="_blank">microsoft.com/en-us/wdsi/filesubmission</a> as <em>Software developer → Incorrectly detected as malware/malicious</em>, and to any antivirus vendor that flags it on VirusTotal. Use the copy-paste text in <a href="#defender-report">Report the false positive</a> below.</li>
@@ -137,9 +141,9 @@
       <h2 id="defender-report">Report the false positive (copy-paste)</h2>
       <p>Submitting the flagged file helps Microsoft correct the heuristic for every copy of the release. The form accepts one file per submission (max 50 MB) and asks for the detection name and up to 1,900 characters of details. Submit <code>RobRunMapper.exe</code> first (<code>Trojan:Win32/Wacatac.B!ml</code>), then <code>RobRun.exe</code> (<code>Program:Win32/Wacapew.C!ml</code>).</p>
       <div class="report-box"><strong>Form path</strong>microsoft.com/en-us/wdsi/filesubmission → sign in → "Submit file as a" <em>Software developer</em> → product <em>Microsoft Defender Antivirus (Windows 11)</em> → upload the extracted file (not the zip) → <em>Incorrectly detected as malware/malicious</em> → detection name from above → paste the text below.</div>
-      <div class="report-box"><strong>Additional information — edit the email, then paste</strong><pre>I am the developer of RobRun Enhancer (https://robrun-enhancer.vercel.app), an unsigned Windows utility for the game ROB RUN. Release archive: RobRunEnhancer-27672270-v1.3.3.zip (SHA-256 570ce66084e24c65cb5dcf11224ded3fde912e0541ecca7d8a21489c2e063fe0).
+      <div class="report-box"><strong>Additional information — edit the email, then paste</strong><pre>I am the developer of RobRun Enhancer (https://robrun-enhancer.vercel.app), an unsigned Windows utility for the game ROB RUN. Release archive: RobRunEnhancer-27754565-v1.4.0.zip (SHA-256 78a85e8d3c5aa7601a6a23d11e843258cfd9617b61c31cf5a571e3e57c46dce4).
 
-RobRunMapper.exe (SHA-256 398f789a83aa55c973b52a7ef179c2050d6c98cddde01f486f603ee571c06ae4) is our driver loader. It maps the bundled custom kernel driver RobRun.sys (SHA-256 749b6b581cc81c240be2512080ec2d82c82f37fe616a94a5dfd5edd9eb073f03) into the kernel so the overlay can read game memory. RobRun.exe (SHA-256 3db3cbcfa92ad60b8c01637f0ba100e8e7d54d114ae20ddf4539624c9ec722c8) is the overlay itself.
+RobRunMapper.exe (SHA-256 64f749aadd466d706b62037b2aa6a7cf4959d090d75faac03c48222bd24ef923) is our driver loader. It maps the bundled custom kernel driver RobRun.sys (SHA-256 fd1ffa051b0d2c4c461fd3ad91cb6ca80c27d25c97276ec0c0005ad6bae36085) into the kernel so the overlay can read game memory. RobRun.exe (SHA-256 8cda2c9891ecaea2ea5c96a365fe28a7fababb244692fe3c186e17e837475f61) is the overlay itself.
 
 The detections Trojan:Win32/Wacatac.B!ml (RobRunMapper.exe) and Program:Win32/Wacapew.C!ml (RobRun.exe) appear to be machine-learning heuristic hits on unsigned binaries (a kdmapper-style loader and a memory reader). The software does not contain malware, droppers, persistence, credential theft or ransomware. It is a game overlay / cheat tool distributed outside the Microsoft Store; we understand Microsoft may classify it as PUA or unwanted software by policy, but we ask that the specific malware heuristic detections be reviewed and, if appropriate, corrected or reclassified. The binaries are not code-signed yet.
 
@@ -227,8 +231,8 @@ Hashes are published at https://robrun-enhancer.vercel.app/security.html. Contac
         <div class="panel-mock-head" style="margin-bottom:10px;padding-bottom:12px">
           <span class="panel-mock-title">Release at a glance</span>
         </div>
-        <div class="mock-row"><span>Version</span><span><b>v1.3.3</b></span></div>
-        <div class="mock-row"><span>Game build</span><span><b>27672270</b></span></div>
+        <div class="mock-row"><span>Version</span><span><b>v1.4.0</b></span></div>
+        <div class="mock-row"><span>Game build</span><span><b>27754565</b></span></div>
         <div class="mock-row"><span>Code signed</span><span><b>No — verify hash</b></span></div>
         <div class="mock-row"><span>License</span><span><b>One PC, offline</b></span></div>
         <div class="mock-row"><span>Activation server</span><span><b>None</b></span></div>
@@ -309,7 +313,7 @@ Hashes are published at https://robrun-enhancer.vercel.app/security.html. Contac
     </div>
     <div class="footer-bottom">
       <p>&copy; <span data-year>2026</span> RobRun Enhancer. All rights reserved.</p>
-      <p>Current supported game build: <strong>27672270</strong></p>
+      <p>Current supported game build: <strong>27754565</strong></p>
     </div>
     <p class="footer-disclaimer">RobRun Enhancer is an independent third-party project and is not affiliated with, endorsed by or associated with ROB RUN, its developers or Valve Corporation / Steam. Use of third-party software in multiplayer games carries risk; see the <a href="terms.html">Terms of service</a>.</p>
   </div>

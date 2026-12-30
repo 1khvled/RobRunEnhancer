@@ -35,8 +35,8 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Version = '1.3.3',
-    [string]$GameBuild = '27672270',
+    [string]$Version = '1.4.0',
+    [string]$GameBuild = '27754565',
     [string]$Project = 'robrun-enhancer',
     [string]$Scope = 'obisidans-projects',
     [string]$SiteUrl = 'https://robrun-enhancer.vercel.app',

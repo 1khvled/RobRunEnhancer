@@ -11,6 +11,7 @@ __pycache__/
 # Large generated IL2CPP dumps and offline artifacts (regenerate with Il2CppDumper / tools)
 /dump_new/
 /dump_27672270/
+/dump_27754565/
 /tools/*.pkl
 /tools/*.exe
 /tools/*.zip

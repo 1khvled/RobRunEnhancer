@@ -6,7 +6,7 @@
 
   var cfg = window.ROBRUN_CONFIG || {};
   var RELEASE = cfg.release || {};
-  var ZIP_NAME = RELEASE.zipName || "RobRunEnhancer-27672270-v1.3.3.zip";
+  var ZIP_NAME = RELEASE.zipName || "RobRunEnhancer-27754565-v1.4.0.zip";
   var CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
   // Anonymous visit counting: no cookies, no raw IP stored (the server keeps a

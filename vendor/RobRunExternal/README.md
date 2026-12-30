@@ -2,7 +2,9 @@
 
 **External ESP, aim assist and triggerbot overlay for ROB RUN.**
 
-Current release: **v1.3.3** · Supported ROB RUN build: **27672270** (Steam appid 4262460)
+Current release: **v1.4.0** · Supported ROB RUN build: **27754565** (Steam appid 4262460)
+
+> Build 27754565 support in v1.4.0 was re-derived statically from the updated game metadata and has not been live-tested in a running match yet. Test it in a lobby first and report anything that looks wrong.
 
 > RobRun Enhancer is an independent third-party project and is not affiliated with, endorsed by or associated with ROB RUN, its developers or Valve Corporation / Steam. Use of third-party software carries risk — play on an account you can afford to lose.
 
@@ -11,7 +13,7 @@ Current release: **v1.3.3** · Supported ROB RUN build: **27672270** (Steam appi
 ## What's included
 
 - **Player ESP** — boxes, skeletons, head markers, names, held weapon, distance, armor, chams, crouch state and health text. Each marker is its own toggle, with options for your own character, clan members and police coworkers.
-- **Aim assist** — ten selectable joint groups, an FOV circle, automatic *always active* mode (no key hold) or a bindable hold key, an **AUTO-AIM ON/OFF button and rebindable toggle hotkey (F2 by default)**, **hard lock (instant snap, default on)** that stays locked on the acquired target until it dies or leaves validity, rate-normalised 3D velocity prediction for strafing / zigzagging / jumping targets, a 0.25 px dead-zone, smoothing and calibration for soft-assist mode, range limit, visibility filter and **enemy-role targeting by default** (a cop locks robbers, a robber locks cops; citizens, hubbers, clan friends and police coworkers are skipped).
+- **Aim assist** — ten selectable joint groups, an FOV circle, automatic *always active* mode (no key hold) or a bindable hold key (keyboard or mouse buttons, including RMB, tracked through Raw Input so holds still register while the game owns the mouse), an **AUTO-AIM ON/OFF button and rebindable toggle hotkey (F2 by default)**, **hard lock (instant snap, default on)** that stays locked on the acquired target until it dies or leaves validity, rate-normalised 3D velocity prediction for strafing / zigzagging / jumping targets, a 0.25 px dead-zone, smoothing and calibration for soft-assist mode, range limit, visibility filter and **enemy-role targeting by default** (a cop locks robbers, a robber locks cops; citizens, hubbers, clan friends and police coworkers are skipped).
 - **Triggerbot (auto fire)** — optional companion to aim assist. It only clicks once the crosshair has settled within 3 px of the target joint with clear line of sight, uses short controlled pulses, never fires while you hold the left mouse button, and always releases on target loss, focus loss, menu open or exit.
 - **Loot & world intel** — loose ground items, resource loot nodes, storage containers and safes, doors & keycard access, dropped loot and vehicle loot, with seven rarity filter tiers.
 - **Vehicles & radar** — vehicle markers, occupant labels, vehicle chams and a local radar (25–500 m) with optional world markers.
@@ -26,7 +28,7 @@ RobRun Enhancer does **not** predict or control the roulette mini-game or any ot
 ## Requirements
 
 - Windows 10 or Windows 11, 64-bit.
-- ROB RUN on Steam (appid 4262460), game build **27672270**.
+- ROB RUN on Steam (appid 4262460), game build **27754565**.
 - Administrator approval **once per Windows session** for the launcher, which maps the driver for you.
 - Microsoft Edge WebView2 Runtime (preinstalled on Windows 11 and current Windows 10; free from Microsoft if missing).
 - No Visual Studio, SDK or build tools are needed to run the release.
@@ -126,7 +128,7 @@ Colour slots 1 and 2 default to Bone skeleton (`0x56A8FF`) and Head marker (`0x5
 - **Driver mapping failed** — approve the administrator prompt from `RobRunEnhancer.cmd` and make sure `RobRun.sys`, `RobRunMapper.exe` and `RobRun.exe` are in the same folder. Run `map-driver.cmd` as administrator to see the mapper output. If your antivirus quarantined `RobRunMapper.exe` or `RobRun.sys`, restore them or exclude the folder, close other tools that use kernel drivers, reboot and try again.
 - **Launcher does not start the game** — make sure Steam is running and ROB RUN is installed (appid 4262460). Start ROB RUN once manually from Steam, then run `RobRunEnhancer.cmd` again.
 - **Menu is blank or does not open** — install or repair the Microsoft Edge WebView2 Runtime, then restart the overlay. Make sure `F1` is not captured by another app. If the menu looks too large or small, change the scale on the Settings page.
-- **No ESP boxes** — press `Insert` to make sure the overlay is enabled, confirm your game is build 27672270 and try borderless windowed mode. Open and close the menu (`F1`) once or restart the overlay while already in the lobby.
+- **No ESP boxes** — press `Insert` to make sure the overlay is enabled, confirm your game is build 27754565 and try borderless windowed mode. Open and close the menu (`F1`) once or restart the overlay while already in the lobby.
 - **Aim assist is on but the mouse does not move** — ROB RUN must be the focused window and the menu closed. Make sure a target is inside the FOV circle and not filtered out by your target restrictions. If *Always active* is off, hold your bound key.
 - **Game updated** — offsets change with game patches. Check the store page or site changelog for the supported build and download a matching release when available.
 - **Uninstall** — run `Uninstall.cmd` from the Start Menu folder or Windows Settings → Installed apps → RobRun Enhancer. It stops the overlay, removes the shortcuts, install folder and uninstall entry, and asks whether to delete `%APPDATA%\RobRun`. If you ran the launcher from a portable folder, just delete that folder. The mapped driver disappears after the next reboot.

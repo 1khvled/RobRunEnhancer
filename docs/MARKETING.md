@@ -42,7 +42,7 @@ page. Try the real menu free before paying.*
 | **Offline `RR1.` license** bound to a Machine ID (ECDSA P-256), no loader, no online key check | `faq.html`, short + promo videos |
 | **Real product visibility**: live browser demo of the shipped WebView2 menu (`demo.html`), real overlay renders, published release SHA-256 (`security.html`), antivirus/SmartScreen explanations | site pages + video proof beats |
 | **Price context**: survey of **27 providers** on the elitepvpers list — median **≈ $30/month** (range **$12–$40**); a year = **$360**; cheapest lifetime found **$119.99** | `compare.html`, `docs/COMPETITION.md`, videos |
-| **Honest risk**: ROB RUN runs Easy Anti-Cheat; kernel-assisted external readers + synthetic input can be flagged. **No "undetected" claim.** Supported build is **27672270**; after a game patch wait for a matching release | `security.html`, `faq.html`, `compare.html` |
+| **Honest risk**: ROB RUN runs Easy Anti-Cheat; kernel-assisted external readers + synthetic input can be flagged. **No "undetected" claim.** Supported build is **27754565** (static re-derivation; not live-verified yet); after a game patch wait for a matching release | `security.html`, `faq.html`, `compare.html` |
 
 ### Hard copy rules (non-negotiable)
 
@@ -180,7 +180,7 @@ success.html?order=…  (receipt / re-download later)  → setup → F1 menu
    or add an optional `?ref=` field stored in the order token later.
 3. **Real reviews**: collect screenshots/quotes only from **real paid buyers** who consent; never
    fabricate. Until then, keep saying "no reviews yet — try the free menu".
-4. **Optional status note**: "supported build: 27672270" on the site — honest, not an "undetected" light.
+4. **Optional status note**: "supported build: 27754565" on the site — honest, not an "undetected" light.
 
 ---
 
@@ -221,7 +221,7 @@ success.html?order=…  (receipt / re-download later)  → setup → F1 menu
   world intel, real menu you can try free in your browser.
   Crypto only (USDT / USDC / BNB on BEP20, or BTC). No account, no subscription.
   No fake "undetected" claims: ROB RUN runs Easy Anti-Cheat — read the risks and the published
-  SHA-256 on the site before buying. Supported build: 27672270.
+  SHA-256 on the site before buying. Supported build: 27754565 (update is static-only until live-tested).
   Try the live menu free: https://robrun-enhancer.vercel.app/demo.html
   Price comparison: https://robrun-enhancer.vercel.app/compare.html
   Music: "Drift Phonk Beat By JH" by Johnnie_Holiday — https://freesound.org/people/Johnnie_Holiday/sounds/704714 (CC BY 4.0)
@@ -324,7 +324,7 @@ the first line with something real from their video. Keep it short; no attachmen
 > https://robrun-enhancer.vercel.app/compare.html
 >
 > Try the real menu free (no signup): https://robrun-enhancer.vercel.app/demo.html
-> Release v1.3.3 (build 27672270) SHA-256: `570ce660…63fe0` — full hash on security page.
+> Release v1.4.0 (build 27754565) SHA-256: `78a85e8d…e57c46dce4` — full hash on security page.
 > Questions welcome in this thread; I answer everything.
 
 ### 8.5 Reply to "where do I get a ROB RUN cheat" posts (only where promo/help replies are allowed)
@@ -351,7 +351,7 @@ before linking the checkout.
 | "Is it undetected?" | "No one can promise that. ROB RUN runs EAC; a kernel-assisted reader and synthetic input can be flagged. We publish the SHA-256 and explain the risk instead of selling an 'undetected' badge." |
 | "Only $21? What's the catch?" | "It's one PC, lifetime, crypto only, no card processor, no accounts or loaders to pay for. The same survey shows the cheapest lifetime elsewhere at $119.99 and subscriptions median ~$30/month." |
 | "Crypto only?" | "Yes — USDT, USDC, BNB on BEP20 or BTC. Pay the exact amount shown; the page watches the chain (3 confirmations on BSC, 1 on Bitcoin) and unlocks the license + download." |
-| "Will it work after the next patch?" | "v1.3.3 is built for build 27672270. If ROB RUN patches, wait for a matching release — all future updates are included in the one-time price." |
+| "Will it work after the next patch?" | "v1.4.0 targets build 27754565 (static re-derivation — test it in a lobby first). If ROB RUN patches, wait for a matching release — all future updates are included in the one-time price." |
 | "Can I share it with a friend?" | "One license = one Windows PC tied to a Machine ID. There's an unlisted friends page with a separate code — ask me directly, not for public posting." |
 | "Is there silent aim / skin changer?" | "No. Honest feature list and side-by-side gaps are on `compare.html`." |
 
@@ -443,7 +443,7 @@ counts, view counts or reviews on the site unless they are real and current.
    contract change in stateless order token; small backend change).
 5. **Privacy-compatible analytics** — only if `privacy.html` is updated truthfully.
 6. **Search Console + sitemap submission**, verify rich results (JSON-LD already in pages).
-7. **Collect real reviews** once ≥5 buyers consent; add a "supported build: 27672270" note.
+7. **Collect real reviews** once ≥5 buyers consent; add a "supported build: 27754565" note.
 8. **Re-check competitor prices quarterly** (next 2027-03) and update `compare.html` + the videos
    if the median moves.
 

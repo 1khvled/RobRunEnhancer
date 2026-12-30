@@ -217,13 +217,57 @@ static void sync_game_window(void) {
     }
 }
 
+/* Mouse buttons mirrored from Raw Input. GetAsyncKeyState can keep reporting
+ * a button as up while a foreground game owns the mouse through Raw Input
+ * (the hold-to-aim key then never activates), so the window thread tracks
+ * the button transitions carried by WM_INPUT and the render thread ORs that
+ * state with the async poll. */
+static volatile LONG g_mouse_raw[5]; /* LMB, RMB, MMB, XBUTTON1, XBUTTON2 */
+
 static int raw_input_on(void) {
-    RAWINPUTDEVICE device;
-    device.usUsagePage = 0x01;
-    device.usUsage = 0x06;
-    device.dwFlags = RIDEV_INPUTSINK;
-    device.hwndTarget = g_hwnd;
-    return RegisterRawInputDevices(&device, 1, sizeof(device)) ? 1 : 0;
+    RAWINPUTDEVICE devices[2];
+    memset(devices, 0, sizeof(devices));
+    devices[0].usUsagePage = 0x01;
+    devices[0].usUsage = 0x06; /* keyboard */
+    devices[0].dwFlags = RIDEV_INPUTSINK;
+    devices[0].hwndTarget = g_hwnd;
+    devices[1].usUsagePage = 0x01;
+    devices[1].usUsage = 0x02; /* mouse */
+    devices[1].dwFlags = RIDEV_INPUTSINK;
+    devices[1].hwndTarget = g_hwnd;
+    for (int i = 0; i < 5; ++i) {
+        int vk = i == 0 ? VK_LBUTTON : i == 1 ? VK_RBUTTON :
+                 i == 2 ? VK_MBUTTON : i == 3 ? VK_XBUTTON1 : VK_XBUTTON2;
+        InterlockedExchange(&g_mouse_raw[i],
+                            (GetAsyncKeyState(vk) & 0x8000) != 0);
+    }
+    return RegisterRawInputDevices(devices, 2, sizeof(devices[0])) ? 1 : 0;
+}
+
+static int raw_mouse_index(int vk) {
+    switch (vk) {
+    case VK_LBUTTON: return 0;
+    case VK_RBUTTON: return 1;
+    case VK_MBUTTON: return 2;
+    case VK_XBUTTON1: return 3;
+    case VK_XBUTTON2: return 4;
+    default: return -1;
+    }
+}
+
+static int key_held_poll(int vk) {
+    int index = raw_mouse_index(vk);
+    if (index >= 0 &&
+        InterlockedCompareExchange(&g_mouse_raw[index], 0, 0))
+        return 1;
+    return (GetAsyncKeyState(vk) & 0x8000) != 0;
+}
+
+static unsigned raw_mouse_mask(void) {
+    unsigned mask = 0;
+    for (int i = 0; i < 5; ++i)
+        if (InterlockedCompareExchange(&g_mouse_raw[i], 0, 0)) mask |= 1u << i;
+    return mask;
 }
 
 static void aa_move_mouse(int dx, int dy) {
@@ -314,7 +358,7 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
     BR_Config* config = br_get();
     DWORD now = timeGetTime();
     int held = config->aa_on && (config->aa_auto ||
-               (GetAsyncKeyState(config->aa_key) & 0x8000));
+               key_held_poll(config->aa_key));
     if (!held) {
         locked_addr = 0;
         locked_id = 0;
@@ -537,7 +581,7 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
     if (!in_flight) {
         rr_aim_step(&steer, pick.dx, pick.dy, cam.fov, vh, config->aa_smooth,
                     config->aa_aim_cal, elapsed,
-                    (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0,
+                    key_held_poll(VK_LBUTTON),
                     config->aa_hard_lock, &mx, &my);
         if (mx || my) {
             aa_move_mouse(mx, my);
@@ -553,7 +597,7 @@ static void aa_tick(unsigned snapshot_seq, DWORD snapshot_at) {
          * the locked joint with clear line of sight. A physical left-button
          * hold is never duplicated, and synthetic holds are always released
          * on target loss, focus loss, menu open or exit. */
-        int lmb_phys = (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0;
+        int lmb_phys = key_held_poll(VK_LBUTTON);
         float trig_px = (float)config->aa_trig_px;
         if (trig_px < 1.0f) trig_px = 1.0f;
         if (trig_px > 20.0f) trig_px = 20.0f;
@@ -915,12 +959,13 @@ static DWORD WINAPI RenderThread(LPVOID unused) {
                 DWORD fgpid = 0;
                 if (fgw) GetWindowThreadProcessId(fgw, &fgpid);
                 BR_Config* dc = br_get();
-                int key_down = (GetAsyncKeyState(dc->aa_key) & 0x8000) != 0;
-                rr_diag("RENDER t=%lu nrender=%d camvalid=%d aa_on=%d aa_auto=%d aa_trig=%d aa_key=0x%x aa_toggle=0x%x aa_enemy=%d held=%d armed=%d async=0x%04x fgpid=%lu gamepid=%lu focused=%d menu=%d snapage=%lu aa_los=%d aa_bone=%d fovpx=%d aa_eval=%ld aa_send=%ld paints=%ld paintage=%ld",
+                int key_down = key_held_poll(dc->aa_key);
+                rr_diag("RENDER t=%lu nrender=%d camvalid=%d aa_on=%d aa_auto=%d aa_trig=%d aa_key=0x%x aa_toggle=0x%x aa_enemy=%d held=%d armed=%d async=0x%04x raw=0x%02x fgpid=%lu gamepid=%lu focused=%d menu=%d snapage=%lu aa_los=%d aa_bone=%d fovpx=%d aa_eval=%ld aa_send=%ld paints=%ld paintage=%ld",
                         (unsigned long)dn, g_nrender, g_rcam.valid, dc->aa_on, dc->aa_auto, dc->aa_trigger, dc->aa_key,
                         dc->aa_toggle_key, dc->aa_enemy_only,
                         key_down, dc->aa_on && (dc->aa_auto || key_down),
                         (unsigned)(GetAsyncKeyState(dc->aa_key) & 0xFFFF),
+                        (unsigned)raw_mouse_mask(),
                         (unsigned long)fgpid, (unsigned long)g_rr_pid, game_focused(),
                         dc->menu_open, (unsigned long)(dn - g_snapshot_at),
                         dc->aa_los_on, dc->aa_bone, dc->aa_fov_px,
@@ -1015,6 +1060,22 @@ static LRESULT CALLBACK OverlayProc(HWND hwnd, UINT message, WPARAM wparam, LPAR
                 int id = vk_to_id((int)key->VKey);
                 if (id && (key->Flags & RI_KEY_BREAK)) hk_release(id);
                 else if (id) hk_deliver(id);
+            } else if (input->header.dwType == RIM_TYPEMOUSE) {
+                const RAWMOUSE* mouse = &input->data.mouse;
+                USHORT flags = mouse->usButtonFlags;
+                static const struct { USHORT down, up; int index; } map[] = {
+                    { RI_MOUSE_LEFT_BUTTON_DOWN,   RI_MOUSE_LEFT_BUTTON_UP,   0 },
+                    { RI_MOUSE_RIGHT_BUTTON_DOWN,  RI_MOUSE_RIGHT_BUTTON_UP,  1 },
+                    { RI_MOUSE_MIDDLE_BUTTON_DOWN, RI_MOUSE_MIDDLE_BUTTON_UP, 2 },
+                    { RI_MOUSE_BUTTON_4_DOWN,      RI_MOUSE_BUTTON_4_UP,      3 },
+                    { RI_MOUSE_BUTTON_5_DOWN,      RI_MOUSE_BUTTON_5_UP,      4 },
+                };
+                for (size_t i = 0; i < sizeof(map) / sizeof(map[0]); ++i) {
+                    if (flags & map[i].down)
+                        InterlockedExchange(&g_mouse_raw[map[i].index], 1);
+                    if (flags & map[i].up)
+                        InterlockedExchange(&g_mouse_raw[map[i].index], 0);
+                }
             }
         }
         return DefWindowProc(hwnd, message, wparam, lparam);

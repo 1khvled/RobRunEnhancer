@@ -3,15 +3,15 @@
  */
 window.ROBRUN_CONFIG = {
   brand: "RobRun Enhancer",
-  gameBuild: "27672270",
+  gameBuild: "27754565",
   // Current customer release (metadata only; the archive is served exclusively
   // through the gated /api/download endpoint after purchase or friend unlock).
   release: {
-    version: "1.3.3",
-    gameBuild: "27672270",
-    zipName: "RobRunEnhancer-27672270-v1.3.3.zip",
-    sizeBytes: 843313,
-    sha256: "570ce66084e24c65cb5dcf11224ded3fde912e0541ecca7d8a21489c2e063fe0"
+    version: "1.4.0",
+    gameBuild: "27754565",
+    zipName: "RobRunEnhancer-27754565-v1.4.0.zip",
+    sizeBytes: 843866,
+    sha256: "78a85e8d3c5aa7601a6a23d11e843258cfd9617b61c31cf5a571e3e57c46dce4"
   },
   // Public community/support links. Empty strings hide the link site-wide.
   discordUrl: "",

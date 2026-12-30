@@ -1,12 +1,12 @@
 # RobRunEnhancer
 
-**External ESP / wallhack + aim assist stack for ROB RUN** (Steam appid `4262460`, build `27672270`, EAC_EOS).
+**External ESP / wallhack + aim assist stack for ROB RUN** (Steam appid `4262460`, build `27754565`, EAC_EOS).
 
 A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, and the complete reverse-engineering trail used to bring it back to life on the current game build.
 
-> **Latest release:** **v1.3.3** — Full Access is sold on the website through autonomous crypto checkout (one-time $21; enter a Machine ID, pay in USDT, USDC or BNB on BEP20 or in BTC, and the checkout page verifies the transfer on-chain, signs your offline license key and unlocks the installer): <https://robrun-enhancer.vercel.app/checkout.html?plan=full>. Friends download the same archive free with a friend code at <https://robrun-enhancer.vercel.app/friends.html>. The repository is private; the release archive is also attached to [GitHub Releases](https://github.com/1khvled/RobRunEnhancer/releases/latest) for invited collaborators. Enemy-role-only aim assist (cop vs robber, citizens and teammates skipped) with a one-click / F2 auto-aim toggle, hard lock and rate-normalised 3D velocity prediction, one-device offline ECDSA P-256 licensing (plus friend-code unlock), Security & antivirus honesty page with published SHA-256 hashes, and a [competition study + price comparison](https://robrun-enhancer.vercel.app/compare.html) plus a live browser preview of the real overlay menu. The sales website source lives in [`site/`](site/README.md) with its Vercel functions in [`server/api/`](server/api/).
+> **Latest release:** **v1.4.0** (build `27754565`, static re-derivation) — Full Access is sold on the website through autonomous crypto checkout (one-time $21; enter a Machine ID, pay in USDT, USDC or BNB on BEP20 or in BTC, and the checkout page verifies the transfer on-chain, signs your offline license key and unlocks the installer): <https://robrun-enhancer.vercel.app/checkout.html?plan=full>. Friends download the same archive free with a friend code at <https://robrun-enhancer.vercel.app/friends.html>. The repository is private; the release archive is also attached to [GitHub Releases](https://github.com/1khvled/RobRunEnhancer/releases/latest) for invited collaborators. Enemy-role-only aim assist (cop vs robber, citizens and teammates skipped) with a one-click / F2 auto-aim toggle, hard lock and rate-normalised 3D velocity prediction, one-device offline ECDSA P-256 licensing (plus friend-code unlock), Security & antivirus honesty page with published SHA-256 hashes, and a [competition study + price comparison](https://robrun-enhancer.vercel.app/compare.html) plus a live browser preview of the real overlay menu. The sales website source lives in [`site/`](site/README.md) with its Vercel functions in [`server/api/`](server/api/).
 
-> **Status:** **built for build `27672270`** — ESP, camera reads and aim-assist target picks were verified live on build `27672270`. The v1.3.0 aim predictor and hard-lock behaviour were tuned and verified with an offline closed-loop simulation (all 7 target-pick tests pass; tracking RMS improved 30–60% against the v1.2.0 predictor across 60/30/120 Hz and zigzag/jump/jitter scenarios); no new live match test has been run since that change.
+> **Status:** **statically re-derived for build `27754565`** — v1.4.0 updates all 88 runtime class aliases and the moved `BattleModel`, `BattleEntitiesModel`, `BattleEntitiesUpdater`, `BattleAimTargetUpdater`, `BattleCameraModel` and voice-chat offsets from the offline IL2CPP dump, and adds a Raw Input hold-key aim fix. **Nothing on build `27754565` has been live-verified yet** (the game was not launched); the last live validation was build `27672270` on 2026-12-26 (ESP, camera, aim target picks). The hold-key fix awaits an in-game test. The old build `27672270` live evidence is kept below as history.
 
 ---
 
@@ -14,19 +14,19 @@ A kernel-assisted memory reader, a Win32 / D3D11 overlay with a WebView2 menu, a
 
 **This repository is source only — compiled binaries are not committed. Do not build from source to install it.**
 
-**There is no public download and no one-line installer.** The v1.3.3 archive is served only through the website's gated API, after a paid order or a valid friend code (the old `/downloads/...` and `/install.ps1` URLs return 404):
+**There is no public download and no one-line installer.** The v1.4.0 archive is served only through the website's gated API, after a paid order or a valid friend code (the old `/downloads/...` and `/install.ps1` URLs return 404):
 
 - **Paid — Full Access, $21 one-time:** open <https://robrun-enhancer.vercel.app/checkout.html?plan=full>, enter the Machine ID of the PC you will play on (run the read-only helper <https://robrun-enhancer.vercel.app/machine-id.ps1> if needed), pick a coin (USDT, USDC or BNB on BEP20, or BTC) and send the exact shown amount to the wallet on screen. The page watches the blockchain live: once the transfer confirms, it signs your offline `RR1.` license key for that Machine ID and unlocks the download. The order link (or the [success page](https://robrun-enhancer.vercel.app/success.html)) is your receipt — open it again any time to see payment status, get the license key and re-download. No card, no account, no payment processor. Before paying for the first time, try the [live menu demo](https://robrun-enhancer.vercel.app/demo.html) and read the [price comparison](https://robrun-enhancer.vercel.app/compare.html).
 - **Friends — free:** enter your friend code at <https://robrun-enhancer.vercel.app/friends.html> to download the same archive for free. The same code unlocks the overlay in the activation screen.
 - **Invited collaborators:** the archive and `.sha256` are attached to the private repo's GitHub Release.
 
-The release archive is `RobRunEnhancer-27672270-v1.3.3.zip` (**843,313 bytes**). SHA-256:
+The release archive is `RobRunEnhancer-27754565-v1.4.0.zip` (**843,866 bytes**). SHA-256:
 
 ```text
-570ce66084e24c65cb5dcf11224ded3fde912e0541ecca7d8a21489c2e063fe0
+78a85e8d3c5aa7601a6a23d11e843258cfd9617b61c31cf5a571e3e57c46dce4
 ```
 
-1. Download the zip from the success page (paid) or the friends page (friend code) and verify the hash: `Get-FileHash .\RobRunEnhancer-27672270-v1.3.3.zip -Algorithm SHA256` must print the value above. A `.sha256` sidecar is attached to the GitHub Release.
+1. Download the zip from the success page (paid) or the friends page (friend code) and verify the hash: `Get-FileHash .\RobRunEnhancer-27754565-v1.4.0.zip -Algorithm SHA256` must print the value above. A `.sha256` sidecar is attached to the GitHub Release.
 2. Extract the zip into its own folder.
 3. Double-click `Install.cmd` (per-user install + Desktop/Start Menu shortcuts + Windows uninstall entry; upgrades keep your license and settings in `%APPDATA%\RobRun`, refresh the shortcuts, and the Uninstall entry reads its version from `VERSION.txt`) or `RobRunEnhancer.cmd` (portable). Approve the administrator prompt once.
 4. Start ROB RUN through Steam if it is not already running; the launcher maps the driver and opens the overlay. Press `F1` in a lobby for the menu. On first launch, paste your `RR1.` license key (or friend code) into the activation screen and press **Activate** — activation is fully offline.
@@ -50,7 +50,7 @@ The release archive is `RobRunEnhancer-27672270-v1.3.3.zip` (**843,313 bytes**).
 - [Diagnostics](#diagnostics)
 - [Reverse-engineering highlights](#reverse-engineering-highlights)
 - [Verification and evidence](#verification-and-evidence)
-- [Live validation (verified)](#live-validation-verified)
+- [Live validation (build `27672270`, historical)](#live-on-build-27672270-2026-12-26-pid-10792)
 - [Risks and scope](#risks-and-scope)
 - [Documentation](#documentation)
 - [Credits](#credits)
@@ -60,7 +60,7 @@ The release archive is `RobRunEnhancer-27672270-v1.3.3.zip` (**843,313 bytes**).
 ## Highlights
 
 - **Kernel memory transport** - `RobRun.sys` mapped with a kdmapper-based loader, request/response ABI with batched reads, region queries and process base discovery.
-- **Runtime-resolved IL2CPP classes** - obfuscated runtime class names (`vtt`, `ago`, `agk`, `zdd`, `zxl`, `kjt`, `eqj`, `ilb`, ...) are mapped to clean semantic names in one alias table; fast class resolution uses cached class-object slots instead of rescanning the heap.
+- **Runtime-resolved IL2CPP classes** - obfuscated runtime class names (`swn`, `yer`, `yea`, `pen`, `pct`, `ped`, `hfy`, `hxq`, `aoy`, `rlw`, ...) are mapped to clean semantic names in one alias table; fast class resolution uses cached class-object slots instead of rescanning the heap.
 - **Full ESP suite** - player boxes, skeletons, head markers, names, weapons, distance, armour, health, crouch and hidden-in-object state; loot, containers, doors, dropped / vehicle loot with rarity filters; vehicle markers, chams and occupants; skinned chams; local radar.
 - **Aim assist** - ten selectable joint groups, pixel FOV, fully automatic mode (`aa_auto`, no key hold) or hold-key activation, **hard lock (instant snap, `aa_hard_lock=1` by default)** that holds the locked target outside the FOV circle until it dies or becomes invalid, rate-normalised 3D velocity prediction (`aa_predict`) with reversal-aware alpha and snapshot-age + easing-lag lead, smoothing / calibration for soft-assist mode, range limit, enemy-role targeting by default (citizens, hubbers and same-team players skipped; clan / police switches are opt-in), a tri-state line-of-sight filter with automatic geometry-only fallback, and an AUTO-AIM ON/OFF button plus rebindable toggle hotkey (F2 by default).
 - **Roulette analysis** - static pass shows the roulette mini-game is server-authoritative: bets are network commands, table/wheel state is replicated data, and no roulette class uses RNG ([docs/roulette-analysis.md](docs/roulette-analysis.md)).
@@ -69,7 +69,7 @@ The release archive is `RobRunEnhancer-27672270-v1.3.3.zip` (**843,313 bytes**).
 - **One-click install & launch** - `Install.cmd` installs per-user with Desktop and Start Menu shortcuts plus an HKCU uninstall entry; `RobRunEnhancer.cmd` elevates once, maps the driver automatically, opens ROB RUN through Steam if needed and starts the overlay. `Uninstall.cmd` removes everything (optionally saved settings). Manual `map-driver.cmd` / `run.cmd` remain as fallbacks.
 - **Release hardening (best effort)** - embedded menu markup is XOR-obfuscated into a generated `menu.dat` resource, release binaries ship no PDB paths, source names or plaintext UI markup, and the app icon/version resource are embedded. Not a guarantee against a determined reverse engineer.
 - **Offline one-device licensing** - `rr_license.c` derives a stable 16-character Machine ID from MachineGuid + SMBIOS UUID + volume serial, verifies `RR1.<payload>.<sig>` ECDSA P-256 tokens with Windows CNG against an obfuscated embedded public key, persists to `%APPDATA%\RobRun\license.key`, and gates ESP / aim / triggerbot until active. Friend codes are verified offline against an obfuscated constant hash and save only a machine-bound `RRF1.` token; no activation server, no plaintext friend code in the binary.
-- **Sales website + gated API** - dependency-free static site in `site/` with Vercel Node functions in `server/api/`: autonomous crypto checkout for a single one-time $21 Full Access licence (USDT, USDC, BNB on BEP20 or BTC — on-chain payment verification with unique per-order amounts, no payment processor, no accounts, no order database), signed offline `RR1.` licence issuance once the transfer confirms, order-link re-download, friend-code gated free download, and no public archive/installer URL. The site also ships real overlay screenshots, a live in-browser demo of the actual WebView2 menu (`demo.html`), and a sourced competition/price comparison page (`compare.html`, see [`docs/COMPETITION.md`](docs/COMPETITION.md)). Deploy with `tools/deploy-site.ps1` (embeds the release zip server-side; refuses to deploy until a real BEP20 wallet address is configured); see [`site/README.md`](site/README.md).
+- **Sales website + gated API** - dependency-free static site in `site/` with Vercel Node functions in `server/api/`: autonomous crypto checkout for a single one-time $21 Full Access licence (USDT, USDC, BNB on BEP20 or BTC — on-chain payment verification with unique per-order amounts, no payment processor, no accounts; a Supabase database stores orders and licences best-effort with a stateless fallback, plus an unlisted admin console and opt-in first-party visit tracking), signed offline `RR1.` licence issuance once the transfer confirms, order-link re-download, friend-code gated free download, and no public archive/installer URL. The site also ships real overlay screenshots, a live in-browser demo of the actual WebView2 menu (`demo.html`), and a sourced competition/price comparison page (`compare.html`, see [`docs/COMPETITION.md`](docs/COMPETITION.md)). Deploy with `tools/deploy-site.ps1` (embeds the release zip server-side; refuses to deploy until a real BEP20 wallet address is configured); see [`site/README.md`](site/README.md).
 - **Opt-in diagnostics** - zero I/O in normal operation; set `ROBRUN_DIAG=1` to stream structured READ / RENDER / AIM / scan / battle-log lines to `%APPDATA%\RobRun\overlay-diag.log`.
 
 ---
@@ -79,16 +79,16 @@ The release archive is `RobRunEnhancer-27672270-v1.3.3.zip` (**843,313 bytes**).
 | Area | State | Notes |
 | --- | --- | --- |
 | Driver + mapper | Working on target machine | Mapped via kdmapper; `\\.\RobRun` created, `RingToken` stored, `rr_read` verified live |
-| Offsets / aliases (build 27672270) | Working, live-verified | Re-derived against the `27672270` IL2CPP dump; `g_class_aliases` + `robrun_offsets.h` + `robrun_sdk_offsets.h` |
-| Camera | Working, live-verified | Pose from `BattleCameraModel kjt`: `Orientation +0x20`, `Position +0x4C`; FOV from CinemachineBrain `+0x90`; decoupled from local player |
-| World discovery | Working, live-verified | 3-pass scan; world found immediately after scene change; `world.hint` + adaptive retries |
-| ESP rendering | Verified live on `27672270` | `nrender=164..241`, `count=170+`, `cam=1`, `camvalid=1`; cleaned players-only profile `nrender=12` |
-| Aim assist | Verified live on `27672270`; v1.3.0 hard lock + predictor verified offline | Live: `AIM pick id=70384 dx 91.9 -> 66.8 -> 46.0`, bounded steps, `locked=1`. v1.3.0: 7/7 pick tests pass; closed-loop sim `sm=2 pred=1` RMS 0.43–0.85 px across 30/60/120 Hz zigzag/jump/jitter/const scenarios vs 0.82–1.52 px baseline |
+| Offsets / aliases (build `27754565`) | Static re-derived, **not live-verified** | All 88 runtime aliases and the moved offsets updated against the `27754565` IL2CPP dump; `g_class_aliases` + `robrun_offsets.h` + `robrun_sdk_offsets.h`; see [docs/OFFSETS.md](docs/OFFSETS.md) |
+| Camera | Static re-derived for `27754565`; live on `27672270` | Pose from `BattleCameraModel hxq`: ROT `+0x10`, POS `+0x5C`, Distance `+0x3C`; FOV from CinemachineBrain `+0x90`; decoupled from the local player |
+| World discovery | Live on `27672270`; layout unchanged on `27754565` (live check pending) | 3-pass scan; world found immediately after scene change; `world.hint` + adaptive retries; `rlw` first 143 fields unchanged |
+| ESP rendering | Verified live on `27672270` only | `nrender=164..241`, `count=170+`, `cam=1`, `camvalid=1`; cleaned players-only profile `nrender=12`; **no live data on `27754565` yet** |
+| Aim assist | Live on `27672270`; v1.4.0 hold-key Raw Input fix pending in-game test | Live on `27672270`: `AIM pick id=70384 dx 91.9 -> 66.8 -> 46.0`, bounded steps, `locked=1`. v1.3.0 hard lock + predictor verified offline (7/7 pick tests; closed-loop RMS 0.43–0.85 px vs 0.82–1.52 px baseline). v1.4.0 mirrors mouse buttons from Raw Input and logs `raw=0x..` in `RENDER` |
 | Roulette mini-game | Analysed (static) | Server-authoritative: `icf`/`ifg : mew : met` commands via `pfg`/`pfy`, replicated `brq : jja` -> `ybd`, deterministic `nbf.xkzw` -> `nbc.domz`; no client RNG |
 | CPU usage without game | Fixed | Scanner idles when no process is attached; attach checks throttled to 1 Hz |
-| Latest overlay binary | Built | `vendor/RobRunExternal/dist/RobRun.exe` v1.3.0.0 (2026-12-26; hard lock + 3D predictor + offline license gate + friend token); copied to Desktop |
-| Latest release package | Built + verified | `dist/` (11 files) and `release/RobRunEnhancer-27672270-v1.3.0.zip` with `.sha256` and `VERSION.txt`; CLI `--version`, `--machine-code`, `--license-status`, `--driver-check` verified |
-| Live match validation of latest fixes | **Done (2026-12-26)** | `READ ... cam=1`, `RENDER ... camvalid=1`, `CAM`, `WD` and `AIM pick` lines in `%APPDATA%\RobRun\overlay-diag.log` |
+| Latest overlay binary | Built | `vendor/RobRunExternal/dist/RobRun.exe` v1.4.0.0 (2026-12-30; build `27754565` aliases/offsets + Raw Input hold-key fix); packaged in `release/RobRunEnhancer-27754565-v1.4.0.zip` |
+| Latest release package | Built | `dist/` (11 files) and `release/RobRunEnhancer-27754565-v1.4.0.zip` (843,866 bytes, SHA-256 `78a85e8d...e57c46dce4`, 12 files) with `.sha256` sidecar and `VERSION.txt`; elevated CLI `--version` not re-run on 1.4.0 |
+| Live match validation of latest fixes | **Done for `27672270` (2026-12-26); not yet run on `27754565`** | `READ ... cam=1`, `RENDER ... camvalid=1`, `WD`, `CAM` and `AIM pick` lines in `%APPDATA%\RobRun\overlay-diag.log` from build `27672270` only |
 
 ---
 
@@ -162,7 +162,7 @@ RobRunEnhancer/
 |-- dump/exports.json             app/build metadata used for offset generation
 ```
 
-Large generated artifacts are intentionally ignored: `dump_new/`, `dump_27672270/` (current IL2CPP dump + decrypted metadata), `tools/*.pkl`, `recon/*.bin` (95 MB metadata), build outputs and object files. The untrusted third-party reference repo `vendor/robrun-external-reader/` is also ignored.
+Large generated artifacts are intentionally ignored: `dump_new/`, `dump_27754565/` (current IL2CPP dump + decrypted metadata), `dump_27672270/` (previous build), `tools/*.pkl`, `recon/*.bin` (95 MB metadata), build outputs and object files. The untrusted third-party reference repo `vendor/robrun-external-reader/` is also ignored.
 
 ---
 
@@ -170,7 +170,7 @@ Large generated artifacts are intentionally ignored: `dump_new/`, `dump_27672270
 
 ### Requirements
 
-- Windows 10/11 x64, Steam copy of ROB RUN (appid `4262460`, build `27672270`).
+- Windows 10/11 x64, Steam copy of ROB RUN (appid `4262460`, build `27754565`; the previous live-tested build was `27672270`).
 - Visual Studio 2022 Build Tools with the Desktop C++ workload.
 - WebView2 Runtime.
 - Windows Driver Kit (only if rebuilding `RobRun.sys`).
@@ -180,7 +180,7 @@ Large generated artifacts are intentionally ignored: `dump_new/`, `dump_27672270
 
 Use the prebuilt archive from [Install in 60 seconds](#install-in-60-seconds-no-build-no-developer-tools) — paid buyers get it on the [success page](https://robrun-enhancer.vercel.app/success.html) after crypto checkout confirms on-chain, friends use the [friends page](https://robrun-enhancer.vercel.app/friends.html), and invited collaborators can use [GitHub Releases](https://github.com/1khvled/RobRunEnhancer/releases/latest). Then:
 
-1. Extract `RobRunEnhancer-27672270-v1.3.3.zip` into its own folder.
+1. Extract `RobRunEnhancer-27754565-v1.4.0.zip` into its own folder.
 2. Double-click `Install.cmd` for the per-user install (copies to `%LOCALAPPDATA%\Programs\RobRunEnhancer`, creates Desktop + Start Menu shortcuts and a Windows uninstall entry) — or run `RobRunEnhancer.cmd` straight from the folder for portable use.
 3. Approve the administrator prompt once. The launcher checks/maps the driver (`--driver-check`), starts ROB RUN through Steam if it is not already running, waits for `ROB RUN.exe` and then opens the overlay.
 4. Press `F1` in a lobby to open the menu.
@@ -311,8 +311,10 @@ The validated world hint is cached at `%APPDATA%\RobRun\world.hint` (pid + world
 | Aim required holding a key | Hold-to-aim only (`aa_key`) | `aa_auto` (default 1): `aa_on=1` aims whenever the game window is focused; `aa_key` only used when `aa_auto=0` |
 | Roulette outcome controllable? | Client only sends commands and renders replicated data; no client RNG | Not controllable client-side; server-authoritative ([roulette-analysis.md](docs/roulette-analysis.md)) |
 | World scan CPU hog when game closed | Scanner kept sweeping without an attached process | Idle loop when `g_rr_pid == 0`, attach checks throttled to 1 Hz |
-| Stale Unity GOM entry roots | `RR_UNITY_GOM_RVA 0x2230768` no longer resolves in long-lived processes | Fallback resolution through cached class slots, scene search and full-memory roster validation |
-| Steam update `27672270` | Runtime classes renamed and 7 mapped classes changed layout (`Game`, `GameModel`, `BattleModel`, `BattleEntitiesModel`, `BattleEntitiesUpdater`, `BattleAimTargetUpdater`, `BattleCameraModel`) | Re-derived all aliases (`vtt`, `ago`, `agk`, `zdd`, `zxl`, `zxq`, `kuc`, `kjt`, `eqj`, ...), closure aliases (`ga`1`, `xcl`, `gvw`) and offsets; live-verified |
+| Stale Unity GOM entry roots | `RR_UNITY_GOM_RVA 0x2230768` no longer resolves in long-lived processes | Fallback resolution through validated class slots (stale slots rejected), object-graph roots, scene search and full-memory roster validation |
+| Steam update `27754565` | All 88 runtime classes renamed again; fields moved in `BattleModel`, `BattleEntitiesModel`, `BattleEntitiesUpdater`, `BattleAimTargetUpdater`, `BattleCameraModel` and voice `kvv`; `RR_CLS_OFF_*` slots are runtime-only | Re-derived all aliases (`swn`, `yer`, `yea`, `pen`, `pct`, `ped`, `hfy`, `hxq`, `aoy`, `rlw`, ...) and moved offsets from the offline IL2CPP dump (`tools/align_27754565.pkl`); stale fast-class slots are validated and rejected, live fallbacks used; **static only, not live-verified** |
+| Hold-to-aim mouse button never registered held | ROB RUN captures raw mouse input, so `GetAsyncKeyState` can report the button up while it is physically held | Mirror mouse buttons from Raw Input (`WR` + `WM_INPUT` `RIM_TYPEMOUSE`) in `g_mouse_raw[5]`; `key_held_poll()` ORs it with the system key state; `RENDER` logs `raw=0x..` |
+| Steam update `27672270` | Runtime classes renamed and 7 mapped classes changed layout (`Game`, `GameModel`, `BattleModel`, `BattleEntitiesModel`, `BattleEntitiesUpdater`, `BattleAimTargetUpdater`, `BattleCameraModel`) | Re-derived all aliases (`vtt`, `ago`, `agk`, `zdd`, `zxl`, `zxq`, `kuc`, `kjt`, `eqj`, ...), closure aliases (``ga`1``, `xcl`, `gvw`) and offsets; live-verified |
 | Camera followed local player | Old camera read local chain; offsets moved in `27672270` | `BattleCameraModel`: `Orientation +0x20`, `Position +0x4C`, `Distance +0x70`; CinemachineBrain FOV `+0x90`, raw pos `+0x100` |
 | Menu markup readable in release binary | `menu.html` compiled as plain RCDATA | XOR-obfuscated into generated `menu.dat` (key split between `build.ps1` and `menu_webview.cpp`), decoded only when navigating the embedded page; release scan confirmed no plaintext HTML or source paths |
 
@@ -325,15 +327,18 @@ Full detail and evidence: [docs/ENGINEERING_LOG.md](docs/ENGINEERING_LOG.md) and
 ### Offline (verified)
 
 - Overlay compiles and links with MSVC; only two pre-existing `C4702` unreachable-code warnings remain in `rr_game.c`.
-- `tools/_cmp_pairs.py` confirmed only the 7 mapped classes listed above changed on `27672270`; every other mapped clean class kept identical field counts and offsets.
-- Raw runtime names (including generic arity backticks) were confirmed from `dump_27672270/global-metadata-dec.dat`; parsed types are in `tools/types_new.pkl`.
+- **Build `27754565` static re-derivation (2026-12-30):** decrypted `global-metadata.dat` offline (v39), `Il2CppDumper_v39` -> `dump_27754565/dump.cs` (74,648,608 B, 2,149,298 lines); structural old-to-new alignment `tools/align_27754565.pkl` (34,971 pairs); all 88 aliases and moved offsets re-derived and compiled clean; package built (`RobRunEnhancer-27754565-v1.4.0.zip`, 843,866 B, SHA-256 `78a85e8d...e57c46dce4`). **Not live-verified.**
+- **On build `27672270` (historical):** `tools/_cmp_pairs.py` confirmed only the 7 mapped classes listed above changed on `27672270`; every other mapped clean class kept identical field counts and offsets; raw runtime names (including generic arity backticks) were confirmed from `dump_27672270/global-metadata-dec.dat` and parsed into `tools/types_new.pkl`.
 - Roulette static analysis (2026-12-26): disassembled `nvr.nva/nvz/nvl.MoveNext`, `pfy.djop`, `zxl.xwye`, `ybd..ctor`, `nbf.xkzw`, `nbc.domz`; RNG call-site scan found no roulette caller. Details in [docs/roulette-analysis.md](docs/roulette-analysis.md).
 - Auto-aim rebuild: `RobRun.exe` 2026-12-26 04:25:05 built clean; live `RENDER ... aa_on=1 aa_auto=1 aa_key=0x12 held=0 armed=1` with no key held.
 - v1.2.0 full build (`build.ps1 -Target All -Deploy`, exit 0) assembled 11 files in `dist/`; `menu.dat` XOR roundtrip equals `menu.html` (92,758 bytes); elevated CLI `--version` -> `RobRun 1.2.0.0` (exit 0), `--driver-check` -> `RobRun driver: ready` (exit 0).
 - Release binary scan: `RobRun.exe` contains no source paths, plaintext HTML, source file names or PDB references (only the XOR key string and window class names); `RobRun.sys` clean; `RobRunMapper.exe` only the upstream `iqvw64e.pdb` reference.
 - Website (`site/`) verified in headless Edge at 1366 px and 390 px: single `$21` one-time Full Access plan, no old plan links, no JS errors, no horizontal overflow, no text under 12 px.
+- Website + API (2026-12-29, commit `d4f978c`): 113 API checks in the Node harness (0 failures) and 68 headless-Chrome UI checks pass locally with dummy wallets and stubbed chain/price calls; the release archive is validated against `.sha256` and `config.js`. Real paid checkout on production is still pending the real BEP20 wallet + deployment.
 
 ### Live on build `27672270` (2026-12-26, pid 10792)
+
+*Historical evidence from build `27672270`. Build `27754565` has not been launched or live-verified.*
 
 - Overlay pid `27584` launched with `ROBRUN_DIAG=1` after rebuilding at `02:44:17`.
 - Discovery and camera:
@@ -354,7 +359,7 @@ Earlier-build evidence remains in `recon/` (`live_esp1..4.png`, `game_with_overl
 - **Game account:** ROB RUN uses EAC_EOS. Any cheat / kernel driver carries ban and hardware-ban risk; use only on an account and machine you are willing to lose.
 - **No warranty:** this is a research / debugging project. Kernel drivers can bugcheck the machine; mapper and driver were validated on the target machine only.
 - **Untrusted third-party code:** all other public RobRun repositories / binaries are treated as untrusted and were never executed. `vendor/robrun-external-reader/` remains on disk but is git-ignored and excluded from the project.
-- **Build-specific:** managed offsets target ROB RUN build `27672270`. Game updates will require re-deriving offsets and runtime aliases; see [docs/OFFSETS.md](docs/OFFSETS.md).
+- **Build-specific:** managed offsets target ROB RUN build `27754565` (statically re-derived; the last live-verified build was `27672270`). Game updates will require re-deriving offsets and runtime aliases; see [docs/OFFSETS.md](docs/OFFSETS.md).
 
 ---
 

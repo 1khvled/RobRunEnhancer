@@ -862,11 +862,14 @@ static uint64_t find_camera_scan(void);
 
 /* IL2CPP class structs live in a single large metadata registration region.
  * For a given GameAssembly build the offset of each class inside that region
- * is deterministic, so locate the region once by probing the known "ilb"
- * (BattleCharacterModel) slot and validate every class name before use. This
+ * is deterministic, so locate the region once by probing the known
+ * BattleCharacterModel slot and validate every class name before use. This
  * avoids the multi-gigabyte heap string scans that take minutes once a match
- * has filled the Unity heap. Falls back to the heap scans if the build layout
- * does not match. */
+ * has filled the Unity heap. The constants below are from build 27672270 and
+ * are stale for 27754565: the metadata-registration slots live in a runtime
+ * arena and cannot be computed statically. Every slot is validated with
+ * class_named(); a mismatch rejects the base and the code falls back to the
+ * live object-graph helpers and runtime class scans. */
 #define RR_CLS_OFF_CHAR   0x02cca7a0ULL
 #define RR_CLS_OFF_CAMERA 0x028a0910ULL
 #define RR_CLS_OFF_WORLD  0x02c69190ULL
@@ -876,13 +879,6 @@ static uint64_t fast_class_base(void) {
     if (cached_base) {
         if (class_named(cached_base + RR_CLS_OFF_CHAR, "BattleCharacterModel")) return cached_base;
         cached_base = 0;
-    }
-    if (g_k_char && class_named(g_k_char, "BattleCharacterModel")) {
-        uint64_t b = g_k_char - RR_CLS_OFF_CHAR;
-        if (!(b & 0x0FFFFFFFULL) && class_named(b + RR_CLS_OFF_CHAR, "BattleCharacterModel")) {
-            cached_base = b;
-            return b;
-        }
     }
     for (int r = 0; r < g_nregions; ++r) {
         uint64_t b = g_regions[r].base, sz = g_regions[r].size;

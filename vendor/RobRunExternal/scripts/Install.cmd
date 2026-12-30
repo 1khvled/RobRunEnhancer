@@ -48,7 +48,7 @@ if exist "%TARGET%\VERSION.txt" (
     for /f "tokens=2 delims=:" %%V in ('findstr /b /c:"Version:" "%TARGET%\VERSION.txt"') do set "RR_VER=%%V"
 )
 set "RR_VER=%RR_VER: =%"
-if not defined RR_VER set "RR_VER=1.3.3"
+if not defined RR_VER set "RR_VER=1.4.0"
 set "UNKEY=HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\RobRunEnhancer"
 reg add "%UNKEY%" /v DisplayName /d "RobRun Enhancer" /f >nul
 reg add "%UNKEY%" /v DisplayVersion /d "%RR_VER%" /f >nul

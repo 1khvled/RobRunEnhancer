@@ -15,7 +15,7 @@ Dependency-free multi-page site plus a small serverless API, deployed together t
 | `features.html` | Deep dive on ESP, aim assist, triggerbot, loot intel, radar, menu and reliability; real Settings menu embed (`#menu`) + `#dashboard` gallery of the shipped overlay UI |
 | `compare.html` | Competition study: $21 one-time vs the $20–40/month ROB RUN menu market, cost-over-time table, head-to-head feature table (including rows we lose), survey of 8 providers, 7-question FAQ + FAQPage JSON-LD (sources in `docs/COMPETITION.md`) |
 | `demo.html` | Live interactive preview page: embeds `menu-demo.html` in a desktop frame, mobile note below 720 px |
-| `menu-demo.html` | Copy of the shipped v1.3.3 WebView2 `menu.html` with a mocked WebView2 bridge shim (local state only) and a "Live preview" badge. `noindex`; excluded from the sitemap |
+| `menu-demo.html` | Copy of the shipped v1.4.0 WebView2 `menu.html` with a mocked WebView2 bridge shim (local state only) and a "Live preview" badge. `noindex`; excluded from the sitemap |
 | `pricing.html` | Single $21 one-time Full Access plan, `#market` value callout, included-features table, buying FAQ, Product JSON-LD |
 | `checkout.html` | Crypto checkout: Machine ID entry + confirmation, coin picker (USDT / USDC / BNB on BEP20, BTC), pay panel (QR, exact amount, address / token contract, countdown, live on-chain status), order link in the URL |
 | `success.html` | "Track your order & license": open an order link or `RRO1.` token to resume/claim, or paste an existing `RR1.` license key to re-download |
